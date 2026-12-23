@@ -184,26 +184,15 @@
 
     * { box-sizing: border-box; }
     html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
+      margin: 0; padding: 0; min-height: 100vh;
       font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
-      background: var(--bg-page);
-      background-attachment: fixed;
-      color: var(--text-primary);
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      background: var(--bg-page); background-attachment: fixed;
+      color: var(--text-primary); -webkit-font-smoothing: antialiased; overflow-x: hidden;
     }
-
-    h1, h2, h3, h4, h5, h6, .font-display {
-      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-    }
+    h1, h2, h3, h4, h5, h6, .font-display { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; }
 
     /* DEKORASI BOLA KACA 3D */
-    .bg-orb {
-      position: fixed; border-radius: 50%; pointer-events: none; z-index: 0;
-      opacity: var(--orb-opacity); transition: opacity 0.35s ease;
-    }
+    .bg-orb { position: fixed; border-radius: 50%; pointer-events: none; z-index: 0; opacity: var(--orb-opacity); transition: opacity 0.35s ease; }
     .bg-orb-1 {
       width: 310px; height: 310px; top: -110px; left: -110px;
       background: radial-gradient(circle at 38% 38%, #FFFFFF 0%, #E7F0FF 56%, #79A8FF 88%, #3B7BFF 100%);
@@ -230,12 +219,8 @@
     }
 
     .app-layer { position: relative; z-index: 2; }
-
     .fade-in { animation: fadeSlide 0.32s cubic-bezier(0.25, 0.8, 0.25, 1) forwards; }
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
     /* LOGO TUNGGAL 3D (TANPA DOUBLE 3D FRAME) */
     .logo-squircle-lg {
@@ -245,7 +230,6 @@
       display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
     .logo-squircle-lg img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.16); display: block; }
-
     .logo-squircle-sm {
       width: 42px; height: 42px; min-width: 42px; border-radius: 13px;
       background: transparent; border: none; padding: 0;
@@ -254,9 +238,7 @@
     }
     .logo-squircle-sm img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.16); display: block; }
 
-    /* =====================================================================
-       HALAMAN HOME — PERSIS REFERENSI (PALET ICE-BLUE & EDITABLE ADMIN)
-       ===================================================================== */
+    /* HALAMAN HOME — PERSIS REFERENSI (PALET ICE-BLUE & EDITABLE ADMIN) */
     .home-sheet { max-width: 720px; margin: 0 auto; padding: 6px 4px 10px 4px; }
     .home-brand-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
     .home-brand-left { display: flex; align-items: center; gap: 10px; }
@@ -307,10 +289,7 @@
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
 
-    .home-accent-rule {
-      width: 58px; height: 4px; border-radius: 999px;
-      background: linear-gradient(90deg, #2DA3FF 0%, #2563EB 60%, #4C3DF7 100%); margin: 18px 0 14px 0;
-    }
+    .home-accent-rule { width: 58px; height: 4px; border-radius: 999px; background: linear-gradient(90deg, #2DA3FF 0%, #2563EB 60%, #4C3DF7 100%); margin: 18px 0 14px 0; }
     .home-scene-block { position: relative; margin-top: 2px; margin-bottom: 14px; }
     .home-subcopy {
       font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(0.95rem, 2.5vw, 1.18rem);
@@ -386,11 +365,8 @@
       .cta-synergy-art { width: 72px; height: 58px; right: 8px; }
     }
 
-    /* =====================================================================
-       HALAMAN PROFIL 3D + BAR MASA AKTIF PERMIT + UPDATE PERMIT MANDIRI
-       ===================================================================== */
+    /* PROFIL 3D + BAR MASA AKTIF PERMIT + UPDATE MANDIRI */
     .profile-shell { max-width: 620px; margin: 0 auto; }
-
     .profile-avatar-3d {
       width: 112px; height: 112px; margin: 0 auto 14px auto; border-radius: 50%;
       background: var(--btn-3d-grad); border: 4px solid var(--border-glass);
@@ -403,7 +379,6 @@
       background: var(--surface-solid); border: 2px solid var(--border-white-3d); color: var(--accent-royal);
       display: flex; align-items: center; justify-content: center; font-size: 0.9rem; box-shadow: 0 4px 10px rgba(20, 48, 122, 0.24);
     }
-
     .profile-edit-pill {
       display: inline-flex; align-items: center; justify-content: center; gap: 10px;
       padding: 10px 24px; border-radius: 999px; background: var(--surface-soft-3d);
@@ -430,7 +405,6 @@
     .profile-stat-val { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.2rem; line-height: 1.1; color: var(--text-primary); }
     .profile-stat-lbl { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); margin-top: 2px; }
 
-    /* BAR MASA AKTIF PERMIT (MERAH KEDIP <=3 BLN, KUNING 3-5 BLN, HIJAU >5 BLN) */
     .permit-status-bar {
       border-radius: 22px; padding: 14px 18px; margin-bottom: 18px;
       border: 2px solid transparent; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16); transition: all 0.25s ease;
@@ -507,9 +481,7 @@
     .ttd-canvas-wrap { background: #FFFFFF; border: 2px dashed var(--border-white-3d); border-radius: 20px; overflow: hidden; touch-action: none; position: relative; }
     #ttdCanvas { width: 100%; height: 170px; display: block; cursor: crosshair; }
 
-    /* =====================================================================
-       KARTU & BALOK MENU 3D (ADMINISTRASI, SAFETY, EQUIPMENT)
-       ===================================================================== */
+    /* KARTU & BALOK MENU 3D */
     .neo-card {
       background: var(--surface-card); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       border: 1.5px solid var(--border-white-3d); border-radius: 28px; box-shadow: var(--shadow-3d-card); color: var(--text-primary);
@@ -538,21 +510,18 @@
     }
     .slab-sky:hover { transform: translateY(-3px); box-shadow: 0 11px 0 #075EB4, 0 24px 34px rgba(25, 155, 255, 0.40), inset 0 3px 4px rgba(255, 255, 255, 0.55); }
     .slab-sky:active { transform: translateY(5px); box-shadow: 0 3px 0 #075EB4, 0 8px 14px rgba(25, 155, 255, 0.28); }
-
     .slab-royal {
       background: linear-gradient(135deg, #4B8BFF 0%, #2563EB 55%, #1D4ED8 100%); color: #FFFFFF;
       box-shadow: 0 8px 0 #163AA3, 0 18px 28px rgba(37, 99, 235, 0.36), inset 0 3px 4px rgba(255, 255, 255, 0.44), inset 0 -3px 6px rgba(15, 38, 120, 0.26);
     }
     .slab-royal:hover { transform: translateY(-3px); box-shadow: 0 11px 0 #163AA3, 0 24px 34px rgba(37, 99, 235, 0.42), inset 0 3px 4px rgba(255, 255, 255, 0.52); }
     .slab-royal:active { transform: translateY(5px); box-shadow: 0 3px 0 #163AA3, 0 8px 14px rgba(37, 99, 235, 0.28); }
-
     .slab-indigo {
       background: linear-gradient(135deg, #8F8BFF 0%, #6366F1 55%, #4F46E5 100%); color: #FFFFFF;
       box-shadow: 0 8px 0 #3730A3, 0 18px 28px rgba(99, 102, 241, 0.36), inset 0 3px 4px rgba(255, 255, 255, 0.46), inset 0 -3px 6px rgba(39, 32, 130, 0.26);
     }
     .slab-indigo:hover { transform: translateY(-3px); box-shadow: 0 11px 0 #3730A3, 0 24px 34px rgba(99, 102, 241, 0.42), inset 0 3px 4px rgba(255, 255, 255, 0.54); }
     .slab-indigo:active { transform: translateY(5px); box-shadow: 0 3px 0 #3730A3, 0 8px 14px rgba(99, 102, 241, 0.28); }
-
     .slab-ice {
       background: var(--slab-ice-bg); color: var(--slab-ice-text); border: 1.5px solid var(--border-white-3d);
       box-shadow: 0 8px 0 var(--slab-ice-lip), 0 20px 32px var(--slab-ice-glow), inset 0 3px 4px #FFFFFF, inset 0 -3px 6px rgba(108, 144, 212, 0.26);
@@ -710,9 +679,7 @@
     .divider-text { display: flex; align-items: center; gap: 10px; font-size: 0.68rem; font-weight: 800; letter-spacing: 2px; color: var(--text-muted); }
     .divider-text::before, .divider-text::after { content: ""; flex: 1; height: 1px; background: var(--border-subtle); }
 
-    /* =====================================================================
-       PORTAL LAYOUT: AUTO-RESPONSIVE (HP BOTTOM NAV <-> PC SIDEBAR)
-       ===================================================================== */
+    /* PORTAL LAYOUT (HP BOTTOM NAV <-> PC SIDEBAR) */
     .portal-shell { display: none; min-height: 100vh; }
     .desktop-sidebar {
       display: none; position: fixed; top: 0; left: 0; bottom: 0; width: 262px;
@@ -768,7 +735,6 @@
       .portal-topbar { border-radius: 0 0 26px 26px; padding: 14px 28px; }
       .mobile-only-brand { display: none !important; }
     }
-
     @media (max-width: 575.98px) {
       .slab-menu-card { min-height: 92px; padding: 13px 14px; gap: 13px; border-radius: 22px; }
       .slab-icon-stage, .slab-unit-stage { width: 60px; height: 60px; min-width: 60px; font-size: 1.55rem; border-radius: 17px; }
@@ -818,18 +784,9 @@
     .table th, .table td { background: transparent !important; color: var(--text-primary) !important; border-bottom: 1px solid var(--border-subtle) !important; vertical-align: middle; }
     .table thead th { background: var(--surface-subtle) !important; color: var(--accent-soft-text) !important; font-size: 0.74rem; text-transform: uppercase; font-weight: 800; }
 
-    /* FIX POSISI POPUP SWEETALERT2 AGAR PRESISI DI TENGAH (HP & PC DENGAN SIDEBAR) */
-    .swal2-container {
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      padding: 16px !important;
-    }
-    @media (min-width: 992px) {
-      body.portal-active .swal2-container {
-        padding-left: 278px !important;
-      }
-    }
+    /* POPUP SWEETALERT2 PRESISI DI TENGAH (TOAST TETAP DI POJOK) */
+    .swal2-container.swal2-center { display: flex !important; align-items: center !important; justify-content: center !important; padding: 16px !important; }
+    @media (min-width: 992px) { body.portal-active .swal2-container.swal2-center { padding-left: 278px !important; } }
     .swal2-popup { background: var(--swal-bg) !important; color: var(--swal-text) !important; border-radius: 28px !important; border: 1.5px solid var(--border-white-3d) !important; box-shadow: var(--shadow-3d-card) !important; }
     .swal2-title, .swal2-html-container { color: var(--swal-text) !important; font-family: 'Plus Jakarta Sans', sans-serif !important; }
     .swal2-title { font-family: 'Outfit', sans-serif !important; font-weight: 800 !important; }
@@ -849,13 +806,11 @@
   </style>
 </head>
 <body>
-  <!-- DEKORASI BOLA KACA 3D -->
   <div class="bg-orb bg-orb-1"></div>
   <div class="bg-orb bg-orb-2"></div>
   <div class="bg-orb bg-orb-3"></div>
   <div class="bg-orb bg-orb-4"></div>
 
-  <!-- LIGHTBOX ZOOM POSTER / FOTO -->
   <div id="posterLightbox" class="lightbox-overlay" onclick="closeLightbox()">
     <button type="button" class="lightbox-close" onclick="closeLightbox()">&times;</button>
     <img id="lightboxImg" src="" alt="Zoom" onclick="event.stopPropagation()">
@@ -863,79 +818,34 @@
 
   <div class="app-layer">
 
-    <!-- ===================================================================
-         MODUL 0: HALAMAN LOGIN SSO SAKU FABRIKASI (SATU-SATUNYA PINTU LOGIN)
-         =================================================================== -->
+    <!-- MODUL 0: LOGIN SSO -->
     <div id="loginView" style="display:none; min-height: 100vh; padding: 18px 14px; align-items: center; justify-content: center;">
-      <button type="button" class="theme-fab-login" onclick="toggleTheme()" title="Ganti Light / Dark Mode">
-        <i class="bi bi-moon-fill theme-icon-sync"></i>
-      </button>
-
+      <button type="button" class="theme-fab-login" onclick="toggleTheme()" title="Ganti Light / Dark Mode"><i class="bi bi-moon-fill theme-icon-sync"></i></button>
       <div class="col-12 col-sm-10 col-md-6 col-lg-5 col-xl-4 mx-auto fade-in" style="max-width: 430px;">
         <div class="neo-card p-4">
           <div class="text-center mb-3">
-            <div class="logo-squircle-lg">
-              <img src="https://fabrication01.github.io/SakuFabrikasi/logo.jpeg" alt="Logo SAKU FABRIKASI" onerror="this.src='logo.jpeg'">
-            </div>
+            <div class="logo-squircle-lg"><img src="https://fabrication01.github.io/SakuFabrikasi/logo.jpeg" alt="Logo SAKU FABRIKASI" onerror="this.src='logo.jpeg'"></div>
             <h2 class="font-display mb-1" style="font-weight: 800; letter-spacing: 0.4px; font-size: 1.85rem; color: var(--text-primary);">SAKU FABRIKASI</h2>
             <p class="mb-0" style="color: var(--text-secondary); letter-spacing: 2.8px; font-weight: 600; font-size: 0.74rem; text-transform: uppercase;">PT. PUTRA PERKASA ABADI</p>
           </div>
-
           <form id="loginForm" onsubmit="handleLogin(event)">
-            <div class="mb-2">
-              <div class="input-icon-group">
-                <i class="bi bi-person input-icon-left"></i>
-                <input type="text" class="form-control input-with-icon" id="loginNik" required placeholder="Nomor Induk Karyawan (NIK)" autocomplete="username">
-              </div>
-            </div>
-
-            <div class="mb-3">
-              <div class="input-icon-group">
-                <i class="bi bi-lock input-icon-left"></i>
-                <input type="password" class="form-control input-with-icon" id="loginPass" required placeholder="Kata Sandi" style="padding-right: 44px;" autocomplete="current-password">
-                <i class="bi bi-eye-slash password-toggle" id="toggleLoginPassIcon" onclick="toggleInputPass('loginPass', 'toggleLoginPassIcon')"></i>
-              </div>
-            </div>
-
+            <div class="mb-2"><div class="input-icon-group"><i class="bi bi-person input-icon-left"></i><input type="text" class="form-control input-with-icon" id="loginNik" required placeholder="Nomor Induk Karyawan (NIK)" autocomplete="username"></div></div>
+            <div class="mb-3"><div class="input-icon-group"><i class="bi bi-lock input-icon-left"></i><input type="password" class="form-control input-with-icon" id="loginPass" required placeholder="Kata Sandi" style="padding-right: 44px;" autocomplete="current-password"><i class="bi bi-eye-slash password-toggle" id="toggleLoginPassIcon" onclick="toggleInputPass('loginPass', 'toggleLoginPassIcon')"></i></div></div>
             <div class="d-flex justify-content-between align-items-center mb-3 px-1">
-              <div class="form-check m-0 d-flex align-items-center gap-2">
-                <input class="form-check-input m-0" type="checkbox" id="rememberMeCheck" checked style="width:1.18em;height:1.18em;cursor:pointer;">
-                <label class="form-check-label small fw-semibold" for="rememberMeCheck" style="cursor:pointer;color:var(--text-primary);">Ingat Saya</label>
-              </div>
+              <div class="form-check m-0 d-flex align-items-center gap-2"><input class="form-check-input m-0" type="checkbox" id="rememberMeCheck" checked style="width:1.18em;height:1.18em;cursor:pointer;"><label class="form-check-label small fw-semibold" for="rememberMeCheck" style="cursor:pointer;color:var(--text-primary);">Ingat Saya</label></div>
               <a href="#" class="text-decoration-none small fw-bold" style="color: var(--accent-royal);" onclick="hubungiAdminWA('lupa_sandi'); return false;">Lupa Kata Sandi?</a>
             </div>
-
-            <button type="submit" class="btn btn-primary-3d btn-login-pill w-100">
-              <span>Masuk Portal</span>
-              <span class="btn-login-arrow"><i class="bi bi-arrow-right"></i></span>
-            </button>
+            <button type="submit" class="btn btn-primary-3d btn-login-pill w-100"><span>Masuk Portal</span><span class="btn-login-arrow"><i class="bi bi-arrow-right"></i></span></button>
           </form>
-
-          <div class="mt-3">
-            <button type="button" class="btn btn-soft-3d w-100 btn-sm py-2 d-flex align-items-center justify-content-center gap-2" style="border-radius: 999px; font-size: 0.8rem;" onclick="hubungiAdminWA('daftar_nik')">
-              <i class="bi bi-whatsapp text-accent fs-6"></i>
-              <span>Belum Punya NIK? Hubungi Admin</span>
-            </button>
-          </div>
-
+          <div class="mt-3"><button type="button" class="btn btn-soft-3d w-100 btn-sm py-2 d-flex align-items-center justify-content-center gap-2" style="border-radius: 999px; font-size: 0.8rem;" onclick="hubungiAdminWA('daftar_nik')"><i class="bi bi-whatsapp text-accent fs-6"></i><span>Belum Punya NIK? Hubungi Admin</span></button></div>
           <div class="mt-3 pt-2">
             <div class="divider-text mb-3">AKSES CEPAT</div>
             <div class="quick-access-row">
-              <button type="button" class="quick-3d-chip" onclick="quickLoginAction('weldcare')">
-                <div class="quick-3d-orb" style="background: linear-gradient(135deg, #38BDF8 0%, #2563EB 100%);"><i class="bi bi-ui-checks-grid"></i></div>
-                <span class="quick-3d-label">P2H</span>
-              </button>
-              <button type="button" class="quick-3d-chip" onclick="quickLoginAction('apd')">
-                <div class="quick-3d-orb" style="background: linear-gradient(135deg, #60A5FA 0%, #4F46E5 100%);"><i class="bi bi-tools"></i></div>
-                <span class="quick-3d-label">APD &amp; Tools</span>
-              </button>
-              <button type="button" class="quick-3d-chip" onclick="quickLoginAction('ikk')">
-                <div class="quick-3d-orb" style="background: linear-gradient(135deg, #2DD4BF 0%, #0284C7 100%);"><i class="bi bi-shield-check"></i></div>
-                <span class="quick-3d-label">IKK &amp; SOP</span>
-              </button>
+              <button type="button" class="quick-3d-chip" onclick="quickLoginAction('weldcare')"><div class="quick-3d-orb" style="background: linear-gradient(135deg, #38BDF8 0%, #2563EB 100%);"><i class="bi bi-ui-checks-grid"></i></div><span class="quick-3d-label">P2H</span></button>
+              <button type="button" class="quick-3d-chip" onclick="quickLoginAction('apd')"><div class="quick-3d-orb" style="background: linear-gradient(135deg, #60A5FA 0%, #4F46E5 100%);"><i class="bi bi-tools"></i></div><span class="quick-3d-label">APD &amp; Tools</span></button>
+              <button type="button" class="quick-3d-chip" onclick="quickLoginAction('ikk')"><div class="quick-3d-orb" style="background: linear-gradient(135deg, #2DD4BF 0%, #0284C7 100%);"><i class="bi bi-shield-check"></i></div><span class="quick-3d-label">IKK &amp; SOP</span></button>
             </div>
           </div>
-
           <div class="text-center mt-3 pt-2">
             <div class="font-display" style="color: var(--accent-primary); font-weight: 800; font-size: 0.7rem; letter-spacing: 2px;">&bull; SAFE &amp; STRONG &bull;</div>
             <div style="color: var(--text-muted); font-weight: 600; font-size: 0.65rem; letter-spacing: 1.6px; margin-top: 2px;">SECTION FABRIKASI &bull; SITE BIB</div>
@@ -944,34 +854,25 @@
       </div>
     </div>
 
-    <!-- ===================================================================
-         PORTAL UTAMA SAKU FABRIKASI
-         =================================================================== -->
+    <!-- PORTAL UTAMA -->
     <div id="portalShell" class="portal-shell">
-
-      <!-- SIDEBAR DESKTOP -->
       <aside class="desktop-sidebar" id="desktopSidebar">
         <div class="d-flex align-items-center gap-3 mb-4 px-1">
-          <div class="logo-squircle-sm">
-            <img src="https://fabrication01.github.io/SakuFabrikasi/logo.jpeg" alt="SAKU" onerror="this.src='logo.jpeg'">
-          </div>
+          <div class="logo-squircle-sm"><img src="https://fabrication01.github.io/SakuFabrikasi/logo.jpeg" alt="SAKU" onerror="this.src='logo.jpeg'"></div>
           <div>
             <div class="font-display" style="font-weight:800;font-size:1rem;line-height:1.15;color:var(--text-primary);">SAKU FABRIKASI</div>
             <div style="font-size:0.68rem;font-weight:700;color:var(--accent-primary);letter-spacing:1.2px;">PPA SITE BIB</div>
           </div>
         </div>
-
         <div id="sidebarNavMenu" class="flex-grow-1">
           <button type="button" class="sidebar-nav-btn active" data-tab="home" onclick="switchTab('home')"><i class="bi bi-house-door-fill"></i><span>Home</span></button>
           <button type="button" class="sidebar-nav-btn" data-tab="administrasi" onclick="switchTab('administrasi')"><i class="bi bi-briefcase-fill"></i><span>Administrasi</span></button>
           <button type="button" class="sidebar-nav-btn" data-tab="safety" onclick="switchTab('safety')"><i class="bi bi-shield-check"></i><span>Safety</span></button>
           <button type="button" class="sidebar-nav-btn" data-tab="equipment" onclick="switchTab('equipment')"><i class="bi bi-truck-front-fill"></i><span>Equipment</span></button>
           <button type="button" class="sidebar-nav-btn" data-tab="profil" onclick="switchTab('profil')"><i class="bi bi-person-badge-fill"></i><span>Profil Saya</span></button>
-
           <hr class="divider-soft my-3" id="sidebarAdminDivider" style="display:none;">
           <button type="button" class="sidebar-nav-btn" id="sidebarAdminBtn" data-tab="admin" style="display:none;" onclick="switchTab('admin')"><i class="bi bi-sliders"></i><span>Panel Admin</span></button>
         </div>
-
         <div class="sub-card p-3 mt-auto" id="sidebarUserBox">
           <div class="fw-bold small text-truncate" id="sidebarUserName">Karyawan</div>
           <div class="text-muted" style="font-size:0.72rem;" id="sidebarUserRole">USER</div>
@@ -982,15 +883,10 @@
         </div>
       </aside>
 
-      <!-- AREA KONTEN UTAMA -->
       <main class="portal-main">
-
-        <!-- TOPBAR -->
         <header class="portal-topbar d-flex align-items-center justify-content-between gap-2">
           <div class="d-flex align-items-center gap-2 min-w-0">
-            <div class="mobile-only-brand logo-squircle-sm" style="width:38px;height:38px;min-width:38px;border-radius:12px;">
-              <img src="https://fabrication01.github.io/SakuFabrikasi/logo.jpeg" alt="SAKU" onerror="this.src='logo.jpeg'">
-            </div>
+            <div class="mobile-only-brand logo-squircle-sm" style="width:38px;height:38px;min-width:38px;border-radius:12px;"><img src="https://fabrication01.github.io/SakuFabrikasi/logo.jpeg" alt="SAKU" onerror="this.src='logo.jpeg'"></div>
             <div class="min-w-0">
               <div class="font-display text-truncate" style="font-weight:800;font-size:1rem;line-height:1.15;" id="topbarTitle">SAKU FABRIKASI</div>
               <div class="d-flex align-items-center gap-2">
@@ -999,7 +895,6 @@
               </div>
             </div>
           </div>
-
           <div class="d-flex align-items-center gap-2 flex-shrink-0">
             <button type="button" class="topbar-icon-btn d-none" id="topbarAdminBtn" onclick="switchTab('admin')" title="Panel Administrator"><i class="bi bi-sliders"></i></button>
             <button type="button" class="topbar-icon-btn" onclick="refreshPortalData(true)" title="Muat Ulang Data"><i class="bi bi-arrow-clockwise"></i></button>
@@ -1015,91 +910,47 @@
             <div class="home-sheet">
               <div class="home-brand-row">
                 <div class="home-brand-left">
-                  <div class="logo-squircle-sm" style="width:36px;height:36px;min-width:36px;border-radius:11px;">
-                    <img src="https://fabrication01.github.io/SakuFabrikasi/logo.jpeg" alt="SAKU" onerror="this.src='logo.jpeg'">
-                  </div>
+                  <div class="logo-squircle-sm" style="width:36px;height:36px;min-width:36px;border-radius:11px;"><img src="https://fabrication01.github.io/SakuFabrikasi/logo.jpeg" alt="SAKU" onerror="this.src='logo.jpeg'"></div>
                   <span class="home-brand-name" id="homeBrandText">SakuFabrikasi</span>
                 </div>
                 <div class="home-brand-right">
                   <div id="homeBannerContainer"></div>
-                  <button type="button" class="btn-edit-home-admin d-none" id="homeAdminEditBtn" onclick="openEditHomeTextModal()" title="Edit teks halaman Home">
-                    <i class="bi bi-pencil-fill"></i><span class="d-none d-sm-inline">Edit Teks</span>
-                  </button>
+                  <button type="button" class="btn-edit-home-admin d-none" id="homeAdminEditBtn" onclick="openEditHomeTextModal()" title="Edit teks halaman Home"><i class="bi bi-pencil-fill"></i><span class="d-none d-sm-inline">Edit Teks</span></button>
                 </div>
               </div>
-
               <h1 class="home-hero-headline">
                 <span class="hero-line-1" id="homeTitle1">Better Ideas.</span>
                 <span class="hero-line-2" id="homeTitle2">Stronger Together.</span>
                 <span class="hero-line-3" id="homeTitle3">Smarter Solutions.</span>
               </h1>
               <div class="home-accent-rule"></div>
-
               <div class="home-scene-block">
                 <div class="home-subcopy">
                   <div id="homeSub1">Great solutions happen</div>
                   <div id="homeSub2">when diverse minds</div>
                   <span class="sub-accent" id="homeSub3">work as one.</span>
                 </div>
-
                 <div class="iso-scene-wrap">
                   <svg class="iso-scene-svg" viewBox="0 0 660 400" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <defs>
-                      <linearGradient id="isoTopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="var(--iso-top-a)"/>
-                        <stop offset="58%" stop-color="var(--iso-top-b)"/>
-                        <stop offset="100%" stop-color="var(--iso-top-c)"/>
-                      </linearGradient>
-                      <linearGradient id="isoWallGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="var(--iso-wall-a)"/>
-                        <stop offset="55%" stop-color="var(--iso-wall-b)"/>
-                        <stop offset="100%" stop-color="var(--iso-wall-c)"/>
-                      </linearGradient>
-                      <linearGradient id="isoIconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#38BDF8"/>
-                        <stop offset="52%" stop-color="#2563EB"/>
-                        <stop offset="100%" stop-color="#4F46E5"/>
-                      </linearGradient>
-                      <radialGradient id="isoBulbGlass" cx="38%" cy="30%" r="68%">
-                        <stop offset="0%" stop-color="#FFFFFF"/>
-                        <stop offset="28%" stop-color="#E0F2FE"/>
-                        <stop offset="64%" stop-color="#60A5FA"/>
-                        <stop offset="100%" stop-color="#3B49DF"/>
-                      </radialGradient>
-                      <radialGradient id="isoBulbAura" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45"/>
-                        <stop offset="55%" stop-color="#3B82F6" stop-opacity="0.16"/>
-                        <stop offset="100%" stop-color="#4F46E5" stop-opacity="0"/>
-                      </radialGradient>
-                      <linearGradient id="isoPodTop" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="var(--iso-top-a)"/>
-                        <stop offset="100%" stop-color="var(--iso-top-c)"/>
-                      </linearGradient>
-                      <linearGradient id="isoPodSide" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="var(--iso-wall-a)"/>
-                        <stop offset="50%" stop-color="var(--iso-wall-b)"/>
-                        <stop offset="100%" stop-color="var(--iso-wall-c)"/>
-                      </linearGradient>
-                      <linearGradient id="isoScrewGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#93C5FD"/>
-                        <stop offset="45%" stop-color="#3B82F6"/>
-                        <stop offset="100%" stop-color="#1E3A8A"/>
-                      </linearGradient>
+                      <linearGradient id="isoTopGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="var(--iso-top-a)"/><stop offset="58%" stop-color="var(--iso-top-b)"/><stop offset="100%" stop-color="var(--iso-top-c)"/></linearGradient>
+                      <linearGradient id="isoWallGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="var(--iso-wall-a)"/><stop offset="55%" stop-color="var(--iso-wall-b)"/><stop offset="100%" stop-color="var(--iso-wall-c)"/></linearGradient>
+                      <linearGradient id="isoIconGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38BDF8"/><stop offset="52%" stop-color="#2563EB"/><stop offset="100%" stop-color="#4F46E5"/></linearGradient>
+                      <radialGradient id="isoBulbGlass" cx="38%" cy="30%" r="68%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="28%" stop-color="#E0F2FE"/><stop offset="64%" stop-color="#60A5FA"/><stop offset="100%" stop-color="#3B49DF"/></radialGradient>
+                      <radialGradient id="isoBulbAura" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45"/><stop offset="55%" stop-color="#3B82F6" stop-opacity="0.16"/><stop offset="100%" stop-color="#4F46E5" stop-opacity="0"/></radialGradient>
+                      <linearGradient id="isoPodTop" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="var(--iso-top-a)"/><stop offset="100%" stop-color="var(--iso-top-c)"/></linearGradient>
+                      <linearGradient id="isoPodSide" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="var(--iso-wall-a)"/><stop offset="50%" stop-color="var(--iso-wall-b)"/><stop offset="100%" stop-color="var(--iso-wall-c)"/></linearGradient>
+                      <linearGradient id="isoScrewGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#93C5FD"/><stop offset="45%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#1E3A8A"/></linearGradient>
                       <filter id="isoSoftBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
-                      <marker id="isoArrowHead" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                        <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--iso-arrow)"/>
-                      </marker>
-                      <path id="puzzleShapeA" d="M -6 -50 Q 0 -54 6 -50 L 31 -35 C 39 -30 33 -17 44 -11 C 55 -5 64 -16 70 -13 L 88 -3 Q 94 0 88 4 L 61 19 C 56 22 69 27 65 36 C 61 45 45 45 38 39 C 33 35 39 32 33 35 L 6 50 Q 0 54 -6 50 L -88 4 Q -94 0 -88 -4 Z" />
-                      <path id="puzzleShapeB" d="M 6 -50 Q 0 -54 -6 -50 L -31 -35 C -39 -30 -33 -17 -44 -11 C -55 -5 -64 -16 -70 -13 L -88 -3 Q -94 0 -88 4 L -61 19 C -56 22 -69 27 -65 36 C -61 45 -45 45 -38 39 C -33 35 -39 32 -33 35 L -6 50 Q 0 54 6 50 L 88 4 Q 94 0 88 -4 Z" />
+                      <marker id="isoArrowHead" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--iso-arrow)"/></marker>
+                      <path id="puzzleShapeA" d="M -6 -50 Q 0 -54 6 -50 L 31 -35 C 39 -30 33 -17 44 -11 C 55 -5 64 -16 70 -13 L 88 -3 Q 94 0 88 4 L 61 19 C 56 22 69 27 65 36 C 61 45 45 45 38 39 C 33 35 39 32 33 35 L 6 50 Q 0 54 -6 50 L -88 4 Q -94 0 -88 -4 Z"/>
+                      <path id="puzzleShapeB" d="M 6 -50 Q 0 -54 -6 -50 L -31 -35 C -39 -30 -33 -17 -44 -11 C -55 -5 -64 -16 -70 -13 L -88 -3 Q -94 0 -88 4 L -61 19 C -56 22 -69 27 -65 36 C -61 45 -45 45 -38 39 C -33 35 -39 32 -33 35 L -6 50 Q 0 54 6 50 L 88 4 Q 94 0 88 -4 Z"/>
                     </defs>
-
                     <path d="M 218 112 Q 248 92 276 98" stroke="var(--iso-arrow)" stroke-width="2.2" stroke-dasharray="5 6" stroke-linecap="round" marker-end="url(#isoArrowHead)"/>
                     <path d="M 442 112 Q 412 92 384 98" stroke="var(--iso-arrow)" stroke-width="2.2" stroke-dasharray="5 6" stroke-linecap="round" marker-end="url(#isoArrowHead)"/>
                     <path d="M 556 228 Q 584 258 560 288" stroke="var(--iso-arrow)" stroke-width="2.2" stroke-dasharray="5 6" stroke-linecap="round" marker-end="url(#isoArrowHead)"/>
                     <path d="M 392 362 Q 330 384 268 362" stroke="var(--iso-arrow)" stroke-width="2.2" stroke-dasharray="5 6" stroke-linecap="round" marker-end="url(#isoArrowHead)"/>
                     <path d="M 104 288 Q 76 258 100 228" stroke="var(--iso-arrow)" stroke-width="2.2" stroke-dasharray="5 6" stroke-linecap="round" marker-end="url(#isoArrowHead)"/>
-
-                    <!-- 1. ADMINISTRASI -->
                     <g class="iso-puzzle-btn" onclick="switchTab('administrasi')">
                       <g transform="translate(148, 174)">
                         <use href="#puzzleShapeA" y="25" fill="var(--iso-shadow)" filter="url(#isoSoftBlur)"/>
@@ -1110,16 +961,10 @@
                         <use href="#puzzleShapeA" y="6" fill="url(#isoWallGrad)"/>
                         <use href="#puzzleShapeA" y="3" fill="url(#isoWallGrad)"/>
                         <use href="#puzzleShapeA" y="0" fill="url(#isoTopGrad)" stroke="var(--iso-stroke)" stroke-width="1.8"/>
-                        <g transform="translate(-26, -34)">
-                          <rect x="6" y="12" width="38" height="26" rx="7" fill="url(#isoIconGrad)"/>
-                          <path d="M17 12 V8 C17 5.8 18.8 4 21 4 H29 C31.2 4 33 5.8 33 8 V12" stroke="url(#isoIconGrad)" stroke-width="3.6" fill="none"/>
-                          <rect x="20" y="22" width="10" height="4.5" rx="2.2" fill="#FFFFFF"/>
-                        </g>
+                        <g transform="translate(-26, -34)"><rect x="6" y="12" width="38" height="26" rx="7" fill="url(#isoIconGrad)"/><path d="M17 12 V8 C17 5.8 18.8 4 21 4 H29 C31.2 4 33 5.8 33 8 V12" stroke="url(#isoIconGrad)" stroke-width="3.6" fill="none"/><rect x="20" y="22" width="10" height="4.5" rx="2.2" fill="#FFFFFF"/></g>
                         <text id="isoLabel1" x="-2" y="21" text-anchor="middle" fill="var(--iso-text)" font-family="Outfit, sans-serif" font-weight="800" font-size="12.5" letter-spacing="0.6">ADMINISTRASI</text>
                       </g>
                     </g>
-
-                    <!-- 2. SAFETY -->
                     <g class="iso-puzzle-btn" onclick="switchTab('safety')">
                       <g transform="translate(512, 174)">
                         <use href="#puzzleShapeB" y="25" fill="var(--iso-shadow)" filter="url(#isoSoftBlur)"/>
@@ -1130,15 +975,10 @@
                         <use href="#puzzleShapeB" y="6" fill="url(#isoWallGrad)"/>
                         <use href="#puzzleShapeB" y="3" fill="url(#isoWallGrad)"/>
                         <use href="#puzzleShapeB" y="0" fill="url(#isoTopGrad)" stroke="var(--iso-stroke)" stroke-width="1.8"/>
-                        <g transform="translate(-22, -36)">
-                          <path d="M22 3 L38 9 V21 C38 31 31 38 22 41 C13 38 6 31 6 21 V9 Z" fill="url(#isoIconGrad)"/>
-                          <path d="M15 21 L20 26 L30 16" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                        </g>
+                        <g transform="translate(-22, -36)"><path d="M22 3 L38 9 V21 C38 31 31 38 22 41 C13 38 6 31 6 21 V9 Z" fill="url(#isoIconGrad)"/><path d="M15 21 L20 26 L30 16" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
                         <text id="isoLabel2" x="2" y="21" text-anchor="middle" fill="var(--iso-text)" font-family="Outfit, sans-serif" font-weight="800" font-size="12.5" letter-spacing="0.6">SAFETY</text>
                       </g>
                     </g>
-
-                    <!-- PODIUM + BOHLAM -->
                     <g>
                       <ellipse cx="330" cy="244" rx="84" ry="42" fill="var(--iso-shadow)" filter="url(#isoSoftBlur)"/>
                       <path d="M 256 216 V 236 C 256 255 289 270 330 270 C 371 270 404 255 404 236 V 216 Z" fill="url(#isoPodSide)"/>
@@ -1158,8 +998,6 @@
                       <path d="M 366 138 Q 376 122 374 102" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.42"/>
                       <path d="M 317 177 L 309 124 C 307 112 318 106 325 115 L 330 120 L 335 115 C 342 106 353 112 351 124 L 343 177" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
                     </g>
-
-                    <!-- 3. EQUIPMENT -->
                     <g class="iso-puzzle-btn" onclick="switchTab('equipment')">
                       <g transform="translate(184, 304)">
                         <use href="#puzzleShapeA" y="25" fill="var(--iso-shadow)" filter="url(#isoSoftBlur)"/>
@@ -1170,18 +1008,10 @@
                         <use href="#puzzleShapeA" y="6" fill="url(#isoWallGrad)"/>
                         <use href="#puzzleShapeA" y="3" fill="url(#isoWallGrad)"/>
                         <use href="#puzzleShapeA" y="0" fill="url(#isoTopGrad)" stroke="var(--iso-stroke)" stroke-width="1.8"/>
-                        <g transform="translate(-28, -36)">
-                          <rect x="4" y="14" width="28" height="17" rx="4" fill="url(#isoIconGrad)"/>
-                          <path d="M33 17 H45 L51 25 V31 H33 Z" fill="url(#isoIconGrad)"/>
-                          <rect x="36" y="20" width="9" height="5" rx="1.5" fill="#FFFFFF"/>
-                          <circle cx="14" cy="34" r="5.5" fill="#1D4ED8"/><circle cx="14" cy="34" r="2.2" fill="#FFFFFF"/>
-                          <circle cx="42" cy="34" r="5.5" fill="#1D4ED8"/><circle cx="42" cy="34" r="2.2" fill="#FFFFFF"/>
-                        </g>
+                        <g transform="translate(-28, -36)"><rect x="4" y="14" width="28" height="17" rx="4" fill="url(#isoIconGrad)"/><path d="M33 17 H45 L51 25 V31 H33 Z" fill="url(#isoIconGrad)"/><rect x="36" y="20" width="9" height="5" rx="1.5" fill="#FFFFFF"/><circle cx="14" cy="34" r="5.5" fill="#1D4ED8"/><circle cx="14" cy="34" r="2.2" fill="#FFFFFF"/><circle cx="42" cy="34" r="5.5" fill="#1D4ED8"/><circle cx="42" cy="34" r="2.2" fill="#FFFFFF"/></g>
                         <text id="isoLabel3" x="-2" y="21" text-anchor="middle" fill="var(--iso-text)" font-family="Outfit, sans-serif" font-weight="800" font-size="12.5" letter-spacing="0.6">EQUIPMENT</text>
                       </g>
                     </g>
-
-                    <!-- 4. PROFIL -->
                     <g class="iso-puzzle-btn" onclick="switchTab('profil')">
                       <g transform="translate(476, 304)">
                         <use href="#puzzleShapeB" y="25" fill="var(--iso-shadow)" filter="url(#isoSoftBlur)"/>
@@ -1192,36 +1022,24 @@
                         <use href="#puzzleShapeB" y="6" fill="url(#isoWallGrad)"/>
                         <use href="#puzzleShapeB" y="3" fill="url(#isoWallGrad)"/>
                         <use href="#puzzleShapeB" y="0" fill="url(#isoTopGrad)" stroke="var(--iso-stroke)" stroke-width="1.8"/>
-                        <g transform="translate(-22, -37)">
-                          <circle cx="22" cy="14" r="8.5" fill="url(#isoIconGrad)"/>
-                          <path d="M6 37 C6 28.5 13 24.5 22 24.5 C31 24.5 38 28.5 38 37 Z" fill="url(#isoIconGrad)"/>
-                        </g>
+                        <g transform="translate(-22, -37)"><circle cx="22" cy="14" r="8.5" fill="url(#isoIconGrad)"/><path d="M6 37 C6 28.5 13 24.5 22 24.5 C31 24.5 38 28.5 38 37 Z" fill="url(#isoIconGrad)"/></g>
                         <text id="isoLabel4" x="2" y="21" text-anchor="middle" fill="var(--iso-text)" font-family="Outfit, sans-serif" font-weight="800" font-size="12.5" letter-spacing="0.6">PROFIL</text>
                       </g>
                     </g>
                   </svg>
                 </div>
               </div>
-
               <div class="ref-quick-dock"><div class="ref-quick-grid" id="homeQuickAccessGrid"></div></div>
-
               <button type="button" class="home-cta-bar-3d mb-3" onclick="hubungiAdminWA('masukan')">
                 <span class="cta-arrow-circle"><i class="bi bi-arrow-right"></i></span>
-                <div class="min-w-0">
-                  <div class="cta-title-txt" id="homeCtaTitle">Unlock the power of group synergy.</div>
-                  <div class="cta-sub-txt" id="homeCtaSub">Achieve your targets with Saku Fabrikasi.</div>
-                </div>
+                <div class="min-w-0"><div class="cta-title-txt" id="homeCtaTitle">Unlock the power of group synergy.</div><div class="cta-sub-txt" id="homeCtaSub">Achieve your targets with Saku Fabrikasi.</div></div>
                 <svg class="cta-synergy-art" viewBox="0 0 110 86" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="55" cy="40" r="9" stroke="#FFFFFF" stroke-width="2.4"/>
-                  <path d="M39 74 C39 62 46 56 55 56 C64 56 71 62 71 74" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-                  <circle cx="27" cy="48" r="7" stroke="#FFFFFF" stroke-width="2.2"/>
-                  <path d="M15 74 C15 65 20 60 27 60 C32 60 36 63 38 67" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
-                  <circle cx="83" cy="48" r="7" stroke="#FFFFFF" stroke-width="2.2"/>
-                  <path d="M95 74 C95 65 90 60 83 60 C78 60 74 63 72 67" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="55" cy="40" r="9" stroke="#FFFFFF" stroke-width="2.4"/><path d="M39 74 C39 62 46 56 55 56 C64 56 71 62 71 74" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+                  <circle cx="27" cy="48" r="7" stroke="#FFFFFF" stroke-width="2.2"/><path d="M15 74 C15 65 20 60 27 60 C32 60 36 63 38 67" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="83" cy="48" r="7" stroke="#FFFFFF" stroke-width="2.2"/><path d="M95 74 C95 65 90 60 83 60 C78 60 74 63 72 67" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
                   <path d="M55 8 V20 M37 13 L43 23 M73 13 L67 23 M23 26 L33 32 M87 26 L77 32" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
                 </svg>
               </button>
-
               <div id="homePosterBox"></div>
             </div>
           </section>
@@ -1229,40 +1047,19 @@
           <!-- TAB 2: ADMINISTRASI -->
           <section id="tab-administrasi" class="portal-tab fade-in" style="display:none;">
             <div class="hero-banner-box mb-3" id="adminBannerBox" style="display:none;"></div>
-            <div id="adminRegulasiWrap">
-              <div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-journal-bookmark"></i>Regulasi</span><span class="cat-pill-line"></span></div>
-              <div class="row g-3 g-md-4 mb-2" id="adminRegulasiList"></div>
-            </div>
-            <div id="adminPengajuanWrap">
-              <div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-file-earmark-text"></i>Form Pengajuan</span><span class="cat-pill-line"></span></div>
-              <div class="row g-3 g-md-4 mb-2" id="adminPengajuanList"></div>
-            </div>
-            <div id="adminLayananWrap">
-              <div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-laptop"></i>Layanan &amp; Unduhan</span><span class="cat-pill-line"></span></div>
-              <div class="row g-3 g-md-4 mb-2" id="adminLayananList"></div>
-            </div>
-            <div id="adminPengambilanWrap">
-              <div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-box-seam"></i>Form Pengambilan</span><span class="cat-pill-line"></span></div>
-              <div class="row g-3 g-md-4 mb-3" id="adminPengambilanList"></div>
-            </div>
+            <div id="adminRegulasiWrap"><div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-journal-bookmark"></i>Regulasi</span><span class="cat-pill-line"></span></div><div class="row g-3 g-md-4 mb-2" id="adminRegulasiList"></div></div>
+            <div id="adminPengajuanWrap"><div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-file-earmark-text"></i>Form Pengajuan</span><span class="cat-pill-line"></span></div><div class="row g-3 g-md-4 mb-2" id="adminPengajuanList"></div></div>
+            <div id="adminLayananWrap"><div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-laptop"></i>Layanan &amp; Unduhan</span><span class="cat-pill-line"></span></div><div class="row g-3 g-md-4 mb-2" id="adminLayananList"></div></div>
+            <div id="adminPengambilanWrap"><div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-box-seam"></i>Form Pengambilan</span><span class="cat-pill-line"></span></div><div class="row g-3 g-md-4 mb-3" id="adminPengambilanList"></div></div>
             <div id="adminPosterBox"></div>
           </section>
 
           <!-- TAB 3: SAFETY -->
           <section id="tab-safety" class="portal-tab fade-in" style="display:none;">
             <div class="hero-banner-box mb-3" id="safetyBannerBox" style="display:none;"></div>
-            <div id="safetyAturanWrap">
-              <div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-shield-check"></i>Aturan K3</span><span class="cat-pill-line"></span></div>
-              <div class="row g-3 g-md-4 mb-2" id="safetyAturanList"></div>
-            </div>
-            <div id="safetyIkkWrap">
-              <div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-fire"></i>IKK Fabrikasi</span><span class="cat-pill-line"></span></div>
-              <div class="row g-3 g-md-4 mb-2" id="safetyIkkList"></div>
-            </div>
-            <div id="safetyDokumenWrap">
-              <div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-clipboard2-check"></i>Dokumen K3</span><span class="cat-pill-line"></span></div>
-              <div class="row g-3 g-md-4 mb-3" id="safetyDokumenList"></div>
-            </div>
+            <div id="safetyAturanWrap"><div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-shield-check"></i>Aturan K3</span><span class="cat-pill-line"></span></div><div class="row g-3 g-md-4 mb-2" id="safetyAturanList"></div></div>
+            <div id="safetyIkkWrap"><div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-fire"></i>IKK Fabrikasi</span><span class="cat-pill-line"></span></div><div class="row g-3 g-md-4 mb-2" id="safetyIkkList"></div></div>
+            <div id="safetyDokumenWrap"><div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-clipboard2-check"></i>Dokumen K3</span><span class="cat-pill-line"></span></div><div class="row g-3 g-md-4 mb-3" id="safetyDokumenList"></div></div>
             <div id="safetyPosterBox"></div>
           </section>
 
@@ -1271,39 +1068,14 @@
             <div id="equip-hub">
               <div class="hero-banner-box mb-3" id="equipBannerBox" style="display:none;"></div>
               <div class="row g-3 g-md-4">
-                <div class="col-12 col-md-6">
-                  <button type="button" class="slab-menu-card slab-sky" onclick="openEquipModule('populasi')">
-                    <div class="slab-icon-stage"><i class="bi bi-clipboard2-data-fill"></i><span class="slab-mini-dot"><i class="bi bi-search"></i></span></div>
-                    <div class="slab-content"><div class="slab-dots-accent"><span></span><span></span><span></span></div><h5 class="slab-title">POPULASI &amp; STATUS UNIT</h5><div class="slab-sub">A2B &amp; A2S • Cek PN &amp; Status</div></div>
-                    <div class="slab-arrow"><i class="bi bi-chevron-right"></i></div>
-                  </button>
-                </div>
-                <div class="col-12 col-md-6">
-                  <button type="button" class="slab-menu-card slab-royal" onclick="openEquipModule('hm')">
-                    <div class="slab-icon-stage"><i class="bi bi-speedometer2"></i><span class="slab-mini-dot"><i class="bi bi-clock"></i></span></div>
-                    <div class="slab-content"><div class="slab-dots-accent"><span></span><span></span><span></span></div><h5 class="slab-title">HM UNIT</h5><div class="slab-sub">A2B &amp; A2S • Cek Hour Meter</div></div>
-                    <div class="slab-arrow"><i class="bi bi-chevron-right"></i></div>
-                  </button>
-                </div>
-                <div class="col-12 col-md-6">
-                  <button type="button" class="slab-menu-card slab-indigo" onclick="openEquipModule('pi')">
-                    <div class="slab-icon-stage"><i class="bi bi-globe-asia-australia"></i><span class="slab-mini-dot"><i class="bi bi-check2"></i></span></div>
-                    <div class="slab-content"><div class="slab-dots-accent"><span></span><span></span><span></span></div><h5 class="slab-title">HISTORY PERIODIC INSPECTION</h5><div class="slab-sub">A2B &amp; A2S • Cek Riwayat &amp; Foto PI</div></div>
-                    <div class="slab-arrow"><i class="bi bi-chevron-right"></i></div>
-                  </button>
-                </div>
+                <div class="col-12 col-md-6"><button type="button" class="slab-menu-card slab-sky" onclick="openEquipModule('populasi')"><div class="slab-icon-stage"><i class="bi bi-clipboard2-data-fill"></i><span class="slab-mini-dot"><i class="bi bi-search"></i></span></div><div class="slab-content"><div class="slab-dots-accent"><span></span><span></span><span></span></div><h5 class="slab-title">POPULASI &amp; STATUS UNIT</h5><div class="slab-sub">A2B &amp; A2S • Cek PN &amp; Status</div></div><div class="slab-arrow"><i class="bi bi-chevron-right"></i></div></button></div>
+                <div class="col-12 col-md-6"><button type="button" class="slab-menu-card slab-royal" onclick="openEquipModule('hm')"><div class="slab-icon-stage"><i class="bi bi-speedometer2"></i><span class="slab-mini-dot"><i class="bi bi-clock"></i></span></div><div class="slab-content"><div class="slab-dots-accent"><span></span><span></span><span></span></div><h5 class="slab-title">HM UNIT</h5><div class="slab-sub">A2B &amp; A2S • Cek Hour Meter</div></div><div class="slab-arrow"><i class="bi bi-chevron-right"></i></div></button></div>
+                <div class="col-12 col-md-6"><button type="button" class="slab-menu-card slab-indigo" onclick="openEquipModule('pi')"><div class="slab-icon-stage"><i class="bi bi-globe-asia-australia"></i><span class="slab-mini-dot"><i class="bi bi-check2"></i></span></div><div class="slab-content"><div class="slab-dots-accent"><span></span><span></span><span></span></div><h5 class="slab-title">HISTORY PERIODIC INSPECTION</h5><div class="slab-sub">A2B &amp; A2S • Cek Riwayat &amp; Foto PI</div></div><div class="slab-arrow"><i class="bi bi-chevron-right"></i></div></button></div>
               </div>
             </div>
-
             <div id="equip-populasi" style="display:none;">
-              <div class="d-flex align-items-center justify-content-between mb-3">
-                <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openEquipModule('hub')"><i class="bi bi-arrow-left me-1"></i>Equipment</button>
-                <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="loadPopulasi(true)"><i class="bi bi-arrow-clockwise me-1"></i>Sync</button>
-              </div>
-              <div class="row g-3 mb-3">
-                <div class="col-6"><button type="button" class="btn btn-soft-3d w-100 btn-sm py-2" onclick="openEquipModule('hm')"><i class="bi bi-speedometer2 me-1"></i>Cek HM Unit</button></div>
-                <div class="col-6"><button type="button" class="btn btn-primary-3d btn-block-3d w-100 btn-sm py-2" onclick="openEquipModule('pi')"><i class="bi bi-graph-up me-1"></i>Historical PI</button></div>
-              </div>
+              <div class="d-flex align-items-center justify-content-between mb-3"><button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openEquipModule('hub')"><i class="bi bi-arrow-left me-1"></i>Equipment</button><button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="loadPopulasi(true)"><i class="bi bi-arrow-clockwise me-1"></i>Sync</button></div>
+              <div class="row g-3 mb-3"><div class="col-6"><button type="button" class="btn btn-soft-3d w-100 btn-sm py-2" onclick="openEquipModule('hm')"><i class="bi bi-speedometer2 me-1"></i>Cek HM Unit</button></div><div class="col-6"><button type="button" class="btn btn-primary-3d btn-block-3d w-100 btn-sm py-2" onclick="openEquipModule('pi')"><i class="bi bi-graph-up me-1"></i>Historical PI</button></div></div>
               <h4 class="font-display mb-3" style="font-weight:800;">Populasi Unit <span class="badge badge-soft-blue ms-1" id="populasiCountBadge">0</span></h4>
               <div class="row g-2 mb-3">
                 <div class="col-12 col-md-6"><div class="input-icon-group"><i class="bi bi-search input-icon-left"></i><input type="text" class="form-control input-with-icon" id="searchPopulasi" placeholder="Cari Code Unit, Type, Model, Serial Number..." oninput="filterPopulasi()"></div></div>
@@ -1314,16 +1086,9 @@
               <div class="text-center mt-4" id="populasiLoadMoreWrap" style="display:none;"><button type="button" class="btn btn-soft-3d px-4" onclick="loadMorePopulasi()">Tampilkan Lebih Banyak</button></div>
             </div>
             <div id="equip-populasi-detail" style="display:none;"></div>
-
             <div id="equip-hm" style="display:none;">
-              <div class="d-flex align-items-center justify-content-between mb-3">
-                <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openEquipModule('hub')"><i class="bi bi-arrow-left me-1"></i>Equipment</button>
-                <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="loadHM(true)"><i class="bi bi-arrow-clockwise me-1"></i>Sync</button>
-              </div>
-              <div class="row g-3 mb-3">
-                <div class="col-6"><button type="button" class="btn btn-soft-3d w-100 btn-sm py-2" onclick="openEquipModule('populasi')"><i class="bi bi-truck me-1"></i>Populasi Unit</button></div>
-                <div class="col-6"><button type="button" class="btn btn-primary-3d btn-block-3d w-100 btn-sm py-2" onclick="openEquipModule('pi')"><i class="bi bi-graph-up me-1"></i>Historical PI</button></div>
-              </div>
+              <div class="d-flex align-items-center justify-content-between mb-3"><button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openEquipModule('hub')"><i class="bi bi-arrow-left me-1"></i>Equipment</button><button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="loadHM(true)"><i class="bi bi-arrow-clockwise me-1"></i>Sync</button></div>
+              <div class="row g-3 mb-3"><div class="col-6"><button type="button" class="btn btn-soft-3d w-100 btn-sm py-2" onclick="openEquipModule('populasi')"><i class="bi bi-truck me-1"></i>Populasi Unit</button></div><div class="col-6"><button type="button" class="btn btn-primary-3d btn-block-3d w-100 btn-sm py-2" onclick="openEquipModule('pi')"><i class="bi bi-graph-up me-1"></i>Historical PI</button></div></div>
               <h4 class="font-display mb-3" style="font-weight:800;">HM Unit <span class="badge badge-soft-blue ms-1" id="hmCountBadge">0</span></h4>
               <div class="row g-2 mb-3">
                 <div class="col-12 col-md-6"><div class="input-icon-group"><i class="bi bi-search input-icon-left"></i><input type="text" class="form-control input-with-icon" id="searchHM" placeholder="Cari Kode Unit, Tanggal, Operator, Dept..." oninput="filterHM()"></div></div>
@@ -1334,16 +1099,9 @@
               <div class="text-center mt-4" id="hmLoadMoreWrap" style="display:none;"><button type="button" class="btn btn-soft-3d px-4" onclick="loadMoreHM()">Tampilkan Lebih Banyak</button></div>
             </div>
             <div id="equip-hm-detail" style="display:none;"></div>
-
             <div id="equip-pi" style="display:none;">
-              <div class="d-flex align-items-center justify-content-between mb-3">
-                <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openEquipModule('hub')"><i class="bi bi-arrow-left me-1"></i>Equipment</button>
-                <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="loadPI(true)"><i class="bi bi-arrow-clockwise me-1"></i>Sync</button>
-              </div>
-              <div class="row g-3 mb-3">
-                <div class="col-6"><button type="button" class="btn btn-soft-3d w-100 btn-sm py-2" onclick="openEquipModule('populasi')"><i class="bi bi-truck me-1"></i>Populasi Unit</button></div>
-                <div class="col-6"><button type="button" class="btn btn-primary-3d btn-block-3d w-100 btn-sm py-2" onclick="openEquipModule('hm')"><i class="bi bi-speedometer2 me-1"></i>HM Unit</button></div>
-              </div>
+              <div class="d-flex align-items-center justify-content-between mb-3"><button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openEquipModule('hub')"><i class="bi bi-arrow-left me-1"></i>Equipment</button><button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="loadPI(true)"><i class="bi bi-arrow-clockwise me-1"></i>Sync</button></div>
+              <div class="row g-3 mb-3"><div class="col-6"><button type="button" class="btn btn-soft-3d w-100 btn-sm py-2" onclick="openEquipModule('populasi')"><i class="bi bi-truck me-1"></i>Populasi Unit</button></div><div class="col-6"><button type="button" class="btn btn-primary-3d btn-block-3d w-100 btn-sm py-2" onclick="openEquipModule('hm')"><i class="bi bi-speedometer2 me-1"></i>HM Unit</button></div></div>
               <h4 class="font-display mb-3" style="font-weight:800;">Historical PI Unit <span class="badge badge-soft-blue ms-1" id="piCountBadge">0</span></h4>
               <div class="row g-2 mb-3">
                 <div class="col-12 col-md-6"><div class="input-icon-group"><i class="bi bi-search input-icon-left"></i><input type="text" class="form-control input-with-icon" id="searchPI" placeholder="Cari Code Unit, Model, Inspector, Temuan..." oninput="filterPI()"></div></div>
@@ -1359,202 +1117,88 @@
           <!-- TAB 5: PROFIL SAYA -->
           <section id="tab-profil" class="portal-tab fade-in" style="display:none;">
             <div class="profile-shell">
-
-              <!-- SUBVIEW 5.1: RINGKASAN PROFIL -->
               <div id="profil-overview">
                 <div class="d-flex align-items-center justify-content-between mb-3">
                   <div style="width:40px;"></div>
                   <h4 class="font-display mb-0" style="font-weight:800;">Profil Saya</h4>
                   <button type="button" class="topbar-icon-btn" onclick="onProfileGearClick()" title="Pengaturan / Admin"><i class="bi bi-gear-fill"></i></button>
                 </div>
-
                 <div class="text-center mb-4">
-                  <div class="profile-avatar-3d">
-                    <span id="profilAvatarInitials">SF</span>
-                    <span class="profile-avatar-badge"><i class="bi bi-patch-check-fill"></i></span>
-                  </div>
+                  <div class="profile-avatar-3d"><span id="profilAvatarInitials">SF</span><span class="profile-avatar-badge"><i class="bi bi-patch-check-fill"></i></span></div>
                   <h3 class="font-display mb-1" style="font-weight:800;" id="profilFullName">-</h3>
                   <div class="small text-muted fw-semibold mb-3" id="profilSubtitle">-</div>
-
-                  <button type="button" class="profile-edit-pill" onclick="openProfilSubview('edit')">
-                    <i class="bi bi-pencil-fill text-accent"></i>
-                    <span class="profile-pill-sep"></span>
-                    <span>Edit &amp; Lengkapi Profil</span>
-                  </button>
+                  <button type="button" class="profile-edit-pill" onclick="openProfilSubview('edit')"><i class="bi bi-pencil-fill text-accent"></i><span class="profile-pill-sep"></span><span>Edit &amp; Lengkapi Profil</span></button>
                 </div>
-
                 <div class="profile-stats-card mb-3">
-                  <div class="profile-stat-col">
-                    <i class="bi bi-person-check-fill profile-stat-icon"></i>
-                    <div><div class="profile-stat-val" id="profilPctVal">...</div><div class="profile-stat-lbl" id="profilPctStatus">Kelengkapan</div></div>
-                  </div>
-                  <div class="profile-stat-col">
-                    <i class="bi bi-card-checklist profile-stat-icon"></i>
-                    <div><div class="profile-stat-val" id="profilPermitVal">...</div><div class="profile-stat-lbl" id="profilPermitStatus">Permit BIB</div></div>
-                  </div>
+                  <div class="profile-stat-col"><i class="bi bi-person-check-fill profile-stat-icon"></i><div><div class="profile-stat-val" id="profilPctVal">...</div><div class="profile-stat-lbl" id="profilPctStatus">Kelengkapan</div></div></div>
+                  <div class="profile-stat-col"><i class="bi bi-card-checklist profile-stat-icon"></i><div><div class="profile-stat-val" id="profilPermitVal">...</div><div class="profile-stat-lbl" id="profilPermitStatus">Permit BIB</div></div></div>
                 </div>
-
-                <!-- BAR MASA AKTIF PERMIT MENCOLOK -->
                 <div id="profilPermitBarWrap"></div>
-
                 <div id="profilIncompleteBanner" class="neo-card p-3 mb-3 d-none" style="border-left: 5px solid var(--accent-royal); cursor:pointer;" onclick="openProfilSubview('edit')">
                   <div class="d-flex align-items-center justify-content-between gap-2">
-                    <div class="small">
-                      <b class="text-accent"><i class="bi bi-exclamation-circle-fill me-1"></i>Data Profil Belum Lengkap</b>
-                      <div class="text-muted" style="font-size:0.75rem;" id="profilMissingHint">Ketuk di sini untuk melengkapi data Anda.</div>
-                    </div>
+                    <div class="small"><b class="text-accent"><i class="bi bi-exclamation-circle-fill me-1"></i>Data Profil Belum Lengkap</b><div class="text-muted" style="font-size:0.75rem;" id="profilMissingHint">Ketuk di sini untuk melengkapi data Anda.</div></div>
                     <span class="btn btn-primary-3d btn-sm py-1 px-3">Lengkapi</span>
                   </div>
                 </div>
-
                 <div class="font-display fw-bold mb-2 px-1" style="font-size:0.95rem;">Kelola Akun &amp; Berkas</div>
                 <div class="d-grid gap-3">
-                  <button type="button" class="profile-menu-bar" onclick="openUpdatePermitView('bib')">
-                    <div class="profile-bar-icon" style="background:linear-gradient(135deg,#10B981,#059669);"><i class="bi bi-arrow-repeat"></i></div>
-                    <div class="min-w-0 flex-grow-1">
-                      <div class="font-display fw-bold" style="font-size:0.96rem;">Update Permit &amp; Data Baru</div>
-                      <div class="small text-muted text-truncate">Perbarui tanggal &amp; foto Permit BIB, Dangertag, TIA, KTP &amp; Biodata</div>
-                    </div>
-                    <i class="bi bi-chevron-right text-muted"></i>
-                  </button>
-
-                  <button type="button" class="profile-menu-bar" onclick="openProfilSubview('biodata')">
-                    <div class="profile-bar-icon" style="background:linear-gradient(135deg,#38BDF8,#2563EB);"><i class="bi bi-person-vcard-fill"></i></div>
-                    <div class="min-w-0 flex-grow-1">
-                      <div class="font-display fw-bold" style="font-size:0.96rem;">Data Pribadi &amp; Kontak</div>
-                      <div class="small text-muted text-truncate" id="profilSubBiodata">NIK BIB, Perusahaan, No. WA, Email &amp; Masa Aktif</div>
-                    </div>
-                    <i class="bi bi-chevron-right text-muted"></i>
-                  </button>
-
-                  <button type="button" class="profile-menu-bar" onclick="openProfilSubview('dokumen')">
-                    <div class="profile-bar-icon" style="background:linear-gradient(135deg,#2DD4BF,#0284C7);"><i class="bi bi-folder2-open"></i></div>
-                    <div class="min-w-0 flex-grow-1">
-                      <div class="font-display fw-bold" style="font-size:0.96rem;">Dokumen &amp; Foto Saya</div>
-                      <div class="small text-muted text-truncate" id="profilSubDokumen">TTD, KTP, Permit BIB, Dangertag &amp; Folder Drive</div>
-                    </div>
-                    <i class="bi bi-chevron-right text-muted"></i>
-                  </button>
-
-                  <button type="button" class="profile-menu-bar" onclick="openChangePasswordModal()">
-                    <div class="profile-bar-icon" style="background:linear-gradient(135deg,#60A5FA,#4F46E5);"><i class="bi bi-shield-lock-fill"></i></div>
-                    <div class="min-w-0 flex-grow-1">
-                      <div class="font-display fw-bold" style="font-size:0.96rem;">Ubah Kata Sandi</div>
-                      <div class="small text-muted text-truncate">Tampil sandi lama otomatis &amp; sinkron ke semua aplikasi</div>
-                    </div>
-                    <i class="bi bi-chevron-right text-muted"></i>
-                  </button>
-
-                  <button type="button" class="profile-menu-bar" onclick="confirmLogout()">
-                    <div class="profile-bar-icon" style="background:linear-gradient(135deg,#64748B,#334155);"><i class="bi bi-box-arrow-right"></i></div>
-                    <div class="min-w-0 flex-grow-1">
-                      <div class="font-display fw-bold" style="font-size:0.96rem;">Keluar Akun (Logout)</div>
-                      <div class="small text-muted text-truncate">Akhiri sesi login SAKU, Weldcare, APD &amp; IKK</div>
-                    </div>
-                    <i class="bi bi-chevron-right text-muted"></i>
-                  </button>
+                  <button type="button" class="profile-menu-bar" onclick="openUpdatePermitView('bib')"><div class="profile-bar-icon" style="background:linear-gradient(135deg,#10B981,#059669);"><i class="bi bi-arrow-repeat"></i></div><div class="min-w-0 flex-grow-1"><div class="font-display fw-bold" style="font-size:0.96rem;">Update Permit &amp; Data Baru</div><div class="small text-muted text-truncate">Perbarui tanggal &amp; foto Permit BIB, Dangertag, TIA, KTP &amp; Biodata</div></div><i class="bi bi-chevron-right text-muted"></i></button>
+                  <button type="button" class="profile-menu-bar" onclick="openProfilSubview('biodata')"><div class="profile-bar-icon" style="background:linear-gradient(135deg,#38BDF8,#2563EB);"><i class="bi bi-person-vcard-fill"></i></div><div class="min-w-0 flex-grow-1"><div class="font-display fw-bold" style="font-size:0.96rem;">Data Pribadi &amp; Kontak</div><div class="small text-muted text-truncate" id="profilSubBiodata">NIK BIB, Perusahaan, No. WA, Email &amp; Masa Aktif</div></div><i class="bi bi-chevron-right text-muted"></i></button>
+                  <button type="button" class="profile-menu-bar" onclick="openProfilSubview('dokumen')"><div class="profile-bar-icon" style="background:linear-gradient(135deg,#2DD4BF,#0284C7);"><i class="bi bi-folder2-open"></i></div><div class="min-w-0 flex-grow-1"><div class="font-display fw-bold" style="font-size:0.96rem;">Dokumen &amp; Foto Saya</div><div class="small text-muted text-truncate" id="profilSubDokumen">TTD, KTP, Permit BIB, Dangertag &amp; Folder Drive</div></div><i class="bi bi-chevron-right text-muted"></i></button>
+                  <button type="button" class="profile-menu-bar" onclick="openChangePasswordModal()"><div class="profile-bar-icon" style="background:linear-gradient(135deg,#60A5FA,#4F46E5);"><i class="bi bi-shield-lock-fill"></i></div><div class="min-w-0 flex-grow-1"><div class="font-display fw-bold" style="font-size:0.96rem;">Ubah Kata Sandi</div><div class="small text-muted text-truncate">Tampil sandi lama otomatis &amp; sinkron ke semua aplikasi</div></div><i class="bi bi-chevron-right text-muted"></i></button>
+                  <button type="button" class="profile-menu-bar" onclick="confirmLogout()"><div class="profile-bar-icon" style="background:linear-gradient(135deg,#64748B,#334155);"><i class="bi bi-box-arrow-right"></i></div><div class="min-w-0 flex-grow-1"><div class="font-display fw-bold" style="font-size:0.96rem;">Keluar Akun (Logout)</div><div class="small text-muted text-truncate">Akhiri sesi login SAKU, Weldcare, APD &amp; IKK</div></div><i class="bi bi-chevron-right text-muted"></i></button>
                 </div>
               </div>
 
-              <!-- SUBVIEW 5.2: DETAIL BIODATA -->
               <div id="profil-biodata" style="display:none;">
-                <div class="d-flex align-items-center justify-content-between mb-3">
-                  <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openProfilSubview('overview')"><i class="bi bi-arrow-left me-1"></i>Profil</button>
-                  <button type="button" class="btn btn-primary-3d btn-sm py-1 px-3" onclick="openUpdatePermitView('lain')"><i class="bi bi-pencil me-1"></i>Edit Data</button>
-                </div>
+                <div class="d-flex align-items-center justify-content-between mb-3"><button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openProfilSubview('overview')"><i class="bi bi-arrow-left me-1"></i>Profil</button><button type="button" class="btn btn-primary-3d btn-sm py-1 px-3" onclick="openUpdatePermitView('lain')"><i class="bi bi-pencil me-1"></i>Edit Data</button></div>
                 <div class="neo-card p-4" id="profilBiodataContent"></div>
               </div>
 
-              <!-- SUBVIEW 5.3: DOKUMEN & FOTO SAYA -->
               <div id="profil-dokumen" style="display:none;">
-                <div class="d-flex align-items-center justify-content-between mb-3">
-                  <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openProfilSubview('overview')"><i class="bi bi-arrow-left me-1"></i>Profil</button>
-                  <button type="button" class="btn btn-primary-3d btn-sm py-1 px-3" onclick="openUpdatePermitView('bib')"><i class="bi bi-upload me-1"></i>Perbarui Foto</button>
-                </div>
+                <div class="d-flex align-items-center justify-content-between mb-3"><button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openProfilSubview('overview')"><i class="bi bi-arrow-left me-1"></i>Profil</button><button type="button" class="btn btn-primary-3d btn-sm py-1 px-3" onclick="openUpdatePermitView('bib')"><i class="bi bi-upload me-1"></i>Perbarui Foto</button></div>
                 <div class="neo-card p-4" id="profilDokumenContent"></div>
               </div>
 
-              <!-- SUBVIEW 5.3B: UPDATE PERMIT & DATA BARU (MANDIRI) -->
               <div id="profil-update-permit" style="display:none;">
-                <div class="d-flex align-items-center justify-content-between mb-3">
-                  <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openProfilSubview('overview')"><i class="bi bi-arrow-left me-1"></i>Profil</button>
-                  <span class="font-display fw-bold text-accent">Update Permit &amp; Data</span>
-                </div>
-
+                <div class="d-flex align-items-center justify-content-between mb-3"><button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openProfilSubview('overview')"><i class="bi bi-arrow-left me-1"></i>Profil</button><span class="font-display fw-bold text-accent">Update Permit &amp; Data</span></div>
                 <div class="d-flex gap-2 mb-3 flex-wrap">
                   <button type="button" class="btn btn-primary-3d btn-sm px-3 py-2" id="upTabBtnBib" onclick="switchUpdatePermitTab('bib')"><i class="bi bi-card-heading me-1"></i>Permit BIB</button>
                   <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2" id="upTabBtnDt" onclick="switchUpdatePermitTab('dt')"><i class="bi bi-tag-fill me-1"></i>Dangertag</button>
                   <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2" id="upTabBtnTia" onclick="switchUpdatePermitTab('tia')"><i class="bi bi-card-checklist me-1"></i>Permit TIA</button>
                   <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2" id="upTabBtnLain" onclick="switchUpdatePermitTab('lain')"><i class="bi bi-person-lines-fill me-1"></i>KTP &amp; Biodata</button>
                 </div>
-
                 <form id="upPaneBib" class="neo-card p-4" onsubmit="submitUpdatePermit('bib', event)">
                   <h6 class="font-display fw-bold text-accent mb-1"><i class="bi bi-card-heading me-1"></i>Perbarui Permit BIB</h6>
                   <p class="small text-muted mb-3">Jika Permit BIB baru sudah rilis &amp; diterima, perbarui tanggal masa aktif dan unggah foto permit terbarunya di sini.</p>
                   <div class="row g-3 mb-4">
                     <div class="col-12"><label class="form-label">Tanggal Masa Aktif Permit BIB Baru *</label><input type="date" class="form-control" id="upBibDate" required></div>
-                    <div class="col-12 col-md-6">
-                      <label class="form-label">Foto Permit BIB Depan Baru</label>
-                      <input type="file" class="form-control form-control-sm" id="upBibFront" accept="image/*" onchange="previewUploadImg(this, 'upBibFrontPrev')">
-                      <div class="upload-preview-box" id="upBibFrontPrev"></div>
-                    </div>
-                    <div class="col-12 col-md-6">
-                      <label class="form-label">Foto Permit BIB Belakang Baru</label>
-                      <input type="file" class="form-control form-control-sm" id="upBibBack" accept="image/*" onchange="previewUploadImg(this, 'upBibBackPrev')">
-                      <div class="upload-preview-box" id="upBibBackPrev"></div>
-                    </div>
+                    <div class="col-12 col-md-6"><label class="form-label">Foto Permit BIB Depan Baru</label><input type="file" class="form-control form-control-sm" id="upBibFront" accept="image/*" onchange="previewUploadImg(this, 'upBibFrontPrev')"><div class="upload-preview-box" id="upBibFrontPrev"></div></div>
+                    <div class="col-12 col-md-6"><label class="form-label">Foto Permit BIB Belakang Baru</label><input type="file" class="form-control form-control-sm" id="upBibBack" accept="image/*" onchange="previewUploadImg(this, 'upBibBackPrev')"><div class="upload-preview-box" id="upBibBackPrev"></div></div>
                   </div>
                   <button type="submit" class="btn btn-primary-3d w-100 py-2"><i class="bi bi-cloud-arrow-up-fill me-2"></i>Simpan Pembaruan Permit BIB</button>
                 </form>
-
                 <form id="upPaneDt" class="neo-card p-4" style="display:none;" onsubmit="submitUpdatePermit('dt', event)">
                   <h6 class="font-display fw-bold text-accent mb-1"><i class="bi bi-tag-fill me-1"></i>Perbarui Dangertag</h6>
                   <p class="small text-muted mb-3">Perbarui status, tanggal masa aktif, dan foto Dangertag terbaru Anda.</p>
                   <div class="row g-3 mb-4">
-                    <div class="col-6">
-                      <label class="form-label">Status Dangertag *</label>
-                      <select class="form-select" id="upDtType" onchange="toggleUpDtFields()">
-                        <option value="PERMANEN">PERMANEN</option>
-                        <option value="TEMPORARY">TEMPORARY</option>
-                        <option value="TIDAK PUNYA">TIDAK PUNYA</option>
-                      </select>
-                    </div>
+                    <div class="col-6"><label class="form-label">Status Dangertag *</label><select class="form-select" id="upDtType" onchange="toggleUpDtFields()"><option value="PERMANEN">PERMANEN</option><option value="TEMPORARY">TEMPORARY</option><option value="TIDAK PUNYA">TIDAK PUNYA</option></select></div>
                     <div class="col-6" id="upDtDateWrap"><label class="form-label">Tanggal Berakhir Baru</label><input type="date" class="form-control" id="upDtDate"></div>
-                    <div class="col-12" id="upDtPhotoWrap">
-                      <label class="form-label">Foto Dangertag Depan Baru</label>
-                      <input type="file" class="form-control form-control-sm" id="upDtPhoto" accept="image/*" onchange="previewUploadImg(this, 'upDtPhotoPrev')">
-                      <div class="upload-preview-box" id="upDtPhotoPrev"></div>
-                    </div>
+                    <div class="col-12" id="upDtPhotoWrap"><label class="form-label">Foto Dangertag Depan Baru</label><input type="file" class="form-control form-control-sm" id="upDtPhoto" accept="image/*" onchange="previewUploadImg(this, 'upDtPhotoPrev')"><div class="upload-preview-box" id="upDtPhotoPrev"></div></div>
                   </div>
                   <button type="submit" class="btn btn-primary-3d w-100 py-2"><i class="bi bi-cloud-arrow-up-fill me-2"></i>Simpan Pembaruan Dangertag</button>
                 </form>
-
                 <form id="upPaneTia" class="neo-card p-4" style="display:none;" onsubmit="submitUpdatePermit('tia', event)">
                   <h6 class="font-display fw-bold text-accent mb-1"><i class="bi bi-card-checklist me-1"></i>Perbarui Permit TIA</h6>
                   <p class="small text-muted mb-3">Khusus karyawan yang memiliki atau baru menerima Permit TIA terbaru.</p>
                   <div class="row g-3 mb-4">
-                    <div class="col-6">
-                      <label class="form-label">Status Permit TIA *</label>
-                      <select class="form-select" id="upTiaStatus" onchange="toggleUpTiaFields()">
-                        <option value="TIDAK PUNYA">TIDAK PUNYA</option>
-                        <option value="PUNYA">PUNYA PERMIT TIA</option>
-                      </select>
-                    </div>
+                    <div class="col-6"><label class="form-label">Status Permit TIA *</label><select class="form-select" id="upTiaStatus" onchange="toggleUpTiaFields()"><option value="TIDAK PUNYA">TIDAK PUNYA</option><option value="PUNYA">PUNYA PERMIT TIA</option></select></div>
                     <div class="col-6" id="upTiaDateWrap" style="display:none;"><label class="form-label">Tanggal Masa Aktif Baru</label><input type="date" class="form-control" id="upTiaDate"></div>
-                    <div class="col-12 col-md-6" id="upTiaFrontWrap" style="display:none;">
-                      <label class="form-label">Foto Permit TIA Depan Baru</label>
-                      <input type="file" class="form-control form-control-sm" id="upTiaFront" accept="image/*" onchange="previewUploadImg(this, 'upTiaFrontPrev')">
-                      <div class="upload-preview-box" id="upTiaFrontPrev"></div>
-                    </div>
-                    <div class="col-12 col-md-6" id="upTiaBackWrap" style="display:none;">
-                      <label class="form-label">Foto Permit TIA Belakang Baru</label>
-                      <input type="file" class="form-control form-control-sm" id="upTiaBack" accept="image/*" onchange="previewUploadImg(this, 'upTiaBackPrev')">
-                      <div class="upload-preview-box" id="upTiaBackPrev"></div>
-                    </div>
+                    <div class="col-12 col-md-6" id="upTiaFrontWrap" style="display:none;"><label class="form-label">Foto Permit TIA Depan Baru</label><input type="file" class="form-control form-control-sm" id="upTiaFront" accept="image/*" onchange="previewUploadImg(this, 'upTiaFrontPrev')"><div class="upload-preview-box" id="upTiaFrontPrev"></div></div>
+                    <div class="col-12 col-md-6" id="upTiaBackWrap" style="display:none;"><label class="form-label">Foto Permit TIA Belakang Baru</label><input type="file" class="form-control form-control-sm" id="upTiaBack" accept="image/*" onchange="previewUploadImg(this, 'upTiaBackPrev')"><div class="upload-preview-box" id="upTiaBackPrev"></div></div>
                   </div>
                   <button type="submit" class="btn btn-primary-3d w-100 py-2"><i class="bi bi-cloud-arrow-up-fill me-2"></i>Simpan Pembaruan Permit TIA</button>
                 </form>
-
                 <form id="upPaneLain" class="neo-card p-4" style="display:none;" onsubmit="submitUpdatePermit('lain', event)">
                   <h6 class="font-display fw-bold text-accent mb-1"><i class="bi bi-person-lines-fill me-1"></i>Perbarui KTP &amp; Biodata</h6>
                   <p class="small text-muted mb-3">Perbarui data pribadi, nomor WA, email, atau unggah foto KTP terbaru Anda.</p>
@@ -1565,11 +1209,7 @@
                     <div class="col-6"><label class="form-label">Jabatan</label><input type="text" class="form-control text-uppercase" id="upPosition"></div>
                     <div class="col-6"><label class="form-label">Perusahaan</label><input type="text" class="form-control text-uppercase" id="upCompany" list="companyOptionsList"></div>
                     <div class="col-12"><label class="form-label">Email</label><input type="email" class="form-control" id="upEmail"></div>
-                    <div class="col-12">
-                      <label class="form-label">Foto KTP Baru (Opsional)</label>
-                      <input type="file" class="form-control form-control-sm" id="upKtpPhoto" accept="image/*" onchange="previewUploadImg(this, 'upKtpPrev')">
-                      <div class="upload-preview-box" id="upKtpPrev"></div>
-                    </div>
+                    <div class="col-12"><label class="form-label">Foto KTP Baru (Opsional)</label><input type="file" class="form-control form-control-sm" id="upKtpPhoto" accept="image/*" onchange="previewUploadImg(this, 'upKtpPrev')"><div class="upload-preview-box" id="upKtpPrev"></div></div>
                   </div>
                   <div class="d-grid gap-2">
                     <button type="submit" class="btn btn-primary-3d w-100 py-2"><i class="bi bi-cloud-arrow-up-fill me-2"></i>Simpan Biodata &amp; KTP</button>
@@ -1578,13 +1218,8 @@
                 </form>
               </div>
 
-              <!-- SUBVIEW 5.4: FORM EDIT LENGKAP + TTD KANVAS -->
               <div id="profil-edit" style="display:none;">
-                <div class="d-flex align-items-center justify-content-between mb-3">
-                  <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openProfilSubview('overview')"><i class="bi bi-arrow-left me-1"></i>Batal</button>
-                  <span class="font-display fw-bold text-accent">Lengkapi Data Profil</span>
-                </div>
-
+                <div class="d-flex align-items-center justify-content-between mb-3"><button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openProfilSubview('overview')"><i class="bi bi-arrow-left me-1"></i>Batal</button><span class="font-display fw-bold text-accent">Lengkapi Data Profil</span></div>
                 <form id="profilEditForm" class="neo-card p-4" onsubmit="handleSaveProfile(event)">
                   <h6 class="font-display fw-bold text-accent mb-3"><i class="bi bi-person-lines-fill me-1"></i>Identitas &amp; Kontak</h6>
                   <div class="row g-3 mb-4">
@@ -1605,29 +1240,14 @@
                     <div class="col-12 col-md-6"><label class="form-label">Nomor WhatsApp *</label><input type="tel" class="form-control" id="pfPhone" placeholder="Contoh: 0812xxxxxxxx"></div>
                     <div class="col-12 col-md-6"><label class="form-label">Email *</label><input type="email" class="form-control" id="pfEmail" placeholder="nama@gmail.com"></div>
                   </div>
-
                   <h6 class="font-display fw-bold text-accent mb-3"><i class="bi bi-calendar-check-fill me-1"></i>Masa Aktif Permit &amp; Dangertag</h6>
                   <div class="row g-3 mb-4">
                     <div class="col-12"><label class="form-label">Masa Aktif Permit BIB *</label><input type="date" class="form-control" id="pfPermitDate"></div>
-                    <div class="col-6">
-                      <label class="form-label">Status Dangertag *</label>
-                      <select class="form-select" id="pfDangertagType" onchange="toggleDangertagFields()">
-                        <option value="PERMANEN">PERMANEN</option>
-                        <option value="TEMPORARY">TEMPORARY</option>
-                        <option value="TIDAK PUNYA">TIDAK PUNYA</option>
-                      </select>
-                    </div>
+                    <div class="col-6"><label class="form-label">Status Dangertag *</label><select class="form-select" id="pfDangertagType" onchange="toggleDangertagFields()"><option value="PERMANEN">PERMANEN</option><option value="TEMPORARY">TEMPORARY</option><option value="TIDAK PUNYA">TIDAK PUNYA</option></select></div>
                     <div class="col-6" id="pfDangertagDateWrap"><label class="form-label">Tgl Berakhir Dangertag</label><input type="date" class="form-control" id="pfDangertagDate"></div>
-                    <div class="col-6">
-                      <label class="form-label">Status Permit TIA *</label>
-                      <select class="form-select" id="pfPermitTiaStatus" onchange="toggleTiaFields()">
-                        <option value="TIDAK PUNYA">TIDAK PUNYA</option>
-                        <option value="PUNYA">PUNYA PERMIT TIA</option>
-                      </select>
-                    </div>
+                    <div class="col-6"><label class="form-label">Status Permit TIA *</label><select class="form-select" id="pfPermitTiaStatus" onchange="toggleTiaFields()"><option value="TIDAK PUNYA">TIDAK PUNYA</option><option value="PUNYA">PUNYA PERMIT TIA</option></select></div>
                     <div class="col-6" id="pfPermitTiaDateWrap" style="display:none;"><label class="form-label">Masa Aktif Permit TIA</label><input type="date" class="form-control" id="pfPermitTiaDate"></div>
                   </div>
-
                   <h6 class="font-display fw-bold text-accent mb-2"><i class="bi bi-camera-fill me-1"></i>Upload Foto Dokumen (Otomatis Kompres Ringan)</h6>
                   <p class="small text-muted mb-3">Biarkan kosong jika tidak ingin mengganti foto yang sudah tersimpan.</p>
                   <div class="row g-3 mb-4">
@@ -1638,103 +1258,60 @@
                     <div class="col-12 col-md-6" id="pfPermitTiaFrontWrap" style="display:none;"><label class="form-label d-flex justify-content-between"><span>Foto Permit TIA Depan</span><span id="pfPermitTiaFrontStatus"></span></label><input type="file" class="form-control form-control-sm" id="pfPermitTiaFrontPhoto" accept="image/*"></div>
                     <div class="col-12 col-md-6" id="pfPermitTiaBackWrap" style="display:none;"><label class="form-label d-flex justify-content-between"><span>Foto Permit TIA Belakang</span><span id="pfPermitTiaBackStatus"></span></label><input type="file" class="form-control form-control-sm" id="pfPermitTiaBackPhoto" accept="image/*"></div>
                   </div>
-
-                  <h6 class="font-display fw-bold text-accent mb-2 d-flex justify-content-between align-items-center">
-                    <span><i class="bi bi-pen-fill me-1"></i>Tanda Tangan Digital (TTD) *</span><span id="pfTtdStatus"></span>
-                  </h6>
+                  <h6 class="font-display fw-bold text-accent mb-2 d-flex justify-content-between align-items-center"><span><i class="bi bi-pen-fill me-1"></i>Tanda Tangan Digital (TTD) *</span><span id="pfTtdStatus"></span></h6>
                   <div class="ttd-canvas-wrap mb-2"><canvas id="ttdCanvas"></canvas></div>
-                  <div class="d-flex justify-content-between align-items-center mb-4">
-                    <small class="text-muted">Goreskan tanda tangan di kotak putih di atas.</small>
-                    <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="clearTtdCanvas()"><i class="bi bi-eraser-fill me-1"></i>Hapus TTD</button>
-                  </div>
-
+                  <div class="d-flex justify-content-between align-items-center mb-4"><small class="text-muted">Goreskan tanda tangan di kotak putih di atas.</small><button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="clearTtdCanvas()"><i class="bi bi-eraser-fill me-1"></i>Hapus TTD</button></div>
                   <button type="submit" class="btn btn-primary-3d w-100 py-3"><i class="bi bi-cloud-arrow-up-fill me-2"></i>Simpan Profil &amp; Dokumen</button>
                 </form>
               </div>
-
             </div>
           </section>
 
           <!-- PANEL ADMINISTRATOR -->
           <section id="tab-admin" class="portal-tab fade-in" style="display:none;">
             <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
-              <div>
-                <h4 class="font-display mb-0" style="font-weight:800;"><i class="bi bi-sliders me-2 text-accent"></i>Panel Administrator</h4>
-                <small class="text-muted">Kelola link dinamis, akun karyawan, monitoring profil &amp; dokumen, dan teks/gambar portal.</small>
-              </div>
+              <div><h4 class="font-display mb-0" style="font-weight:800;"><i class="bi bi-sliders me-2 text-accent"></i>Panel Administrator</h4><small class="text-muted">Kelola link dinamis, akun karyawan, monitoring profil &amp; dokumen, dan teks/gambar portal.</small></div>
             </div>
-
             <div class="d-flex gap-2 mb-3 flex-wrap">
               <button type="button" class="btn btn-primary-3d btn-sm px-3 py-2" id="admTabBtnMenu" onclick="switchAdminSubTab('menu')"><i class="bi bi-link-45deg me-1"></i>Menu &amp; Link</button>
               <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2" id="admTabBtnUser" onclick="switchAdminSubTab('users')"><i class="bi bi-people-fill me-1"></i>Akun (MP)</button>
               <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2" id="admTabBtnProfil" onclick="switchAdminSubTab('profiles')"><i class="bi bi-person-vcard-fill me-1"></i>Data Profil</button>
               <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2" id="admTabBtnSet" onclick="switchAdminSubTab('settings')"><i class="bi bi-image me-1"></i>Pengaturan &amp; Teks</button>
             </div>
-
             <div id="adm-sub-menu" class="neo-card p-3 p-md-4">
               <div class="row g-2 align-items-center mb-3">
                 <div class="col-12 col-md-4"><input type="text" class="form-control form-control-sm" id="admSearchMenu" placeholder="Cari judul menu..." oninput="renderAdminMenuTable()"></div>
-                <div class="col-6 col-md-4">
-                  <select class="form-select form-select-sm" id="admFilterMenuTab" onchange="renderAdminMenuTable()">
-                    <option value="">Semua Tab</option><option value="HOME">HOME</option><option value="ADMINISTRASI">ADMINISTRASI</option><option value="SAFETY">SAFETY</option>
-                  </select>
-                </div>
+                <div class="col-6 col-md-4"><select class="form-select form-select-sm" id="admFilterMenuTab" onchange="renderAdminMenuTable()"><option value="">Semua Tab</option><option value="HOME">HOME</option><option value="ADMINISTRASI">ADMINISTRASI</option><option value="SAFETY">SAFETY</option></select></div>
                 <div class="col-6 col-md-4 text-end"><button type="button" class="btn btn-primary-3d btn-sm w-100 py-2" onclick="openMenuFormModal(null)"><i class="bi bi-plus-lg me-1"></i>Tambah Link / Menu</button></div>
               </div>
-              <div class="table-responsive" style="max-height:60vh;">
-                <table class="table table-hover small">
-                  <thead><tr><th>Tab / Kategori</th><th>Judul &amp; Target</th><th>Urutan</th><th>Status</th><th class="text-end">Aksi</th></tr></thead>
-                  <tbody id="admMenuTableBody"></tbody>
-                </table>
-              </div>
+              <div class="table-responsive" style="max-height:60vh;"><table class="table table-hover small"><thead><tr><th>Tab / Kategori</th><th>Judul &amp; Target</th><th>Urutan</th><th>Status</th><th class="text-end">Aksi</th></tr></thead><tbody id="admMenuTableBody"></tbody></table></div>
             </div>
-
             <div id="adm-sub-users" class="neo-card p-3 p-md-4" style="display:none;">
               <div class="row g-2 align-items-center mb-3">
                 <div class="col-7 col-md-8"><input type="text" class="form-control form-control-sm" id="admSearchUser" placeholder="Cari NIK, Nama, Jabatan..." oninput="renderAdminUsersTable()"></div>
                 <div class="col-5 col-md-4 text-end"><button type="button" class="btn btn-primary-3d btn-sm w-100 py-2" onclick="openUserFormModal(null)"><i class="bi bi-person-plus-fill me-1"></i>Tambah Akun</button></div>
               </div>
-              <div class="table-responsive" style="max-height:60vh;">
-                <table class="table table-hover small">
-                  <thead><tr><th>NIK</th><th>Nama &amp; Jabatan</th><th>Rules</th><th class="text-end">Aksi</th></tr></thead>
-                  <tbody id="admUsersTableBody"></tbody>
-                </table>
-              </div>
+              <div class="table-responsive" style="max-height:60vh;"><table class="table table-hover small"><thead><tr><th>NIK</th><th>Nama &amp; Jabatan</th><th>Rules</th><th class="text-end">Aksi</th></tr></thead><tbody id="admUsersTableBody"></tbody></table></div>
             </div>
-
             <div id="adm-sub-profiles" class="neo-card p-3 p-md-4" style="display:none;">
               <div class="row g-2 mb-3">
                 <div class="col-12 col-md-4"><input type="text" class="form-control form-control-sm" id="admSearchProfil" placeholder="Cari NIK, Nama, NIK BIB, WA..." oninput="renderAdminProfilesTable()"></div>
-                <div class="col-6 col-md-3">
-                  <select class="form-select form-select-sm" id="admFilterProfilStatus" onchange="renderAdminProfilesTable()">
-                    <option value="">Semua Status</option><option value="LENGKAP">Lengkap (100%)</option><option value="BELUM">Belum Lengkap</option>
-                  </select>
-                </div>
+                <div class="col-6 col-md-3"><select class="form-select form-select-sm" id="admFilterProfilStatus" onchange="renderAdminProfilesTable()"><option value="">Semua Status</option><option value="LENGKAP">Lengkap (100%)</option><option value="BELUM">Belum Lengkap</option></select></div>
                 <div class="col-6 col-md-2"><select class="form-select form-select-sm" id="admFilterProfilPos" onchange="renderAdminProfilesTable()"><option value="">Semua Jabatan</option></select></div>
                 <div class="col-12 col-md-3"><select class="form-select form-select-sm" id="admFilterProfilComp" onchange="renderAdminProfilesTable()"><option value="">Semua Perusahaan</option></select></div>
               </div>
               <div class="small text-muted fw-semibold mb-2" id="admProfilSummaryText">Memuat data profil...</div>
-              <div class="table-responsive" style="max-height:60vh;">
-                <table class="table table-hover small">
-                  <thead><tr><th>NIK &amp; Nama</th><th>Kontak &amp; Permit</th><th>Status</th><th class="text-end">Aksi</th></tr></thead>
-                  <tbody id="admProfilesTableBody"></tbody>
-                </table>
-              </div>
+              <div class="table-responsive" style="max-height:60vh;"><table class="table table-hover small"><thead><tr><th>NIK &amp; Nama</th><th>Kontak &amp; Permit</th><th>Status</th><th class="text-end">Aksi</th></tr></thead><tbody id="admProfilesTableBody"></tbody></table></div>
             </div>
-
             <div id="adm-sub-settings" class="neo-card p-3 p-md-4" style="display:none;">
               <p class="small text-muted mb-3">Ubah teks halaman Home, nomor WhatsApp Admin, link aplikasi, atau URL gambar Google Drive (akses <b>Anyone with the link</b>). Semua perubahan langsung tersimpan ke tab <code>PENGATURAN</code>.</p>
-              <form id="admSettingsForm" onsubmit="saveAdminSettings(event)">
-                <div class="row g-3" id="admSettingsFields"></div>
-                <div class="mt-4 text-end"><button type="submit" class="btn btn-primary-3d px-4"><i class="bi bi-save me-2"></i>Simpan Pengaturan</button></div>
-              </form>
+              <form id="admSettingsForm" onsubmit="saveAdminSettings(event)"><div class="row g-3" id="admSettingsFields"></div><div class="mt-4 text-end"><button type="submit" class="btn btn-primary-3d px-4"><i class="bi bi-save me-2"></i>Simpan Pengaturan</button></div></form>
             </div>
           </section>
 
         </div>
       </main>
 
-      <!-- BOTTOM NAVIGATION MOBILE -->
       <nav class="bottom-nav" id="mobileBottomNav">
         <button type="button" class="nav-item active" data-tab="home" onclick="switchTab('home')"><i class="bi bi-house-door-fill"></i><span>Home</span></button>
         <button type="button" class="nav-item" data-tab="administrasi" onclick="switchTab('administrasi')"><i class="bi bi-briefcase-fill"></i><span>Admin</span></button>
@@ -1745,12 +1322,12 @@
     </div>
 
   </div>
-<!-- ==================== BATAS BAGIAN 1 ==================== -->
-  <!-- =====================================================================
-       LOGIKA JAVASCRIPT TERPADU SAKU FABRIKASI v2.2 (CLEAN & COMPLETE)
-       ===================================================================== -->
-  <script>
-const API_URL = "https://script.google.com/macros/s/AKfycbxhVrorNrv9sOVfUd4qXKjpspotYwHVE1SkndhL8aBnKcYwKHfV5pFZ7TK8OtoW6Uw/exec";
+<!-- ==================== BATAS BAGIAN 1: TEMPEL BAGIAN 2 TEPAT DI BAWAH <script> ==================== -->
+<script>
+  // =====================================================================
+    // LOGIKA JAVASCRIPT TERPADU SAKU FABRIKASI v2.2 (CLEAN & COMPLETE)
+    // =====================================================================
+    const API_URL = "https://script.google.com/macros/s/AKfycbxhVrorNrv9sOVfUd4qXKjpspotYwHVE1SkndhL8aBnKcYwKHfV5pFZ7TK8OtoW6Uw/exec";
     const DEFAULT_WA_ADMIN = "6281264485527";
     const DEFAULT_P2H_URL  = "https://fabrication01.github.io/Weldcare/";
     const DEFAULT_APD_URL  = "https://fabrication01.github.io/APD-TOOLS/";
@@ -3018,7 +2595,6 @@ const API_URL = "https://script.google.com/macros/s/AKfycbxhVrorNrv9sOVfUd4qXKjp
       document.getElementById("profilPermitVal").innerText = ph.text;
       document.getElementById("profilPermitStatus").innerText = ph.label;
 
-      // Render Bar Masa Aktif Permit Mencolok + Tombol Cepat Update
       const barClassMap = { red: "permit-bar-red", yellow: "permit-bar-yellow", green: "permit-bar-green", empty: "permit-bar-empty" };
       const barIconMap = { red: "bi-exclamation-triangle-fill", yellow: "bi-clock-history", green: "bi-shield-check", empty: "bi-calendar-x" };
       const barWrap = document.getElementById("profilPermitBarWrap");
@@ -3123,7 +2699,6 @@ const API_URL = "https://script.google.com/macros/s/AKfycbxhVrorNrv9sOVfUd4qXKjp
       });
     }
 
-    // Warning Konfirmasi Khusus Status MERAH (<= 3 Bulan)
     function checkAndPromptPermitWarning(prof) {
       if (!prof || !prof.permitDate) return;
       const ph = getPermitHealth(prof.permitDate);
@@ -3223,7 +2798,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbxhVrorNrv9sOVfUd4qXKjp
         const thumb = formatImgUrl(driveUrl, 500);
         const full = formatImgUrl(driveUrl, 1600);
         box.innerHTML = `
-          <img src="${esc(thumb)}" alt="Foto Tersimpan" onclick="openLightbox('${esc(full)}')">
+          <img src="${esc(thumb)}" data-full="${esc(full)}" alt="Foto Tersimpan" onclick="openLightbox(this.getAttribute('data-full') || this.src)">
           <div class="text-muted mt-1" style="font-size:0.7rem;">Foto tersimpan saat ini (ketuk untuk zoom)</div>`;
       } else {
         box.innerHTML = `<div class="small text-muted py-2">${esc(emptyLabel)}</div>`;
@@ -3236,7 +2811,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbxhVrorNrv9sOVfUd4qXKjp
       const reader = new FileReader();
       reader.onload = ev => {
         box.innerHTML = `
-          <img src="${ev.target.result}" alt="Preview Baru" onclick="openLightbox('${ev.target.result}')">
+          <img src="${ev.target.result}" alt="Preview Baru" onclick="openLightbox(this.src)">
           <div class="text-accent fw-bold mt-1" style="font-size:0.7rem;">Foto baru siap diunggah</div>`;
       };
       reader.readAsDataURL(inputEl.files[0]);
