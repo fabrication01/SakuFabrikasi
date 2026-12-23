@@ -1,0 +1,2677 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SAKU FABRIKASI - PT. Putra Perkasa Abadi</title>
+
+  <!-- Bootstrap 5 & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <style>
+    /* =====================================================================
+       TEMA GLOBAL: SOFT 3D ICE-BLUE NEUMORPHISM (LIGHT & DARK, HIGH CONTRAST)
+       ===================================================================== */
+    :root, [data-theme="light"] {
+      --bg-page: linear-gradient(160deg, #F5F9FF 0%, #EBF2FF 48%, #E0ECFF 100%);
+      --surface-card: rgba(255, 255, 255, 0.88);
+      --surface-solid: #FFFFFF;
+      --surface-subtle: #F1F6FF;
+      --surface-input: rgba(255, 255, 255, 0.94);
+      --border-card: rgba(255, 255, 255, 0.98);
+      --border-subtle: #D5E2F8;
+      --shadow-card: 0 14px 34px rgba(37, 99, 235, 0.10), 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-soft: 0 8px 20px rgba(37, 99, 235, 0.08);
+      --shadow-input: inset 0 2px 5px rgba(148, 163, 184, 0.16), 0 4px 12px rgba(37, 99, 235, 0.06);
+
+      --text-primary: #0B1437;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+
+      --accent-primary: #2563EB;
+      --accent-dark: #1D4ED8;
+      --accent-soft-bg: #DBEAFE;
+      --accent-soft-text: #1E40AF;
+      --accent-soft-border: #BFDBFE;
+
+      --ppa-red: #DC2626;
+      --ppa-red-grad: linear-gradient(135deg, #EF4444 0%, #DC2626 60%, #B91C1C 100%);
+      --ppa-red-shadow: 0 10px 22px rgba(220, 38, 38, 0.28);
+
+      --btn-grad: linear-gradient(135deg, #2B86FF 0%, #1D4ED8 58%, #4338CA 100%);
+      --btn-grad-hover: linear-gradient(135deg, #1E75F0 0%, #1E40AF 58%, #3730A3 100%);
+      --btn-shadow: 0 10px 24px rgba(37, 99, 235, 0.34);
+
+      --nav-bg: rgba(255, 255, 255, 0.94);
+      --nav-border: rgba(213, 226, 248, 0.95);
+      --nav-inactive: #64748B;
+
+      --swal-bg: #FFFFFF;
+      --swal-text: #0B1437;
+      --orb-opacity: 0.95;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: linear-gradient(160deg, #090F1E 0%, #0F172A 50%, #14203C 100%);
+      --surface-card: rgba(30, 41, 59, 0.90);
+      --surface-solid: #1E293B;
+      --surface-subtle: rgba(15, 23, 42, 0.78);
+      --surface-input: rgba(15, 23, 42, 0.86);
+      --border-card: rgba(148, 163, 184, 0.18);
+      --border-subtle: rgba(148, 163, 184, 0.24);
+      --shadow-card: 0 14px 32px rgba(0, 0, 0, 0.45);
+      --shadow-soft: 0 8px 20px rgba(0, 0, 0, 0.32);
+      --shadow-input: inset 0 2px 5px rgba(0, 0, 0, 0.38);
+
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+
+      --accent-primary: #60A5FA;
+      --accent-dark: #93C5FD;
+      --accent-soft-bg: rgba(59, 130, 246, 0.22);
+      --accent-soft-text: #BFDBFE;
+      --accent-soft-border: rgba(96, 165, 250, 0.38);
+
+      --ppa-red: #F87171;
+      --ppa-red-grad: linear-gradient(135deg, #EF4444 0%, #DC2626 60%, #991B1B 100%);
+      --ppa-red-shadow: 0 10px 22px rgba(239, 68, 68, 0.32);
+
+      --btn-grad: linear-gradient(135deg, #3B82F6 0%, #2563EB 58%, #4F46E5 100%);
+      --btn-grad-hover: linear-gradient(135deg, #2563EB 0%, #1D4ED8 58%, #4338CA 100%);
+      --btn-shadow: 0 10px 24px rgba(37, 99, 235, 0.42);
+
+      --nav-bg: rgba(15, 23, 42, 0.95);
+      --nav-border: rgba(148, 163, 184, 0.16);
+      --nav-inactive: #94A3B8;
+
+      --swal-bg: #1E293B;
+      --swal-text: #F8FAFC;
+      --orb-opacity: 0.20;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+      background: var(--bg-page);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* DEKORASI BOLA 3D */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: var(--orb-opacity);
+      transition: opacity 0.3s ease;
+    }
+    .bg-orb-1 {
+      width: 260px; height: 260px; top: -90px; left: -90px;
+      background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, #DBEAFE 52%, #60A5FA 100%);
+      box-shadow: 0 20px 50px rgba(59, 130, 246, 0.28), inset -8px -8px 20px rgba(37, 99, 235, 0.22);
+    }
+    .bg-orb-2 {
+      width: 150px; height: 150px; top: 24%; right: -55px;
+      background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, #E0ECFF 58%, #93C5FD 100%);
+      box-shadow: 0 18px 40px rgba(59, 130, 246, 0.22);
+    }
+    .bg-orb-3 {
+      width: 220px; height: 220px; bottom: -85px; right: -70px;
+      background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, #E6F0FF 65%, #BFDBFE 100%);
+      box-shadow: 0 12px 35px rgba(37, 99, 235, 0.18);
+    }
+
+    .app-layer { position: relative; z-index: 2; }
+
+    /* ANIMASI */
+    .fade-in { animation: fadeSlide 0.32s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* KARTU NEUMORPHISM */
+    .neo-card {
+      background: var(--surface-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid var(--border-card);
+      border-radius: 24px;
+      box-shadow: var(--shadow-card);
+      color: var(--text-primary);
+    }
+    .sub-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+    }
+
+    /* LOGO SQUIRCLE 3D */
+    .logo-squircle {
+      width: 88px; height: 88px;
+      margin: 0 auto 16px auto;
+      border-radius: 26px;
+      background: var(--surface-solid);
+      border: 2px solid var(--border-card);
+      box-shadow: 0 16px 32px rgba(37, 99, 235, 0.18), inset 0 2px 6px rgba(255, 255, 255, 0.9);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* INPUTS */
+    .form-label { color: var(--text-secondary); font-weight: 700; font-size: 0.82rem; }
+    .form-control, .form-select {
+      border-radius: 16px;
+      background-color: var(--surface-input) !important;
+      border: 1.5px solid var(--border-subtle) !important;
+      color: var(--text-primary) !important;
+      padding: 12px 15px;
+      font-weight: 500;
+      box-shadow: var(--shadow-input);
+    }
+    .form-control::placeholder { color: var(--text-muted) !important; }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--accent-primary) !important;
+      box-shadow: 0 0 0 0.22rem rgba(37, 99, 235, 0.18) !important;
+      background-color: var(--surface-solid) !important;
+    }
+    .form-select option { background-color: var(--surface-solid); color: var(--text-primary); }
+
+    .input-icon-group { position: relative; }
+    .input-icon-left {
+      position: absolute; top: 50%; left: 15px; transform: translateY(-50%);
+      color: var(--text-secondary); font-size: 1.1rem; pointer-events: none; z-index: 3;
+    }
+    .input-with-icon { padding-left: 44px !important; }
+    .password-toggle {
+      position: absolute; top: 50%; right: 15px; transform: translateY(-50%);
+      color: var(--text-secondary); cursor: pointer; font-size: 1.15rem; z-index: 4;
+    }
+
+    /* BUTTONS */
+    .btn-primary-neo {
+      background: var(--btn-grad);
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-weight: 700;
+      color: #FFFFFF !important;
+      box-shadow: var(--btn-shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+    }
+    .btn-primary-neo:hover {
+      background: var(--btn-grad-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.42);
+    }
+    .btn-red-neo {
+      background: var(--ppa-red-grad);
+      border: none;
+      border-radius: 16px;
+      padding: 13px 18px;
+      font-weight: 700;
+      color: #FFFFFF !important;
+      box-shadow: var(--ppa-red-shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-red-neo:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(220, 38, 38, 0.36); }
+
+    .btn-soft-neo {
+      background: var(--surface-solid);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 11px 16px;
+      font-weight: 700;
+      color: var(--text-primary) !important;
+      box-shadow: var(--shadow-soft);
+      transition: all 0.2s ease;
+    }
+    .btn-soft-neo:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary) !important;
+      transform: translateY(-2px);
+    }
+
+    .btn-login-pill { display: flex; align-items: center; justify-content: center; padding: 14px 20px; font-size: 1rem; }
+    .btn-login-arrow {
+      position: absolute; right: 8px; width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22); display: flex; align-items: center; justify-content: center;
+    }
+
+    /* AKSES CEPAT LOGIN */
+    .quick-login-btn {
+      background: var(--surface-subtle);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 12px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      width: 100%;
+      color: var(--text-primary);
+    }
+    .quick-login-btn:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-primary);
+      box-shadow: var(--shadow-soft);
+    }
+    .quick-login-icon {
+      width: 38px; height: 38px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.15rem;
+    }
+
+    /* TOMBOL TEMA DI LOGIN */
+    .theme-fab-login {
+      position: fixed; top: 14px; right: 16px; width: 44px; height: 44px;
+      border-radius: 14px; border: 1.5px solid var(--border-card);
+      background: var(--surface-card); backdrop-filter: blur(12px);
+      color: var(--text-primary); display: flex; align-items: center; justify-content: center;
+      font-size: 1.15rem; box-shadow: var(--shadow-soft); cursor: pointer; z-index: 1060;
+    }
+
+    /* PORTAL LAYOUT: AUTO-RESPONSIVE (HP BOTTOM NAV <-> PC SIDEBAR) */
+    .portal-shell { display: none; min-height: 100vh; }
+    .desktop-sidebar {
+      display: none;
+      position: fixed; top: 0; left: 0; bottom: 0; width: 255px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      border-right: 1px solid var(--nav-border);
+      padding: 22px 16px;
+      z-index: 1040;
+      flex-direction: column;
+      box-shadow: 6px 0 26px rgba(37, 99, 235, 0.06);
+    }
+    .sidebar-nav-btn {
+      display: flex; align-items: center; gap: 12px;
+      width: 100%; padding: 12px 16px; border-radius: 16px;
+      border: none; background: transparent; color: var(--nav-inactive);
+      font-weight: 700; font-size: 0.92rem; text-align: left;
+      transition: all 0.2s ease; cursor: pointer; margin-bottom: 6px;
+    }
+    .sidebar-nav-btn i { font-size: 1.2rem; }
+    .sidebar-nav-btn:hover { background: var(--surface-subtle); color: var(--accent-primary); }
+    .sidebar-nav-btn.active {
+      background: var(--btn-grad); color: #FFFFFF !important;
+      box-shadow: var(--btn-shadow);
+    }
+
+    .portal-main { width: 100%; padding-bottom: 92px; }
+
+    .portal-topbar {
+      position: sticky; top: 0; z-index: 1030;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--nav-border);
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .topbar-icon-btn {
+      width: 38px; height: 38px; border-radius: 12px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--surface-solid); color: var(--text-primary);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .topbar-icon-btn:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
+
+    /* BOTTOM NAV MOBILE */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; width: 100%;
+      background: var(--nav-bg); backdrop-filter: blur(16px);
+      border-top: 1px solid var(--nav-border);
+      display: flex; justify-content: space-around; align-items: center;
+      padding: 10px 6px 16px 6px;
+      border-top-left-radius: 26px; border-top-right-radius: 26px;
+      box-shadow: 0 -8px 26px rgba(37, 99, 235, 0.10);
+      z-index: 1040;
+    }
+    .bottom-nav .nav-item {
+      border: none; background: transparent; color: var(--nav-inactive);
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 0.72rem; font-weight: 700; cursor: pointer; width: 76px;
+      transition: all 0.2s ease;
+    }
+    .bottom-nav .nav-item i { font-size: 1.38rem; transition: transform 0.2s ease; }
+    .bottom-nav .nav-item.active { color: var(--accent-primary); }
+    .bottom-nav .nav-item.active i { transform: translateY(-3px) scale(1.1); }
+
+    @media (min-width: 992px) {
+      .desktop-sidebar { display: flex; }
+      .bottom-nav { display: none !important; }
+      .portal-main { margin-left: 255px; width: calc(100% - 255px); padding-bottom: 36px; }
+      .portal-topbar { border-radius: 0 0 24px 24px; padding: 14px 28px; }
+      .mobile-only-brand { display: none !important; }
+    }
+
+    /* KOMPONEN KONTEN PORTAL */
+    .hero-banner-box {
+      border-radius: 22px; overflow: hidden;
+      border: 1.5px solid var(--border-card);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+    }
+    .hero-banner-box img { width: 100%; display: block; object-fit: cover; max-height: 240px; }
+    .hero-fallback {
+      padding: 26px 20px;
+      background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 55%, #DC2626 100%);
+      color: #FFFFFF;
+      text-align: center;
+    }
+
+    .list-link-card {
+      background: var(--surface-card);
+      border: 1.5px solid var(--border-card);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+    .list-link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-primary);
+    }
+    .list-link-icon {
+      width: 42px; height: 42px; min-width: 42px; border-radius: 14px;
+      background: var(--accent-soft-bg); color: var(--accent-primary);
+      display: flex; align-items: center; justify-content: center; font-size: 1.15rem;
+    }
+
+    .section-header-card {
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px 16px; border-radius: 20px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      margin-top: 22px; margin-bottom: 12px;
+    }
+    .section-3d-badge {
+      width: 52px; height: 52px; min-width: 52px; border-radius: 16px;
+      background: var(--btn-grad); color: #FFFFFF;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.45rem; box-shadow: var(--btn-shadow);
+    }
+
+    /* KARTU EQUIPMENT */
+    .equip-unit-card {
+      background: var(--surface-card);
+      border: 1.5px solid var(--border-card);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      height: 100%;
+    }
+    .equip-unit-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); }
+    .equip-thumb {
+      background: var(--surface-subtle);
+      height: 112px; display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .equip-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    .detail-row {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+      padding: 10px 0; border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.88rem;
+    }
+    .detail-row:last-child { border-bottom: none; }
+    .detail-label { color: var(--text-muted); font-weight: 600; flex-shrink: 0; }
+    .detail-val { color: var(--text-primary); font-weight: 700; text-align: right; word-break: break-word; }
+
+    .poster-box {
+      border-radius: 22px; overflow: hidden;
+      border: 1.5px solid var(--border-card);
+      box-shadow: var(--shadow-card);
+      cursor: zoom-in; position: relative;
+      background: var(--surface-card);
+    }
+    .poster-box img { width: 100%; display: block; height: auto; }
+    .poster-zoom-hint {
+      position: absolute; bottom: 10px; right: 10px;
+      background: rgba(11, 20, 55, 0.75); color: #FFFFFF;
+      padding: 5px 11px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+      backdrop-filter: blur(6px);
+    }
+
+    /* BADGES */
+    .badge-soft-blue {
+      background: var(--accent-soft-bg); color: var(--accent-soft-text);
+      border: 1px solid var(--accent-soft-border); font-weight: 700;
+    }
+    .badge-role {
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.4px;
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .text-muted { color: var(--text-muted) !important; }
+    .divider-soft { border-color: var(--border-subtle) !important; opacity: 1; }
+
+    /* TABEL ADMIN */
+    .table { color: var(--text-primary) !important; margin-bottom: 0; }
+    .table th, .table td {
+      background: transparent !important; color: var(--text-primary) !important;
+      border-bottom: 1px solid var(--border-subtle) !important; vertical-align: middle;
+    }
+    .table thead th {
+      background: var(--surface-subtle) !important; color: var(--accent-soft-text) !important;
+      font-size: 0.74rem; text-transform: uppercase; font-weight: 800;
+    }
+
+    /* SWEETALERT HIGH CONTRAST */
+    .swal2-popup {
+      background: var(--swal-bg) !important;
+      color: var(--swal-text) !important;
+      border-radius: 24px !important;
+      border: 1.5px solid var(--border-subtle) !important;
+    }
+    .swal2-title, .swal2-html-container { color: var(--swal-text) !important; }
+    .swal2-input, .swal2-select {
+      background: var(--surface-input) !important;
+      color: var(--text-primary) !important;
+      border: 1.5px solid var(--border-subtle) !important;
+      border-radius: 14px !important;
+    }
+    .swal2-confirm, .swal2-cancel { border-radius: 999px !important; font-weight: 700 !important; }
+
+    /* LIGHTBOX ZOOM POSTER */
+    .lightbox-overlay {
+      position: fixed; inset: 0; background: rgba(9, 15, 30, 0.92);
+      z-index: 99999; display: none; align-items: center; justify-content: center;
+      padding: 18px; backdrop-filter: blur(8px);
+    }
+    .lightbox-overlay img {
+      max-width: 100%; max-height: 88vh; border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); object-fit: contain;
+    }
+    .lightbox-close {
+      position: fixed; top: 18px; right: 18px; width: 42px; height: 42px;
+      border-radius: 50%; border: none; background: #DC2626; color: #FFFFFF;
+      font-size: 1.3rem; font-weight: 800; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <!-- DEKORASI BOLA 3D -->
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+
+  <!-- LIGHTBOX ZOOM POSTER -->
+  <div id="posterLightbox" class="lightbox-overlay" onclick="closeLightbox()">
+    <button type="button" class="lightbox-close" onclick="closeLightbox()">&times;</button>
+    <img id="lightboxImg" src="" alt="Poster Zoom" onclick="event.stopPropagation()">
+  </div>
+
+  <div class="app-layer">
+
+    <!-- ===================================================================
+         MODUL 0: HALAMAN LOGIN SSO SAKU FABRIKASI
+         =================================================================== -->
+    <div id="loginView" style="display:none; min-height: 100vh; padding: 24px 14px; align-items: center; justify-content: center;">
+      <button type="button" class="theme-fab-login" onclick="toggleTheme()" title="Ganti Light / Dark Mode">
+        <i class="bi bi-moon-fill theme-icon-sync"></i>
+      </button>
+
+      <div class="col-12 col-sm-10 col-md-6 col-lg-5 col-xl-4 mx-auto fade-in">
+        <div class="neo-card p-4 p-md-5">
+          <!-- BRAND HEADER -->
+          <div class="text-center mb-4">
+            <div class="logo-squircle">
+              <!-- Logo 3D 3-Gelombang Biru -->
+              <svg width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="w1" x1="6" y1="10" x2="58" y2="26" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#60A5FA"/><stop offset="1" stop-color="#2563EB"/>
+                  </linearGradient>
+                  <linearGradient id="w2" x1="6" y1="24" x2="58" y2="40" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8"/><stop offset="1" stop-color="#1D4ED8"/>
+                  </linearGradient>
+                  <linearGradient id="w3" x1="6" y1="38" x2="58" y2="54" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#2563EB"/><stop offset="1" stop-color="#4338CA"/>
+                  </linearGradient>
+                </defs>
+                <path d="M8 21C16 11 26 11 32 18C38 25 48 25 56 15" stroke="url(#w1)" stroke-width="7.5" stroke-linecap="round"/>
+                <path d="M8 34C16 24 26 24 32 31C38 38 48 38 56 28" stroke="url(#w2)" stroke-width="7.5" stroke-linecap="round"/>
+                <path d="M8 47C16 37 26 37 32 44C38 51 48 51 56 41" stroke="url(#w3)" stroke-width="7.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h2 class="fw-extrabold mb-1" style="font-weight: 800; letter-spacing: 0.6px; font-size: 1.75rem;">SAKU FABRIKASI</h2>
+            <p class="mb-0" style="color: var(--accent-primary); letter-spacing: 1.8px; font-weight: 800; font-size: 0.78rem;">PT. PUTRA PERKASA ABADI</p>
+          </div>
+
+          <!-- FORM LOGIN -->
+          <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="mb-3">
+              <label class="form-label ms-1">Nomor Induk Karyawan (NIK)</label>
+              <div class="input-icon-group">
+                <i class="bi bi-person-badge input-icon-left"></i>
+                <input type="text" class="form-control input-with-icon" id="loginNik" required placeholder="Masukkan NIK Anda" autocomplete="username">
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label ms-1">Kata Sandi</label>
+              <div class="input-icon-group">
+                <i class="bi bi-lock input-icon-left"></i>
+                <input type="password" class="form-control input-with-icon" id="loginPass" required placeholder="Masukkan kata sandi" style="padding-right: 44px;" autocomplete="current-password">
+                <i class="bi bi-eye-slash password-toggle" id="toggleLoginPassIcon" onclick="toggleInputPass('loginPass', 'toggleLoginPassIcon')"></i>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-4 px-1">
+              <div class="form-check m-0 d-flex align-items-center gap-2">
+                <input class="form-check-input m-0" type="checkbox" id="rememberMeCheck" checked style="width:1.15em;height:1.15em;cursor:pointer;">
+                <label class="form-check-label small fw-semibold" for="rememberMeCheck" style="cursor:pointer;">Ingat Saya</label>
+              </div>
+              <a href="#" class="text-decoration-none small fw-bold" style="color: var(--accent-primary);" onclick="hubungiAdminWA('lupa_sandi'); return false;">Lupa Kata Sandi?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary-neo btn-login-pill w-100">
+              <span>Masuk Portal</span>
+              <span class="btn-login-arrow"><i class="bi bi-arrow-right"></i></span>
+            </button>
+          </form>
+
+          <!-- BANTUAN AKSES -->
+          <div class="mt-4 pt-3 border-top divider-soft">
+            <div class="text-center mb-2">
+              <span style="font-size: 0.7rem; font-weight: 800; letter-spacing: 1.5px; color: var(--text-muted);">BANTUAN AKSES</span>
+            </div>
+            <button type="button" class="btn btn-soft-neo w-100 btn-sm py-2 d-flex align-items-center justify-content-center gap-2" onclick="hubungiAdminWA('daftar_nik')">
+              <i class="bi bi-whatsapp text-success fs-6"></i>
+              <span>Belum Punya NIK? Hubungi Admin</span>
+            </button>
+          </div>
+
+          <!-- 3 TOMBOL AKSES CEPAT LOGIN (OPSI B) -->
+          <div class="mt-4 pt-3 border-top divider-soft">
+            <div class="text-center mb-2">
+              <span style="font-size: 0.7rem; font-weight: 800; letter-spacing: 1.5px; color: var(--text-muted);">AKSES CEPAT</span>
+            </div>
+            <div class="row g-2">
+              <div class="col-4">
+                <button type="button" class="quick-login-btn" onclick="quickLoginAction('weldcare')">
+                  <div class="quick-login-icon" style="background: rgba(37,99,235,0.14); color: #2563EB;">
+                    <i class="bi bi-ui-checks-grid"></i>
+                  </div>
+                  <span style="font-size: 0.74rem; font-weight: 800;">P2H</span>
+                </button>
+              </div>
+              <div class="col-4">
+                <button type="button" class="quick-login-btn" onclick="quickLoginAction('apd')">
+                  <div class="quick-login-icon" style="background: rgba(245,158,11,0.16); color: #D97706;">
+                    <i class="bi bi-tools"></i>
+                  </div>
+                  <span style="font-size: 0.74rem; font-weight: 800;">APD & Tools</span>
+                </button>
+              </div>
+              <div class="col-4">
+                <button type="button" class="quick-login-btn" onclick="quickLoginAction('guest_safety')">
+                  <div class="quick-login-icon" style="background: rgba(16,185,129,0.16); color: #059669;">
+                    <i class="bi bi-shield-check"></i>
+                  </div>
+                  <span style="font-size: 0.74rem; font-weight: 800;">IKK & SOP</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- FOOTER LOGIN -->
+          <div class="text-center mt-4 pt-2">
+            <div style="color: var(--accent-primary); font-weight: 800; font-size: 0.74rem; letter-spacing: 1.8px;">&bull; SAFE &amp; STRONG &bull;</div>
+            <div style="color: var(--text-muted); font-weight: 700; font-size: 0.68rem; letter-spacing: 1.4px; margin-top: 2px;">SECTION FABRIKASI &bull; SITE BIB</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         PORTAL UTAMA SAKU FABRIKASI (LOGGED-IN & GUEST SAFETY MODE)
+         =================================================================== -->
+    <div id="portalShell" class="portal-shell">
+
+      <!-- SIDEBAR DESKTOP (PC / LAPTOP >= 992px) -->
+      <aside class="desktop-sidebar" id="desktopSidebar">
+        <div class="d-flex align-items-center gap-3 mb-4 px-2">
+          <div style="width:44px;height:44px;border-radius:14px;background:var(--surface-solid);border:1.5px solid var(--border-subtle);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-soft);">
+            <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+              <path d="M8 21C16 11 26 11 32 18C38 25 48 25 56 15" stroke="#60A5FA" stroke-width="8" stroke-linecap="round"/>
+              <path d="M8 34C16 24 26 24 32 31C38 38 48 38 56 28" stroke="#2563EB" stroke-width="8" stroke-linecap="round"/>
+              <path d="M8 47C16 37 26 37 32 44C38 51 48 51 56 41" stroke="#4338CA" stroke-width="8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="fw-extrabold" style="font-weight:800;font-size:0.95rem;line-height:1.1;">SAKU FABRIKASI</div>
+            <div style="font-size:0.68rem;font-weight:700;color:var(--accent-primary);letter-spacing:0.8px;">PPA SITE BIB</div>
+          </div>
+        </div>
+
+        <div id="sidebarNavMenu" class="flex-grow-1">
+          <button type="button" class="sidebar-nav-btn active" data-tab="home" onclick="switchTab('home')">
+            <i class="bi bi-house-door-fill"></i><span>Home</span>
+          </button>
+          <button type="button" class="sidebar-nav-btn" data-tab="administrasi" onclick="switchTab('administrasi')">
+            <i class="bi bi-briefcase-fill"></i><span>Administrasi</span>
+          </button>
+          <button type="button" class="sidebar-nav-btn" data-tab="safety" onclick="switchTab('safety')">
+            <i class="bi bi-shield-check"></i><span>Safety</span>
+          </button>
+          <button type="button" class="sidebar-nav-btn" data-tab="equipment" onclick="switchTab('equipment')">
+            <i class="bi bi-truck-front-fill"></i><span>Equipment</span>
+          </button>
+
+          <hr class="divider-soft my-3" id="sidebarAdminDivider" style="display:none;">
+          <button type="button" class="sidebar-nav-btn" id="sidebarAdminBtn" data-tab="admin" style="display:none;" onclick="switchTab('admin')">
+            <i class="bi bi-sliders"></i><span>Panel Admin</span>
+          </button>
+        </div>
+
+        <div class="sub-card p-3 mt-auto" id="sidebarUserBox">
+          <div class="fw-bold small text-truncate" id="sidebarUserName">Tamu</div>
+          <div class="text-muted" style="font-size:0.72rem;" id="sidebarUserRole">Mode Tamu</div>
+          <div class="d-flex gap-2 mt-2" id="sidebarUserActions">
+            <button type="button" class="btn btn-soft-neo btn-sm flex-fill py-1" style="font-size:0.74rem;" onclick="openAccountModal()"><i class="bi bi-person-gear me-1"></i>Akun</button>
+            <button type="button" class="btn btn-outline-danger btn-sm py-1 px-2" style="border-radius:12px;font-size:0.74rem;" onclick="confirmLogout()" title="Keluar"><i class="bi bi-box-arrow-right"></i></button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- AREA KONTEN UTAMA -->
+      <main class="portal-main">
+
+        <!-- TOPBAR -->
+        <header class="portal-topbar d-flex align-items-center justify-content-between gap-2">
+          <div class="d-flex align-items-center gap-2 min-w-0">
+            <div class="mobile-only-brand d-flex align-items-center justify-content-center" style="width:36px;height:36px;border-radius:12px;background:var(--accent-soft-bg);color:var(--accent-primary);flex-shrink:0;">
+              <i class="bi bi-grid-1x2-fill"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="fw-extrabold text-truncate" style="font-weight:800;font-size:0.95rem;line-height:1.2;" id="topbarTitle">SAKU FABRIKASI</div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="text-truncate" style="font-size:0.74rem;color:var(--text-secondary);font-weight:600;" id="topbarGreeting">Selamat datang</span>
+                <span class="badge badge-soft-blue badge-role" id="topbarRoleBadge">USER</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center gap-2 flex-shrink-0">
+            <button type="button" class="topbar-icon-btn d-none" id="topbarAdminBtn" onclick="switchTab('admin')" title="Panel Administrator">
+              <i class="bi bi-sliders"></i>
+            </button>
+            <button type="button" class="topbar-icon-btn" onclick="refreshPortalData(true)" title="Muat Ulang Data">
+              <i class="bi bi-arrow-clockwise"></i>
+            </button>
+            <button type="button" class="topbar-icon-btn" onclick="toggleTheme()" title="Ganti Tema Terang / Gelap">
+              <i class="bi bi-moon-fill theme-icon-sync"></i>
+            </button>
+            <button type="button" class="topbar-icon-btn" id="topbarAccountBtn" onclick="openAccountModal()" title="Profil & Akun">
+              <i class="bi bi-person-circle"></i>
+            </button>
+            <button type="button" class="btn btn-primary-neo btn-sm py-1 px-3 d-none" id="topbarLoginGuestBtn" onclick="exitGuestToLogin()">
+              <i class="bi bi-box-arrow-in-right me-1"></i>Masuk
+            </button>
+          </div>
+        </header>
+
+        <!-- CONTAINER HALAMAN -->
+        <div class="container-fluid px-3 px-md-4 py-3" style="max-width: 1180px;">
+
+          <!-- ===============================================================
+               TAB 1: HOME
+               =============================================================== -->
+          <section id="tab-home" class="portal-tab fade-in" style="display:none;">
+            <!-- Banner Synergy -->
+            <div class="hero-banner-box mb-3" id="homeBannerBox"></div>
+
+            <!-- Kartu Sambutan -->
+            <div class="neo-card p-4 text-center mb-4">
+              <h4 class="fw-extrabold mb-2" style="font-weight:800;letter-spacing:0.4px;">FABRIKASI PPA SITE BIB</h4>
+              <p class="small mb-2" style="color:var(--text-secondary);line-height:1.65;">
+                <b>- Selamat Datang di Portal Fabrikasi PPA -</b><br>
+                Aplikasi ini dirancang untuk mendukung efektivitas kerja, meningkatkan keselamatan, dan mempermudah pemantauan unit serta kinerja tim di lingkungan kerja.
+              </p>
+              <p class="small mb-3" style="color:var(--text-secondary);line-height:1.65;">
+                Dengan semangat <b>"Sinergy To Number 1"</b>, mari kita terus tingkatkan kolaborasi, disiplin, dan inovasi demi mencapai target bersama. Selamat bekerja dan tetap utamakan safety!
+              </p>
+              <div class="small fw-bold" style="color:var(--accent-primary);">Salam,<br>Admin Fabrikasi</div>
+            </div>
+
+            <!-- Akses Cepat Home (Dinamis dari MASTER_MENU) -->
+            <div class="d-flex align-items-center justify-content-center gap-2 mb-3">
+              <i class="bi bi-rocket-takeoff-fill text-danger"></i>
+              <span class="fw-extrabold small" style="font-weight:800;letter-spacing:1.2px;color:var(--ppa-red);">AKSES CEPAT</span>
+            </div>
+            <div class="row g-2 g-md-3 mb-4" id="homeQuickAccessGrid"></div>
+
+            <!-- Kolaborasi & Hubungi Admin -->
+            <div class="neo-card p-4 text-center mb-4">
+              <div id="homeCollabLogoBox" class="mb-3"></div>
+              <p class="small mb-3" style="color:var(--text-secondary);line-height:1.6;">
+                Masukan dan saran Anda sangat berarti bagi kami dalam meningkatkan kualitas aplikasi ini. Silakan sampaikan ide, kritik, maupun kendala yang Anda temui, agar kami dapat terus melakukan perbaikan dan inovasi. Terima kasih 🙏
+              </p>
+              <button type="button" class="btn btn-red-neo w-100 py-3" style="max-width:420px;" onclick="hubungiAdminWA('masukan')">
+                <i class="bi bi-telephone-fill me-2"></i>Hubungi Admin
+              </button>
+            </div>
+
+            <!-- Poster 9 Risiko Fatal -->
+            <div id="homePosterBox"></div>
+          </section>
+
+          <!-- ===============================================================
+               TAB 2: ADMINISTRASI
+               =============================================================== -->
+          <section id="tab-administrasi" class="portal-tab fade-in" style="display:none;">
+            <div class="hero-banner-box mb-3" id="adminBannerBox"></div>
+
+            <!-- Regulasi -->
+            <div class="d-grid gap-2 mb-3" id="adminRegulasiList"></div>
+
+            <!-- Seksi Form Pengajuan -->
+            <div class="section-header-card">
+              <div class="section-3d-badge"><i class="bi bi-file-earmark-text-fill"></i></div>
+              <div>
+                <div style="font-size:0.7rem;font-weight:800;color:var(--ppa-red);letter-spacing:1px;">ADMINISTRASI</div>
+                <div class="fw-extrabold" style="font-weight:800;font-size:1.1rem;line-height:1.15;">FORM PENGAJUAN</div>
+                <div class="small text-muted">Section Fabrikasi</div>
+              </div>
+            </div>
+            <div class="row g-2 mb-3" id="adminPengajuanList"></div>
+
+            <!-- Layanan & Unduhan -->
+            <div class="d-grid gap-2 my-3" id="adminLayananList"></div>
+
+            <!-- Seksi Form Pengambilan -->
+            <div class="section-header-card">
+              <div class="section-3d-badge" style="background:linear-gradient(135deg,#0EA5E9,#2563EB);"><i class="bi bi-box-seam-fill"></i></div>
+              <div>
+                <div style="font-size:0.7rem;font-weight:800;color:var(--ppa-red);letter-spacing:1px;">ADMINISTRASI</div>
+                <div class="fw-extrabold" style="font-weight:800;font-size:1.1rem;line-height:1.15;">FORM PENGAMBILAN</div>
+                <div class="small text-muted">Section Fabrikasi</div>
+              </div>
+            </div>
+            <div class="row g-2 mb-4" id="adminPengambilanList"></div>
+
+            <!-- Poster 5R -->
+            <div id="adminPosterBox"></div>
+          </section>
+
+          <!-- ===============================================================
+               TAB 3: SAFETY (JUGA BISA DIAKSES MODE TAMU DARI LOGIN)
+               =============================================================== -->
+          <section id="tab-safety" class="portal-tab fade-in" style="display:none;">
+            <div id="guestBannerAlert" class="neo-card p-3 mb-3 d-none" style="border-left: 5px solid var(--accent-primary);">
+              <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                <div class="small">
+                  <b style="color:var(--accent-primary);"><i class="bi bi-info-circle-fill me-1"></i>Mode Tamu (IKK &amp; SOP)</b><br>
+                  <span class="text-muted">Masuk dengan NIK untuk mengakses P2H, APD &amp; Tools, Administrasi, dan Data Equipment.</span>
+                </div>
+                <button type="button" class="btn btn-primary-neo btn-sm py-1 px-3" onclick="exitGuestToLogin()">Masuk Sekarang</button>
+              </div>
+            </div>
+
+            <div class="hero-banner-box mb-3" id="safetyBannerBox"></div>
+
+            <!-- Aturan & Kontrol K3 -->
+            <div class="d-grid gap-2 mb-3" id="safetyAturanList"></div>
+
+            <!-- Seksi IKK Fabrikasi -->
+            <div class="section-header-card">
+              <div class="section-3d-badge" style="background:linear-gradient(135deg,#F97316,#DC2626);"><i class="bi bi-fire"></i></div>
+              <div>
+                <div style="font-size:0.7rem;font-weight:800;color:var(--ppa-red);letter-spacing:1px;">SAFETY</div>
+                <div class="fw-extrabold" style="font-weight:800;font-size:1.1rem;line-height:1.15;">IKK FABRIKASI</div>
+                <div class="small text-muted">Hot Work Permit</div>
+              </div>
+            </div>
+            <div class="row g-2 mb-3" id="safetyIkkList"></div>
+
+            <!-- Seksi Dokumen Safety -->
+            <div class="section-header-card">
+              <div class="section-3d-badge" style="background:linear-gradient(135deg,#10B981,#059669);"><i class="bi bi-clipboard2-check-fill"></i></div>
+              <div>
+                <div style="font-size:0.7rem;font-weight:800;color:var(--ppa-red);letter-spacing:1px;">SAFETY</div>
+                <div class="fw-extrabold" style="font-weight:800;font-size:1.1rem;line-height:1.15;">DOKUMEN</div>
+                <div class="small text-muted">Section Fabrikasi</div>
+              </div>
+            </div>
+            <div class="row g-2 mb-4" id="safetyDokumenList"></div>
+
+            <!-- Poster SOP -->
+            <div id="safetyPosterBox"></div>
+          </section>
+
+          <!-- ===============================================================
+               TAB 4: EQUIPMENT (HUB + 3 SUB-MODUL DATA SPREADSHEET)
+               =============================================================== -->
+          <section id="tab-equipment" class="portal-tab fade-in" style="display:none;">
+
+            <!-- HUB EQUIPMENT -->
+            <div id="equip-hub">
+              <div class="hero-banner-box mb-4" id="equipBannerBox"></div>
+
+              <div class="row g-3">
+                <div class="col-12 col-md-4">
+                  <div class="neo-card p-4 h-100 d-flex flex-column">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                      <div class="section-3d-badge" style="width:60px;height:60px;min-width:60px;font-size:1.7rem;">
+                        <i class="bi bi-clipboard2-data-fill"></i>
+                      </div>
+                      <div>
+                        <div style="font-size:0.68rem;font-weight:800;color:var(--ppa-red);">PT. PUTRA PERKASA ABADI SITE BIB</div>
+                        <h5 class="fw-extrabold mb-0" style="font-weight:800;">POPULASI &amp; STATUS UNIT</h5>
+                        <div class="small text-muted">A2B &amp; A2S</div>
+                      </div>
+                    </div>
+                    <button type="button" class="btn btn-red-neo w-100 mt-auto" onclick="openEquipModule('populasi')">
+                      <i class="bi bi-search me-2"></i>Cek PN &amp; Status Unit
+                    </button>
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-4">
+                  <div class="neo-card p-4 h-100 d-flex flex-column">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                      <div class="section-3d-badge" style="width:60px;height:60px;min-width:60px;font-size:1.7rem;background:linear-gradient(135deg,#0EA5E9,#1D4ED8);">
+                        <i class="bi bi-speedometer2"></i>
+                      </div>
+                      <div>
+                        <div style="font-size:0.68rem;font-weight:800;color:var(--ppa-red);">PT. PUTRA PERKASA ABADI SITE BIB</div>
+                        <h5 class="fw-extrabold mb-0" style="font-weight:800;">HM UNIT</h5>
+                        <div class="small text-muted">A2B &amp; A2S</div>
+                      </div>
+                    </div>
+                    <button type="button" class="btn btn-red-neo w-100 mt-auto" onclick="openEquipModule('hm')">
+                      <i class="bi bi-search me-2"></i>Cek HM Unit
+                    </button>
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-4">
+                  <div class="neo-card p-4 h-100 d-flex flex-column">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                      <div class="section-3d-badge" style="width:60px;height:60px;min-width:60px;font-size:1.7rem;background:linear-gradient(135deg,#6366F1,#3730A3);">
+                        <i class="bi bi-globe-asia-australia"></i>
+                      </div>
+                      <div>
+                        <div style="font-size:0.68rem;font-weight:800;color:var(--ppa-red);">PT. PUTRA PERKASA ABADI SITE BIB</div>
+                        <h5 class="fw-extrabold mb-0" style="font-weight:800;">HISTORY PERIODIC INSPECTION</h5>
+                        <div class="small text-muted">A2B &amp; A2S</div>
+                      </div>
+                    </div>
+                    <button type="button" class="btn btn-red-neo w-100 mt-auto" onclick="openEquipModule('pi')">
+                      <i class="bi bi-search me-2"></i>Cek History PI Unit
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SUB-MODUL 4.1: POPULASI UNIT -->
+            <div id="equip-populasi" style="display:none;">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <button type="button" class="btn btn-soft-neo btn-sm py-1 px-3" onclick="openEquipModule('hub')"><i class="bi bi-arrow-left me-1"></i>Equipment</button>
+                <button type="button" class="btn btn-soft-neo btn-sm py-1 px-3" onclick="loadPopulasi(true)"><i class="bi bi-arrow-clockwise me-1"></i>Sync</button>
+              </div>
+              <div class="row g-2 mb-3">
+                <div class="col-6"><button type="button" class="btn btn-soft-neo w-100 btn-sm py-2" onclick="openEquipModule('hm')"><i class="bi bi-search me-1"></i>Cek HM Unit</button></div>
+                <div class="col-6"><button type="button" class="btn btn-red-neo w-100 btn-sm py-2" onclick="openEquipModule('pi')"><i class="bi bi-graph-up me-1"></i>Historical PI</button></div>
+              </div>
+
+              <h4 class="fw-extrabold mb-3" style="font-weight:800;">Populasi Unit <span class="badge badge-soft-blue ms-1" id="populasiCountBadge">0</span></h4>
+              <div class="row g-2 mb-3">
+                <div class="col-12 col-md-6">
+                  <div class="input-icon-group">
+                    <i class="bi bi-search input-icon-left"></i>
+                    <input type="text" class="form-control input-with-icon" id="searchPopulasi" placeholder="Cari Code Unit, Type, Model, Serial Number..." oninput="filterPopulasi()">
+                  </div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <select class="form-select" id="filterPopSection" onchange="filterPopulasi()"><option value="">Semua Section</option></select>
+                </div>
+                <div class="col-6 col-md-3">
+                  <select class="form-select" id="filterPopType" onchange="filterPopulasi()"><option value="">Semua Type</option></select>
+                </div>
+              </div>
+              <div class="row g-3" id="populasiGrid"></div>
+              <div class="text-center mt-3" id="populasiLoadMoreWrap" style="display:none;">
+                <button type="button" class="btn btn-soft-neo px-4" onclick="loadMorePopulasi()">Tampilkan Lebih Banyak</button>
+              </div>
+            </div>
+
+            <!-- DETAIL POPULASI UNIT -->
+            <div id="equip-populasi-detail" style="display:none;"></div>
+
+            <!-- SUB-MODUL 4.2: HM UNIT -->
+            <div id="equip-hm" style="display:none;">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <button type="button" class="btn btn-soft-neo btn-sm py-1 px-3" onclick="openEquipModule('hub')"><i class="bi bi-arrow-left me-1"></i>Equipment</button>
+                <button type="button" class="btn btn-soft-neo btn-sm py-1 px-3" onclick="loadHM(true)"><i class="bi bi-arrow-clockwise me-1"></i>Sync</button>
+              </div>
+              <div class="row g-2 mb-3">
+                <div class="col-6"><button type="button" class="btn btn-soft-neo w-100 btn-sm py-2" onclick="openEquipModule('populasi')"><i class="bi bi-search me-1"></i>Populasi Unit</button></div>
+                <div class="col-6"><button type="button" class="btn btn-red-neo w-100 btn-sm py-2" onclick="openEquipModule('pi')"><i class="bi bi-graph-up me-1"></i>Historical PI</button></div>
+              </div>
+
+              <h4 class="fw-extrabold mb-3" style="font-weight:800;">HM Unit <span class="badge badge-soft-blue ms-1" id="hmCountBadge">0</span></h4>
+              <div class="row g-2 mb-3">
+                <div class="col-12 col-md-6">
+                  <div class="input-icon-group">
+                    <i class="bi bi-search input-icon-left"></i>
+                    <input type="text" class="form-control input-with-icon" id="searchHM" placeholder="Cari Kode Unit, Tanggal, Operator, Dept..." oninput="filterHM()">
+                  </div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <select class="form-select" id="filterHMDept" onchange="filterHM()"><option value="">Semua Dept</option></select>
+                </div>
+                <div class="col-6 col-md-3">
+                  <select class="form-select" id="filterHMShift" onchange="filterHM()"><option value="">Semua Shift</option></select>
+                </div>
+              </div>
+              <div class="row g-3" id="hmGrid"></div>
+              <div class="text-center mt-3" id="hmLoadMoreWrap" style="display:none;">
+                <button type="button" class="btn btn-soft-neo px-4" onclick="loadMoreHM()">Tampilkan Lebih Banyak</button>
+              </div>
+            </div>
+
+            <!-- DETAIL HM UNIT -->
+            <div id="equip-hm-detail" style="display:none;"></div>
+
+            <!-- SUB-MODUL 4.3: HISTORICAL PI UNIT -->
+            <div id="equip-pi" style="display:none;">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <button type="button" class="btn btn-soft-neo btn-sm py-1 px-3" onclick="openEquipModule('hub')"><i class="bi bi-arrow-left me-1"></i>Equipment</button>
+                <button type="button" class="btn btn-soft-neo btn-sm py-1 px-3" onclick="loadPI(true)"><i class="bi bi-arrow-clockwise me-1"></i>Sync</button>
+              </div>
+              <div class="row g-2 mb-3">
+                <div class="col-6"><button type="button" class="btn btn-soft-neo w-100 btn-sm py-2" onclick="openEquipModule('populasi')"><i class="bi bi-search me-1"></i>Populasi Unit</button></div>
+                <div class="col-6"><button type="button" class="btn btn-soft-neo w-100 btn-sm py-2" onclick="openEquipModule('hm')"><i class="bi bi-search me-1"></i>HM Unit</button></div>
+              </div>
+
+              <h4 class="fw-extrabold mb-3" style="font-weight:800;">Historical PI Unit <span class="badge badge-soft-blue ms-1" id="piCountBadge">0</span></h4>
+              <div class="row g-2 mb-3">
+                <div class="col-12 col-md-6">
+                  <div class="input-icon-group">
+                    <i class="bi bi-search input-icon-left"></i>
+                    <input type="text" class="form-control input-with-icon" id="searchPI" placeholder="Cari Code Unit, Model, Inspector, Temuan..." oninput="filterPI()">
+                  </div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <select class="form-select" id="filterPISection" onchange="filterPI()"><option value="">Semua Section</option></select>
+                </div>
+                <div class="col-6 col-md-3">
+                  <select class="form-select" id="filterPIStatus" onchange="filterPI()"><option value="">Semua Status</option></select>
+                </div>
+              </div>
+              <div class="row g-3" id="piGrid"></div>
+              <div class="text-center mt-3" id="piLoadMoreWrap" style="display:none;">
+                <button type="button" class="btn btn-soft-neo px-4" onclick="loadMorePI()">Tampilkan Lebih Banyak</button>
+              </div>
+            </div>
+
+            <!-- DETAIL HISTORICAL PI -->
+            <div id="equip-pi-detail" style="display:none;"></div>
+          </section>
+
+          <!-- ===============================================================
+               PANEL ADMINISTRATOR (KHUSUS RULES === ADMINISTRATOR)
+               =============================================================== -->
+          <section id="tab-admin" class="portal-tab fade-in" style="display:none;">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+              <div>
+                <h4 class="fw-extrabold mb-0" style="font-weight:800;"><i class="bi bi-sliders me-2" style="color:var(--accent-primary);"></i>Panel Administrator</h4>
+                <small class="text-muted">Kelola link dinamis, akun karyawan, dan tampilan banner/poster portal.</small>
+              </div>
+            </div>
+
+            <!-- Sub-tab Admin -->
+            <div class="d-flex gap-2 mb-3 flex-wrap">
+              <button type="button" class="btn btn-primary-neo btn-sm px-3" id="admTabBtnMenu" onclick="switchAdminSubTab('menu')"><i class="bi bi-link-45deg me-1"></i>Kelola Menu &amp; Link</button>
+              <button type="button" class="btn btn-soft-neo btn-sm px-3" id="admTabBtnUser" onclick="switchAdminSubTab('users')"><i class="bi bi-people-fill me-1"></i>Kelola Akun (MP)</button>
+              <button type="button" class="btn btn-soft-neo btn-sm px-3" id="admTabBtnSet" onclick="switchAdminSubTab('settings')"><i class="bi bi-image me-1"></i>Pengaturan &amp; Gambar</button>
+            </div>
+
+            <!-- Admin Sub-Tab 1: Menu & Link -->
+            <div id="adm-sub-menu" class="neo-card p-3 p-md-4">
+              <div class="row g-2 align-items-center mb-3">
+                <div class="col-12 col-md-4">
+                  <input type="text" class="form-control form-control-sm" id="admSearchMenu" placeholder="Cari judul menu..." oninput="renderAdminMenuTable()">
+                </div>
+                <div class="col-6 col-md-4">
+                  <select class="form-select form-select-sm" id="admFilterMenuTab" onchange="renderAdminMenuTable()">
+                    <option value="">Semua Tab</option>
+                    <option value="HOME">HOME</option>
+                    <option value="ADMINISTRASI">ADMINISTRASI</option>
+                    <option value="SAFETY">SAFETY</option>
+                  </select>
+                </div>
+                <div class="col-6 col-md-4 text-end">
+                  <button type="button" class="btn btn-primary-neo btn-sm w-100" onclick="openMenuFormModal(null)"><i class="bi bi-plus-lg me-1"></i>Tambah Link / Menu</button>
+                </div>
+              </div>
+              <div class="table-responsive" style="max-height:60vh;">
+                <table class="table table-hover small">
+                  <thead>
+                    <tr>
+                      <th>Tab / Kategori</th>
+                      <th>Judul &amp; Target</th>
+                      <th>Urutan</th>
+                      <th>Status</th>
+                      <th class="text-end">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admMenuTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Admin Sub-Tab 2: Kelola Akun -->
+            <div id="adm-sub-users" class="neo-card p-3 p-md-4" style="display:none;">
+              <div class="row g-2 align-items-center mb-3">
+                <div class="col-7 col-md-8">
+                  <input type="text" class="form-control form-control-sm" id="admSearchUser" placeholder="Cari NIK, Nama, Jabatan..." oninput="renderAdminUsersTable()">
+                </div>
+                <div class="col-5 col-md-4 text-end">
+                  <button type="button" class="btn btn-primary-neo btn-sm w-100" onclick="openUserFormModal(null)"><i class="bi bi-person-plus-fill me-1"></i>Tambah Akun</button>
+                </div>
+              </div>
+              <div class="table-responsive" style="max-height:60vh;">
+                <table class="table table-hover small">
+                  <thead>
+                    <tr>
+                      <th>NIK</th>
+                      <th>Nama &amp; Jabatan</th>
+                      <th>Rules</th>
+                      <th class="text-end">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admUsersTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Admin Sub-Tab 3: Pengaturan & Gambar -->
+            <div id="adm-sub-settings" class="neo-card p-3 p-md-4" style="display:none;">
+              <p class="small text-muted mb-3">Tempelkan link gambar Google Drive (pastikan akses file <b>Anyone with the link</b>) atau URL gambar langsung. Sistem otomatis mengonversi link Google Drive menjadi gambar.</p>
+              <form id="admSettingsForm" onsubmit="saveAdminSettings(event)">
+                <div class="row g-3" id="admSettingsFields"></div>
+                <div class="mt-4 text-end">
+                  <button type="submit" class="btn btn-primary-neo px-4"><i class="bi bi-save me-2"></i>Simpan Pengaturan</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+        </div>
+      </main>
+
+      <!-- BOTTOM NAVIGATION MOBILE (< 992px) -->
+      <nav class="bottom-nav" id="mobileBottomNav">
+        <button type="button" class="nav-item active" data-tab="home" onclick="switchTab('home')">
+          <i class="bi bi-house-door-fill"></i><span>Home</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="administrasi" onclick="switchTab('administrasi')">
+          <i class="bi bi-briefcase-fill"></i><span>Administrasi</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="safety" onclick="switchTab('safety')">
+          <i class="bi bi-shield-check"></i><span>Safety</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="equipment" onclick="switchTab('equipment')">
+          <i class="bi bi-truck-front-fill"></i><span>Equipment</span>
+        </button>
+      </nav>
+    </div>
+
+  </div>
+
+  <!-- =====================================================================
+       LOGIKA JAVASCRIPT SAKU FABRIKASI
+       ===================================================================== -->
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbwZKYrqkwItVKgzxCR79B6IY7J0x7-BwWubizPH58YT1Ggiy37d2tYFgYPmRudpfTrG/exec";
+    const DEFAULT_WA_ADMIN = "6281264485527";
+    const DEFAULT_P2H_URL = "https://fabrication01.github.io/Weldcare/";
+
+    let currentUser = null;
+    let isGuestMode = false;
+    let pendingRedirect = null;
+    let currentTab = "home";
+
+    let portalMenus = [];
+    let portalSettings = {};
+    let portalSettingsList = [];
+    let adminUsersList = [];
+
+    // Equipment Data & Pagination
+    let populasiData = [], populasiFiltered = [], populasiLimit = 24;
+    let hmData = [], hmFiltered = [], hmLimit = 24;
+    let piData = [], piFiltered = [], piLimit = 24;
+
+    // SVG Fallback Ilustrasi Alat Berat (Ringan & Selalu Tampil)
+    const FALLBACK_UNIT_SVG = `
+      <svg width="96" height="68" viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="14" y="34" width="52" height="26" rx="6" fill="#F59E0B"/>
+        <path d="M66 38H90L98 52V60H66V38Z" fill="#D97706"/>
+        <rect x="72" y="42" width="16" height="10" rx="2" fill="#E0F2FE"/>
+        <rect x="10" y="24" width="58" height="12" rx="4" fill="#FBBF24"/>
+        <circle cx="32" cy="64" r="11" fill="#1E293B"/><circle cx="32" cy="64" r="5" fill="#94A3B8"/>
+        <circle cx="84" cy="64" r="11" fill="#1E293B"/><circle cx="84" cy="64" r="5" fill="#94A3B8"/>
+      </svg>`;
+
+    // =========================================================================
+    // API HELPER
+    // =========================================================================
+    async function callApi(action, payload = {}) {
+      const resp = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action, payload })
+      });
+      if (!resp.ok) throw new Error("Server tidak merespons (HTTP " + resp.status + ")");
+      const json = await resp.json();
+      if (json.status !== "ok") throw new Error(json.message || "Terjadi kesalahan pada server.");
+      return json.data;
+    }
+
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function formatImgUrl(url) {
+      if (!url) return "";
+      const u = String(url).trim();
+      let m = u.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if (m && m[1]) return "https://lh3.googleusercontent.com/d/" + m[1];
+      m = u.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (m && m[1]) return "https://lh3.googleusercontent.com/d/" + m[1];
+      return u;
+    }
+
+    function getField(obj, keys, fallback = "-") {
+      if (!obj) return fallback;
+      const objKeys = Object.keys(obj);
+      for (const k of keys) {
+        if (obj[k] !== undefined && String(obj[k]).trim() !== "") return String(obj[k]).trim();
+        const norm = k.toLowerCase().replace(/[^a-z0-9]/g, "");
+        const found = objKeys.find(ok => ok.toLowerCase().replace(/[^a-z0-9]/g, "") === norm);
+        if (found && obj[found] !== undefined && String(obj[found]).trim() !== "") {
+          return String(obj[found]).trim();
+        }
+      }
+      return fallback;
+    }
+
+    // =========================================================================
+    // TEMA LIGHT / DARK MODE (TERHUBUNG DENGAN WELDCARE)
+    // =========================================================================
+    function applyTheme(theme) {
+      const t = theme === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem("saku_theme", t);
+      localStorage.setItem("weldcare_theme", t);
+      document.querySelectorAll(".theme-icon-sync").forEach(ic => {
+        ic.className = t === "dark" ? "bi bi-sun-fill theme-icon-sync" : "bi bi-moon-fill theme-icon-sync";
+        ic.style.color = t === "dark" ? "#FBBF24" : "";
+      });
+    }
+
+    function toggleTheme() {
+      const curr = document.documentElement.getAttribute("data-theme") || "light";
+      applyTheme(curr === "light" ? "dark" : "light");
+    }
+
+    function toggleInputPass(inputId, iconId) {
+      const inp = document.getElementById(inputId);
+      const ic = document.getElementById(iconId);
+      if (inp.type === "password") {
+        inp.type = "text"; ic.classList.replace("bi-eye-slash", "bi-eye");
+      } else {
+        inp.type = "password"; ic.classList.replace("bi-eye", "bi-eye-slash");
+      }
+    }
+
+    // =========================================================================
+    // INISIALISASI APLIKASI & PENGECEKAN SESI SSO
+    // =========================================================================
+    window.onload = async function () {
+      applyTheme(localStorage.getItem("saku_theme") || "light");
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("redirect")) {
+        pendingRedirect = params.get("redirect");
+      }
+
+      try {
+        const cachedInit = localStorage.getItem("saku_init_cache");
+        if (cachedInit) {
+          const parsed = JSON.parse(cachedInit);
+          portalMenus = parsed.menus || [];
+          portalSettings = parsed.settings || {};
+          portalSettingsList = parsed.settingsList || [];
+        }
+      } catch (e) {}
+
+      const savedStr = localStorage.getItem("saku_user") || sessionStorage.getItem("saku_user");
+      if (savedStr) {
+        try {
+          currentUser = JSON.parse(savedStr);
+          if (pendingRedirect) {
+            await refreshPortalData(false);
+            if (executePendingRedirect()) return;
+          }
+          enterPortal(false);
+          return;
+        } catch (e) {}
+      }
+
+      showLoginScreen();
+      refreshPortalData(false);
+    };
+
+    function showLoginScreen() {
+      isGuestMode = false;
+      document.getElementById("portalShell").style.display = "none";
+      document.getElementById("loginView").style.display = "flex";
+    }
+
+    // =========================================================================
+    // MODUL 0: LOGIN, WAJIB GANTI SANDI, AKSES CEPAT, & BANTUAN WA
+    // =========================================================================
+    function quickLoginAction(target) {
+      if (target === "guest_safety") {
+        enterPortal(true);
+        return;
+      }
+      const label = target === "weldcare" ? "P2H (WELDCARE)" : "APD & Tools";
+      Swal.fire({
+        icon: "info",
+        title: "Login Diperlukan",
+        html: `Untuk mengakses modul <b>${label}</b>, silakan login terlebih dahulu.<br>Setelah berhasil masuk, Anda akan langsung diarahkan ke <b>${label}</b>.`,
+        confirmButtonText: "Siap, Login Sekarang",
+        confirmButtonColor: "#2563EB"
+      }).then(() => {
+        pendingRedirect = target;
+        document.getElementById("loginNik").focus();
+      });
+    }
+
+    function hubungiAdminWA(context, extraInfo = "") {
+      const waNum = (portalSettings.WA_ADMIN || DEFAULT_WA_ADMIN).replace(/[^0-9]/g, "");
+      let title = "Hubungi Admin Fabrikasi";
+      let desc = "Anda akan diarahkan ke WhatsApp Admin Fabrikasi.";
+      let msg = "Halo Admin Fabrikasi PPA Site BIB, saya ingin bertanya mengenai aplikasi SAKU FABRIKASI.";
+
+      if (context === "lupa_sandi") {
+        title = "Lupa Kata Sandi?";
+        desc = "Hubungi Admin via WhatsApp untuk meminta reset kata sandi NIK Anda.";
+        msg = "Halo Admin Fabrikasi, saya lupa kata sandi akun SAKU FABRIKASI saya. Mohon bantuan reset password. NIK saya: ";
+      } else if (context === "daftar_nik") {
+        title = "Belum Punya Akun NIK?";
+        desc = "Hubungi Admin via WhatsApp untuk mendaftarkan NIK Anda di database SAKU FABRIKASI.";
+        msg = "Halo Admin Fabrikasi, saya belum memiliki akun SAKU FABRIKASI. Mohon bantuannya untuk pendaftaran. Nama: ... | NIK: ... | Jabatan: ...";
+      } else if (context === "masukan") {
+        title = "Kirim Masukan / Kendala";
+        desc = "Sampaikan ide, kritik, atau kendala aplikasi melalui WhatsApp Admin.";
+        msg = `Halo Admin Fabrikasi, saya ${currentUser ? currentUser.nama + " (" + currentUser.nik + ")" : ""} ingin menyampaikan masukan/kendala terkait SAKU FABRIKASI: `;
+      } else if (context === "hm_help") {
+        title = "Bantuan Tanggal HM Unit";
+        desc = "Hubungi Admin untuk konfirmasi tanggal HM unit yang belum ditemukan.";
+        msg = `Halo Admin Fabrikasi, saya ${currentUser ? currentUser.nama : ""} belum menemukan tanggal HM yang dicari untuk unit ${extraInfo}. Mohon bantuannya.`;
+      } else if (context === "pi_help") {
+        title = "Konfirmasi Temuan PI Unit";
+        desc = `Hubungi Admin untuk konfirmasi perbedaan/temuan baru pada unit ${extraInfo}.`;
+        msg = `Halo Admin Fabrikasi, saya ${currentUser ? currentUser.nama : ""} ingin mengonfirmasi hasil/temuan baru PI untuk unit ${extraInfo}.`;
+      }
+
+      Swal.fire({
+        icon: "question",
+        title: title,
+        text: desc,
+        showCancelButton: true,
+        confirmButtonColor: "#059669",
+        cancelButtonColor: "#64748B",
+        confirmButtonText: '<i class="bi bi-whatsapp me-1"></i> Chat WhatsApp',
+        cancelButtonText: "Batal"
+      }).then(res => {
+        if (res.isConfirmed) {
+          window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, "_blank");
+        }
+      });
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const nik = document.getElementById("loginNik").value.trim();
+      const pass = document.getElementById("loginPass").value.trim();
+      const remember = document.getElementById("rememberMeCheck").checked;
+
+      Swal.fire({ title: "Memverifikasi Akun...", allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+
+      try {
+        const res = await callApi("login", { nik, password: pass });
+        Swal.close();
+
+        if (res.mustChangePassword) {
+          await promptMandatoryPasswordChange(res.user, remember);
+        } else {
+          finalizeLogin(res.user, remember);
+        }
+      } catch (err) {
+        Swal.fire({ icon: "error", title: "Login Gagal", text: err.message, confirmButtonColor: "#2563EB" });
+      }
+    }
+
+    async function promptMandatoryPasswordChange(user, remember) {
+      const result = await Swal.fire({
+        icon: "warning",
+        title: "Wajib Ganti Kata Sandi",
+        html: `
+          <p class="small mb-3">Halo <b>${esc(user.nama)}</b>,<br>Demi keamanan, kata sandi awal yang sama dengan NIK wajib diganti sebelum masuk ke portal.</p>
+          <input type="password" id="firstNewPass" class="swal2-input" placeholder="Kata sandi baru (min. 4 karakter)">
+          <input type="password" id="firstConfirmPass" class="swal2-input" placeholder="Ulangi kata sandi baru">
+        `,
+        allowOutsideClick: false,
+        allowEscapeKey: false,
+        showCancelButton: true,
+        confirmButtonText: "Simpan & Masuk",
+        cancelButtonText: "Batal Login",
+        confirmButtonColor: "#2563EB",
+        cancelButtonColor: "#64748B",
+        preConfirm: async () => {
+          const p1 = document.getElementById("firstNewPass").value.trim();
+          const p2 = document.getElementById("firstConfirmPass").value.trim();
+          if (!p1 || p1.length < 4) {
+            Swal.showValidationMessage("Kata sandi baru minimal 4 karakter.");
+            return false;
+          }
+          if (p1 === user.nik) {
+            Swal.showValidationMessage("Kata sandi baru tidak boleh sama dengan NIK.");
+            return false;
+          }
+          if (p1 !== p2) {
+            Swal.showValidationMessage("Konfirmasi kata sandi tidak cocok.");
+            return false;
+          }
+          try {
+            await callApi("changePassword", { nik: user.nik, newPassword: p1, isFirstLogin: true });
+            return true;
+          } catch (err) {
+            Swal.showValidationMessage(err.message);
+            return false;
+          }
+        }
+      });
+
+      if (result.isConfirmed) {
+        await Swal.fire({
+          icon: "success",
+          title: "Kata Sandi Diperbarui!",
+          text: "Silakan lanjut menggunakan SAKU FABRIKASI.",
+          timer: 1500,
+          showConfirmButton: false
+        });
+        finalizeLogin(user, remember);
+      }
+    }
+
+    async function finalizeLogin(user, remember) {
+      currentUser = user;
+      const serialized = JSON.stringify(user);
+      if (remember) {
+        localStorage.setItem("saku_user", serialized);
+        localStorage.setItem("weldcare_user", serialized);
+        sessionStorage.removeItem("saku_user");
+        sessionStorage.removeItem("weldcare_user");
+      } else {
+        sessionStorage.setItem("saku_user", serialized);
+        sessionStorage.setItem("weldcare_user", serialized);
+        localStorage.removeItem("saku_user");
+        localStorage.removeItem("weldcare_user");
+      }
+
+      await refreshPortalData(false);
+      if (executePendingRedirect()) return;
+      enterPortal(false);
+    }
+
+    function executePendingRedirect() {
+      if (!pendingRedirect) return false;
+      const target = pendingRedirect;
+      pendingRedirect = null;
+
+      if (target === "weldcare") {
+        window.location.href = portalSettings.URL_P2H || DEFAULT_P2H_URL;
+        return true;
+      }
+      if (target === "apd") {
+        const urlApd = portalSettings.URL_APD || "";
+        if (urlApd) {
+          window.location.href = urlApd;
+          return true;
+        }
+        Swal.fire({
+          icon: "info",
+          title: "Link APD & Tools Belum Diatur",
+          text: "Admin dapat mengatur URL APD & Tools melalui Panel Admin → Pengaturan.",
+          confirmButtonColor: "#2563EB"
+        });
+      }
+      return false;
+    }
+
+    // =========================================================================
+    // MASUK PORTAL (MODE LOGIN & MODE TAMU)
+    // =========================================================================
+    function enterPortal(guest) {
+      isGuestMode = guest;
+      document.getElementById("loginView").style.display = "none";
+      document.getElementById("portalShell").style.display = "block";
+
+      const isAdmin = !guest && currentUser && currentUser.rules === "ADMINISTRATOR";
+
+      if (guest) {
+        document.getElementById("topbarGreeting").innerText = "Akses Cepat Tanpa Login";
+        document.getElementById("topbarRoleBadge").innerText = "TAMU";
+        document.getElementById("sidebarUserName").innerText = "Mode Tamu";
+        document.getElementById("sidebarUserRole").innerText = "Akses IKK & SOP";
+        document.getElementById("sidebarUserActions").innerHTML = `<button type="button" class="btn btn-primary-neo btn-sm w-100 py-1" onclick="exitGuestToLogin()">Masuk dengan NIK</button>`;
+        document.getElementById("topbarAccountBtn").classList.add("d-none");
+        document.getElementById("topbarLoginGuestBtn").classList.remove("d-none");
+        document.getElementById("guestBannerAlert").classList.remove("d-none");
+      } else {
+        document.getElementById("topbarGreeting").innerText = currentUser.nama;
+        document.getElementById("topbarRoleBadge").innerText = currentUser.rules;
+        document.getElementById("sidebarUserName").innerText = currentUser.nama;
+        document.getElementById("sidebarUserRole").innerText = `${currentUser.nik} • ${currentUser.rules}`;
+        document.getElementById("sidebarUserActions").innerHTML = `
+          <button type="button" class="btn btn-soft-neo btn-sm flex-fill py-1" style="font-size:0.74rem;" onclick="openAccountModal()"><i class="bi bi-person-gear me-1"></i>Akun</button>
+          <button type="button" class="btn btn-outline-danger btn-sm py-1 px-2" style="border-radius:12px;font-size:0.74rem;" onclick="confirmLogout()" title="Keluar"><i class="bi bi-box-arrow-right"></i></button>`;
+        document.getElementById("topbarAccountBtn").classList.remove("d-none");
+        document.getElementById("topbarLoginGuestBtn").classList.add("d-none");
+        document.getElementById("guestBannerAlert").classList.add("d-none");
+      }
+
+      document.getElementById("topbarAdminBtn").classList.toggle("d-none", !isAdmin);
+      document.getElementById("sidebarAdminBtn").style.display = isAdmin ? "flex" : "none";
+      document.getElementById("sidebarAdminDivider").style.display = isAdmin ? "block" : "none";
+
+      document.querySelectorAll("[data-tab]").forEach(btn => {
+        const t = btn.getAttribute("data-tab");
+        btn.style.opacity = (guest && t !== "safety") ? "0.45" : "1";
+      });
+
+      renderAllPortalViews();
+      switchTab(guest ? "safety" : "home");
+      refreshPortalData(false);
+    }
+
+    function exitGuestToLogin() {
+      isGuestMode = false;
+      showLoginScreen();
+    }
+
+    function switchTab(tabName) {
+      if (isGuestMode && tabName !== "safety") {
+        Swal.fire({
+          icon: "info",
+          title: "Login Diperlukan",
+          text: "Silakan masuk menggunakan NIK untuk mengakses tab " + tabName.toUpperCase() + ".",
+          showCancelButton: true,
+          confirmButtonText: "Ke Halaman Login",
+          cancelButtonText: "Tetap di Safety",
+          confirmButtonColor: "#2563EB"
+        }).then(r => { if (r.isConfirmed) exitGuestToLogin(); });
+        return;
+      }
+
+      if (tabName === "admin" && (!currentUser || currentUser.rules !== "ADMINISTRATOR")) return;
+
+      currentTab = tabName;
+      document.querySelectorAll(".portal-tab").forEach(sec => sec.style.display = "none");
+      const activeSec = document.getElementById("tab-" + tabName);
+      if (activeSec) activeSec.style.display = "block";
+
+      document.querySelectorAll(".sidebar-nav-btn, .bottom-nav .nav-item").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+      });
+
+      const titles = {
+        home: "SAKU FABRIKASI",
+        administrasi: "ADMINISTRASI",
+        safety: "SAFETY & K3",
+        equipment: "EQUIPMENT",
+        admin: "PANEL ADMIN"
+      };
+      document.getElementById("topbarTitle").innerText = titles[tabName] || "SAKU FABRIKASI";
+
+      if (tabName === "equipment") openEquipModule("hub");
+      if (tabName === "admin") loadAdminPanel();
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // MUAT & RENDER DATA PORTAL (MASTER_MENU + PENGATURAN)
+    // =========================================================================
+    async function refreshPortalData(showToast) {
+      try {
+        const isAdmin = currentUser && currentUser.rules === "ADMINISTRATOR";
+        const data = await callApi("getInitData", { includeInactive: isAdmin });
+        portalMenus = data.menus || [];
+        portalSettings = data.settings || {};
+        portalSettingsList = data.settingsList || [];
+        localStorage.setItem("saku_init_cache", JSON.stringify(data));
+        renderAllPortalViews();
+        if (currentTab === "admin") renderAdminMenuTable();
+
+        if (showToast) {
+          Swal.fire({ toast: true, position: "top-end", icon: "success", title: "Data portal diperbarui", showConfirmButton: false, timer: 1600 });
+        }
+      } catch (err) {
+        if (showToast) {
+          Swal.fire({ icon: "error", title: "Gagal Memuat", text: err.message, confirmButtonColor: "#DC2626" });
+        }
+      }
+    }
+
+    function canSeeMenu(m) {
+      if (String(m.STATUS || "").toUpperCase() !== "AKTIF") return false;
+      const reqRole = String(m.AKSES_ROLE || "ALL").toUpperCase();
+      if (reqRole === "ALL" || reqRole === "") return true;
+      if (!currentUser) return false;
+      return reqRole.split(",").map(s => s.trim()).includes(currentUser.rules);
+    }
+
+    function renderBannerHtml(imgUrl, fallbackTitle, fallbackSub) {
+      const formatted = formatImgUrl(imgUrl);
+      if (formatted) {
+        return `<img src="${esc(formatted)}" alt="${esc(fallbackTitle)}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'hero-fallback\\'><h5 class=\\'fw-bold mb-1\\'>${esc(fallbackTitle)}</h5><small style=\\'opacity:0.9;\\'>${esc(fallbackSub)}</small></div>'">`;
+      }
+      return `<div class="hero-fallback"><h5 class="fw-extrabold mb-1" style="font-weight:800;letter-spacing:1px;">${esc(fallbackTitle)}</h5><div class="small" style="opacity:0.9;">${esc(fallbackSub)}</div></div>`;
+    }
+
+    function renderPosterHtml(imgUrl, caption) {
+      const formatted = formatImgUrl(imgUrl);
+      if (!formatted) return "";
+      return `
+        <div class="poster-box mt-3" onclick="openLightbox('${esc(formatted)}')">
+          <img src="${esc(formatted)}" alt="${esc(caption)}" loading="lazy">
+          <span class="poster-zoom-hint"><i class="bi bi-zoom-in me-1"></i>Ketuk untuk perbesar</span>
+        </div>`;
+    }
+
+    function renderAllPortalViews() {
+      const activeMenus = portalMenus.filter(canSeeMenu);
+
+      document.getElementById("homeBannerBox").innerHTML = renderBannerHtml(portalSettings.BANNER_HOME, "SYNERGY TO BE NUMBER 1", "Portal Digital Section Fabrikasi • PT. Putra Perkasa Abadi");
+      document.getElementById("adminBannerBox").innerHTML = renderBannerHtml(portalSettings.BANNER_ADMIN, "ADMINISTRASI FABRIKASI", "Regulasi, Form Pengajuan, Layanan & Pengambilan");
+      document.getElementById("safetyBannerBox").innerHTML = renderBannerHtml(portalSettings.BANNER_SAFETY, "SAFETY & K3 FABRIKASI", "Zero Harm • IKK Hot Work Permit • SOP & IK");
+      document.getElementById("equipBannerBox").innerHTML = renderBannerHtml(portalSettings.BANNER_EQUIPMENT, "EQUIPMENT MONITORING", "Populasi Unit • Hour Meter • Historical Periodic Inspection");
+
+      const collabImg = formatImgUrl(portalSettings.LOGO_KOLABORASI);
+      document.getElementById("homeCollabLogoBox").innerHTML = collabImg
+        ? `<img src="${esc(collabImg)}" alt="PPA x Fabrication" style="max-height:110px;max-width:100%;object-fit:contain;">`
+        : `<div class="d-inline-flex align-items-center gap-3 px-4 py-2 rounded-pill sub-card fw-extrabold" style="font-weight:800;"><span style="color:var(--ppa-red);">PT. PPA</span><span class="text-muted">&times;</span><span style="color:var(--accent-primary);">FABRICATION</span></div>`;
+
+      document.getElementById("homePosterBox").innerHTML = renderPosterHtml(portalSettings.POSTER_HOME, "Poster 9 Risiko Fatal");
+      document.getElementById("adminPosterBox").innerHTML = renderPosterHtml(portalSettings.POSTER_ADMIN, "Poster 5R");
+      document.getElementById("safetyPosterBox").innerHTML = renderPosterHtml(portalSettings.POSTER_SAFETY, "Poster SOP Safety");
+
+      const homeQuick = activeMenus.filter(m => m.TAB === "HOME");
+      document.getElementById("homeQuickAccessGrid").innerHTML = homeQuick.map((m, idx) => {
+        const isRed = idx % 2 === 0;
+        const btnCls = isRed ? "btn-red-neo" : "btn-soft-neo";
+        return `
+          <div class="col-6 col-md-4 col-lg-2">
+            <button type="button" class="btn ${btnCls} w-100 h-100 py-3 d-flex align-items-center justify-content-center gap-2" style="font-size:0.86rem;" onclick="openMenuTarget('${esc(m.ID)}')">
+              <i class="bi ${esc(m.IKON || 'bi-link-45deg')}"></i>
+              <span class="text-truncate">${esc(m.JUDUL)}</span>
+            </button>
+          </div>`;
+      }).join("") || `<div class="col-12 text-center text-muted small">Memuat menu akses cepat...</div>`;
+
+      const admMenus = activeMenus.filter(m => m.TAB === "ADMINISTRASI");
+      renderMenuGroup("adminRegulasiList", admMenus.filter(m => m.KATEGORI === "REGULASI"), false);
+      renderMenuGroup("adminPengajuanList", admMenus.filter(m => m.KATEGORI === "FORM_PENGAJUAN"), true);
+      renderMenuGroup("adminLayananList", admMenus.filter(m => m.KATEGORI === "LAYANAN"), false);
+      renderMenuGroup("adminPengambilanList", admMenus.filter(m => m.KATEGORI === "FORM_PENGAMBILAN"), true);
+
+      const safMenus = activeMenus.filter(m => m.TAB === "SAFETY");
+      renderMenuGroup("safetyAturanList", safMenus.filter(m => m.KATEGORI === "ATURAN_K3"), false);
+      renderMenuGroup("safetyIkkList", safMenus.filter(m => m.KATEGORI === "IKK_FABRIKASI"), true);
+      renderMenuGroup("safetyDokumenList", safMenus.filter(m => m.KATEGORI === "DOKUMEN_K3"), true);
+    }
+
+    function renderMenuGroup(containerId, list, useGrid) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      if (!list.length) { el.innerHTML = ""; return; }
+
+      el.innerHTML = list.map(m => {
+        const isBig = String(m.GAYA_TOMBOL || "").toUpperCase() === "TOMBOL_BESAR";
+        if (isBig) {
+          const btnHtml = `
+            <button type="button" class="btn btn-red-neo w-100 d-flex align-items-center justify-content-center gap-2 text-uppercase" style="font-size:0.86rem;letter-spacing:0.4px;" onclick="openMenuTarget('${esc(m.ID)}')">
+              <i class="bi ${esc(m.IKON || 'bi-file-earmark-text')} fs-6"></i>
+              <span>${esc(m.JUDUL)}</span>
+            </button>`;
+          return useGrid ? `<div class="col-12">${btnHtml}</div>` : btnHtml;
+        }
+        const cardHtml = `
+          <div class="list-link-card" onclick="openMenuTarget('${esc(m.ID)}')">
+            <div class="min-w-0">
+              <div class="fw-bold text-truncate" style="font-size:0.92rem;">${esc(m.JUDUL)}</div>
+              ${m.SUBJUDUL ? `<div class="small text-muted text-truncate">${esc(m.SUBJUDUL)}</div>` : ""}
+            </div>
+            <div class="list-link-icon"><i class="bi ${esc(m.IKON || 'bi-chevron-right')}"></i></div>
+          </div>`;
+        return useGrid ? `<div class="col-12 col-md-6">${cardHtml}</div>` : cardHtml;
+      }).join("");
+    }
+
+    function openMenuTarget(menuId) {
+      const m = portalMenus.find(x => x.ID === menuId);
+      if (!m) return;
+
+      const tipe = String(m.TIPE || "EXTERNAL").toUpperCase();
+      const target = String(m.URL_TARGET || "").trim();
+
+      if (tipe === "INTERNAL") {
+        if (target === "#populasi") { switchTab("equipment"); openEquipModule("populasi"); return; }
+        if (target === "#hm") { switchTab("equipment"); openEquipModule("hm"); return; }
+        if (target === "#pi") { switchTab("equipment"); openEquipModule("pi"); return; }
+        if (target === "#safety") { switchTab("safety"); return; }
+        if (target === "#administrasi") { switchTab("administrasi"); return; }
+        if (target === "#equipment") { switchTab("equipment"); return; }
+        if (target === "#home") { switchTab("home"); return; }
+      }
+
+      if (!target) {
+        Swal.fire({
+          icon: "info",
+          title: m.JUDUL,
+          text: "Link untuk menu ini belum diisi oleh Administrator. Silakan isi melalui Panel Admin → Kelola Menu & Link.",
+          confirmButtonColor: "#2563EB"
+        });
+        return;
+      }
+
+      if (tipe === "SSO_APP") {
+        window.location.href = target;
+      } else {
+        window.open(target, "_blank", "noopener");
+      }
+    }
+
+    // =========================================================================
+    // LIGHTBOX & CLIPBOARD
+    // =========================================================================
+    function openLightbox(url) {
+      document.getElementById("lightboxImg").src = url;
+      document.getElementById("posterLightbox").style.display = "flex";
+    }
+    function closeLightbox() {
+      document.getElementById("posterLightbox").style.display = "none";
+    }
+    function copyText(val, label) {
+      if (!val || val === "-") {
+        Swal.fire({ toast: true, position: "top-end", icon: "warning", title: `${label} kosong`, showConfirmButton: false, timer: 1600 });
+        return;
+      }
+      navigator.clipboard.writeText(val).then(() => {
+        Swal.fire({ toast: true, position: "top-end", icon: "success", title: `${label} disalin: ${val}`, showConfirmButton: false, timer: 1800 });
+      }).catch(() => {
+        Swal.fire({ icon: "info", title: label, text: val, confirmButtonColor: "#2563EB" });
+      });
+    }
+
+    // =========================================================================
+    // MODUL 4: EQUIPMENT (SINKRON DENGAN HEADER SPREADSHEET)
+    // =========================================================================
+    function openEquipModule(sub) {
+      const views = ["equip-hub", "equip-populasi", "equip-populasi-detail", "equip-hm", "equip-hm-detail", "equip-pi", "equip-pi-detail"];
+      views.forEach(v => document.getElementById(v).style.display = "none");
+      document.getElementById("equip-" + sub).style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (sub === "populasi") loadPopulasi(false);
+      if (sub === "hm") loadHM(false);
+      if (sub === "pi") loadPI(false);
+    }
+
+    function getUnitThumbHtml() {
+      const url = formatImgUrl(portalSettings.IMG_UNIT_DEFAULT);
+      if (url) return `<img src="${esc(url)}" alt="Unit" loading="lazy">`;
+      return FALLBACK_UNIT_SVG;
+    }
+
+    // --- 4.1 POPULASI UNIT (DATABASE_POPULASI) ---
+    async function loadPopulasi(force) {
+      const grid = document.getElementById("populasiGrid");
+      if (!force && populasiData.length > 0) { filterPopulasi(); return; }
+
+      if (!force) {
+        try {
+          const cached = sessionStorage.getItem("saku_cache_populasi");
+          if (cached) {
+            populasiData = JSON.parse(cached);
+            populatePopulasiFilters();
+            filterPopulasi();
+            return;
+          }
+        } catch (e) {}
+      }
+
+      grid.innerHTML = `<div class="col-12 text-center py-5"><div class="spinner-border text-primary"></div><div class="small text-muted mt-2">Memuat data Populasi Unit...</div></div>`;
+      try {
+        populasiData = await callApi("getPopulasiUnit");
+        try { sessionStorage.setItem("saku_cache_populasi", JSON.stringify(populasiData)); } catch (e) {}
+        populatePopulasiFilters();
+        filterPopulasi();
+      } catch (err) {
+        grid.innerHTML = `<div class="col-12"><div class="alert alert-danger small">${esc(err.message)}</div></div>`;
+      }
+    }
+
+    function populatePopulasiFilters() {
+      const secs = new Set(), types = new Set();
+      populasiData.forEach(r => {
+        const s = getField(r, ["SECTION", "Section"], "");
+        const t = getField(r, ["TYPE UNIT", "TYPE_UNIT", "TYPE", "Type"], "");
+        if (s) secs.add(s);
+        if (t) types.add(t);
+      });
+      document.getElementById("filterPopSection").innerHTML = `<option value="">Semua Section</option>` + Array.from(secs).sort().map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
+      document.getElementById("filterPopType").innerHTML = `<option value="">Semua Type</option>` + Array.from(types).sort().map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
+    }
+
+    function filterPopulasi() {
+      const q = document.getElementById("searchPopulasi").value.toLowerCase().trim();
+      const fSec = document.getElementById("filterPopSection").value;
+      const fType = document.getElementById("filterPopType").value;
+
+      populasiFiltered = populasiData.filter(r => {
+        const sec = getField(r, ["SECTION", "Section"], "");
+        const type = getField(r, ["TYPE UNIT", "TYPE_UNIT", "TYPE", "Type"], "");
+        const allText = Object.values(r).join(" ").toLowerCase();
+        return (!q || allText.includes(q)) && (!fSec || sec === fSec) && (!fType || type === fType);
+      });
+
+      populasiLimit = 24;
+      document.getElementById("populasiCountBadge").innerText = populasiFiltered.length;
+      renderPopulasiGrid();
+    }
+
+    function loadMorePopulasi() { populasiLimit += 24; renderPopulasiGrid(); }
+
+    function renderPopulasiGrid() {
+      const grid = document.getElementById("populasiGrid");
+      const wrap = document.getElementById("populasiLoadMoreWrap");
+      if (!populasiFiltered.length) {
+        grid.innerHTML = `<div class="col-12"><div class="neo-card p-4 text-center text-muted small">Data unit tidak ditemukan.</div></div>`;
+        wrap.style.display = "none";
+        return;
+      }
+
+      const slice = populasiFiltered.slice(0, populasiLimit);
+      const thumb = getUnitThumbHtml();
+      grid.innerHTML = slice.map((r, i) => {
+        const code = getField(r, ["CODE UNIT", "CODE_UNIT", "UNIT_CODE", "Unit Code", "UNIT"]);
+        const sec = getField(r, ["SECTION", "Section"]);
+        const type = getField(r, ["TYPE UNIT", "TYPE_UNIT", "TYPE", "Type"]);
+        return `
+          <div class="col-6 col-md-4 col-lg-3">
+            <div class="equip-unit-card" onclick="openPopulasiDetail(${i})">
+              <div class="equip-thumb">${thumb}</div>
+              <div class="p-3">
+                <div style="font-size:0.7rem;font-weight:800;color:var(--ppa-red);">${esc(sec)}</div>
+                <div class="fw-extrabold text-truncate" style="font-weight:800;font-size:1rem;">${esc(code)}</div>
+                <div class="small text-muted text-truncate">${esc(type)}</div>
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+      wrap.style.display = populasiFiltered.length > populasiLimit ? "block" : "none";
+    }
+
+    function openPopulasiDetail(idx) {
+      const r = populasiFiltered[idx];
+      if (!r) return;
+      const code = getField(r, ["CODE UNIT", "CODE_UNIT", "UNIT_CODE", "Unit Code", "UNIT"]);
+      const type = getField(r, ["TYPE UNIT", "TYPE_UNIT", "TYPE", "Type"]);
+      const updateDate = getField(r, ["TANGGAL_UPDATE", "Update", "LAST_UPDATE", "Tanggal Update"], "");
+      const snUnit = getField(r, ["SN UNIT", "SN_UNIT", "UNIT_SERIAL_NUMBER", "Unit Serial Number", "SERIAL_NUMBER"]);
+      const snEng = getField(r, ["SN ENGINE", "SN_ENGINE", "ENGINE_SERIAL_NUMBER", "Engine Serial Number"]);
+      const engModel = getField(r, ["MODEL ENGINE", "MODEL_ENGINE", "ENGINE_MODEL", "Engine Model"]);
+
+      const html = `
+        <button type="button" class="btn btn-soft-neo btn-sm py-1 px-3 mb-3" onclick="openEquipModule('populasi')"><i class="bi bi-arrow-left me-1"></i>Kembali ke Populasi</button>
+        <div class="neo-card overflow-hidden mb-3">
+          <div class="equip-thumb" style="height:180px;">${getUnitThumbHtml()}</div>
+          <div class="p-4">
+            <div style="font-size:0.76rem;font-weight:800;color:var(--ppa-red);">${esc(type)}</div>
+            <h3 class="fw-extrabold mb-1" style="font-weight:800;">${esc(code)}</h3>
+            ${updateDate ? `<div class="small text-muted mb-3">Update ${esc(updateDate)}</div>` : `<div class="mb-3"></div>`}
+
+            <h6 class="fw-extrabold mb-2" style="font-weight:800;color:var(--accent-primary);">Unit Information</h6>
+            <div class="sub-card px-3 py-1 mb-4">
+              <div class="detail-row"><span class="detail-label">Unit Code</span><span class="detail-val">${esc(code)}</span></div>
+              <div class="detail-row"><span class="detail-label">SKR BIB</span><span class="detail-val">${esc(getField(r, ["SKR BIB", "SKR_BIB"]))}</span></div>
+              <div class="detail-row"><span class="detail-label">Type</span><span class="detail-val">${esc(type)}</span></div>
+              <div class="detail-row"><span class="detail-label">Model</span><span class="detail-val">${esc(getField(r, ["MODEL UNIT", "MODEL_UNIT", "MODEL", "Model"]))}</span></div>
+              <div class="detail-row"><span class="detail-label">Brand</span><span class="detail-val">${esc(getField(r, ["BRAND UNIT", "BRAND_UNIT", "BRAND", "Brand"]))}</span></div>
+              <div class="detail-row"><span class="detail-label">Section</span><span class="detail-val">${esc(getField(r, ["SECTION", "Section"]))}</span></div>
+              <div class="detail-row"><span class="detail-label">Maintenance By</span><span class="detail-val">${esc(getField(r, ["MAINTENANCE BY", "MAINTENANCE_BY"]))}</span></div>
+              <div class="detail-row"><span class="detail-label">Status Unit</span><span class="detail-val">${esc(getField(r, ["STATUS UNIT", "STATUS_UNIT"]))}</span></div>
+            </div>
+
+            <h6 class="fw-extrabold mb-2" style="font-weight:800;color:var(--accent-primary);">Serial Numbers</h6>
+            <div class="sub-card px-3 py-1 mb-3">
+              <div class="detail-row"><span class="detail-label">Unit Serial Number</span><span class="detail-val">${esc(snUnit)}</span></div>
+              <div class="detail-row"><span class="detail-label">Engine Serial Number</span><span class="detail-val">${esc(snEng)}</span></div>
+              <div class="detail-row"><span class="detail-label">Engine Model</span><span class="detail-val">${esc(engModel)}</span></div>
+            </div>
+            <div class="d-grid gap-2 mb-4">
+              <button type="button" class="btn btn-red-neo btn-sm py-2" onclick="copyText('${esc(snUnit)}', 'Unit Serial Number')"><i class="bi bi-copy me-2"></i>Copy Unit Serial Number</button>
+              <button type="button" class="btn btn-red-neo btn-sm py-2" onclick="copyText('${esc(snEng)}', 'Engine Serial Number')"><i class="bi bi-copy me-2"></i>Copy Engine Serial Number</button>
+              <button type="button" class="btn btn-red-neo btn-sm py-2" onclick="copyText('${esc(engModel)}', 'Engine Model')"><i class="bi bi-copy me-2"></i>Copy Engine Model</button>
+            </div>
+
+            <h6 class="fw-extrabold mb-2" style="font-weight:800;color:var(--accent-primary);">Other Information</h6>
+            <div class="sub-card px-3 py-1">
+              <div class="detail-row"><span class="detail-label">Date On Site (di BIB)</span><span class="detail-val">${esc(getField(r, ["DATE ON SITE ( DI BIB )", "DATE_ON_SITE", "Date On Site"]))}</span></div>
+              <div class="detail-row"><span class="detail-label">Start Warranty</span><span class="detail-val">${esc(getField(r, ["START WARRANTY", "START_WARRANTY"]))}</span></div>
+              <div class="detail-row"><span class="detail-label">End Warranty</span><span class="detail-val">${esc(getField(r, ["END WARRANTY", "END_WARRANTY"]))}</span></div>
+              <div class="detail-row"><span class="detail-label">Keterangan</span><span class="detail-val">${esc(getField(r, ["KET", "KETERANGAN", "Keterangan", "WARRANTY_STATUS"]))}</span></div>
+              <div class="detail-row"><span class="detail-label">Umur (Tahun)</span><span class="detail-val">${esc(getField(r, ["UMUR", "UMUR_TAHUN", "Umur (Tahun)"]))}</span></div>
+              <div class="detail-row"><span class="detail-label">Capacity</span><span class="detail-val">${esc(getField(r, ["CAPACITY", "Capacity"]))}</span></div>
+              <div class="detail-row"><span class="detail-label">Engine Power</span><span class="detail-val">${esc(getField(r, ["ENGINE POWER", "ENGINE_POWER"]))}</span></div>
+              <div class="detail-row"><span class="detail-label">Posisi Unit</span><span class="detail-val">${esc(getField(r, ["POSISI UNIT", "POSISI_UNIT"]))}</span></div>
+              <div class="detail-row"><span class="detail-label">Tipe Vessel</span><span class="detail-val">${esc(getField(r, ["TIPE VESSEL", "TIPE_VESSEL"]))}</span></div>
+              <div class="detail-row"><span class="detail-label">No. Unit Vessel</span><span class="detail-val">${esc(getField(r, ["NO. UNIT VESSEL", "NO UNIT VESSEL", "NO_UNIT_VESSEL"]))}</span></div>
+              <div class="detail-row"><span class="detail-label">Remarks</span><span class="detail-val">${esc(getField(r, ["REMAKS", "REMARKS", "Remarks"]))}</span></div>
+              <div class="detail-row"><span class="detail-label">Notes</span><span class="detail-val">${esc(getField(r, ["NOTES", "Notes"]))}</span></div>
+            </div>
+          </div>
+        </div>
+        ${renderPosterHtml(portalSettings.POSTER_POPULASI, "Poster Jaga Energi Tetap Fokus")}`;
+
+      document.getElementById("equip-populasi-detail").innerHTML = html;
+      openEquipModule("populasi-detail");
+    }
+
+    // --- 4.2 HM UNIT (DATABASE_HM) ---
+    async function loadHM(force) {
+      const grid = document.getElementById("hmGrid");
+      if (!force && hmData.length > 0) { filterHM(); return; }
+
+      if (!force) {
+        try {
+          const cached = sessionStorage.getItem("saku_cache_hm");
+          if (cached) {
+            hmData = JSON.parse(cached);
+            populateHMFilters();
+            filterHM();
+            return;
+          }
+        } catch (e) {}
+      }
+
+      grid.innerHTML = `<div class="col-12 text-center py-5"><div class="spinner-border text-primary"></div><div class="small text-muted mt-2">Memuat data HM Unit...</div></div>`;
+      try {
+        hmData = await callApi("getHMUnit");
+        try { sessionStorage.setItem("saku_cache_hm", JSON.stringify(hmData)); } catch (e) {}
+        populateHMFilters();
+        filterHM();
+      } catch (err) {
+        grid.innerHTML = `<div class="col-12"><div class="alert alert-danger small">${esc(err.message)}</div></div>`;
+      }
+    }
+
+    function populateHMFilters() {
+      const depts = new Set(), shifts = new Set();
+      hmData.forEach(r => {
+        const d = getField(r, ["DEPT", "DEPARTMENT", "Department"], "");
+        const s = getField(r, ["SHIFT", "Shift"], "");
+        if (d) depts.add(d);
+        if (s) shifts.add(s);
+      });
+      document.getElementById("filterHMDept").innerHTML = `<option value="">Semua Dept</option>` + Array.from(depts).sort().map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
+      document.getElementById("filterHMShift").innerHTML = `<option value="">Semua Shift</option>` + Array.from(shifts).sort().map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
+    }
+
+    function filterHM() {
+      const q = document.getElementById("searchHM").value.toLowerCase().trim();
+      const fDept = document.getElementById("filterHMDept").value;
+      const fShift = document.getElementById("filterHMShift").value;
+
+      hmFiltered = hmData.filter(r => {
+        const d = getField(r, ["DEPT", "DEPARTMENT", "Department"], "");
+        const s = getField(r, ["SHIFT", "Shift"], "");
+        const allText = Object.values(r).join(" ").toLowerCase();
+        return (!q || allText.includes(q)) && (!fDept || d === fDept) && (!fShift || s === fShift);
+      });
+
+      hmLimit = 24;
+      document.getElementById("hmCountBadge").innerText = hmFiltered.length;
+      renderHMGrid();
+    }
+
+    function loadMoreHM() { hmLimit += 24; renderHMGrid(); }
+
+    function renderHMGrid() {
+      const grid = document.getElementById("hmGrid");
+      const wrap = document.getElementById("hmLoadMoreWrap");
+      if (!hmFiltered.length) {
+        grid.innerHTML = `<div class="col-12"><div class="neo-card p-4 text-center text-muted small">Data HM Unit tidak ditemukan.</div></div>`;
+        wrap.style.display = "none";
+        return;
+      }
+
+      const slice = hmFiltered.slice(0, hmLimit);
+      const thumb = getUnitThumbHtml();
+      grid.innerHTML = slice.map((r, i) => {
+        const unit = getField(r, ["UNIT", "Unit", "UNIT_CODE", "CODE_UNIT"]);
+        const dept = getField(r, ["DEPT", "DEPARTMENT", "Department"]);
+        const shift = getField(r, ["SHIFT", "Shift"]);
+        const date = getField(r, ["TANGGAL", "DATE", "Date"], "");
+        return `
+          <div class="col-6 col-md-4 col-lg-3">
+            <div class="equip-unit-card" onclick="openHMDetail(${i})">
+              <div class="equip-thumb">${thumb}</div>
+              <div class="p-3">
+                <div style="font-size:0.7rem;font-weight:800;color:var(--ppa-red);">${esc(dept)}</div>
+                <div class="fw-extrabold text-truncate" style="font-weight:800;font-size:1rem;">${esc(unit)}</div>
+                <div class="small text-muted text-truncate">Shift ${esc(shift)} ${date ? "• " + esc(date) : ""}</div>
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+      wrap.style.display = hmFiltered.length > hmLimit ? "block" : "none";
+    }
+
+    function openHMDetail(idx) {
+      const r = hmFiltered[idx];
+      if (!r) return;
+      const unit = getField(r, ["UNIT", "Unit", "UNIT_CODE"]);
+      const hmStart = getField(r, ["HM START", "HM_START", "HM Start"]);
+      const hmStop = getField(r, ["HM STOP", "HM_STOP", "HM Stop"]);
+
+      const html = `
+        <button type="button" class="btn btn-soft-neo btn-sm py-1 px-3 mb-3" onclick="openEquipModule('hm')"><i class="bi bi-arrow-left me-1"></i>Kembali ke HM Unit</button>
+        <div class="neo-card overflow-hidden mb-3">
+          <div class="equip-thumb" style="height:180px;">${getUnitThumbHtml()}</div>
+          <div class="p-4">
+            <h3 class="fw-extrabold mb-0" style="font-weight:800;">${esc(unit)}</h3>
+            <div class="small text-muted mb-3">Maintenance Record</div>
+
+            <h6 class="fw-extrabold mb-2" style="font-weight:800;color:var(--accent-primary);">Basic Information</h6>
+            <div class="sub-card px-3 py-1 mb-4">
+              <div class="detail-row"><span class="detail-label">Unit</span><span class="detail-val">${esc(unit)}</span></div>
+              <div class="detail-row"><span class="detail-label">Date</span><span class="detail-val">${esc(getField(r, ["TANGGAL", "DATE", "Date"]))}</span></div>
+              <div class="detail-row"><span class="detail-label">Shift</span><span class="detail-val">${esc(getField(r, ["SHIFT", "Shift"]))}</span></div>
+              <div class="detail-row"><span class="detail-label">Department</span><span class="detail-val">${esc(getField(r, ["DEPT", "DEPARTMENT", "Department"]))}</span></div>
+            </div>
+
+            <h6 class="fw-extrabold mb-2" style="font-weight:800;color:var(--accent-primary);">Employee Information</h6>
+            <div class="sub-card px-3 py-1 mb-4">
+              <div class="detail-row"><span class="detail-label">Employee ID (NRP)</span><span class="detail-val">${esc(getField(r, ["NRP", "EMPLOYEE_ID", "Employee ID (NRP)", "NIK"]))}</span></div>
+              <div class="detail-row"><span class="detail-label">Employee Name</span><span class="detail-val">${esc(getField(r, ["NAMA KARYAWAN", "NAMA_KARYAWAN", "EMPLOYEE_NAME", "Employee Name", "NAMA"]))}</span></div>
+            </div>
+
+            <h6 class="fw-extrabold mb-2" style="font-weight:800;color:var(--accent-primary);">Hour Meter Data</h6>
+            <div class="sub-card px-3 py-1 mb-3">
+              <div class="detail-row"><span class="detail-label">Unit A</span><span class="detail-val">${esc(getField(r, ["UNIT_A", "Unit A", "UNIT"]))}</span></div>
+              <div class="detail-row"><span class="detail-label">HM Start</span><span class="detail-val">${esc(hmStart)}</span></div>
+              <div class="detail-row"><span class="detail-label">HM Stop</span><span class="detail-val">${esc(hmStop)}</span></div>
+              <div class="detail-row"><span class="detail-label">HM Difference</span><span class="detail-val">${esc(getField(r, ["HM DIFF", "HM_DIFF", "HM_DIFFERENCE", "HM Difference", "DIFF"]))}</span></div>
+            </div>
+
+            <div class="row g-2 mb-4">
+              <div class="col-6"><button type="button" class="btn btn-soft-neo w-100 btn-sm py-2" onclick="copyText('${esc(hmStart)}', 'HM Start')"><i class="bi bi-copy me-1"></i>Copy HM Start</button></div>
+              <div class="col-6"><button type="button" class="btn btn-soft-neo w-100 btn-sm py-2" onclick="copyText('${esc(hmStop)}', 'HM Stop')"><i class="bi bi-copy me-1"></i>Copy HM Stop</button></div>
+            </div>
+
+            <div class="mb-3">
+              <div class="fw-bold small mb-1">Activity</div>
+              <div class="sub-card p-3 small fw-semibold">${esc(getField(r, ["ACTIVITY", "Activity"]))}</div>
+            </div>
+            <div class="mb-4">
+              <div class="fw-bold small mb-1">Parking</div>
+              <div class="sub-card p-3 small fw-semibold">${esc(getField(r, ["PARKING", "Parking"]))}</div>
+            </div>
+
+            <div class="text-center pt-2 border-top divider-soft">
+              <p class="small fw-bold mb-2" style="color:var(--ppa-red);">TIDAK MENEMUKAN TANGGAL HM YANG ANDA CARI?<br>SILAHKAN HUBUNGI ADMIN 👷</p>
+              <button type="button" class="btn btn-red-neo w-100 py-2" style="max-width:360px;" onclick="hubungiAdminWA('hm_help', '${esc(unit)}')"><i class="bi bi-telephone-fill me-2"></i>Hubungi Admin</button>
+            </div>
+          </div>
+        </div>
+        ${renderPosterHtml(portalSettings.POSTER_HM, "Poster Safety HM Unit")}`;
+
+      document.getElementById("equip-hm-detail").innerHTML = html;
+      openEquipModule("hm-detail");
+    }
+
+    // --- 4.3 HISTORICAL PI UNIT (DATABASE_PI) ---
+    async function loadPI(force) {
+      const grid = document.getElementById("piGrid");
+      if (!force && piData.length > 0) { filterPI(); return; }
+
+      if (!force) {
+        try {
+          const cached = sessionStorage.getItem("saku_cache_pi");
+          if (cached) {
+            piData = JSON.parse(cached);
+            populatePIFilters();
+            filterPI();
+            return;
+          }
+        } catch (e) {}
+      }
+
+      grid.innerHTML = `<div class="col-12 text-center py-5"><div class="spinner-border text-primary"></div><div class="small text-muted mt-2">Memuat data Historical PI...</div></div>`;
+      try {
+        piData = await callApi("getHistoricalPI");
+        try { sessionStorage.setItem("saku_cache_pi", JSON.stringify(piData)); } catch (e) {}
+        populatePIFilters();
+        filterPI();
+      } catch (err) {
+        grid.innerHTML = `<div class="col-12"><div class="alert alert-danger small">${esc(err.message)}</div></div>`;
+      }
+    }
+
+    function populatePIFilters() {
+      const secs = new Set(), stats = new Set();
+      piData.forEach(r => {
+        const s = getField(r, ["SECTION", "Section"], "");
+        const st = getField(r, ["STATUS UNIT", "STATUS_UNIT", "Status Unit"], "");
+        if (s) secs.add(s);
+        if (st) stats.add(st);
+      });
+      document.getElementById("filterPISection").innerHTML = `<option value="">Semua Section</option>` + Array.from(secs).sort().map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
+      document.getElementById("filterPIStatus").innerHTML = `<option value="">Semua Status</option>` + Array.from(stats).sort().map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
+    }
+
+    function filterPI() {
+      const q = document.getElementById("searchPI").value.toLowerCase().trim();
+      const fSec = document.getElementById("filterPISection").value;
+      const fSt = document.getElementById("filterPIStatus").value;
+
+      piFiltered = piData.filter(r => {
+        const s = getField(r, ["SECTION", "Section"], "");
+        const st = getField(r, ["STATUS UNIT", "STATUS_UNIT", "Status Unit"], "");
+        const allText = Object.values(r).join(" ").toLowerCase();
+        return (!q || allText.includes(q)) && (!fSec || s === fSec) && (!fSt || st === fSt);
+      });
+
+      piLimit = 24;
+      document.getElementById("piCountBadge").innerText = piFiltered.length;
+      renderPIGrid();
+    }
+
+    function loadMorePI() { piLimit += 24; renderPIGrid(); }
+
+    function renderPIGrid() {
+      const grid = document.getElementById("piGrid");
+      const wrap = document.getElementById("piLoadMoreWrap");
+      if (!piFiltered.length) {
+        grid.innerHTML = `<div class="col-12"><div class="neo-card p-4 text-center text-muted small">Data Historical PI tidak ditemukan.</div></div>`;
+        wrap.style.display = "none";
+        return;
+      }
+
+      const slice = piFiltered.slice(0, piLimit);
+      const thumb = getUnitThumbHtml();
+      grid.innerHTML = slice.map((r, i) => {
+        const code = getField(r, ["CODE UNIT", "CODE_UNIT", "UNIT_CODE", "Unit Code"]);
+        const sec = getField(r, ["SECTION", "Section"]);
+        const model = getField(r, ["MODEL UNIT", "MODEL_UNIT", "MODEL"]);
+        return `
+          <div class="col-6 col-md-4 col-lg-3">
+            <div class="equip-unit-card" onclick="openPIDetail(${i})">
+              <div class="equip-thumb">${thumb}</div>
+              <div class="p-3">
+                <div style="font-size:0.7rem;font-weight:800;color:var(--ppa-red);">${esc(sec)}</div>
+                <div class="fw-extrabold text-truncate" style="font-weight:800;font-size:1rem;">${esc(code)}</div>
+                <div class="small text-muted text-truncate">${esc(model)}</div>
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+      wrap.style.display = piFiltered.length > piLimit ? "block" : "none";
+    }
+
+    function openPIDetail(idx) {
+      const r = piFiltered[idx];
+      if (!r) return;
+      const code = getField(r, ["CODE UNIT", "CODE_UNIT", "UNIT_CODE"]);
+      const type = getField(r, ["TYPE UNIT", "TYPE_UNIT", "TYPE", "Type"]);
+      const model = getField(r, ["MODEL UNIT", "MODEL_UNIT", "MODEL"]);
+      const temuan = getField(r, ["TEMUAN PI TERAKHIR", "TEMUAN_PI_TERAKHIR", "TEMUAN", "Temuan"]);
+      const fotoLink = getField(r, ["LINK FOTO", "LINK_FOTO", "LINK_FOTO_TEMUAN", "FOTO_TEMUAN", "Foto"], "");
+      const adminPhoto = formatImgUrl(portalSettings.FOTO_ADMIN_PI);
+
+      const html = `
+        <button type="button" class="btn btn-soft-neo btn-sm py-1 px-3 mb-3" onclick="openEquipModule('pi')"><i class="bi bi-arrow-left me-1"></i>Kembali ke Historical PI</button>
+        <div class="neo-card overflow-hidden mb-3">
+          <div class="equip-thumb" style="height:180px;">${getUnitThumbHtml()}</div>
+          <div class="p-4">
+            <div style="font-size:0.76rem;font-weight:800;color:var(--ppa-red);">${esc(type)}</div>
+            <h3 class="fw-extrabold mb-0" style="font-weight:800;">${esc(code)}</h3>
+            <div class="small text-muted mb-3">${esc(model)}</div>
+
+            <h6 class="fw-extrabold mb-2" style="font-weight:800;color:var(--accent-primary);">Unit Information</h6>
+            <div class="sub-card px-3 py-1 mb-4">
+              <div class="detail-row"><span class="detail-label">MAINTENANCE BY</span><span class="detail-val">${esc(getField(r, ["MAINTENANCE BY", "MAINTENANCE_BY"]))}</span></div>
+              <div class="detail-row"><span class="detail-label">CODE UNIT</span><span class="detail-val">${esc(code)}</span></div>
+              <div class="detail-row"><span class="detail-label">SKR BIB</span><span class="detail-val">${esc(getField(r, ["SKR BIB", "SKR_BIB"]))}</span></div>
+              <div class="detail-row"><span class="detail-label">MODEL UNIT</span><span class="detail-val">${esc(model)}</span></div>
+              <div class="detail-row"><span class="detail-label">BRAND UNIT</span><span class="detail-val">${esc(getField(r, ["BRAND UNIT", "BRAND_UNIT", "BRAND"]))}</span></div>
+            </div>
+
+            <h6 class="fw-extrabold mb-2" style="font-weight:800;color:var(--accent-primary);">Other Information</h6>
+            <div class="sub-card px-3 py-1 mb-4">
+              <div class="detail-row"><span class="detail-label">TANGGAL PI TERAKHIR</span><span class="detail-val">${esc(getField(r, ["TANGGAL PI TERAKHIR", "TANGGAL_PI_TERAKHIR", "TANGGAL"]))}</span></div>
+              <div class="detail-row"><span class="detail-label">INSPECTOR</span><span class="detail-val">${esc(getField(r, ["INSPECTOR", "Inspector"]))}</span></div>
+              <div class="detail-row"><span class="detail-label">STATUS UNIT</span><span class="detail-val">${esc(getField(r, ["STATUS UNIT", "STATUS_UNIT"]))}</span></div>
+            </div>
+
+            <h6 class="fw-extrabold mb-2" style="font-weight:800;color:var(--accent-primary);">Temuan PI Terakhir</h6>
+            <div class="sub-card p-3 text-center fw-bold mb-3">${esc(temuan)}</div>
+            <button type="button" class="btn btn-red-neo w-100 py-2 mb-4" onclick="openPIPhoto('${esc(fotoLink)}')">
+              <i class="bi bi-images me-2"></i>Cek Foto Temuan 🚀
+            </button>
+
+            <div class="text-center pt-3 border-top divider-soft">
+              <p class="small fw-bold mb-3" style="color:var(--ppa-red);line-height:1.5;">
+                NOTE :<br>DATA &amp; FOTO DIATAS HANYA DIAMBIL DARI HASIL PI TERAKHIR, APABILA ADA PERBEDAAN/ TEMUAN BARU. HARAP BISA KONFIRMASI KE ADMIN. TERIMA KASIH 🙏
+              </p>
+              ${adminPhoto ? `<img src="${esc(adminPhoto)}" alt="Tim Admin" class="rounded-circle shadow mb-3" style="width:120px;height:120px;object-fit:cover;border:3px solid var(--border-card);">` : ""}
+              <div>
+                <button type="button" class="btn btn-red-neo w-100 py-2" style="max-width:360px;" onclick="hubungiAdminWA('pi_help', '${esc(code)}')"><i class="bi bi-telephone-fill me-2"></i>Hubungi Admin</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        ${renderPosterHtml(portalSettings.POSTER_PI, "Poster Semangat Saling Menjaga")}`;
+
+      document.getElementById("equip-pi-detail").innerHTML = html;
+      openEquipModule("pi-detail");
+    }
+
+    function openPIPhoto(link) {
+      if (!link || link === "-") {
+        Swal.fire({ icon: "info", title: "Foto Belum Tersedia", text: "Belum ada tautan foto temuan untuk unit ini.", confirmButtonColor: "#2563EB" });
+        return;
+      }
+      window.open(link, "_blank", "noopener");
+    }
+
+    // =========================================================================
+    // AKUN PENGGUNA (PROFIL, GANTI SANDI, LOGOUT)
+    // =========================================================================
+    function openAccountModal() {
+      if (!currentUser) return;
+      Swal.fire({
+        title: "Akun SAKU FABRIKASI",
+        html: `
+          <div class="sub-card p-3 text-start small mb-3">
+            <div class="detail-row"><span class="detail-label">Nama</span><span class="detail-val">${esc(currentUser.nama)}</span></div>
+            <div class="detail-row"><span class="detail-label">NIK</span><span class="detail-val">${esc(currentUser.nik)}</span></div>
+            <div class="detail-row"><span class="detail-label">Jabatan</span><span class="detail-val">${esc(currentUser.jabatan)}</span></div>
+            <div class="detail-row"><span class="detail-label">Company</span><span class="detail-val">${esc(currentUser.company)}</span></div>
+            <div class="detail-row"><span class="detail-label">Rules</span><span class="detail-val"><span class="badge badge-soft-blue">${esc(currentUser.rules)}</span></span></div>
+          </div>
+          <div class="d-grid gap-2">
+            <button type="button" class="btn btn-primary-neo btn-sm py-2" onclick="openChangePasswordModal()"><i class="bi bi-key-fill me-1"></i>Ganti Kata Sandi</button>
+            <button type="button" class="btn btn-outline-danger btn-sm py-2" style="border-radius:999px;font-weight:700;" onclick="confirmLogout()"><i class="bi bi-box-arrow-right me-1"></i>Keluar Akun</button>
+          </div>`,
+        showConfirmButton: false,
+        showCloseButton: true
+      });
+    }
+
+    function openChangePasswordModal() {
+      Swal.fire({
+        title: "Ganti Kata Sandi",
+        html: `
+          <input type="password" id="chgOldPass" class="swal2-input" placeholder="Kata sandi lama">
+          <input type="password" id="chgNewPass" class="swal2-input" placeholder="Kata sandi baru (min. 4 karakter)">
+          <input type="password" id="chgConfPass" class="swal2-input" placeholder="Ulangi kata sandi baru">`,
+        showCancelButton: true,
+        confirmButtonText: "Simpan Sandi",
+        cancelButtonText: "Batal",
+        confirmButtonColor: "#2563EB",
+        preConfirm: async () => {
+          const oldPassword = document.getElementById("chgOldPass").value.trim();
+          const newPassword = document.getElementById("chgNewPass").value.trim();
+          const conf = document.getElementById("chgConfPass").value.trim();
+          if (!oldPassword || !newPassword) { Swal.showValidationMessage("Semua kolom wajib diisi."); return false; }
+          if (newPassword.length < 4) { Swal.showValidationMessage("Sandi baru minimal 4 karakter."); return false; }
+          if (newPassword === currentUser.nik) { Swal.showValidationMessage("Sandi baru tidak boleh sama dengan NIK."); return false; }
+          if (newPassword !== conf) { Swal.showValidationMessage("Konfirmasi sandi baru tidak cocok."); return false; }
+          try {
+            await callApi("changePassword", { nik: currentUser.nik, oldPassword, newPassword, isFirstLogin: false });
+            return true;
+          } catch (err) {
+            Swal.showValidationMessage(err.message);
+            return false;
+          }
+        }
+      }).then(r => {
+        if (r.isConfirmed) Swal.fire({ icon: "success", title: "Berhasil!", text: "Kata sandi Anda telah diperbarui.", confirmButtonColor: "#2563EB" });
+      });
+    }
+
+    function confirmLogout() {
+      Swal.fire({
+        icon: "warning",
+        title: "Keluar dari SAKU FABRIKASI?",
+        text: "Sesi login Anda di semua aplikasi portal akan diakhiri.",
+        showCancelButton: true,
+        confirmButtonColor: "#DC2626",
+        cancelButtonColor: "#64748B",
+        confirmButtonText: "Ya, Keluar",
+        cancelButtonText: "Batal"
+      }).then(r => {
+        if (r.isConfirmed) {
+          ["saku_user", "weldcare_user", "weldcare_active_page", "weldcare_active_nav"].forEach(k => {
+            localStorage.removeItem(k);
+            sessionStorage.removeItem(k);
+          });
+          currentUser = null;
+          document.getElementById("loginPass").value = "";
+          showLoginScreen();
+        }
+      });
+    }
+
+    // =========================================================================
+    // PANEL ADMINISTRATOR (MENU DINAMIS, AKUN, PENGATURAN)
+    // =========================================================================
+    async function loadAdminPanel() {
+      await refreshPortalData(false);
+      switchAdminSubTab("menu");
+    }
+
+    function switchAdminSubTab(sub) {
+      ["menu", "users", "settings"].forEach(s => {
+        document.getElementById("adm-sub-" + s).style.display = s === sub ? "block" : "none";
+      });
+      document.getElementById("admTabBtnMenu").className = sub === "menu" ? "btn btn-primary-neo btn-sm px-3" : "btn btn-soft-neo btn-sm px-3";
+      document.getElementById("admTabBtnUser").className = sub === "users" ? "btn btn-primary-neo btn-sm px-3" : "btn btn-soft-neo btn-sm px-3";
+      document.getElementById("admTabBtnSet").className = sub === "settings" ? "btn btn-primary-neo btn-sm px-3" : "btn btn-soft-neo btn-sm px-3";
+
+      if (sub === "menu") renderAdminMenuTable();
+      if (sub === "users") loadAdminUsers();
+      if (sub === "settings") renderAdminSettingsForm();
+    }
+
+    function renderAdminMenuTable() {
+      const q = (document.getElementById("admSearchMenu").value || "").toLowerCase().trim();
+      const tabF = document.getElementById("admFilterMenuTab").value;
+      const list = portalMenus.filter(m =>
+        (!tabF || m.TAB === tabF) &&
+        (!q || (m.JUDUL + " " + m.KATEGORI + " " + m.URL_TARGET).toLowerCase().includes(q))
+      );
+
+      const tbody = document.getElementById("admMenuTableBody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-muted">Tidak ada menu.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(m => {
+        const active = String(m.STATUS).toUpperCase() === "AKTIF";
+        const nextSt = active ? "NONAKTIF" : "AKTIF";
+        return `
+          <tr>
+            <td><span class="badge badge-soft-blue">${esc(m.TAB)}</span><div style="font-size:0.7rem;" class="text-muted mt-1">${esc(m.KATEGORI)}</div></td>
+            <td>
+              <div class="fw-bold"><i class="bi ${esc(m.IKON || 'bi-link-45deg')} me-1"></i>${esc(m.JUDUL)}</div>
+              <div class="text-muted text-truncate" style="max-width:240px;font-size:0.72rem;">${esc(m.URL_TARGET || "(Link belum diisi)")}</div>
+            </td>
+            <td class="fw-bold">${esc(m.URUTAN)}</td>
+            <td>
+              <button type="button" class="btn btn-sm ${active ? 'btn-success' : 'btn-secondary'} rounded-pill py-0 px-2" style="font-size:0.72rem;font-weight:700;" onclick="toggleAdminMenuStatus('${esc(m.ID)}', '${nextSt}')">
+                ${active ? 'AKTIF' : 'NONAKTIF'}
+              </button>
+            </td>
+            <td class="text-end text-nowrap">
+              <button type="button" class="btn btn-soft-neo btn-sm py-1 px-2 me-1" onclick="openMenuFormModal('${esc(m.ID)}')" title="Edit"><i class="bi bi-pencil-fill"></i></button>
+              <button type="button" class="btn btn-outline-danger btn-sm py-1 px-2" style="border-radius:12px;" onclick="deleteAdminMenu('${esc(m.ID)}', '${esc(m.JUDUL)}')" title="Hapus"><i class="bi bi-trash-fill"></i></button>
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
+    function openMenuFormModal(menuId) {
+      const m = menuId ? portalMenus.find(x => x.ID === menuId) : {
+        ID: "", TAB: "ADMINISTRASI", KATEGORI: "FORM_PENGAJUAN", GAYA_TOMBOL: "LIST_ITEM",
+        JUDUL: "", SUBJUDUL: "", TIPE: "EXTERNAL", URL_TARGET: "", IKON: "bi-link-45deg",
+        URUTAN: 1, STATUS: "AKTIF", AKSES_ROLE: "ALL"
+      };
+
+      const iconOptions = [
+        "bi-link-45deg", "bi-file-earmark-text", "bi-file-earmark-check", "bi-clipboard-check",
+        "bi-ui-checks-grid", "bi-shield-check", "bi-tools", "bi-truck", "bi-speedometer2",
+        "bi-fire", "bi-download", "bi-globe", "bi-journal-bookmark", "bi-diagram-3",
+        "bi-person-vcard", "bi-tag", "bi-gear", "bi-award", "bi-stars", "bi-laptop"
+      ].map(ic => `<option value="${ic}" ${m.IKON === ic ? "selected" : ""}>${ic}</option>`).join("");
+
+      Swal.fire({
+        title: menuId ? "Edit Menu / Link" : "Tambah Menu / Link Baru",
+        width: "620px",
+        html: `
+          <div class="text-start row g-2 small">
+            <div class="col-6">
+              <label class="form-label">Tab Tujuan</label>
+              <select id="mfTab" class="form-select form-select-sm">
+                <option value="HOME" ${m.TAB === "HOME" ? "selected" : ""}>HOME (Akses Cepat)</option>
+                <option value="ADMINISTRASI" ${m.TAB === "ADMINISTRASI" ? "selected" : ""}>ADMINISTRASI</option>
+                <option value="SAFETY" ${m.TAB === "SAFETY" ? "selected" : ""}>SAFETY</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label class="form-label">Kategori Seksi</label>
+              <select id="mfKat" class="form-select form-select-sm">
+                <option value="AKSES_CEPAT" ${m.KATEGORI === "AKSES_CEPAT" ? "selected" : ""}>HOME - AKSES_CEPAT</option>
+                <option value="REGULASI" ${m.KATEGORI === "REGULASI" ? "selected" : ""}>ADMIN - REGULASI</option>
+                <option value="FORM_PENGAJUAN" ${m.KATEGORI === "FORM_PENGAJUAN" ? "selected" : ""}>ADMIN - FORM_PENGAJUAN</option>
+                <option value="LAYANAN" ${m.KATEGORI === "LAYANAN" ? "selected" : ""}>ADMIN - LAYANAN</option>
+                <option value="FORM_PENGAMBILAN" ${m.KATEGORI === "FORM_PENGAMBILAN" ? "selected" : ""}>ADMIN - FORM_PENGAMBILAN</option>
+                <option value="ATURAN_K3" ${m.KATEGORI === "ATURAN_K3" ? "selected" : ""}>SAFETY - ATURAN_K3</option>
+                <option value="IKK_FABRIKASI" ${m.KATEGORI === "IKK_FABRIKASI" ? "selected" : ""}>SAFETY - IKK_FABRIKASI</option>
+                <option value="DOKUMEN_K3" ${m.KATEGORI === "DOKUMEN_K3" ? "selected" : ""}>SAFETY - DOKUMEN_K3</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Judul Tombol / Menu</label>
+              <input type="text" id="mfJudul" class="form-control form-control-sm" value="${esc(m.JUDUL)}" placeholder="Contoh: SOP FABRIKASI">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Subjudul (Opsional, tampil pada gaya List)</label>
+              <input type="text" id="mfSub" class="form-control form-control-sm" value="${esc(m.SUBJUDUL)}" placeholder="Contoh: Standart Operational Prosedur">
+            </div>
+            <div class="col-6">
+              <label class="form-label">Gaya Tampilan</label>
+              <select id="mfGaya" class="form-select form-select-sm">
+                <option value="TOMBOL_BESAR" ${m.GAYA_TOMBOL === "TOMBOL_BESAR" ? "selected" : ""}>TOMBOL BESAR</option>
+                <option value="LIST_ITEM" ${m.GAYA_TOMBOL === "LIST_ITEM" ? "selected" : ""}>LIST ITEM</option>
+                <option value="AKSES_CEPAT" ${m.GAYA_TOMBOL === "AKSES_CEPAT" ? "selected" : ""}>AKSES CEPAT</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label class="form-label">Tipe Link</label>
+              <select id="mfTipe" class="form-select form-select-sm">
+                <option value="EXTERNAL" ${m.TIPE === "EXTERNAL" ? "selected" : ""}>EXTERNAL (Tab Baru: Drive/Form)</option>
+                <option value="SSO_APP" ${m.TIPE === "SSO_APP" ? "selected" : ""}>SSO_APP (Aplikasi GitHub Sendiri)</option>
+                <option value="INTERNAL" ${m.TIPE === "INTERNAL" ? "selected" : ""}>INTERNAL (#populasi / #hm / #pi / #safety)</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">URL Target</label>
+              <input type="text" id="mfUrl" class="form-control form-control-sm" value="${esc(m.URL_TARGET)}" placeholder="https://drive.google.com/... atau #populasi">
+            </div>
+            <div class="col-4">
+              <label class="form-label">Ikon</label>
+              <select id="mfIkon" class="form-select form-select-sm">${iconOptions}</select>
+            </div>
+            <div class="col-4">
+              <label class="form-label">Urutan</label>
+              <input type="number" id="mfUrut" class="form-control form-control-sm" value="${esc(m.URUTAN || 1)}">
+            </div>
+            <div class="col-4">
+              <label class="form-label">Status</label>
+              <select id="mfStatus" class="form-select form-select-sm">
+                <option value="AKTIF" ${m.STATUS === "AKTIF" ? "selected" : ""}>AKTIF</option>
+                <option value="NONAKTIF" ${m.STATUS === "NONAKTIF" ? "selected" : ""}>NONAKTIF</option>
+              </select>
+            </div>
+          </div>`,
+        showCancelButton: true,
+        confirmButtonText: "Simpan Menu",
+        cancelButtonText: "Batal",
+        confirmButtonColor: "#2563EB",
+        preConfirm: async () => {
+          const menuPayload = {
+            ID: m.ID,
+            TAB: document.getElementById("mfTab").value,
+            KATEGORI: document.getElementById("mfKat").value,
+            GAYA_TOMBOL: document.getElementById("mfGaya").value,
+            JUDUL: document.getElementById("mfJudul").value.trim(),
+            SUBJUDUL: document.getElementById("mfSub").value.trim(),
+            TIPE: document.getElementById("mfTipe").value,
+            URL_TARGET: document.getElementById("mfUrl").value.trim(),
+            IKON: document.getElementById("mfIkon").value,
+            URUTAN: Number(document.getElementById("mfUrut").value) || 1,
+            STATUS: document.getElementById("mfStatus").value,
+            AKSES_ROLE: m.AKSES_ROLE || "ALL"
+          };
+          if (!menuPayload.JUDUL) { Swal.showValidationMessage("Judul menu wajib diisi."); return false; }
+          try {
+            return await callApi("saveMenu", { adminNik: currentUser.nik, menu: menuPayload });
+          } catch (err) {
+            Swal.showValidationMessage(err.message);
+            return false;
+          }
+        }
+      }).then(async r => {
+        if (r.isConfirmed) {
+          await refreshPortalData(false);
+          Swal.fire({ icon: "success", title: "Tersimpan!", text: r.value.message, timer: 1400, showConfirmButton: false });
+        }
+      });
+    }
+
+    async function toggleAdminMenuStatus(id, newStatus) {
+      const conf = await Swal.fire({
+        icon: "question",
+        title: `${newStatus === "AKTIF" ? "Aktifkan" : "Nonaktifkan"} Menu?`,
+        text: `Status menu akan diubah menjadi ${newStatus}.`,
+        showCancelButton: true,
+        confirmButtonColor: "#2563EB",
+        confirmButtonText: "Ya, Ubah",
+        cancelButtonText: "Batal"
+      });
+      if (!conf.isConfirmed) return;
+
+      Swal.fire({ title: "Memperbarui...", allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      try {
+        await callApi("toggleMenuStatus", { adminNik: currentUser.nik, id, status: newStatus });
+        await refreshPortalData(false);
+        Swal.fire({ toast: true, position: "top-end", icon: "success", title: "Status menu diperbarui", showConfirmButton: false, timer: 1500 });
+      } catch (err) {
+        Swal.fire({ icon: "error", title: "Gagal", text: err.message });
+      }
+    }
+
+    async function deleteAdminMenu(id, judul) {
+      const conf = await Swal.fire({
+        icon: "warning",
+        title: "Hapus Menu?",
+        text: `Menu "${judul}" akan dihapus permanen dari spreadsheet.`,
+        showCancelButton: true,
+        confirmButtonColor: "#DC2626",
+        confirmButtonText: "Ya, Hapus",
+        cancelButtonText: "Batal"
+      });
+      if (!conf.isConfirmed) return;
+
+      Swal.fire({ title: "Menghapus...", allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      try {
+        await callApi("deleteMenu", { adminNik: currentUser.nik, id });
+        await refreshPortalData(false);
+        Swal.fire({ toast: true, position: "top-end", icon: "success", title: "Menu dihapus", showConfirmButton: false, timer: 1500 });
+      } catch (err) {
+        Swal.fire({ icon: "error", title: "Gagal", text: err.message });
+      }
+    }
+
+    // --- ADMIN KELOLA USER ---
+    async function loadAdminUsers() {
+      const tbody = document.getElementById("admUsersTableBody");
+      tbody.innerHTML = `<tr><td colspan="4" class="text-center py-4 text-muted">Memuat daftar akun...</td></tr>`;
+      try {
+        adminUsersList = await callApi("getUsers", { adminNik: currentUser.nik });
+        renderAdminUsersTable();
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="4" class="text-center text-danger small">${esc(err.message)}</td></tr>`;
+      }
+    }
+
+    function renderAdminUsersTable() {
+      const q = (document.getElementById("admSearchUser").value || "").toLowerCase().trim();
+      const filtered = adminUsersList.filter(u => !q || (u.nik + " " + u.nama + " " + u.jabatan + " " + u.rules).toLowerCase().includes(q));
+      const tbody = document.getElementById("admUsersTableBody");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="text-center py-4 text-muted">Akun tidak ditemukan.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = filtered.map(u => `
+        <tr>
+          <td class="fw-bold">${esc(u.nik)}${u.isDefaultPassword ? `<div style="font-size:0.66rem;" class="text-warning fw-bold">Sandi Default</div>` : ""}</td>
+          <td><div class="fw-bold">${esc(u.nama)}</div><div class="text-muted" style="font-size:0.72rem;">${esc(u.jabatan)} • ${esc(u.company)}</div></td>
+          <td><span class="badge badge-soft-blue">${esc(u.rules)}</span></td>
+          <td class="text-end text-nowrap">
+            <button type="button" class="btn btn-soft-neo btn-sm py-1 px-2 me-1" onclick="openUserFormModal('${esc(u.nik)}')" title="Edit Akun"><i class="bi bi-pencil-fill"></i></button>
+            <button type="button" class="btn btn-outline-warning btn-sm py-1 px-2" style="border-radius:12px;" onclick="resetUserPass('${esc(u.nik)}', '${esc(u.nama)}')" title="Reset Password ke NIK"><i class="bi bi-key-fill"></i></button>
+          </td>
+        </tr>`).join("");
+    }
+
+    function openUserFormModal(nik) {
+      const u = nik ? adminUsersList.find(x => x.nik === nik) : { nik: "", nama: "", jabatan: "", company: "PT. PUTRA PERKASA ABADI", rules: "USER" };
+      Swal.fire({
+        title: nik ? "Edit Akun Karyawan" : "Tambah Akun Baru",
+        html: `
+          <div class="text-start row g-2 small">
+            <div class="col-12">
+              <label class="form-label">NIK</label>
+              <input type="text" id="ufNik" class="form-control form-control-sm" value="${esc(u.nik)}" ${nik ? "readonly" : ""} placeholder="Masukkan NIK">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Nama Lengkap</label>
+              <input type="text" id="ufNama" class="form-control form-control-sm" value="${esc(u.nama)}" placeholder="Nama karyawan">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Jabatan</label>
+              <input type="text" id="ufJab" class="form-control form-control-sm" value="${esc(u.jabatan)}" placeholder="Contoh: WELDER / GROUP LEADER">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Company</label>
+              <input type="text" id="ufComp" class="form-control form-control-sm" value="${esc(u.company)}">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Rules / Akses</label>
+              <select id="ufRules" class="form-select form-select-sm">
+                <option value="USER" ${u.rules === "USER" ? "selected" : ""}>USER</option>
+                <option value="TOOL KEEPER" ${u.rules === "TOOL KEEPER" ? "selected" : ""}>TOOL KEEPER</option>
+                <option value="SUPERVISOR" ${u.rules === "SUPERVISOR" ? "selected" : ""}>SUPERVISOR</option>
+                <option value="ADMINISTRATOR" ${u.rules === "ADMINISTRATOR" ? "selected" : ""}>ADMINISTRATOR</option>
+              </select>
+            </div>
+          </div>`,
+        showCancelButton: true,
+        confirmButtonText: "Simpan Akun",
+        cancelButtonText: "Batal",
+        confirmButtonColor: "#2563EB",
+        preConfirm: async () => {
+          const payload = {
+            nik: document.getElementById("ufNik").value.trim(),
+            nama: document.getElementById("ufNama").value.trim(),
+            jabatan: document.getElementById("ufJab").value.trim(),
+            company: document.getElementById("ufComp").value.trim(),
+            rules: document.getElementById("ufRules").value
+          };
+          if (!payload.nik || !payload.nama) { Swal.showValidationMessage("NIK dan Nama wajib diisi."); return false; }
+          try {
+            return await callApi("saveUser", { adminNik: currentUser.nik, user: payload });
+          } catch (err) {
+            Swal.showValidationMessage(err.message);
+            return false;
+          }
+        }
+      }).then(r => {
+        if (r.isConfirmed) {
+          Swal.fire({ icon: "success", title: "Berhasil!", text: r.value.message, timer: 1600, showConfirmButton: false });
+          loadAdminUsers();
+        }
+      });
+    }
+
+    async function resetUserPass(targetNik, nama) {
+      const conf = await Swal.fire({
+        icon: "warning",
+        title: "Reset Kata Sandi?",
+        text: `Kata sandi ${nama} (${targetNik}) akan dikembalikan sama dengan NIK. User wajib membuat sandi baru saat login berikutnya.`,
+        showCancelButton: true,
+        confirmButtonColor: "#D97706",
+        confirmButtonText: "Ya, Reset",
+        cancelButtonText: "Batal"
+      });
+      if (!conf.isConfirmed) return;
+
+      Swal.fire({ title: "Mereset Sandi...", allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      try {
+        const res = await callApi("resetUserPassword", { adminNik: currentUser.nik, targetNik });
+        Swal.fire({ icon: "success", title: "Berhasil!", text: res.message, confirmButtonColor: "#2563EB" });
+        loadAdminUsers();
+      } catch (err) {
+        Swal.fire({ icon: "error", title: "Gagal", text: err.message });
+      }
+    }
+
+    // --- ADMIN PENGATURAN & GAMBAR ---
+    function renderAdminSettingsForm() {
+      const wrap = document.getElementById("admSettingsFields");
+      wrap.innerHTML = portalSettingsList.map(row => `
+        <div class="col-12 col-md-6">
+          <label class="form-label">${esc(row.KUNCI)}</label>
+          <input type="text" class="form-control form-control-sm adm-set-input" data-key="${esc(row.KUNCI)}" value="${esc(row.NILAI || '')}" placeholder="${esc(row.KETERANGAN || '')}">
+          <div class="text-muted mt-1" style="font-size:0.7rem;">${esc(row.KETERANGAN || '')}</div>
+        </div>`).join("");
+    }
+
+    async function saveAdminSettings(e) {
+      e.preventDefault();
+      const obj = {};
+      document.querySelectorAll(".adm-set-input").forEach(inp => {
+        obj[inp.getAttribute("data-key")] = inp.value.trim();
+      });
+
+      Swal.fire({ title: "Menyimpan Pengaturan...", allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      try {
+        const res = await callApi("saveSettings", { adminNik: currentUser.nik, settings: obj });
+        await refreshPortalData(false);
+        Swal.fire({ icon: "success", title: "Tersimpan!", text: res.message, timer: 1500, showConfirmButton: false });
+      } catch (err) {
+        Swal.fire({ icon: "error", title: "Gagal", text: err.message });
+      }
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
