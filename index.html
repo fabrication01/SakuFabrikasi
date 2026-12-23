@@ -10,47 +10,55 @@
   <!-- Bootstrap 5 & Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
-  <!-- Google Fonts: Outfit (Heading/Display) & Plus Jakarta Sans (Body) -->
+  <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <!-- SweetAlert2 -->
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
   <style>
     /* =====================================================================
-       TEMA GLOBAL: 3D ICE-BLUE GLASS & EXTRUDED 3D SLAB MENUS (BEBAS MERAH)
+       TEMA GLOBAL: 3D ICE-BLUE GLASS & EXTRUDED 3D SLAB (STRONG WHITE 3D)
        ===================================================================== */
     :root, [data-theme="light"] {
-      --bg-page: linear-gradient(155deg, #F6F9FF 0%, #EBF2FF 46%, #DFEAFE 100%);
-      --surface-card: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(240, 246, 255, 0.86));
+      --bg-page: linear-gradient(155deg, #F3F7FF 0%, #E7F0FF 48%, #DCE8FE 100%);
+      --surface-card: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(238, 245, 255, 0.92));
       --surface-solid: #FFFFFF;
-      --surface-soft-3d: linear-gradient(145deg, #FFFFFF 0%, #E7F0FF 100%);
-      --surface-subtle: rgba(235, 243, 255, 0.78);
-      --surface-input: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(236, 243, 255, 0.86));
+      --surface-soft-3d: linear-gradient(180deg, #FFFFFF 0%, #EEF4FF 100%);
+      --surface-subtle: rgba(232, 241, 255, 0.84);
+      --surface-input: linear-gradient(145deg, #FFFFFF, #EDF4FF);
 
-      --border-glass: rgba(255, 255, 255, 0.96);
-      --border-subtle: rgba(186, 208, 245, 0.75);
+      --border-glass: rgba(255, 255, 255, 0.98);
+      --border-white-3d: #C2D6F7;
+      --border-subtle: rgba(164, 192, 238, 0.78);
+
+      --slab-ice-bg: linear-gradient(180deg, #FFFFFF 0%, #EAF2FF 100%);
+      --slab-ice-lip: #92B1E4;
+      --slab-ice-glow: rgba(34, 72, 156, 0.26);
+      --slab-ice-glow-soft: rgba(34, 72, 156, 0.18);
+      --slab-ice-text: #0A1334;
+      --slab-ice-sub: #47597B;
 
       --shadow-3d-card:
-        12px 18px 36px rgba(98, 134, 206, 0.16),
-        -8px -8px 22px rgba(255, 255, 255, 0.92),
-        inset 0 1.5px 2px rgba(255, 255, 255, 0.98);
+        0 6px 0 #AFC6EC,
+        0 18px 34px rgba(34, 72, 156, 0.18),
+        inset 0 2px 3px #FFFFFF;
       --shadow-3d-soft:
-        6px 10px 20px rgba(102, 138, 212, 0.18),
-        -5px -5px 14px rgba(255, 255, 255, 0.94),
-        inset 0 2px 3px rgba(255, 255, 255, 0.98),
-        inset 0 -2px 4px rgba(140, 172, 230, 0.20);
+        0 5px 0 var(--slab-ice-lip),
+        0 12px 22px var(--slab-ice-glow-soft),
+        inset 0 2px 3px #FFFFFF,
+        inset 0 -2px 4px rgba(120, 154, 218, 0.22);
       --shadow-3d-tile:
-        7px 11px 22px rgba(90, 128, 206, 0.22),
-        -6px -6px 16px rgba(255, 255, 255, 0.96),
-        inset 0 2px 3px rgba(255, 255, 255, 1),
-        inset 0 -3px 6px rgba(132, 166, 228, 0.24);
+        0 6px 0 var(--slab-ice-lip),
+        0 14px 24px var(--slab-ice-glow),
+        inset 0 2px 3px #FFFFFF,
+        inset 0 -3px 5px rgba(120, 154, 218, 0.25);
       --shadow-3d-input:
-        0 8px 18px rgba(112, 146, 214, 0.12),
-        inset 0 2px 4px rgba(255, 255, 255, 0.95),
-        inset 0 -2px 5px rgba(148, 178, 232, 0.16);
+        0 4px 12px rgba(40, 78, 158, 0.12),
+        inset 0 2px 4px rgba(255, 255, 255, 0.96),
+        inset 0 -2px 5px rgba(132, 166, 226, 0.20);
       --shadow-3d-pressed:
-        inset 4px 4px 10px rgba(112, 146, 214, 0.24),
-        inset -4px -4px 10px rgba(255, 255, 255, 0.88);
+        inset 3px 3px 8px rgba(72, 108, 180, 0.28),
+        inset -3px -3px 8px rgba(255, 255, 255, 0.9);
 
       --text-primary: #0A1334;
       --text-secondary: #4E5F80;
@@ -61,28 +69,21 @@
       --accent-royal: #1E5BFF;
       --accent-indigo: #4B3CF7;
 
-      --accent-soft-bg: rgba(37, 99, 235, 0.11);
+      --accent-soft-bg: rgba(37, 99, 235, 0.12);
       --accent-soft-text: #1D4ED8;
-      --accent-soft-border: rgba(96, 165, 250, 0.36);
+      --accent-soft-border: rgba(96, 165, 250, 0.42);
 
       --btn-3d-grad: linear-gradient(95deg, #2FA4FF 0%, #1F6BFF 52%, #4C3DF7 100%);
       --btn-3d-grad-hover: linear-gradient(95deg, #2193F0 0%, #1959E0 52%, #3E2FE6 100%);
+      --btn-3d-lip: #163BA6;
       --btn-3d-shadow:
-        0 14px 28px rgba(37, 99, 235, 0.34),
-        0 4px 10px rgba(76, 61, 247, 0.22),
-        inset 0 2px 3px rgba(255, 255, 255, 0.45),
-        inset 0 -3px 6px rgba(22, 46, 145, 0.28);
+        0 5px 0 var(--btn-3d-lip),
+        0 14px 26px rgba(37, 99, 235, 0.36),
+        inset 0 2px 3px rgba(255, 255, 255, 0.45);
 
-      --nav-bg: rgba(246, 250, 255, 0.88);
-      --nav-border: rgba(214, 228, 252, 0.92);
+      --nav-bg: rgba(246, 250, 255, 0.92);
+      --nav-border: rgba(192, 212, 246, 0.95);
       --nav-inactive: #667899;
-
-      /* Ice Slab Variant (Light Mode) */
-      --slab-ice-bg: linear-gradient(135deg, #FFFFFF 0%, #E7F0FF 100%);
-      --slab-ice-lip: #B8CFF6;
-      --slab-ice-glow: rgba(86, 126, 208, 0.22);
-      --slab-ice-text: #0A1334;
-      --slab-ice-sub: #4E5F80;
 
       --swal-bg: #F8FBFF;
       --swal-text: #0A1334;
@@ -91,34 +92,41 @@
 
     [data-theme="dark"] {
       --bg-page: linear-gradient(155deg, #070C1A 0%, #0D162C 50%, #122042 100%);
-      --surface-card: linear-gradient(145deg, rgba(24, 36, 62, 0.90), rgba(16, 25, 45, 0.92));
+      --surface-card: linear-gradient(145deg, rgba(26, 39, 68, 0.94), rgba(16, 25, 45, 0.94));
       --surface-solid: #16223C;
-      --surface-soft-3d: linear-gradient(145deg, #203156 0%, #131F3A 100%);
-      --surface-subtle: rgba(13, 21, 40, 0.82);
-      --surface-input: linear-gradient(145deg, rgba(16, 26, 48, 0.92), rgba(22, 34, 60, 0.88));
+      --surface-soft-3d: linear-gradient(180deg, #243760 0%, #162444 100%);
+      --surface-subtle: rgba(13, 21, 40, 0.85);
+      --surface-input: linear-gradient(145deg, rgba(16, 26, 48, 0.94), rgba(22, 34, 60, 0.90));
 
-      --border-glass: rgba(148, 179, 235, 0.18);
-      --border-subtle: rgba(125, 162, 230, 0.22);
+      --border-glass: rgba(148, 179, 235, 0.22);
+      --border-white-3d: rgba(130, 170, 240, 0.32);
+      --border-subtle: rgba(125, 162, 230, 0.24);
+
+      --slab-ice-bg: linear-gradient(180deg, #273C68 0%, #172646 100%);
+      --slab-ice-lip: #0A1224;
+      --slab-ice-glow: rgba(0, 0, 0, 0.56);
+      --slab-ice-glow-soft: rgba(0, 0, 0, 0.42);
+      --slab-ice-text: #F8FAFF;
+      --slab-ice-sub: #B8CBEB;
 
       --shadow-3d-card:
-        12px 18px 34px rgba(0, 0, 0, 0.46),
-        -6px -6px 18px rgba(45, 72, 130, 0.16),
-        inset 0 1px 1.5px rgba(147, 197, 253, 0.16);
+        0 6px 0 #091020,
+        0 18px 34px rgba(0, 0, 0, 0.52),
+        inset 0 1.5px 2px rgba(147, 197, 253, 0.20);
       --shadow-3d-soft:
-        6px 10px 20px rgba(0, 0, 0, 0.38),
-        -4px -4px 12px rgba(45, 72, 130, 0.14),
-        inset 0 1px 1.5px rgba(147, 197, 253, 0.18);
+        0 5px 0 var(--slab-ice-lip),
+        0 12px 22px var(--slab-ice-glow-soft),
+        inset 0 1.5px 2px rgba(147, 197, 253, 0.22);
       --shadow-3d-tile:
-        8px 12px 24px rgba(0, 0, 0, 0.46),
-        -4px -4px 12px rgba(56, 94, 170, 0.18),
-        inset 0 1.5px 2px rgba(147, 197, 253, 0.22),
-        inset 0 -3px 6px rgba(5, 10, 24, 0.55);
+        0 6px 0 var(--slab-ice-lip),
+        0 14px 24px var(--slab-ice-glow),
+        inset 0 1.5px 2px rgba(147, 197, 253, 0.24);
       --shadow-3d-input:
-        inset 0 2px 6px rgba(0, 0, 0, 0.45),
-        0 4px 12px rgba(0, 0, 0, 0.24);
+        inset 0 2px 6px rgba(0, 0, 0, 0.48),
+        0 4px 12px rgba(0, 0, 0, 0.26);
       --shadow-3d-pressed:
-        inset 4px 4px 10px rgba(0, 0, 0, 0.50),
-        inset -3px -3px 8px rgba(59, 130, 246, 0.12);
+        inset 4px 4px 10px rgba(0, 0, 0, 0.55),
+        inset -3px -3px 8px rgba(59, 130, 246, 0.14);
 
       --text-primary: #F8FAFF;
       --text-secondary: #C5D4F0;
@@ -129,26 +137,21 @@
       --accent-royal: #3B82F6;
       --accent-indigo: #818CF8;
 
-      --accent-soft-bg: rgba(59, 130, 246, 0.20);
+      --accent-soft-bg: rgba(59, 130, 246, 0.22);
       --accent-soft-text: #BFDBFE;
-      --accent-soft-border: rgba(96, 165, 250, 0.36);
+      --accent-soft-border: rgba(96, 165, 250, 0.40);
 
       --btn-3d-grad: linear-gradient(95deg, #2DA3FF 0%, #2563EB 52%, #4F46E5 100%);
       --btn-3d-grad-hover: linear-gradient(95deg, #38BDF8 0%, #3B82F6 52%, #6366F1 100%);
+      --btn-3d-lip: #112A75;
       --btn-3d-shadow:
-        0 14px 28px rgba(37, 99, 235, 0.42),
+        0 5px 0 var(--btn-3d-lip),
+        0 14px 26px rgba(37, 99, 235, 0.44),
         inset 0 1.5px 2px rgba(255, 255, 255, 0.30);
 
-      --nav-bg: rgba(13, 22, 44, 0.92);
-      --nav-border: rgba(125, 162, 230, 0.16);
+      --nav-bg: rgba(13, 22, 44, 0.94);
+      --nav-border: rgba(125, 162, 230, 0.18);
       --nav-inactive: #8FA4CA;
-
-      /* Ice Slab Variant (Dark Mode) */
-      --slab-ice-bg: linear-gradient(135deg, #22345C 0%, #15223E 100%);
-      --slab-ice-lip: #0B1326;
-      --slab-ice-glow: rgba(0, 0, 0, 0.48);
-      --slab-ice-text: #F8FAFF;
-      --slab-ice-sub: #B8CBEB;
 
       --swal-bg: #15213B;
       --swal-text: #F8FAFF;
@@ -172,33 +175,22 @@
       font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
     }
 
-    /* =====================================================================
-       DEKORASI BOLA & CINCIN KACA 3D
-       ===================================================================== */
+    /* DEKORASI BOLA KACA 3D */
     .bg-orb {
-      position: fixed;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 0;
-      opacity: var(--orb-opacity);
-      transition: opacity 0.35s ease;
+      position: fixed; border-radius: 50%; pointer-events: none; z-index: 0;
+      opacity: var(--orb-opacity); transition: opacity 0.35s ease;
     }
     .bg-orb-1 {
       width: 310px; height: 310px; top: -110px; left: -110px;
       background: radial-gradient(circle at 38% 38%, #FFFFFF 0%, #E7F0FF 56%, #79A8FF 88%, #3B7BFF 100%);
       border: 4px solid rgba(255, 255, 255, 0.85);
-      box-shadow:
-        0 24px 54px rgba(59, 123, 255, 0.28),
-        inset -14px -14px 32px rgba(59, 123, 255, 0.30),
-        inset 12px 12px 26px rgba(255, 255, 255, 0.95);
+      box-shadow: 0 24px 54px rgba(59, 123, 255, 0.28), inset -14px -14px 32px rgba(59, 123, 255, 0.30);
     }
     .bg-orb-2 {
       width: 175px; height: 175px; top: 18%; right: -68px;
       background: radial-gradient(circle at 32% 30%, #FFFFFF 0%, #DCE9FF 55%, #9BBCFF 100%);
       border: 2px solid rgba(255, 255, 255, 0.88);
-      box-shadow:
-        0 20px 44px rgba(79, 124, 232, 0.24),
-        inset -10px -10px 24px rgba(96, 146, 255, 0.26);
+      box-shadow: 0 20px 44px rgba(79, 124, 232, 0.24);
     }
     .bg-orb-3 {
       width: 260px; height: 260px; bottom: -105px; right: -85px;
@@ -222,26 +214,63 @@
     }
 
     /* =====================================================================
+       LOGO SINERGY MELAYANG 3D TANPA BAR PUTIH
+       ===================================================================== */
+    .sinergy-hero-3d {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 6px 10px 18px 10px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      perspective: 800px;
+    }
+    .sinergy-hero-3d img {
+      max-height: 122px;
+      max-width: 92%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      transform: rotateX(4deg);
+      filter:
+        drop-shadow(0 2px 0 rgba(255, 255, 255, 0.92))
+        drop-shadow(0 5px 0 rgba(124, 156, 214, 0.72))
+        drop-shadow(0 16px 24px rgba(20, 48, 122, 0.32));
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.28s ease;
+    }
+    [data-theme="dark"] .sinergy-hero-3d img {
+      filter:
+        drop-shadow(0 2px 0 rgba(147, 197, 253, 0.45))
+        drop-shadow(0 5px 0 rgba(8, 14, 32, 0.90))
+        drop-shadow(0 16px 26px rgba(0, 0, 0, 0.65));
+    }
+    .sinergy-hero-3d img:hover {
+      transform: translateY(-4px) rotateX(0deg) scale(1.03);
+    }
+
+    /* =====================================================================
        KARTU & PERMUKAAN 3D NEUMORPHISM
        ===================================================================== */
     .neo-card {
       background: var(--surface-card);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1.5px solid var(--border-glass);
+      border: 1.5px solid var(--border-white-3d);
       border-radius: 28px;
       box-shadow: var(--shadow-3d-card);
       color: var(--text-primary);
     }
     .sub-card {
       background: var(--surface-subtle);
-      border: 1.5px solid var(--border-glass);
+      border: 1.5px solid var(--border-white-3d);
       border-radius: 20px;
-      box-shadow: inset 0 2px 6px rgba(120, 152, 214, 0.10);
+      box-shadow: inset 0 2px 6px rgba(84, 118, 188, 0.12);
     }
 
     /* =====================================================================
-       KARTU MENU BALOK 3D TIMBUL (GAYA REFERENSI GAMBAR)
+       KARTU MENU BALOK 3D TIMBUL (HOME, ADMIN, SAFETY, EQUIPMENT)
        ===================================================================== */
     .slab-menu-card {
       position: relative;
@@ -259,146 +288,113 @@
       transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
       user-select: none;
     }
-
-    /* Ornamen Kilau & Garis Melengkung 3D di Dalam Balok */
     .slab-menu-card::before {
       content: "";
       position: absolute;
-      width: 130px;
-      height: 130px;
-      border-radius: 50%;
+      width: 130px; height: 130px; border-radius: 50%;
       background: radial-gradient(circle, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 72%);
-      top: -54px;
-      right: -28px;
-      pointer-events: none;
+      top: -54px; right: -28px; pointer-events: none;
     }
     .slab-menu-card::after {
       content: "";
       position: absolute;
-      width: 82px;
-      height: 82px;
-      border-radius: 50%;
+      width: 82px; height: 82px; border-radius: 50%;
       border: 2px solid rgba(255, 255, 255, 0.20);
-      bottom: -36px;
-      left: 38px;
-      pointer-events: none;
+      bottom: -36px; left: 38px; pointer-events: none;
     }
 
-    /* 4 Variasi Balok 3D Selaras Tema Ice-Blue (Bebas Merah) */
     .slab-sky {
       background: linear-gradient(135deg, #4CC9FF 0%, #199BFF 56%, #0B7EE8 100%);
       color: #FFFFFF;
       box-shadow:
         0 8px 0 #075EB4,
-        0 18px 28px rgba(25, 155, 255, 0.32),
+        0 18px 28px rgba(25, 155, 255, 0.34),
         inset 0 3px 4px rgba(255, 255, 255, 0.48),
         inset 0 -3px 6px rgba(6, 72, 148, 0.24);
     }
     .slab-sky:hover {
       transform: translateY(-3px);
-      box-shadow:
-        0 11px 0 #075EB4,
-        0 24px 34px rgba(25, 155, 255, 0.38),
-        inset 0 3px 4px rgba(255, 255, 255, 0.55);
+      box-shadow: 0 11px 0 #075EB4, 0 24px 34px rgba(25, 155, 255, 0.40), inset 0 3px 4px rgba(255, 255, 255, 0.55);
     }
-    .slab-sky:active {
-      transform: translateY(5px);
-      box-shadow: 0 3px 0 #075EB4, 0 8px 14px rgba(25, 155, 255, 0.28);
-    }
+    .slab-sky:active { transform: translateY(5px); box-shadow: 0 3px 0 #075EB4, 0 8px 14px rgba(25, 155, 255, 0.28); }
 
     .slab-royal {
       background: linear-gradient(135deg, #4B8BFF 0%, #2563EB 55%, #1D4ED8 100%);
       color: #FFFFFF;
       box-shadow:
         0 8px 0 #163AA3,
-        0 18px 28px rgba(37, 99, 235, 0.34),
+        0 18px 28px rgba(37, 99, 235, 0.36),
         inset 0 3px 4px rgba(255, 255, 255, 0.44),
         inset 0 -3px 6px rgba(15, 38, 120, 0.26);
     }
     .slab-royal:hover {
       transform: translateY(-3px);
-      box-shadow:
-        0 11px 0 #163AA3,
-        0 24px 34px rgba(37, 99, 235, 0.40),
-        inset 0 3px 4px rgba(255, 255, 255, 0.52);
+      box-shadow: 0 11px 0 #163AA3, 0 24px 34px rgba(37, 99, 235, 0.42), inset 0 3px 4px rgba(255, 255, 255, 0.52);
     }
-    .slab-royal:active {
-      transform: translateY(5px);
-      box-shadow: 0 3px 0 #163AA3, 0 8px 14px rgba(37, 99, 235, 0.28);
-    }
+    .slab-royal:active { transform: translateY(5px); box-shadow: 0 3px 0 #163AA3, 0 8px 14px rgba(37, 99, 235, 0.28); }
 
     .slab-indigo {
       background: linear-gradient(135deg, #8F8BFF 0%, #6366F1 55%, #4F46E5 100%);
       color: #FFFFFF;
       box-shadow:
         0 8px 0 #3730A3,
-        0 18px 28px rgba(99, 102, 241, 0.34),
+        0 18px 28px rgba(99, 102, 241, 0.36),
         inset 0 3px 4px rgba(255, 255, 255, 0.46),
         inset 0 -3px 6px rgba(39, 32, 130, 0.26);
     }
     .slab-indigo:hover {
       transform: translateY(-3px);
-      box-shadow:
-        0 11px 0 #3730A3,
-        0 24px 34px rgba(99, 102, 241, 0.40),
-        inset 0 3px 4px rgba(255, 255, 255, 0.54);
+      box-shadow: 0 11px 0 #3730A3, 0 24px 34px rgba(99, 102, 241, 0.42), inset 0 3px 4px rgba(255, 255, 255, 0.54);
     }
-    .slab-indigo:active {
-      transform: translateY(5px);
-      box-shadow: 0 3px 0 #3730A3, 0 8px 14px rgba(99, 102, 241, 0.28);
-    }
+    .slab-indigo:active { transform: translateY(5px); box-shadow: 0 3px 0 #3730A3, 0 8px 14px rgba(99, 102, 241, 0.28); }
 
+    /* BAR PUTIH 3D — SHADOW & BIBIR TIMBUL DIPERTEGAS */
     .slab-ice {
       background: var(--slab-ice-bg);
       color: var(--slab-ice-text);
-      border-color: var(--border-glass);
+      border: 1.5px solid var(--border-white-3d);
       box-shadow:
         0 8px 0 var(--slab-ice-lip),
-        0 18px 28px var(--slab-ice-glow),
-        inset 0 3px 4px rgba(255, 255, 255, 0.85),
-        inset 0 -2px 5px rgba(130, 165, 228, 0.18);
+        0 20px 32px var(--slab-ice-glow),
+        inset 0 3px 4px #FFFFFF,
+        inset 0 -3px 6px rgba(108, 144, 212, 0.26);
     }
     [data-theme="dark"] .slab-ice {
       box-shadow:
         0 8px 0 var(--slab-ice-lip),
-        0 18px 28px var(--slab-ice-glow),
-        inset 0 2px 3px rgba(147, 197, 253, 0.20);
+        0 20px 32px var(--slab-ice-glow),
+        inset 0 2px 3px rgba(147, 197, 253, 0.24);
     }
     .slab-ice:hover {
       transform: translateY(-3px);
+      border-color: var(--accent-sky);
       box-shadow:
         0 11px 0 var(--slab-ice-lip),
-        0 22px 34px var(--slab-ice-glow),
-        inset 0 3px 4px rgba(255, 255, 255, 0.92);
+        0 26px 38px rgba(34, 72, 156, 0.32),
+        inset 0 3px 4px #FFFFFF;
     }
     .slab-ice:active {
       transform: translateY(5px);
       box-shadow: 0 3px 0 var(--slab-ice-lip), 0 8px 14px var(--slab-ice-glow);
     }
 
-    /* Panggung Ikon 3D Melayang di Kiri Kartu */
+    /* PANGGUNG IKON 3D DI KIRI BAR */
     .slab-icon-stage {
       position: relative;
-      width: 68px;
-      height: 68px;
-      min-width: 68px;
+      width: 68px; height: 68px; min-width: 68px;
       border-radius: 20px;
       background: linear-gradient(145deg, #FFFFFF 0%, #E7F0FF 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       font-size: 1.9rem;
       transform: rotate(-5deg);
       box-shadow:
-        0 6px 0 rgba(15, 38, 100, 0.22),
-        0 12px 20px rgba(10, 25, 70, 0.22),
+        0 6px 0 rgba(15, 38, 100, 0.24),
+        0 12px 20px rgba(10, 25, 70, 0.24),
         inset 0 2px 3px #FFFFFF;
       z-index: 2;
       transition: transform 0.22s ease;
     }
-    .slab-menu-card:hover .slab-icon-stage {
-      transform: rotate(0deg) scale(1.06);
-    }
+    .slab-menu-card:hover .slab-icon-stage { transform: rotate(0deg) scale(1.06); }
     .slab-sky .slab-icon-stage { color: #0284C7; }
     .slab-royal .slab-icon-stage { color: #1D4ED8; }
     .slab-indigo .slab-icon-stage { color: #4F46E5; }
@@ -407,234 +403,194 @@
       color: #FFFFFF;
       box-shadow:
         0 6px 0 #163AA3,
-        0 12px 18px rgba(37, 99, 235, 0.28),
+        0 12px 18px rgba(37, 99, 235, 0.32),
         inset 0 2px 3px rgba(255, 255, 255, 0.45);
     }
 
-    /* Lencana Mini 3D di Sudut Panggung Ikon */
+    /* PANGGUNG FOTO UNIT 3D DI KIRI BAR EQUIPMENT */
+    .slab-unit-stage {
+      position: relative;
+      width: 72px; height: 72px; min-width: 72px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      border: 2.5px solid rgba(255, 255, 255, 0.96);
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      transform: rotate(-3deg);
+      box-shadow:
+        0 6px 0 rgba(15, 38, 100, 0.26),
+        0 12px 20px rgba(10, 25, 70, 0.26);
+      z-index: 2;
+      transition: transform 0.22s ease;
+    }
+    .slab-ice .slab-unit-stage {
+      border-color: var(--border-white-3d);
+      box-shadow:
+        0 5px 0 var(--slab-ice-lip),
+        0 10px 18px var(--slab-ice-glow-soft);
+    }
+    .slab-menu-card:hover .slab-unit-stage { transform: rotate(0deg) scale(1.06); }
+    .slab-unit-stage img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+
+    .slab-unit-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #FFFFFF;
+    }
+    .slab-ice .slab-unit-badge {
+      background: var(--accent-soft-bg);
+      border-color: var(--accent-soft-border);
+      color: var(--accent-soft-text);
+    }
+
     .slab-mini-dot {
-      position: absolute;
-      top: -6px;
-      right: -6px;
-      width: 22px;
-      height: 22px;
-      border-radius: 8px;
+      position: absolute; top: -6px; right: -6px;
+      width: 22px; height: 22px; border-radius: 8px;
       background: linear-gradient(135deg, #FFFFFF 0%, #DBEAFE 100%);
       color: #1D4ED8;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.68rem;
-      font-weight: 900;
-      box-shadow: 0 4px 8px rgba(15, 35, 95, 0.22);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.68rem; font-weight: 900;
+      box-shadow: 0 4px 8px rgba(15, 35, 95, 0.24);
     }
     .slab-ice .slab-mini-dot {
       background: linear-gradient(135deg, #38BDF8 0%, #2563EB 100%);
       color: #FFFFFF;
     }
 
-    /* Area Teks Kanan Balok 3D */
-    .slab-content {
-      position: relative;
-      z-index: 2;
-      min-width: 0;
-      flex: 1;
-    }
-    .slab-dots-accent {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      margin-bottom: 5px;
-    }
-    .slab-dots-accent span {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.65);
-    }
+    .slab-content { position: relative; z-index: 2; min-width: 0; flex: 1; }
+    .slab-dots-accent { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 5px; }
+    .slab-dots-accent span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.65); }
     .slab-dots-accent span:first-child { width: 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); }
     .slab-ice .slab-dots-accent span { background: rgba(37, 99, 235, 0.28); }
     .slab-ice .slab-dots-accent span:first-child { background: var(--accent-royal); }
 
     .slab-title {
       font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 1.06rem;
-      line-height: 1.18;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      margin: 0;
-      text-shadow: 0 2px 5px rgba(10, 22, 65, 0.18);
-      word-break: break-word;
+      font-weight: 800; font-size: 1.06rem; line-height: 1.18;
+      letter-spacing: 0.4px; text-transform: uppercase; margin: 0;
+      text-shadow: 0 2px 5px rgba(10, 22, 65, 0.18); word-break: break-word;
     }
     .slab-ice .slab-title { text-shadow: none; }
 
-    .slab-sub {
-      font-size: 0.78rem;
-      font-weight: 600;
-      line-height: 1.3;
-      margin-top: 4px;
-      opacity: 0.90;
-    }
+    .slab-sub { font-size: 0.78rem; font-weight: 600; line-height: 1.3; margin-top: 4px; opacity: 0.90; }
     .slab-ice .slab-sub { color: var(--slab-ice-sub); opacity: 1; }
 
     .slab-arrow {
-      position: relative;
-      z-index: 2;
-      width: 34px;
-      height: 34px;
-      min-width: 34px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-      color: #FFFFFF;
-      transition: transform 0.2s ease;
+      position: relative; z-index: 2;
+      width: 34px; height: 34px; min-width: 34px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.22); border: 1px solid rgba(255, 255, 255, 0.34);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: #FFFFFF; transition: transform 0.2s ease;
     }
     .slab-ice .slab-arrow {
-      background: var(--accent-soft-bg);
-      border-color: var(--accent-soft-border);
-      color: var(--accent-primary);
+      background: var(--accent-soft-bg); border-color: var(--accent-soft-border); color: var(--accent-primary);
     }
     .slab-menu-card:hover .slab-arrow { transform: translateX(3px); }
 
-    /* Pembatas Kategori Simpel (Tipis & Rapi) */
-    .cat-pill-divider {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 22px 0 12px 0;
-    }
+    /* PEMBATAS KATEGORI SIMPEL */
+    .cat-pill-divider { display: flex; align-items: center; gap: 10px; margin: 22px 0 12px 0; }
     .cat-pill-divider:first-child { margin-top: 4px; }
     .cat-pill-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: var(--surface-soft-3d);
-      border: 1.5px solid var(--border-glass);
-      box-shadow: var(--shadow-3d-soft);
-      font-family: 'Outfit', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 1.4px;
-      color: var(--accent-primary);
-      text-transform: uppercase;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; border-radius: 999px;
+      background: var(--surface-soft-3d); border: 1.5px solid var(--border-white-3d);
+      box-shadow: 0 4px 0 var(--slab-ice-lip), 0 8px 14px var(--slab-ice-glow-soft);
+      font-family: 'Outfit', sans-serif; font-size: 0.72rem; font-weight: 800;
+      letter-spacing: 1.4px; color: var(--accent-primary); text-transform: uppercase; white-space: nowrap;
     }
-    .cat-pill-line {
-      flex: 1;
-      height: 1.5px;
-      background: var(--border-subtle);
-      border-radius: 999px;
-    }
+    .cat-pill-line { flex: 1; height: 1.5px; background: var(--border-subtle); border-radius: 999px; }
 
     /* LOGO SQUIRCLE 3D */
     .logo-squircle-lg {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 14px auto;
-      border-radius: 28px;
-      background: var(--surface-soft-3d);
-      border: 2px solid var(--border-glass);
-      box-shadow:
-        10px 16px 30px rgba(74, 118, 206, 0.24),
-        -7px -7px 18px rgba(255, 255, 255, 0.95),
-        inset 0 2px 4px rgba(255, 255, 255, 0.98);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      padding: 0;
+      width: 96px; height: 96px; margin: 0 auto 14px auto; border-radius: 28px;
+      background: var(--surface-soft-3d); border: 2px solid var(--border-white-3d);
+      box-shadow: 0 7px 0 var(--slab-ice-lip), 0 18px 30px var(--slab-ice-glow), inset 0 2px 4px #FFFFFF;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
     .logo-squircle-lg img { width: 100%; height: 100%; object-fit: cover; border-radius: 26px; display: block; }
 
     .logo-squircle-sm {
-      width: 44px;
-      height: 44px;
-      min-width: 44px;
-      border-radius: 15px;
-      background: var(--surface-soft-3d);
-      border: 1.5px solid var(--border-glass);
-      box-shadow: var(--shadow-3d-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+      width: 44px; height: 44px; min-width: 44px; border-radius: 15px;
+      background: var(--surface-soft-3d); border: 1.5px solid var(--border-white-3d);
+      box-shadow: 0 4px 0 var(--slab-ice-lip), 0 8px 14px var(--slab-ice-glow-soft);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
     .logo-squircle-sm img { width: 100%; height: 100%; object-fit: cover; border-radius: 13px; display: block; }
 
-    /* INPUT 3D FROSTED GLASS BAR */
+    /* INPUTS */
     .form-label { color: var(--text-secondary); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.2px; }
     .form-control, .form-select {
-      border-radius: 18px;
-      background: var(--surface-input) !important;
-      border: 1.5px solid var(--border-glass) !important;
-      color: var(--text-primary) !important;
-      padding: 12px 15px;
-      font-weight: 500;
-      box-shadow: var(--shadow-3d-input);
-      transition: all 0.22s ease;
+      border-radius: 18px; background: var(--surface-input) !important;
+      border: 1.5px solid var(--border-white-3d) !important; color: var(--text-primary) !important;
+      padding: 12px 15px; font-weight: 500; box-shadow: var(--shadow-3d-input); transition: all 0.22s ease;
     }
     .form-control::placeholder { color: var(--text-muted) !important; }
     .form-control:focus, .form-select:focus {
       border-color: var(--accent-sky) !important;
-      box-shadow: 0 0 0 0.24rem rgba(45, 163, 255, 0.18), var(--shadow-3d-soft) !important;
+      box-shadow: 0 0 0 0.24rem rgba(45, 163, 255, 0.20), var(--shadow-3d-soft) !important;
       background: var(--surface-solid) !important;
     }
     .form-select option { background-color: var(--surface-solid); color: var(--text-primary); }
 
     .input-icon-group { position: relative; }
-    .input-icon-left {
-      position: absolute; top: 50%; left: 15px; transform: translateY(-50%);
-      color: var(--text-secondary); font-size: 1.1rem; pointer-events: none; z-index: 3;
-    }
+    .input-icon-left { position: absolute; top: 50%; left: 15px; transform: translateY(-50%); color: var(--text-secondary); font-size: 1.1rem; pointer-events: none; z-index: 3; }
     .input-with-icon { padding-left: 44px !important; }
-    .password-toggle {
-      position: absolute; top: 50%; right: 15px; transform: translateY(-50%);
-      color: var(--text-secondary); cursor: pointer; font-size: 1.12rem; z-index: 4;
-    }
+    .password-toggle { position: absolute; top: 50%; right: 15px; transform: translateY(-50%); color: var(--text-secondary); cursor: pointer; font-size: 1.12rem; z-index: 4; }
     .password-toggle:hover { color: var(--accent-primary); }
 
-    /* TOMBOL 3D */
+    /* TOMBOL 3D TIMBUL (BIRU & PUTIH JELAS) */
     .btn-primary-3d {
       background: var(--btn-3d-grad);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.30);
       border-radius: 999px;
       padding: 12px 22px;
       font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      color: #FFFFFF !important;
+      font-weight: 700; letter-spacing: 0.3px; color: #FFFFFF !important;
       box-shadow: var(--btn-3d-shadow);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
       position: relative;
     }
     .btn-primary-3d:hover {
       background: var(--btn-3d-grad-hover);
       transform: translateY(-2px);
-      box-shadow: 0 18px 32px rgba(37, 99, 235, 0.42), inset 0 2px 3px rgba(255, 255, 255, 0.5);
+      box-shadow: 0 8px 0 var(--btn-3d-lip), 0 20px 32px rgba(37, 99, 235, 0.44), inset 0 2px 3px rgba(255, 255, 255, 0.5);
     }
-    .btn-primary-3d:active { transform: translateY(1px) scale(0.99); }
-    .btn-block-3d { border-radius: 20px; padding: 14px 20px; }
+    .btn-primary-3d:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--btn-3d-lip), 0 6px 12px rgba(37, 99, 235, 0.30);
+    }
+    .btn-block-3d { border-radius: 18px; padding: 12px 18px; }
 
     .btn-soft-3d {
       background: var(--surface-soft-3d);
-      border: 1.5px solid var(--border-glass);
-      border-radius: 20px;
+      border: 1.5px solid var(--border-white-3d);
+      border-radius: 18px;
       padding: 11px 16px;
       font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      color: var(--text-primary) !important;
+      font-weight: 700; color: var(--text-primary) !important;
       box-shadow: var(--shadow-3d-soft);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, color 0.18s ease;
     }
-    .btn-soft-3d:hover { border-color: var(--accent-sky); color: var(--accent-primary) !important; transform: translateY(-2px); }
-    .btn-soft-3d:active { box-shadow: var(--shadow-3d-pressed); transform: translateY(1px); }
+    .btn-soft-3d:hover {
+      border-color: var(--accent-sky);
+      color: var(--accent-primary) !important;
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 var(--slab-ice-lip), 0 16px 26px var(--slab-ice-glow), inset 0 2px 3px #FFFFFF;
+    }
+    .btn-soft-3d:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--slab-ice-lip), 0 6px 12px var(--slab-ice-glow);
+    }
 
     .btn-login-pill { display: flex; align-items: center; justify-content: center; padding: 13px 20px; font-size: 1.02rem; }
     .btn-login-arrow {
@@ -647,33 +603,28 @@
     .quick-access-row { display: flex; align-items: stretch; justify-content: center; gap: 12px; flex-wrap: nowrap; }
     .quick-3d-chip {
       background: var(--surface-soft-3d);
-      border: 1.5px solid var(--border-glass);
-      border-radius: 20px;
-      padding: 10px 13px;
-      min-width: 82px;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: var(--shadow-3d-tile);
+      border: 1.5px solid var(--border-white-3d);
+      border-radius: 20px; padding: 10px 13px; min-width: 82px;
+      text-align: center; cursor: pointer; box-shadow: var(--shadow-3d-tile);
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
       display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-      color: var(--text-primary);
-      flex: 0 1 auto;
+      color: var(--text-primary); flex: 0 1 auto;
     }
     .quick-3d-chip:hover {
-      transform: translateY(-4px); border-color: var(--accent-sky);
-      box-shadow: 10px 14px 26px rgba(37, 99, 235, 0.26), -6px -6px 16px rgba(255, 255, 255, 0.96), inset 0 2px 3px rgba(255, 255, 255, 1);
+      transform: translateY(-3px); border-color: var(--accent-sky);
+      box-shadow: 0 8px 0 var(--slab-ice-lip), 0 18px 28px var(--slab-ice-glow), inset 0 2px 3px #FFFFFF;
     }
-    .quick-3d-chip:active { box-shadow: var(--shadow-3d-pressed); transform: translateY(1px); }
+    .quick-3d-chip:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--slab-ice-lip); }
     .quick-3d-orb {
       width: 36px; height: 36px; border-radius: 13px;
       display: flex; align-items: center; justify-content: center; font-size: 1.08rem; color: #FFFFFF;
-      box-shadow: 0 7px 14px rgba(37, 99, 235, 0.28), inset 0 2px 2px rgba(255, 255, 255, 0.45), inset 0 -2px 4px rgba(15, 35, 110, 0.28);
+      box-shadow: 0 5px 0 rgba(15, 38, 100, 0.24), 0 9px 14px rgba(37, 99, 235, 0.28), inset 0 2px 2px rgba(255, 255, 255, 0.45);
     }
     .quick-3d-label { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-size: 0.72rem; font-weight: 800; line-height: 1.1; white-space: nowrap; }
 
     .theme-fab-login {
       position: fixed; top: 16px; right: 16px; width: 46px; height: 46px;
-      border-radius: 16px; border: 1.5px solid var(--border-glass);
+      border-radius: 16px; border: 1.5px solid var(--border-white-3d);
       background: var(--surface-soft-3d); color: var(--text-primary);
       display: flex; align-items: center; justify-content: center;
       font-size: 1.15rem; box-shadow: var(--shadow-3d-soft); cursor: pointer; z-index: 1060;
@@ -689,12 +640,11 @@
        ===================================================================== */
     .portal-shell { display: none; min-height: 100vh; }
     .desktop-sidebar {
-      display: none;
-      position: fixed; top: 0; left: 0; bottom: 0; width: 262px;
+      display: none; position: fixed; top: 0; left: 0; bottom: 0; width: 262px;
       background: var(--nav-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
       border-right: 1.5px solid var(--nav-border);
       padding: 22px 16px; z-index: 1040; flex-direction: column;
-      box-shadow: 8px 0 30px rgba(74, 118, 206, 0.08);
+      box-shadow: 8px 0 30px rgba(74, 118, 206, 0.10);
     }
     .sidebar-nav-btn {
       display: flex; align-items: center; gap: 12px;
@@ -702,10 +652,10 @@
       border: 1.5px solid transparent; background: transparent; color: var(--nav-inactive);
       font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
       font-weight: 700; font-size: 0.94rem; text-align: left;
-      transition: all 0.22s ease; cursor: pointer; margin-bottom: 8px;
+      transition: all 0.22s ease; cursor: pointer; margin-bottom: 10px;
     }
     .sidebar-nav-btn i { font-size: 1.2rem; }
-    .sidebar-nav-btn:hover { background: var(--surface-soft-3d); border-color: var(--border-glass); color: var(--accent-primary); box-shadow: var(--shadow-3d-soft); }
+    .sidebar-nav-btn:hover { background: var(--surface-soft-3d); border-color: var(--border-white-3d); color: var(--accent-primary); box-shadow: var(--shadow-3d-soft); }
     .sidebar-nav-btn.active { background: var(--btn-3d-grad); color: #FFFFFF !important; border-color: rgba(255, 255, 255, 0.28); box-shadow: var(--btn-3d-shadow); }
 
     .portal-main { width: 100%; padding-bottom: 94px; }
@@ -714,15 +664,17 @@
       background: var(--nav-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
       border-bottom: 1.5px solid var(--nav-border);
       border-bottom-left-radius: 26px; border-bottom-right-radius: 26px;
-      padding: 12px 16px; box-shadow: 0 8px 24px rgba(74, 118, 206, 0.08);
+      padding: 12px 16px; box-shadow: 0 8px 24px rgba(74, 118, 206, 0.10);
     }
     .topbar-icon-btn {
       width: 40px; height: 40px; border-radius: 14px;
-      border: 1.5px solid var(--border-glass); background: var(--surface-soft-3d); color: var(--text-primary);
-      box-shadow: var(--shadow-3d-soft); display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer; transition: all 0.2s ease;
+      border: 1.5px solid var(--border-white-3d); background: var(--surface-soft-3d); color: var(--text-primary);
+      box-shadow: 0 4px 0 var(--slab-ice-lip), 0 8px 14px var(--slab-ice-glow-soft);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.18s ease;
     }
     .topbar-icon-btn:hover { border-color: var(--accent-sky); color: var(--accent-primary); transform: translateY(-2px); }
+    .topbar-icon-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--slab-ice-lip); }
 
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; width: 100%;
@@ -731,7 +683,7 @@
       display: flex; justify-content: space-around; align-items: center;
       padding: 10px 6px 16px 6px;
       border-top-left-radius: 28px; border-top-right-radius: 28px;
-      box-shadow: 0 -10px 28px rgba(74, 118, 206, 0.12);
+      box-shadow: 0 -10px 28px rgba(74, 118, 206, 0.14);
       z-index: 1040;
     }
     .bottom-nav .nav-item {
@@ -754,51 +706,36 @@
 
     @media (max-width: 575.98px) {
       .slab-menu-card { min-height: 92px; padding: 13px 14px; gap: 13px; border-radius: 22px; }
-      .slab-icon-stage { width: 58px; height: 58px; min-width: 58px; font-size: 1.55rem; border-radius: 17px; }
+      .slab-icon-stage, .slab-unit-stage { width: 60px; height: 60px; min-width: 60px; font-size: 1.55rem; border-radius: 17px; }
       .slab-title { font-size: 0.96rem; }
       .slab-sub { font-size: 0.74rem; }
+      .sinergy-hero-3d img { max-height: 96px; }
     }
 
-    /* BANNER GAMBAR OPSIONAL */
     .hero-banner-box {
       border-radius: 26px; overflow: hidden;
-      border: 1.5px solid var(--border-glass);
-      box-shadow: var(--shadow-3d-card);
-      position: relative;
-      background: #FFFFFF;
+      border: 1.5px solid var(--border-white-3d);
+      box-shadow: var(--shadow-3d-card); position: relative; background: #FFFFFF;
     }
     .hero-banner-box img { width: 100%; display: block; object-fit: cover; max-height: 220px; }
-    .hero-banner-box img.banner-contain {
-      object-fit: contain;
-      max-height: 155px;
-      padding: 10px 18px;
-      background: #FFFFFF;
-    }
 
-    /* KARTU EQUIPMENT 3D (GRID DATA UNIT) */
-    .equip-unit-card {
-      background: var(--surface-card);
-      border: 1.5px solid var(--border-glass);
-      border-radius: 24px;
-      overflow: hidden;
-      box-shadow: var(--shadow-3d-soft);
-      cursor: pointer;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-      height: 100%;
+    /* HEADER DETAIL UNIT 3D */
+    .detail-unit-hero {
+      display: flex; align-items: center; gap: 18px; padding: 20px;
+      background: linear-gradient(135deg, rgba(47, 164, 255, 0.12) 0%, rgba(76, 61, 247, 0.10) 100%);
+      border-bottom: 1.5px solid var(--border-subtle);
     }
-    .equip-unit-card:hover { transform: translateY(-4px); border-color: var(--accent-sky); box-shadow: var(--shadow-3d-card); }
-    .equip-thumb {
-      background: #FFFFFF;
-      height: 122px; display: flex; align-items: center; justify-content: center; overflow: hidden;
-      border-bottom: 1px solid var(--border-subtle);
+    .detail-unit-thumb-3d {
+      width: 96px; height: 96px; min-width: 96px; border-radius: 24px;
+      overflow: hidden; background: #FFFFFF; border: 3px solid #FFFFFF;
+      box-shadow: 0 6px 0 #8FAEE4, 0 14px 24px rgba(40, 78, 158, 0.28);
+      cursor: zoom-in; display: flex; align-items: center; justify-content: center;
     }
-    [data-theme="dark"] .equip-thumb { background: rgba(255, 255, 255, 0.95); }
-    .equip-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .detail-unit-thumb-3d img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .section-eyebrow {
-      font-family: 'Outfit', sans-serif;
-      font-size: 0.7rem; font-weight: 800; color: var(--accent-primary);
-      letter-spacing: 1.2px; text-transform: uppercase;
+      font-family: 'Outfit', sans-serif; font-size: 0.72rem; font-weight: 800;
+      color: var(--accent-primary); letter-spacing: 1.2px; text-transform: uppercase;
     }
 
     .detail-row {
@@ -811,7 +748,7 @@
 
     .poster-box {
       border-radius: 24px; overflow: hidden;
-      border: 1.5px solid var(--border-glass); box-shadow: var(--shadow-3d-card);
+      border: 1.5px solid var(--border-white-3d); box-shadow: var(--shadow-3d-card);
       cursor: zoom-in; position: relative; background: var(--surface-card);
     }
     .poster-box img { width: 100%; display: block; height: auto; }
@@ -834,10 +771,10 @@
     .table th, .table td { background: transparent !important; color: var(--text-primary) !important; border-bottom: 1px solid var(--border-subtle) !important; vertical-align: middle; }
     .table thead th { background: var(--surface-subtle) !important; color: var(--accent-soft-text) !important; font-size: 0.74rem; text-transform: uppercase; font-weight: 800; }
 
-    .swal2-popup { background: var(--swal-bg) !important; color: var(--swal-text) !important; border-radius: 28px !important; border: 1.5px solid var(--border-glass) !important; box-shadow: var(--shadow-3d-card) !important; }
+    .swal2-popup { background: var(--swal-bg) !important; color: var(--swal-text) !important; border-radius: 28px !important; border: 1.5px solid var(--border-white-3d) !important; box-shadow: var(--shadow-3d-card) !important; }
     .swal2-title, .swal2-html-container { color: var(--swal-text) !important; font-family: 'Plus Jakarta Sans', sans-serif !important; }
     .swal2-title { font-family: 'Outfit', sans-serif !important; font-weight: 800 !important; }
-    .swal2-input, .swal2-select { background: var(--surface-input) !important; color: var(--text-primary) !important; border: 1.5px solid var(--border-subtle) !important; border-radius: 16px !important; }
+    .swal2-input, .swal2-select { background: var(--surface-input) !important; color: var(--text-primary) !important; border: 1.5px solid var(--border-white-3d) !important; border-radius: 16px !important; }
     .swal2-confirm, .swal2-cancel { border-radius: 999px !important; font-weight: 700 !important; padding: 10px 24px !important; }
 
     .lightbox-overlay {
@@ -855,22 +792,22 @@
   </style>
 </head>
 <body>
-  <!-- DEKORASI BOLA & CINCIN KACA 3D -->
+  <!-- DEKORASI BOLA KACA 3D -->
   <div class="bg-orb bg-orb-1"></div>
   <div class="bg-orb bg-orb-2"></div>
   <div class="bg-orb bg-orb-3"></div>
   <div class="bg-orb bg-orb-4"></div>
 
-  <!-- LIGHTBOX ZOOM POSTER -->
+  <!-- LIGHTBOX ZOOM POSTER / FOTO -->
   <div id="posterLightbox" class="lightbox-overlay" onclick="closeLightbox()">
     <button type="button" class="lightbox-close" onclick="closeLightbox()">&times;</button>
-    <img id="lightboxImg" src="" alt="Poster Zoom" onclick="event.stopPropagation()">
+    <img id="lightboxImg" src="" alt="Zoom" onclick="event.stopPropagation()">
   </div>
 
   <div class="app-layer">
 
     <!-- ===================================================================
-         MODUL 0: HALAMAN LOGIN SSO SAKU FABRIKASI (RINGKAS & 3D)
+         MODUL 0: HALAMAN LOGIN SSO SAKU FABRIKASI
          =================================================================== -->
     <div id="loginView" style="display:none; min-height: 100vh; padding: 18px 14px; align-items: center; justify-content: center;">
       <button type="button" class="theme-fab-login" onclick="toggleTheme()" title="Ganti Light / Dark Mode">
@@ -917,7 +854,7 @@
             </button>
           </form>
 
-          <div class="mt-2 pt-1">
+          <div class="mt-3">
             <button type="button" class="btn btn-soft-3d w-100 btn-sm py-2 d-flex align-items-center justify-content-center gap-2" style="border-radius: 999px; font-size: 0.8rem;" onclick="hubungiAdminWA('daftar_nik')">
               <i class="bi bi-whatsapp text-accent fs-6"></i>
               <span>Belum Punya NIK? Hubungi Admin</span>
@@ -959,11 +896,11 @@
     </div>
 
     <!-- ===================================================================
-         PORTAL UTAMA SAKU FABRIKASI (LOGGED-IN & GUEST SAFETY MODE)
+         PORTAL UTAMA SAKU FABRIKASI
          =================================================================== -->
     <div id="portalShell" class="portal-shell">
 
-      <!-- SIDEBAR DESKTOP (PC / LAPTOP >= 992px) -->
+      <!-- SIDEBAR DESKTOP -->
       <aside class="desktop-sidebar" id="desktopSidebar">
         <div class="d-flex align-items-center gap-3 mb-4 px-1">
           <div class="logo-squircle-sm">
@@ -1042,23 +979,16 @@
           </div>
         </header>
 
-        <!-- CONTAINER HALAMAN -->
         <div class="container-fluid px-3 px-md-4 py-3" style="max-width: 1120px;">
 
-          <!-- ===============================================================
-               TAB 1: HOME (SUPER SIMPEL — HANYA MENU BALOK 3D TANPA TEKS PANJANG)
-               =============================================================== -->
+          <!-- TAB 1: HOME (SINERGY 3D MELAYANG TANPA BAR + MENU BALOK 3D) -->
           <section id="tab-home" class="portal-tab fade-in" style="display:none;">
-            <div class="hero-banner-box mb-3" id="homeBannerBox"></div>
-
+            <div id="homeBannerContainer"></div>
             <div class="row g-3 g-md-4 mb-4" id="homeQuickAccessGrid"></div>
-
             <div id="homePosterBox"></div>
           </section>
 
-          <!-- ===============================================================
-               TAB 2: ADMINISTRASI (SEMUA MENU BALOK 3D TIMBUL)
-               =============================================================== -->
+          <!-- TAB 2: ADMINISTRASI -->
           <section id="tab-administrasi" class="portal-tab fade-in" style="display:none;">
             <div class="hero-banner-box mb-3" id="adminBannerBox" style="display:none;"></div>
 
@@ -1085,15 +1015,11 @@
             <div id="adminPosterBox"></div>
           </section>
 
-          <!-- ===============================================================
-               TAB 3: SAFETY (SEMUA MENU BALOK 3D TIMBUL + MODE TAMU)
-               =============================================================== -->
+          <!-- TAB 3: SAFETY -->
           <section id="tab-safety" class="portal-tab fade-in" style="display:none;">
             <div id="guestBannerAlert" class="neo-card p-3 mb-3 d-none" style="border-left: 5px solid var(--accent-royal);">
               <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
-                <div class="small">
-                  <b class="text-accent"><i class="bi bi-info-circle-fill me-1"></i>Mode Tamu (IKK &amp; SOP)</b>
-                </div>
+                <div class="small"><b class="text-accent"><i class="bi bi-info-circle-fill me-1"></i>Mode Tamu (IKK &amp; SOP)</b></div>
                 <button type="button" class="btn btn-primary-3d btn-sm py-1 px-3" onclick="exitGuestToLogin()">Masuk Sekarang</button>
               </div>
             </div>
@@ -1118,22 +1044,16 @@
             <div id="safetyPosterBox"></div>
           </section>
 
-          <!-- ===============================================================
-               TAB 4: EQUIPMENT (HUB BALOK 3D + 3 SUB-MODUL DATA SPREADSHEET)
-               =============================================================== -->
+          <!-- TAB 4: EQUIPMENT -->
           <section id="tab-equipment" class="portal-tab fade-in" style="display:none;">
 
-            <!-- HUB EQUIPMENT (3 BALOK 3D TIMBUL) -->
+            <!-- HUB EQUIPMENT -->
             <div id="equip-hub">
               <div class="hero-banner-box mb-3" id="equipBannerBox" style="display:none;"></div>
-
               <div class="row g-3 g-md-4">
                 <div class="col-12 col-md-6">
                   <button type="button" class="slab-menu-card slab-sky" onclick="openEquipModule('populasi')">
-                    <div class="slab-icon-stage">
-                      <i class="bi bi-clipboard2-data-fill"></i>
-                      <span class="slab-mini-dot"><i class="bi bi-search"></i></span>
-                    </div>
+                    <div class="slab-icon-stage"><i class="bi bi-clipboard2-data-fill"></i><span class="slab-mini-dot"><i class="bi bi-search"></i></span></div>
                     <div class="slab-content">
                       <div class="slab-dots-accent"><span></span><span></span><span></span></div>
                       <h5 class="slab-title">POPULASI &amp; STATUS UNIT</h5>
@@ -1145,10 +1065,7 @@
 
                 <div class="col-12 col-md-6">
                   <button type="button" class="slab-menu-card slab-royal" onclick="openEquipModule('hm')">
-                    <div class="slab-icon-stage">
-                      <i class="bi bi-speedometer2"></i>
-                      <span class="slab-mini-dot"><i class="bi bi-clock"></i></span>
-                    </div>
+                    <div class="slab-icon-stage"><i class="bi bi-speedometer2"></i><span class="slab-mini-dot"><i class="bi bi-clock"></i></span></div>
                     <div class="slab-content">
                       <div class="slab-dots-accent"><span></span><span></span><span></span></div>
                       <h5 class="slab-title">HM UNIT</h5>
@@ -1160,10 +1077,7 @@
 
                 <div class="col-12 col-md-6">
                   <button type="button" class="slab-menu-card slab-indigo" onclick="openEquipModule('pi')">
-                    <div class="slab-icon-stage">
-                      <i class="bi bi-globe-asia-australia"></i>
-                      <span class="slab-mini-dot"><i class="bi bi-check2"></i></span>
-                    </div>
+                    <div class="slab-icon-stage"><i class="bi bi-globe-asia-australia"></i><span class="slab-mini-dot"><i class="bi bi-check2"></i></span></div>
                     <div class="slab-content">
                       <div class="slab-dots-accent"><span></span><span></span><span></span></div>
                       <h5 class="slab-title">HISTORY PERIODIC INSPECTION</h5>
@@ -1181,8 +1095,8 @@
                 <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openEquipModule('hub')"><i class="bi bi-arrow-left me-1"></i>Equipment</button>
                 <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="loadPopulasi(true)"><i class="bi bi-arrow-clockwise me-1"></i>Sync</button>
               </div>
-              <div class="row g-2 mb-3">
-                <div class="col-6"><button type="button" class="btn btn-soft-3d w-100 btn-sm py-2" onclick="openEquipModule('hm')"><i class="bi bi-search me-1"></i>Cek HM Unit</button></div>
+              <div class="row g-3 mb-3">
+                <div class="col-6"><button type="button" class="btn btn-soft-3d w-100 btn-sm py-2" onclick="openEquipModule('hm')"><i class="bi bi-speedometer2 me-1"></i>Cek HM Unit</button></div>
                 <div class="col-6"><button type="button" class="btn btn-primary-3d btn-block-3d w-100 btn-sm py-2" onclick="openEquipModule('pi')"><i class="bi bi-graph-up me-1"></i>Historical PI</button></div>
               </div>
 
@@ -1201,13 +1115,12 @@
                   <select class="form-select" id="filterPopType" onchange="filterPopulasi()"><option value="">Semua Type</option></select>
                 </div>
               </div>
-              <div class="row g-3" id="populasiGrid"></div>
-              <div class="text-center mt-3" id="populasiLoadMoreWrap" style="display:none;">
+              <div class="row g-3 g-md-4" id="populasiGrid"></div>
+              <div class="text-center mt-4" id="populasiLoadMoreWrap" style="display:none;">
                 <button type="button" class="btn btn-soft-3d px-4" onclick="loadMorePopulasi()">Tampilkan Lebih Banyak</button>
               </div>
             </div>
 
-            <!-- DETAIL POPULASI UNIT -->
             <div id="equip-populasi-detail" style="display:none;"></div>
 
             <!-- SUB-MODUL 4.2: HM UNIT -->
@@ -1216,8 +1129,8 @@
                 <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openEquipModule('hub')"><i class="bi bi-arrow-left me-1"></i>Equipment</button>
                 <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="loadHM(true)"><i class="bi bi-arrow-clockwise me-1"></i>Sync</button>
               </div>
-              <div class="row g-2 mb-3">
-                <div class="col-6"><button type="button" class="btn btn-soft-3d w-100 btn-sm py-2" onclick="openEquipModule('populasi')"><i class="bi bi-search me-1"></i>Populasi Unit</button></div>
+              <div class="row g-3 mb-3">
+                <div class="col-6"><button type="button" class="btn btn-soft-3d w-100 btn-sm py-2" onclick="openEquipModule('populasi')"><i class="bi bi-truck me-1"></i>Populasi Unit</button></div>
                 <div class="col-6"><button type="button" class="btn btn-primary-3d btn-block-3d w-100 btn-sm py-2" onclick="openEquipModule('pi')"><i class="bi bi-graph-up me-1"></i>Historical PI</button></div>
               </div>
 
@@ -1236,13 +1149,12 @@
                   <select class="form-select" id="filterHMShift" onchange="filterHM()"><option value="">Semua Shift</option></select>
                 </div>
               </div>
-              <div class="row g-3" id="hmGrid"></div>
-              <div class="text-center mt-3" id="hmLoadMoreWrap" style="display:none;">
+              <div class="row g-3 g-md-4" id="hmGrid"></div>
+              <div class="text-center mt-4" id="hmLoadMoreWrap" style="display:none;">
                 <button type="button" class="btn btn-soft-3d px-4" onclick="loadMoreHM()">Tampilkan Lebih Banyak</button>
               </div>
             </div>
 
-            <!-- DETAIL HM UNIT -->
             <div id="equip-hm-detail" style="display:none;"></div>
 
             <!-- SUB-MODUL 4.3: HISTORICAL PI UNIT -->
@@ -1251,9 +1163,9 @@
                 <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openEquipModule('hub')"><i class="bi bi-arrow-left me-1"></i>Equipment</button>
                 <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="loadPI(true)"><i class="bi bi-arrow-clockwise me-1"></i>Sync</button>
               </div>
-              <div class="row g-2 mb-3">
-                <div class="col-6"><button type="button" class="btn btn-soft-3d w-100 btn-sm py-2" onclick="openEquipModule('populasi')"><i class="bi bi-search me-1"></i>Populasi Unit</button></div>
-                <div class="col-6"><button type="button" class="btn btn-primary-3d btn-block-3d w-100 btn-sm py-2" onclick="openEquipModule('hm')"><i class="bi bi-search me-1"></i>HM Unit</button></div>
+              <div class="row g-3 mb-3">
+                <div class="col-6"><button type="button" class="btn btn-soft-3d w-100 btn-sm py-2" onclick="openEquipModule('populasi')"><i class="bi bi-truck me-1"></i>Populasi Unit</button></div>
+                <div class="col-6"><button type="button" class="btn btn-primary-3d btn-block-3d w-100 btn-sm py-2" onclick="openEquipModule('hm')"><i class="bi bi-speedometer2 me-1"></i>HM Unit</button></div>
               </div>
 
               <h4 class="font-display mb-3" style="font-weight:800;">Historical PI Unit <span class="badge badge-soft-blue ms-1" id="piCountBadge">0</span></h4>
@@ -1271,19 +1183,16 @@
                   <select class="form-select" id="filterPIStatus" onchange="filterPI()"><option value="">Semua Status</option></select>
                 </div>
               </div>
-              <div class="row g-3" id="piGrid"></div>
-              <div class="text-center mt-3" id="piLoadMoreWrap" style="display:none;">
+              <div class="row g-3 g-md-4" id="piGrid"></div>
+              <div class="text-center mt-4" id="piLoadMoreWrap" style="display:none;">
                 <button type="button" class="btn btn-soft-3d px-4" onclick="loadMorePI()">Tampilkan Lebih Banyak</button>
               </div>
             </div>
 
-            <!-- DETAIL HISTORICAL PI -->
             <div id="equip-pi-detail" style="display:none;"></div>
           </section>
 
-          <!-- ===============================================================
-               PANEL ADMINISTRATOR (KHUSUS RULES === ADMINISTRATOR)
-               =============================================================== -->
+          <!-- PANEL ADMINISTRATOR -->
           <section id="tab-admin" class="portal-tab fade-in" style="display:none;">
             <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
               <div>
@@ -1298,7 +1207,6 @@
               <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2" id="admTabBtnSet" onclick="switchAdminSubTab('settings')"><i class="bi bi-image me-1"></i>Pengaturan &amp; Gambar</button>
             </div>
 
-            <!-- Admin Sub-Tab 1: Menu & Link -->
             <div id="adm-sub-menu" class="neo-card p-3 p-md-4">
               <div class="row g-2 align-items-center mb-3">
                 <div class="col-12 col-md-4">
@@ -1332,7 +1240,6 @@
               </div>
             </div>
 
-            <!-- Admin Sub-Tab 2: Kelola Akun -->
             <div id="adm-sub-users" class="neo-card p-3 p-md-4" style="display:none;">
               <div class="row g-2 align-items-center mb-3">
                 <div class="col-7 col-md-8">
@@ -1357,7 +1264,6 @@
               </div>
             </div>
 
-            <!-- Admin Sub-Tab 3: Pengaturan & Gambar -->
             <div id="adm-sub-settings" class="neo-card p-3 p-md-4" style="display:none;">
               <p class="small text-muted mb-3">Tempelkan link gambar Google Drive (akses <b>Anyone with the link</b>) atau URL gambar langsung. Jika dikosongkan, sistem otomatis memakai aset bawaan GitHub (<code>sinergy.png</code> &amp; <code>unit.jpeg</code>).</p>
               <form id="admSettingsForm" onsubmit="saveAdminSettings(event)">
@@ -1372,7 +1278,7 @@
         </div>
       </main>
 
-      <!-- BOTTOM NAVIGATION MOBILE (< 992px) -->
+      <!-- BOTTOM NAVIGATION MOBILE -->
       <nav class="bottom-nav" id="mobileBottomNav">
         <button type="button" class="nav-item active" data-tab="home" onclick="switchTab('home')">
           <i class="bi bi-house-door-fill"></i><span>Home</span>
@@ -1403,7 +1309,7 @@
     const FALLBACK_LOGO_SVG_SM = `<svg width="26" height="26" viewBox="0 0 64 64" fill="none"><path d="M12 22C20 12 30 12 36 19C42 26 50 26 56 16" stroke="#93C5FD" stroke-width="8" stroke-linecap="round"/><path d="M10 35C18 25 28 25 34 32C40 39 48 39 54 29" stroke="#2563EB" stroke-width="8" stroke-linecap="round"/><path d="M8 48C16 38 26 38 32 45C38 52 46 52 52 42" stroke="#1D4ED8" stroke-width="8" stroke-linecap="round"/></svg>`;
 
     const FALLBACK_UNIT_SVG = `
-      <svg width="96" height="68" viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg width="56" height="44" viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs><linearGradient id="uBlue" x1="10" y1="24" x2="98" y2="62" gradientUnits="userSpaceOnUse"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#2563EB"/></linearGradient></defs>
         <rect x="14" y="34" width="52" height="26" rx="7" fill="url(#uBlue)"/>
         <path d="M66 38H90L98 52V60H66V38Z" fill="#1D4ED8"/>
@@ -1413,7 +1319,6 @@
         <circle cx="84" cy="64" r="11" fill="#0F172A"/><circle cx="84" cy="64" r="5" fill="#93C5FD"/>
       </svg>`;
 
-    // Urutan variasi warna balok 3D (selaras tema Ice-Blue)
     const SLAB_VARIANTS = ["slab-sky", "slab-royal", "slab-indigo", "slab-ice"];
 
     let currentUser = null;
@@ -1434,9 +1339,6 @@
     const equipPromises = {};
     let equipPreloadTriggered = false;
 
-    // =========================================================================
-    // API HELPER & AUTO-RESIZE THUMBNAIL DRIVE
-    // =========================================================================
     async function callApi(action, payload = {}) {
       const resp = await fetch(API_URL, {
         method: "POST",
@@ -1479,9 +1381,6 @@
       return fallback;
     }
 
-    // =========================================================================
-    // TEMA LIGHT / DARK MODE (TERHUBUNG DENGAN WELDCARE)
-    // =========================================================================
     function applyTheme(theme) {
       const t = theme === "dark" ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", t);
@@ -1508,16 +1407,11 @@
       }
     }
 
-    // =========================================================================
-    // INISIALISASI APLIKASI & PENGECEKAN SESI SSO
-    // =========================================================================
     window.onload = async function () {
       applyTheme(localStorage.getItem("saku_theme") || "light");
 
       const params = new URLSearchParams(window.location.search);
-      if (params.get("redirect")) {
-        pendingRedirect = params.get("redirect");
-      }
+      if (params.get("redirect")) pendingRedirect = params.get("redirect");
 
       try {
         const cachedInit = localStorage.getItem("saku_init_cache");
@@ -1552,14 +1446,8 @@
       document.getElementById("loginView").style.display = "flex";
     }
 
-    // =========================================================================
-    // MODUL 0: LOGIN, WAJIB GANTI SANDI, AKSES CEPAT, & BANTUAN WA
-    // =========================================================================
     function quickLoginAction(target) {
-      if (target === "guest_safety") {
-        enterPortal(true);
-        return;
-      }
+      if (target === "guest_safety") { enterPortal(true); return; }
       const label = target === "weldcare" ? "P2H (WELDCARE)" : "APD & Tools";
       Swal.fire({
         icon: "info",
@@ -1611,9 +1499,7 @@
         confirmButtonText: '<i class="bi bi-whatsapp me-1"></i> Chat WhatsApp',
         cancelButtonText: "Batal"
       }).then(res => {
-        if (res.isConfirmed) {
-          window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, "_blank");
-        }
+        if (res.isConfirmed) window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, "_blank");
       });
     }
 
@@ -1628,12 +1514,8 @@
       try {
         const res = await callApi("login", { nik, password: pass });
         Swal.close();
-
-        if (res.mustChangePassword) {
-          await promptMandatoryPasswordChange(res.user, remember);
-        } else {
-          finalizeLogin(res.user, remember);
-        }
+        if (res.mustChangePassword) await promptMandatoryPasswordChange(res.user, remember);
+        else finalizeLogin(res.user, remember);
       } catch (err) {
         Swal.fire({ icon: "error", title: "Login Gagal", text: err.message, confirmButtonColor: "#2563EB" });
       }
@@ -1646,8 +1528,7 @@
         html: `
           <p class="small mb-3">Halo <b>${esc(user.nama)}</b>,<br>Demi keamanan, kata sandi awal yang sama dengan NIK wajib diganti sebelum masuk ke portal.</p>
           <input type="password" id="firstNewPass" class="swal2-input" placeholder="Kata sandi baru (min. 4 karakter)">
-          <input type="password" id="firstConfirmPass" class="swal2-input" placeholder="Ulangi kata sandi baru">
-        `,
+          <input type="password" id="firstConfirmPass" class="swal2-input" placeholder="Ulangi kata sandi baru">`,
         allowOutsideClick: false,
         allowEscapeKey: false,
         showCancelButton: true,
@@ -1672,13 +1553,7 @@
       });
 
       if (result.isConfirmed) {
-        await Swal.fire({
-          icon: "success",
-          title: "Kata Sandi Diperbarui!",
-          text: "Silakan lanjut menggunakan SAKU FABRIKASI.",
-          timer: 1500,
-          showConfirmButton: false
-        });
+        await Swal.fire({ icon: "success", title: "Kata Sandi Diperbarui!", text: "Silakan lanjut menggunakan SAKU FABRIKASI.", timer: 1500, showConfirmButton: false });
         finalizeLogin(user, remember);
       }
     }
@@ -1697,7 +1572,6 @@
         localStorage.removeItem("saku_user");
         localStorage.removeItem("weldcare_user");
       }
-
       await refreshPortalData(false);
       if (executePendingRedirect()) return;
       enterPortal(false);
@@ -1714,23 +1588,12 @@
       }
       if (target === "apd") {
         const urlApd = portalSettings.URL_APD || "";
-        if (urlApd) {
-          window.location.href = urlApd;
-          return true;
-        }
-        Swal.fire({
-          icon: "info",
-          title: "Link APD & Tools Belum Diatur",
-          text: "Admin dapat mengatur URL APD & Tools melalui Panel Admin → Pengaturan.",
-          confirmButtonColor: "#2563EB"
-        });
+        if (urlApd) { window.location.href = urlApd; return true; }
+        Swal.fire({ icon: "info", title: "Link APD & Tools Belum Diatur", text: "Admin dapat mengatur URL APD & Tools melalui Panel Admin → Pengaturan.", confirmButtonColor: "#2563EB" });
       }
       return false;
     }
 
-    // =========================================================================
-    // MASUK PORTAL (MODE LOGIN & MODE TAMU) + BACKGROUND PRELOAD EQUIPMENT
-    // =========================================================================
     function enterPortal(guest) {
       isGuestMode = guest;
       document.getElementById("loginView").style.display = "none";
@@ -1782,25 +1645,17 @@
       }
     }
 
-    function exitGuestToLogin() {
-      isGuestMode = false;
-      showLoginScreen();
-    }
+    function exitGuestToLogin() { isGuestMode = false; showLoginScreen(); }
 
     function switchTab(tabName) {
       if (isGuestMode && tabName !== "safety") {
         Swal.fire({
-          icon: "info",
-          title: "Login Diperlukan",
+          icon: "info", title: "Login Diperlukan",
           text: "Silakan masuk menggunakan NIK untuk mengakses tab " + tabName.toUpperCase() + ".",
-          showCancelButton: true,
-          confirmButtonText: "Ke Halaman Login",
-          cancelButtonText: "Tetap di Safety",
-          confirmButtonColor: "#2563EB"
+          showCancelButton: true, confirmButtonText: "Ke Halaman Login", cancelButtonText: "Tetap di Safety", confirmButtonColor: "#2563EB"
         }).then(r => { if (r.isConfirmed) exitGuestToLogin(); });
         return;
       }
-
       if (tabName === "admin" && (!currentUser || currentUser.rules !== "ADMINISTRATOR")) return;
 
       currentTab = tabName;
@@ -1812,13 +1667,7 @@
         btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
       });
 
-      const titles = {
-        home: "SAKU FABRIKASI",
-        administrasi: "ADMINISTRASI",
-        safety: "SAFETY & K3",
-        equipment: "EQUIPMENT",
-        admin: "PANEL ADMIN"
-      };
+      const titles = { home: "SAKU FABRIKASI", administrasi: "ADMINISTRASI", safety: "SAFETY & K3", equipment: "EQUIPMENT", admin: "PANEL ADMIN" };
       document.getElementById("topbarTitle").innerText = titles[tabName] || "SAKU FABRIKASI";
 
       if (tabName === "equipment") openEquipModule("hub");
@@ -1827,9 +1676,6 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // =========================================================================
-    // MUAT & RENDER DATA PORTAL (SEMUA MENU MENGGUNAKAN BALOK 3D TIMBUL)
-    // =========================================================================
     async function refreshPortalData(showToast) {
       try {
         const isAdmin = currentUser && currentUser.rules === "ADMINISTRATOR";
@@ -1840,14 +1686,9 @@
         localStorage.setItem("saku_init_cache", JSON.stringify(data));
         renderAllPortalViews();
         if (currentTab === "admin") renderAdminMenuTable();
-
-        if (showToast) {
-          Swal.fire({ toast: true, position: "top-end", icon: "success", title: "Data portal diperbarui", showConfirmButton: false, timer: 1600 });
-        }
+        if (showToast) Swal.fire({ toast: true, position: "top-end", icon: "success", title: "Data portal diperbarui", showConfirmButton: false, timer: 1600 });
       } catch (err) {
-        if (showToast) {
-          Swal.fire({ icon: "error", title: "Gagal Memuat", text: err.message, confirmButtonColor: "#2563EB" });
-        }
+        if (showToast) Swal.fire({ icon: "error", title: "Gagal Memuat", text: err.message, confirmButtonColor: "#2563EB" });
       }
     }
 
@@ -1859,18 +1700,13 @@
       return reqRole.split(",").map(s => s.trim()).includes(currentUser.rules);
     }
 
-    function renderOptionalBanner(elId, imgUrl, isContain = false) {
+    function renderOptionalBanner(elId, imgUrl) {
       const box = document.getElementById(elId);
       if (!box) return;
       const formatted = formatImgUrl(imgUrl, 1200);
-      if (!formatted) {
-        box.style.display = "none";
-        box.innerHTML = "";
-        return;
-      }
+      if (!formatted) { box.style.display = "none"; box.innerHTML = ""; return; }
       box.style.display = "block";
-      const cls = isContain ? "banner-contain" : "";
-      box.innerHTML = `<img src="${esc(formatted)}" alt="Banner" class="${cls}" loading="lazy" onerror="this.parentElement.style.display='none'">`;
+      box.innerHTML = `<img src="${esc(formatted)}" alt="Banner" loading="lazy" onerror="this.parentElement.style.display='none'">`;
     }
 
     function renderPosterHtml(imgUrl, caption) {
@@ -1890,14 +1726,9 @@
       if (tipe === "SSO_APP") return "Aplikasi Internal Terhubung";
       if (tipe === "INTERNAL") return "Akses Cepat Modul";
       const katMap = {
-        AKSES_CEPAT: "Menu Pintasan",
-        REGULASI: "Dokumen Regulasi",
-        FORM_PENGAJUAN: "Formulir Pengajuan",
-        LAYANAN: "Portal & Unduhan",
-        FORM_PENGAMBILAN: "Formulir Pengambilan",
-        ATURAN_K3: "Panduan Keselamatan",
-        IKK_FABRIKASI: "Hot Work Permit",
-        DOKUMEN_K3: "Dokumen Standar K3"
+        AKSES_CEPAT: "Menu Pintasan", REGULASI: "Dokumen Regulasi", FORM_PENGAJUAN: "Formulir Pengajuan",
+        LAYANAN: "Portal & Unduhan", FORM_PENGAMBILAN: "Formulir Pengambilan", ATURAN_K3: "Panduan Keselamatan",
+        IKK_FABRIKASI: "Hot Work Permit", DOKUMEN_K3: "Dokumen Standar K3"
       };
       return katMap[String(m.KATEGORI || "").toUpperCase()] || "Buka Tautan";
     }
@@ -1929,11 +1760,7 @@
       const wrap = document.getElementById(wrapId);
       const el = document.getElementById(listId);
       if (!el) return;
-      if (!list.length) {
-        if (wrap) wrap.style.display = "none";
-        el.innerHTML = "";
-        return;
-      }
+      if (!list.length) { if (wrap) wrap.style.display = "none"; el.innerHTML = ""; return; }
       if (wrap) wrap.style.display = "block";
       el.innerHTML = list.map((m, i) => buildSlabCardHtml(m, i, variantOffset)).join("");
     }
@@ -1941,19 +1768,19 @@
     function renderAllPortalViews() {
       const activeMenus = portalMenus.filter(canSeeMenu);
 
-      // Banner: Home memakai sinergy.png (ringkas), tab lain hanya muncul jika diisi di PENGATURAN
-      const homeBannerSrc = portalSettings.BANNER_HOME || "sinergy.png";
-      renderOptionalBanner("homeBannerBox", homeBannerSrc, !portalSettings.BANNER_HOME);
-      renderOptionalBanner("adminBannerBox", portalSettings.BANNER_ADMIN, false);
-      renderOptionalBanner("safetyBannerBox", portalSettings.BANNER_SAFETY, false);
-      renderOptionalBanner("equipBannerBox", portalSettings.BANNER_EQUIPMENT, false);
+      // Home: sinergy.png melayang 3D tanpa kotak bar putih
+      const homeBannerContainer = document.getElementById("homeBannerContainer");
+      const bannerSrc = portalSettings.BANNER_HOME ? formatImgUrl(portalSettings.BANNER_HOME, 1200) : "sinergy.png";
+      homeBannerContainer.innerHTML = `<div class="sinergy-hero-3d"><img src="${esc(bannerSrc)}" alt="Synergy To Be Number 1" loading="lazy" onerror="this.parentElement.style.display='none'"></div>`;
 
-      // Poster K3 (tampil jika diisi di PENGATURAN)
+      renderOptionalBanner("adminBannerBox", portalSettings.BANNER_ADMIN);
+      renderOptionalBanner("safetyBannerBox", portalSettings.BANNER_SAFETY);
+      renderOptionalBanner("equipBannerBox", portalSettings.BANNER_EQUIPMENT);
+
       document.getElementById("homePosterBox").innerHTML = renderPosterHtml(portalSettings.POSTER_HOME, "Poster 9 Risiko Fatal");
       document.getElementById("adminPosterBox").innerHTML = renderPosterHtml(portalSettings.POSTER_ADMIN, "Poster 5R");
       document.getElementById("safetyPosterBox").innerHTML = renderPosterHtml(portalSettings.POSTER_SAFETY, "Poster SOP Safety");
 
-      // TAB 1: HOME — Langsung deretan menu balok 3D + 1 kartu Hubungi Admin
       const homeQuick = activeMenus.filter(m => m.TAB === "HOME");
       let homeHtml = homeQuick.map((m, i) => buildSlabCardHtml(m, i, 0)).join("");
       homeHtml += `
@@ -1973,14 +1800,12 @@
         </div>`;
       document.getElementById("homeQuickAccessGrid").innerHTML = homeHtml;
 
-      // TAB 2: ADMINISTRASI — Semua menu balok 3D
       const admMenus = activeMenus.filter(m => m.TAB === "ADMINISTRASI");
       renderSlabGroup("adminRegulasiWrap", "adminRegulasiList", admMenus.filter(m => m.KATEGORI === "REGULASI"), 0);
       renderSlabGroup("adminPengajuanWrap", "adminPengajuanList", admMenus.filter(m => m.KATEGORI === "FORM_PENGAJUAN"), 1);
       renderSlabGroup("adminLayananWrap", "adminLayananList", admMenus.filter(m => m.KATEGORI === "LAYANAN"), 2);
       renderSlabGroup("adminPengambilanWrap", "adminPengambilanList", admMenus.filter(m => m.KATEGORI === "FORM_PENGAMBILAN"), 0);
 
-      // TAB 3: SAFETY — Semua menu balok 3D
       const safMenus = activeMenus.filter(m => m.TAB === "SAFETY");
       renderSlabGroup("safetyAturanWrap", "safetyAturanList", safMenus.filter(m => m.KATEGORI === "ATURAN_K3"), 0);
       renderSlabGroup("safetyIkkWrap", "safetyIkkList", safMenus.filter(m => m.KATEGORI === "IKK_FABRIKASI"), 1);
@@ -1990,7 +1815,6 @@
     function openMenuTarget(menuId) {
       const m = portalMenus.find(x => x.ID === menuId);
       if (!m) return;
-
       const tipe = String(m.TIPE || "EXTERNAL").toUpperCase();
       const target = String(m.URL_TARGET || "").trim();
 
@@ -2005,32 +1829,20 @@
       }
 
       if (!target) {
-        Swal.fire({
-          icon: "info",
-          title: m.JUDUL,
-          text: "Link untuk menu ini belum diisi oleh Administrator. Silakan isi melalui Panel Admin → Kelola Menu & Link.",
-          confirmButtonColor: "#2563EB"
-        });
+        Swal.fire({ icon: "info", title: m.JUDUL, text: "Link untuk menu ini belum diisi oleh Administrator. Silakan isi melalui Panel Admin → Kelola Menu & Link.", confirmButtonColor: "#2563EB" });
         return;
       }
 
-      if (tipe === "SSO_APP") {
-        window.location.href = target;
-      } else {
-        window.open(target, "_blank", "noopener");
-      }
+      if (tipe === "SSO_APP") window.location.href = target;
+      else window.open(target, "_blank", "noopener");
     }
 
-    // =========================================================================
-    // LIGHTBOX & CLIPBOARD
-    // =========================================================================
     function openLightbox(url) {
       document.getElementById("lightboxImg").src = url;
       document.getElementById("posterLightbox").style.display = "flex";
     }
-    function closeLightbox() {
-      document.getElementById("posterLightbox").style.display = "none";
-    }
+    function closeLightbox() { document.getElementById("posterLightbox").style.display = "none"; }
+
     function copyText(val, label) {
       if (!val || val === "-") {
         Swal.fire({ toast: true, position: "top-end", icon: "warning", title: `${label} kosong`, showConfirmButton: false, timer: 1600 });
@@ -2044,21 +1856,12 @@
     }
 
     // =========================================================================
-    // MODUL 4: EQUIPMENT (UNIT.JPEG + BACKGROUND PRELOAD & CACHE PERMANEN)
+    // MODUL 4: EQUIPMENT (BALOK 3D + UNIT.JPEG + BACKGROUND PRELOAD)
     // =========================================================================
     function hydrateEquipCache() {
-      try {
-        const p = localStorage.getItem("saku_eq_populasi");
-        if (p && !populasiData.length) populasiData = JSON.parse(p);
-      } catch (e) {}
-      try {
-        const h = localStorage.getItem("saku_eq_hm");
-        if (h && !hmData.length) hmData = JSON.parse(h);
-      } catch (e) {}
-      try {
-        const i = localStorage.getItem("saku_eq_pi");
-        if (i && !piData.length) piData = JSON.parse(i);
-      } catch (e) {}
+      try { const p = localStorage.getItem("saku_eq_populasi"); if (p && !populasiData.length) populasiData = JSON.parse(p); } catch (e) {}
+      try { const h = localStorage.getItem("saku_eq_hm"); if (h && !hmData.length) hmData = JSON.parse(h); } catch (e) {}
+      try { const i = localStorage.getItem("saku_eq_pi"); if (i && !piData.length) piData = JSON.parse(i); } catch (e) {}
     }
 
     async function fetchEquipDataset(type, force = false) {
@@ -2079,38 +1882,26 @@
           try { localStorage.setItem(cfg.cacheKey, JSON.stringify(list)); } catch (e) {}
           return list;
         })
-        .finally(() => {
-          delete equipPromises[type];
-        });
+        .finally(() => { delete equipPromises[type]; });
 
       return equipPromises[type];
     }
 
     async function preloadEquipmentBackground() {
       const imgPreload = new Image();
-      imgPreload.src = portalSettings.IMG_UNIT_DEFAULT ? formatImgUrl(portalSettings.IMG_UNIT_DEFAULT, 400) : "unit.jpeg";
+      imgPreload.src = getUnitImgSrc(false);
 
-      const tasks = [
+      await Promise.allSettled([
         fetchEquipDataset("populasi", false).then(() => {
-          if (currentTab === "equipment" && currentEquipSub === "populasi") {
-            populatePopulasiFilters();
-            filterPopulasi();
-          }
+          if (currentTab === "equipment" && currentEquipSub === "populasi") { populatePopulasiFilters(); filterPopulasi(); }
         }).catch(() => {}),
         fetchEquipDataset("hm", false).then(() => {
-          if (currentTab === "equipment" && currentEquipSub === "hm") {
-            populateHMFilters();
-            filterHM();
-          }
+          if (currentTab === "equipment" && currentEquipSub === "hm") { populateHMFilters(); filterHM(); }
         }).catch(() => {}),
         fetchEquipDataset("pi", false).then(() => {
-          if (currentTab === "equipment" && currentEquipSub === "pi") {
-            populatePIFilters();
-            filterPI();
-          }
+          if (currentTab === "equipment" && currentEquipSub === "pi") { populatePIFilters(); filterPI(); }
         }).catch(() => {})
-      ];
-      await Promise.allSettled(tasks);
+      ]);
     }
 
     function openEquipModule(sub) {
@@ -2125,68 +1916,66 @@
       if (sub === "pi") loadPI(false);
     }
 
-    function getUnitThumbHtml(isDetail = false) {
+    function getUnitImgSrc(isDetail = false) {
       const customUrl = portalSettings.IMG_UNIT_DEFAULT ? formatImgUrl(portalSettings.IMG_UNIT_DEFAULT, isDetail ? 900 : 400) : "";
-      const src = customUrl || "unit.jpeg";
-      const pad = isDetail ? "10px" : "6px";
-      return `<img src="${esc(src)}" alt="Unit" loading="lazy" style="padding:${pad};" onerror="this.outerHTML=FALLBACK_UNIT_SVG">`;
+      return customUrl || "unit.jpeg";
     }
 
-    // --- 4.1 POPULASI UNIT (DATABASE_POPULASI) ---
+    function buildUnitSlabCard(idx, variantOffset, badgeText, titleText, subText, clickFn) {
+      const variant = SLAB_VARIANTS[(idx + variantOffset) % SLAB_VARIANTS.length];
+      const imgSrc = getUnitImgSrc(false);
+      return `
+        <div class="col-12 col-md-6">
+          <button type="button" class="slab-menu-card ${variant}" onclick="${clickFn}(${idx})">
+            <div class="slab-unit-stage">
+              <img src="${esc(imgSrc)}" alt="Unit" loading="lazy" onerror="this.outerHTML=FALLBACK_UNIT_SVG">
+            </div>
+            <div class="slab-content">
+              <span class="slab-unit-badge">${esc(badgeText)}</span>
+              <h5 class="slab-title text-truncate">${esc(titleText)}</h5>
+              <div class="slab-sub text-truncate">${esc(subText)}</div>
+            </div>
+            <div class="slab-arrow"><i class="bi bi-chevron-right"></i></div>
+          </button>
+        </div>`;
+    }
+
+    // --- 4.1 POPULASI UNIT ---
     async function loadPopulasi(force) {
       const grid = document.getElementById("populasiGrid");
-      if (!force && populasiData.length > 0) {
-        populatePopulasiFilters();
-        filterPopulasi();
-        return;
-      }
+      if (!force && populasiData.length > 0) { populatePopulasiFilters(); filterPopulasi(); return; }
 
       grid.innerHTML = `<div class="col-12 text-center py-5"><div class="spinner-border text-primary"></div><div class="small text-muted mt-2">${force ? "Menyinkronkan" : "Memuat"} data Populasi Unit...</div></div>`;
       try {
         await fetchEquipDataset("populasi", force);
-        populatePopulasiFilters();
-        filterPopulasi();
+        populatePopulasiFilters(); filterPopulasi();
         if (force) Swal.fire({ toast: true, position: "top-end", icon: "success", title: "Populasi Unit diperbarui", showConfirmButton: false, timer: 1500 });
       } catch (err) {
-        if (populasiData.length > 0) {
-          populatePopulasiFilters();
-          filterPopulasi();
-        } else {
-          grid.innerHTML = `<div class="col-12"><div class="neo-card p-3 small text-accent">${esc(err.message)}</div></div>`;
-        }
+        if (populasiData.length > 0) { populatePopulasiFilters(); filterPopulasi(); }
+        else grid.innerHTML = `<div class="col-12"><div class="neo-card p-3 small text-accent">${esc(err.message)}</div></div>`;
       }
     }
 
     function populatePopulasiFilters() {
-      const elSec = document.getElementById("filterPopSection");
-      const elType = document.getElementById("filterPopType");
+      const elSec = document.getElementById("filterPopSection"), elType = document.getElementById("filterPopType");
       const prevSec = elSec.value, prevType = elType.value;
-
       const secs = new Set(), types = new Set();
       populasiData.forEach(r => {
-        const s = getField(r, ["SECTION", "Section"], "");
-        const t = getField(r, ["TYPE UNIT", "TYPE_UNIT", "TYPE", "Type"], "");
-        if (s) secs.add(s);
-        if (t) types.add(t);
+        const s = getField(r, ["SECTION", "Section"], ""), t = getField(r, ["TYPE UNIT", "TYPE_UNIT", "TYPE", "Type"], "");
+        if (s) secs.add(s); if (t) types.add(t);
       });
       elSec.innerHTML = `<option value="">Semua Section</option>` + Array.from(secs).sort().map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
       elType.innerHTML = `<option value="">Semua Type</option>` + Array.from(types).sort().map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
-      elSec.value = prevSec;
-      elType.value = prevType;
+      elSec.value = prevSec; elType.value = prevType;
     }
 
     function filterPopulasi() {
       const q = document.getElementById("searchPopulasi").value.toLowerCase().trim();
-      const fSec = document.getElementById("filterPopSection").value;
-      const fType = document.getElementById("filterPopType").value;
-
+      const fSec = document.getElementById("filterPopSection").value, fType = document.getElementById("filterPopType").value;
       populasiFiltered = populasiData.filter(r => {
-        const sec = getField(r, ["SECTION", "Section"], "");
-        const type = getField(r, ["TYPE UNIT", "TYPE_UNIT", "TYPE", "Type"], "");
-        const allText = Object.values(r).join(" ").toLowerCase();
-        return (!q || allText.includes(q)) && (!fSec || sec === fSec) && (!fType || type === fType);
+        const sec = getField(r, ["SECTION", "Section"], ""), type = getField(r, ["TYPE UNIT", "TYPE_UNIT", "TYPE", "Type"], "");
+        return (!q || Object.values(r).join(" ").toLowerCase().includes(q)) && (!fSec || sec === fSec) && (!fType || type === fType);
       });
-
       populasiLimit = 24;
       document.getElementById("populasiCountBadge").innerText = populasiFiltered.length;
       renderPopulasiGrid();
@@ -2195,60 +1984,52 @@
     function loadMorePopulasi() { populasiLimit += 24; renderPopulasiGrid(); }
 
     function renderPopulasiGrid() {
-      const grid = document.getElementById("populasiGrid");
-      const wrap = document.getElementById("populasiLoadMoreWrap");
+      const grid = document.getElementById("populasiGrid"), wrap = document.getElementById("populasiLoadMoreWrap");
       if (!populasiFiltered.length) {
         grid.innerHTML = `<div class="col-12"><div class="neo-card p-4 text-center text-muted small">Data unit tidak ditemukan.</div></div>`;
-        wrap.style.display = "none";
-        return;
+        wrap.style.display = "none"; return;
       }
-
-      const slice = populasiFiltered.slice(0, populasiLimit);
-      const thumb = getUnitThumbHtml(false);
-      grid.innerHTML = slice.map((r, i) => {
+      grid.innerHTML = populasiFiltered.slice(0, populasiLimit).map((r, i) => {
         const code = getField(r, ["CODE UNIT", "CODE_UNIT", "UNIT_CODE", "Unit Code", "UNIT"]);
         const sec = getField(r, ["SECTION", "Section"]);
         const type = getField(r, ["TYPE UNIT", "TYPE_UNIT", "TYPE", "Type"]);
-        return `
-          <div class="col-6 col-md-4 col-lg-3">
-            <div class="equip-unit-card" onclick="openPopulasiDetail(${i})">
-              <div class="equip-thumb">${thumb}</div>
-              <div class="p-3">
-                <div class="section-eyebrow" style="font-size:0.68rem;">${esc(sec)}</div>
-                <div class="font-display text-truncate" style="font-weight:800;font-size:1.05rem;">${esc(code)}</div>
-                <div class="small text-muted text-truncate">${esc(type)}</div>
-              </div>
-            </div>
-          </div>`;
+        const model = getField(r, ["MODEL UNIT", "MODEL_UNIT", "MODEL"], "");
+        return buildUnitSlabCard(i, 0, sec, code, model ? `${type} • ${model}` : type, "openPopulasiDetail");
       }).join("");
       wrap.style.display = populasiFiltered.length > populasiLimit ? "block" : "none";
     }
 
     function openPopulasiDetail(idx) {
-      const r = populasiFiltered[idx];
-      if (!r) return;
+      const r = populasiFiltered[idx]; if (!r) return;
       const code = getField(r, ["CODE UNIT", "CODE_UNIT", "UNIT_CODE", "Unit Code", "UNIT"]);
       const type = getField(r, ["TYPE UNIT", "TYPE_UNIT", "TYPE", "Type"]);
+      const model = getField(r, ["MODEL UNIT", "MODEL_UNIT", "MODEL", "Model"]);
       const updateDate = getField(r, ["TANGGAL_UPDATE", "Update", "LAST_UPDATE", "Tanggal Update"], "");
       const snUnit = getField(r, ["SN UNIT", "SN_UNIT", "UNIT_SERIAL_NUMBER", "Unit Serial Number", "SERIAL_NUMBER"]);
       const snEng = getField(r, ["SN ENGINE", "SN_ENGINE", "ENGINE_SERIAL_NUMBER", "Engine Serial Number"]);
       const engModel = getField(r, ["MODEL ENGINE", "MODEL_ENGINE", "ENGINE_MODEL", "Engine Model"]);
+      const imgDetail = getUnitImgSrc(true);
 
-      const html = `
+      document.getElementById("equip-populasi-detail").innerHTML = `
         <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3 mb-3" onclick="openEquipModule('populasi')"><i class="bi bi-arrow-left me-1"></i>Kembali ke Populasi</button>
         <div class="neo-card overflow-hidden mb-3">
-          <div class="equip-thumb" style="height:190px;">${getUnitThumbHtml(true)}</div>
+          <div class="detail-unit-hero">
+            <div class="detail-unit-thumb-3d" onclick="openLightbox('${esc(imgDetail)}')">
+              <img src="${esc(imgDetail)}" alt="${esc(code)}" onerror="this.outerHTML=FALLBACK_UNIT_SVG">
+            </div>
+            <div class="min-w-0">
+              <div class="section-eyebrow">${esc(type)}</div>
+              <h3 class="font-display mb-0 text-truncate" style="font-weight:800;">${esc(code)}</h3>
+              <div class="small text-muted text-truncate">${esc(model)} ${updateDate ? "• Update " + esc(updateDate) : ""}</div>
+            </div>
+          </div>
           <div class="p-4">
-            <div class="section-eyebrow">${esc(type)}</div>
-            <h3 class="font-display mb-1" style="font-weight:800;">${esc(code)}</h3>
-            ${updateDate ? `<div class="small text-muted mb-3">Update ${esc(updateDate)}</div>` : `<div class="mb-3"></div>`}
-
             <h6 class="font-display mb-2 text-accent" style="font-weight:800;">Unit Information</h6>
             <div class="sub-card px-3 py-1 mb-4">
               <div class="detail-row"><span class="detail-label">Unit Code</span><span class="detail-val">${esc(code)}</span></div>
               <div class="detail-row"><span class="detail-label">SKR BIB</span><span class="detail-val">${esc(getField(r, ["SKR BIB", "SKR_BIB"]))}</span></div>
               <div class="detail-row"><span class="detail-label">Type</span><span class="detail-val">${esc(type)}</span></div>
-              <div class="detail-row"><span class="detail-label">Model</span><span class="detail-val">${esc(getField(r, ["MODEL UNIT", "MODEL_UNIT", "MODEL", "Model"]))}</span></div>
+              <div class="detail-row"><span class="detail-label">Model</span><span class="detail-val">${esc(model)}</span></div>
               <div class="detail-row"><span class="detail-label">Brand</span><span class="detail-val">${esc(getField(r, ["BRAND UNIT", "BRAND_UNIT", "BRAND", "Brand"]))}</span></div>
               <div class="detail-row"><span class="detail-label">Section</span><span class="detail-val">${esc(getField(r, ["SECTION", "Section"]))}</span></div>
               <div class="detail-row"><span class="detail-label">Maintenance By</span><span class="detail-val">${esc(getField(r, ["MAINTENANCE BY", "MAINTENANCE_BY"]))}</span></div>
@@ -2261,7 +2042,7 @@
               <div class="detail-row"><span class="detail-label">Engine Serial Number</span><span class="detail-val">${esc(snEng)}</span></div>
               <div class="detail-row"><span class="detail-label">Engine Model</span><span class="detail-val">${esc(engModel)}</span></div>
             </div>
-            <div class="d-grid gap-2 mb-4">
+            <div class="d-grid gap-3 mb-4">
               <button type="button" class="btn btn-primary-3d btn-block-3d btn-sm py-2" onclick="copyText('${esc(snUnit)}', 'Unit Serial Number')"><i class="bi bi-copy me-2"></i>Copy Unit Serial Number</button>
               <button type="button" class="btn btn-primary-3d btn-block-3d btn-sm py-2" onclick="copyText('${esc(snEng)}', 'Engine Serial Number')"><i class="bi bi-copy me-2"></i>Copy Engine Serial Number</button>
               <button type="button" class="btn btn-soft-3d btn-sm py-2" onclick="copyText('${esc(engModel)}', 'Engine Model')"><i class="bi bi-copy me-2"></i>Copy Engine Model</button>
@@ -2285,66 +2066,45 @@
           </div>
         </div>
         ${renderPosterHtml(portalSettings.POSTER_POPULASI, "Poster Jaga Energi Tetap Fokus")}`;
-
-      document.getElementById("equip-populasi-detail").innerHTML = html;
       openEquipModule("populasi-detail");
     }
 
-    // --- 4.2 HM UNIT (DATABASE_HM) ---
+    // --- 4.2 HM UNIT ---
     async function loadHM(force) {
       const grid = document.getElementById("hmGrid");
-      if (!force && hmData.length > 0) {
-        populateHMFilters();
-        filterHM();
-        return;
-      }
+      if (!force && hmData.length > 0) { populateHMFilters(); filterHM(); return; }
 
       grid.innerHTML = `<div class="col-12 text-center py-5"><div class="spinner-border text-primary"></div><div class="small text-muted mt-2">${force ? "Menyinkronkan" : "Memuat"} data HM Unit...</div></div>`;
       try {
         await fetchEquipDataset("hm", force);
-        populateHMFilters();
-        filterHM();
+        populateHMFilters(); filterHM();
         if (force) Swal.fire({ toast: true, position: "top-end", icon: "success", title: "HM Unit diperbarui", showConfirmButton: false, timer: 1500 });
       } catch (err) {
-        if (hmData.length > 0) {
-          populateHMFilters();
-          filterHM();
-        } else {
-          grid.innerHTML = `<div class="col-12"><div class="neo-card p-3 small text-accent">${esc(err.message)}</div></div>`;
-        }
+        if (hmData.length > 0) { populateHMFilters(); filterHM(); }
+        else grid.innerHTML = `<div class="col-12"><div class="neo-card p-3 small text-accent">${esc(err.message)}</div></div>`;
       }
     }
 
     function populateHMFilters() {
-      const elDept = document.getElementById("filterHMDept");
-      const elShift = document.getElementById("filterHMShift");
+      const elDept = document.getElementById("filterHMDept"), elShift = document.getElementById("filterHMShift");
       const prevDept = elDept.value, prevShift = elShift.value;
-
       const depts = new Set(), shifts = new Set();
       hmData.forEach(r => {
-        const d = getField(r, ["DEPT", "DEPARTMENT", "Department"], "");
-        const s = getField(r, ["SHIFT", "Shift"], "");
-        if (d) depts.add(d);
-        if (s) shifts.add(s);
+        const d = getField(r, ["DEPT", "DEPARTMENT", "Department"], ""), s = getField(r, ["SHIFT", "Shift"], "");
+        if (d) depts.add(d); if (s) shifts.add(s);
       });
       elDept.innerHTML = `<option value="">Semua Dept</option>` + Array.from(depts).sort().map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
       elShift.innerHTML = `<option value="">Semua Shift</option>` + Array.from(shifts).sort().map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
-      elDept.value = prevDept;
-      elShift.value = prevShift;
+      elDept.value = prevDept; elShift.value = prevShift;
     }
 
     function filterHM() {
       const q = document.getElementById("searchHM").value.toLowerCase().trim();
-      const fDept = document.getElementById("filterHMDept").value;
-      const fShift = document.getElementById("filterHMShift").value;
-
+      const fDept = document.getElementById("filterHMDept").value, fShift = document.getElementById("filterHMShift").value;
       hmFiltered = hmData.filter(r => {
-        const d = getField(r, ["DEPT", "DEPARTMENT", "Department"], "");
-        const s = getField(r, ["SHIFT", "Shift"], "");
-        const allText = Object.values(r).join(" ").toLowerCase();
-        return (!q || allText.includes(q)) && (!fDept || d === fDept) && (!fShift || s === fShift);
+        const d = getField(r, ["DEPT", "DEPARTMENT", "Department"], ""), s = getField(r, ["SHIFT", "Shift"], "");
+        return (!q || Object.values(r).join(" ").toLowerCase().includes(q)) && (!fDept || d === fDept) && (!fShift || s === fShift);
       });
-
       hmLimit = 24;
       document.getElementById("hmCountBadge").innerText = hmFiltered.length;
       renderHMGrid();
@@ -2353,57 +2113,49 @@
     function loadMoreHM() { hmLimit += 24; renderHMGrid(); }
 
     function renderHMGrid() {
-      const grid = document.getElementById("hmGrid");
-      const wrap = document.getElementById("hmLoadMoreWrap");
+      const grid = document.getElementById("hmGrid"), wrap = document.getElementById("hmLoadMoreWrap");
       if (!hmFiltered.length) {
         grid.innerHTML = `<div class="col-12"><div class="neo-card p-4 text-center text-muted small">Data HM Unit tidak ditemukan.</div></div>`;
-        wrap.style.display = "none";
-        return;
+        wrap.style.display = "none"; return;
       }
-
-      const slice = hmFiltered.slice(0, hmLimit);
-      const thumb = getUnitThumbHtml(false);
-      grid.innerHTML = slice.map((r, i) => {
+      grid.innerHTML = hmFiltered.slice(0, hmLimit).map((r, i) => {
         const unit = getField(r, ["UNIT", "Unit", "UNIT_CODE", "CODE_UNIT"]);
         const dept = getField(r, ["DEPT", "DEPARTMENT", "Department"]);
         const shift = getField(r, ["SHIFT", "Shift"]);
         const date = getField(r, ["TANGGAL", "DATE", "Date"], "");
-        return `
-          <div class="col-6 col-md-4 col-lg-3">
-            <div class="equip-unit-card" onclick="openHMDetail(${i})">
-              <div class="equip-thumb">${thumb}</div>
-              <div class="p-3">
-                <div class="section-eyebrow" style="font-size:0.68rem;">${esc(dept)}</div>
-                <div class="font-display text-truncate" style="font-weight:800;font-size:1.05rem;">${esc(unit)}</div>
-                <div class="small text-muted text-truncate">Shift ${esc(shift)} ${date ? "• " + esc(date) : ""}</div>
-              </div>
-            </div>
-          </div>`;
+        return buildUnitSlabCard(i, 1, dept, unit, `Shift ${shift}${date ? " • " + date : ""}`, "openHMDetail");
       }).join("");
       wrap.style.display = hmFiltered.length > hmLimit ? "block" : "none";
     }
 
     function openHMDetail(idx) {
-      const r = hmFiltered[idx];
-      if (!r) return;
+      const r = hmFiltered[idx]; if (!r) return;
       const unit = getField(r, ["UNIT", "Unit", "UNIT_CODE"]);
+      const dept = getField(r, ["DEPT", "DEPARTMENT", "Department"]);
       const hmStart = getField(r, ["HM START", "HM_START", "HM Start"]);
       const hmStop = getField(r, ["HM STOP", "HM_STOP", "HM Stop"]);
+      const imgDetail = getUnitImgSrc(true);
 
-      const html = `
+      document.getElementById("equip-hm-detail").innerHTML = `
         <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3 mb-3" onclick="openEquipModule('hm')"><i class="bi bi-arrow-left me-1"></i>Kembali ke HM Unit</button>
         <div class="neo-card overflow-hidden mb-3">
-          <div class="equip-thumb" style="height:190px;">${getUnitThumbHtml(true)}</div>
+          <div class="detail-unit-hero">
+            <div class="detail-unit-thumb-3d" onclick="openLightbox('${esc(imgDetail)}')">
+              <img src="${esc(imgDetail)}" alt="${esc(unit)}" onerror="this.outerHTML=FALLBACK_UNIT_SVG">
+            </div>
+            <div class="min-w-0">
+              <div class="section-eyebrow">${esc(dept)}</div>
+              <h3 class="font-display mb-0 text-truncate" style="font-weight:800;">${esc(unit)}</h3>
+              <div class="small text-muted">Maintenance Record • ${esc(getField(r, ["TANGGAL", "DATE", "Date"]))}</div>
+            </div>
+          </div>
           <div class="p-4">
-            <h3 class="font-display mb-0" style="font-weight:800;">${esc(unit)}</h3>
-            <div class="small text-muted mb-3">Maintenance Record</div>
-
             <h6 class="font-display mb-2 text-accent" style="font-weight:800;">Basic Information</h6>
             <div class="sub-card px-3 py-1 mb-4">
               <div class="detail-row"><span class="detail-label">Unit</span><span class="detail-val">${esc(unit)}</span></div>
               <div class="detail-row"><span class="detail-label">Date</span><span class="detail-val">${esc(getField(r, ["TANGGAL", "DATE", "Date"]))}</span></div>
               <div class="detail-row"><span class="detail-label">Shift</span><span class="detail-val">${esc(getField(r, ["SHIFT", "Shift"]))}</span></div>
-              <div class="detail-row"><span class="detail-label">Department</span><span class="detail-val">${esc(getField(r, ["DEPT", "DEPARTMENT", "Department"]))}</span></div>
+              <div class="detail-row"><span class="detail-label">Department</span><span class="detail-val">${esc(dept)}</span></div>
             </div>
 
             <h6 class="font-display mb-2 text-accent" style="font-weight:800;">Employee Information</h6>
@@ -2420,7 +2172,7 @@
               <div class="detail-row"><span class="detail-label">HM Difference</span><span class="detail-val">${esc(getField(r, ["HM DIFF", "HM_DIFF", "HM_DIFFERENCE", "HM Difference", "DIFF"]))}</span></div>
             </div>
 
-            <div class="row g-2 mb-4">
+            <div class="row g-3 mb-4">
               <div class="col-6"><button type="button" class="btn btn-soft-3d w-100 btn-sm py-2" onclick="copyText('${esc(hmStart)}', 'HM Start')"><i class="bi bi-copy me-1"></i>Copy HM Start</button></div>
               <div class="col-6"><button type="button" class="btn btn-primary-3d btn-block-3d w-100 btn-sm py-2" onclick="copyText('${esc(hmStop)}', 'HM Stop')"><i class="bi bi-copy me-1"></i>Copy HM Stop</button></div>
             </div>
@@ -2435,72 +2187,51 @@
             </div>
 
             <div class="text-center pt-3 border-top divider-soft">
-              <p class="small fw-bold mb-2 text-accent">TIDAK MENEMUKAN TANGGAL HM YANG ANDA CARI?<br>SILAHKAN HUBUNGI ADMIN 👷</p>
+              <p class="small fw-bold mb-3 text-accent">TIDAK MENEMUKAN TANGGAL HM YANG ANDA CARI?<br>SILAHKAN HUBUNGI ADMIN 👷</p>
               <button type="button" class="btn btn-primary-3d w-100 py-2" style="max-width:360px;" onclick="hubungiAdminWA('hm_help', '${esc(unit)}')"><i class="bi bi-telephone-fill me-2"></i>Hubungi Admin</button>
             </div>
           </div>
         </div>
         ${renderPosterHtml(portalSettings.POSTER_HM, "Poster Safety HM Unit")}`;
-
-      document.getElementById("equip-hm-detail").innerHTML = html;
       openEquipModule("hm-detail");
     }
 
-    // --- 4.3 HISTORICAL PI UNIT (DATABASE_PI) ---
+    // --- 4.3 HISTORICAL PI UNIT ---
     async function loadPI(force) {
       const grid = document.getElementById("piGrid");
-      if (!force && piData.length > 0) {
-        populatePIFilters();
-        filterPI();
-        return;
-      }
+      if (!force && piData.length > 0) { populatePIFilters(); filterPI(); return; }
 
       grid.innerHTML = `<div class="col-12 text-center py-5"><div class="spinner-border text-primary"></div><div class="small text-muted mt-2">${force ? "Menyinkronkan" : "Memuat"} data Historical PI...</div></div>`;
       try {
         await fetchEquipDataset("pi", force);
-        populatePIFilters();
-        filterPI();
+        populatePIFilters(); filterPI();
         if (force) Swal.fire({ toast: true, position: "top-end", icon: "success", title: "Historical PI diperbarui", showConfirmButton: false, timer: 1500 });
       } catch (err) {
-        if (piData.length > 0) {
-          populatePIFilters();
-          filterPI();
-        } else {
-          grid.innerHTML = `<div class="col-12"><div class="neo-card p-3 small text-accent">${esc(err.message)}</div></div>`;
-        }
+        if (piData.length > 0) { populatePIFilters(); filterPI(); }
+        else grid.innerHTML = `<div class="col-12"><div class="neo-card p-3 small text-accent">${esc(err.message)}</div></div>`;
       }
     }
 
     function populatePIFilters() {
-      const elSec = document.getElementById("filterPISection");
-      const elSt = document.getElementById("filterPIStatus");
+      const elSec = document.getElementById("filterPISection"), elSt = document.getElementById("filterPIStatus");
       const prevSec = elSec.value, prevSt = elSt.value;
-
       const secs = new Set(), stats = new Set();
       piData.forEach(r => {
-        const s = getField(r, ["SECTION", "Section"], "");
-        const st = getField(r, ["STATUS UNIT", "STATUS_UNIT", "Status Unit"], "");
-        if (s) secs.add(s);
-        if (st) stats.add(st);
+        const s = getField(r, ["SECTION", "Section"], ""), st = getField(r, ["STATUS UNIT", "STATUS_UNIT", "Status Unit"], "");
+        if (s) secs.add(s); if (st) stats.add(st);
       });
       elSec.innerHTML = `<option value="">Semua Section</option>` + Array.from(secs).sort().map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
       elSt.innerHTML = `<option value="">Semua Status</option>` + Array.from(stats).sort().map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
-      elSec.value = prevSec;
-      elSt.value = prevSt;
+      elSec.value = prevSec; elSt.value = prevSt;
     }
 
     function filterPI() {
       const q = document.getElementById("searchPI").value.toLowerCase().trim();
-      const fSec = document.getElementById("filterPISection").value;
-      const fSt = document.getElementById("filterPIStatus").value;
-
+      const fSec = document.getElementById("filterPISection").value, fSt = document.getElementById("filterPIStatus").value;
       piFiltered = piData.filter(r => {
-        const s = getField(r, ["SECTION", "Section"], "");
-        const st = getField(r, ["STATUS UNIT", "STATUS_UNIT", "Status Unit"], "");
-        const allText = Object.values(r).join(" ").toLowerCase();
-        return (!q || allText.includes(q)) && (!fSec || s === fSec) && (!fSt || st === fSt);
+        const s = getField(r, ["SECTION", "Section"], ""), st = getField(r, ["STATUS UNIT", "STATUS_UNIT", "Status Unit"], "");
+        return (!q || Object.values(r).join(" ").toLowerCase().includes(q)) && (!fSec || s === fSec) && (!fSt || st === fSt);
       });
-
       piLimit = 24;
       document.getElementById("piCountBadge").innerText = piFiltered.length;
       renderPIGrid();
@@ -2509,54 +2240,44 @@
     function loadMorePI() { piLimit += 24; renderPIGrid(); }
 
     function renderPIGrid() {
-      const grid = document.getElementById("piGrid");
-      const wrap = document.getElementById("piLoadMoreWrap");
+      const grid = document.getElementById("piGrid"), wrap = document.getElementById("piLoadMoreWrap");
       if (!piFiltered.length) {
         grid.innerHTML = `<div class="col-12"><div class="neo-card p-4 text-center text-muted small">Data Historical PI tidak ditemukan.</div></div>`;
-        wrap.style.display = "none";
-        return;
+        wrap.style.display = "none"; return;
       }
-
-      const slice = piFiltered.slice(0, piLimit);
-      const thumb = getUnitThumbHtml(false);
-      grid.innerHTML = slice.map((r, i) => {
+      grid.innerHTML = piFiltered.slice(0, piLimit).map((r, i) => {
         const code = getField(r, ["CODE UNIT", "CODE_UNIT", "UNIT_CODE", "Unit Code"]);
         const sec = getField(r, ["SECTION", "Section"]);
         const model = getField(r, ["MODEL UNIT", "MODEL_UNIT", "MODEL"]);
-        return `
-          <div class="col-6 col-md-4 col-lg-3">
-            <div class="equip-unit-card" onclick="openPIDetail(${i})">
-              <div class="equip-thumb">${thumb}</div>
-              <div class="p-3">
-                <div class="section-eyebrow" style="font-size:0.68rem;">${esc(sec)}</div>
-                <div class="font-display text-truncate" style="font-weight:800;font-size:1.05rem;">${esc(code)}</div>
-                <div class="small text-muted text-truncate">${esc(model)}</div>
-              </div>
-            </div>
-          </div>`;
+        return buildUnitSlabCard(i, 2, sec, code, model, "openPIDetail");
       }).join("");
       wrap.style.display = piFiltered.length > piLimit ? "block" : "none";
     }
 
     function openPIDetail(idx) {
-      const r = piFiltered[idx];
-      if (!r) return;
+      const r = piFiltered[idx]; if (!r) return;
       const code = getField(r, ["CODE UNIT", "CODE_UNIT", "UNIT_CODE"]);
       const type = getField(r, ["TYPE UNIT", "TYPE_UNIT", "TYPE", "Type"]);
       const model = getField(r, ["MODEL UNIT", "MODEL_UNIT", "MODEL"]);
       const temuan = getField(r, ["TEMUAN PI TERAKHIR", "TEMUAN_PI_TERAKHIR", "TEMUAN", "Temuan"]);
       const fotoLink = getField(r, ["LINK FOTO", "LINK_FOTO", "LINK_FOTO_TEMUAN", "FOTO_TEMUAN", "Foto"], "");
       const adminPhoto = formatImgUrl(portalSettings.FOTO_ADMIN_PI, 400);
+      const imgDetail = getUnitImgSrc(true);
 
-      const html = `
+      document.getElementById("equip-pi-detail").innerHTML = `
         <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3 mb-3" onclick="openEquipModule('pi')"><i class="bi bi-arrow-left me-1"></i>Kembali ke Historical PI</button>
         <div class="neo-card overflow-hidden mb-3">
-          <div class="equip-thumb" style="height:190px;">${getUnitThumbHtml(true)}</div>
+          <div class="detail-unit-hero">
+            <div class="detail-unit-thumb-3d" onclick="openLightbox('${esc(imgDetail)}')">
+              <img src="${esc(imgDetail)}" alt="${esc(code)}" onerror="this.outerHTML=FALLBACK_UNIT_SVG">
+            </div>
+            <div class="min-w-0">
+              <div class="section-eyebrow">${esc(type)}</div>
+              <h3 class="font-display mb-0 text-truncate" style="font-weight:800;">${esc(code)}</h3>
+              <div class="small text-muted text-truncate">${esc(model)}</div>
+            </div>
+          </div>
           <div class="p-4">
-            <div class="section-eyebrow">${esc(type)}</div>
-            <h3 class="font-display mb-0" style="font-weight:800;">${esc(code)}</h3>
-            <div class="small text-muted mb-3">${esc(model)}</div>
-
             <h6 class="font-display mb-2 text-accent" style="font-weight:800;">Unit Information</h6>
             <div class="sub-card px-3 py-1 mb-4">
               <div class="detail-row"><span class="detail-label">MAINTENANCE BY</span><span class="detail-val">${esc(getField(r, ["MAINTENANCE BY", "MAINTENANCE_BY"]))}</span></div>
@@ -2583,7 +2304,7 @@
               <p class="small fw-bold mb-3 text-accent" style="line-height:1.55;">
                 NOTE :<br>DATA &amp; FOTO DIATAS HANYA DIAMBIL DARI HASIL PI TERAKHIR, APABILA ADA PERBEDAAN/ TEMUAN BARU. HARAP BISA KONFIRMASI KE ADMIN. TERIMA KASIH 🙏
               </p>
-              ${adminPhoto ? `<img src="${esc(adminPhoto)}" alt="Tim Admin" class="rounded-circle shadow mb-3" style="width:120px;height:120px;object-fit:cover;border:3px solid var(--border-glass);">` : ""}
+              ${adminPhoto ? `<img src="${esc(adminPhoto)}" alt="Tim Admin" class="rounded-circle shadow mb-3" style="width:120px;height:120px;object-fit:cover;border:3px solid var(--border-white-3d);">` : ""}
               <div>
                 <button type="button" class="btn btn-primary-3d w-100 py-2" style="max-width:360px;" onclick="hubungiAdminWA('pi_help', '${esc(code)}')"><i class="bi bi-telephone-fill me-2"></i>Hubungi Admin</button>
               </div>
@@ -2591,8 +2312,6 @@
           </div>
         </div>
         ${renderPosterHtml(portalSettings.POSTER_PI, "Poster Semangat Saling Menjaga")}`;
-
-      document.getElementById("equip-pi-detail").innerHTML = html;
       openEquipModule("pi-detail");
     }
 
@@ -2619,12 +2338,11 @@
             <div class="detail-row"><span class="detail-label">Company</span><span class="detail-val">${esc(currentUser.company)}</span></div>
             <div class="detail-row"><span class="detail-label">Rules</span><span class="detail-val"><span class="badge badge-soft-blue">${esc(currentUser.rules)}</span></span></div>
           </div>
-          <div class="d-grid gap-2">
+          <div class="d-grid gap-3">
             <button type="button" class="btn btn-primary-3d btn-sm py-2" onclick="openChangePasswordModal()"><i class="bi bi-key-fill me-1"></i>Ganti Kata Sandi</button>
             <button type="button" class="btn btn-soft-3d btn-sm py-2" style="border-radius:999px;" onclick="confirmLogout()"><i class="bi bi-box-arrow-right me-1"></i>Keluar Akun</button>
           </div>`,
-        showConfirmButton: false,
-        showCloseButton: true
+        showConfirmButton: false, showCloseButton: true
       });
     }
 
@@ -2635,10 +2353,7 @@
           <input type="password" id="chgOldPass" class="swal2-input" placeholder="Kata sandi lama">
           <input type="password" id="chgNewPass" class="swal2-input" placeholder="Kata sandi baru (min. 4 karakter)">
           <input type="password" id="chgConfPass" class="swal2-input" placeholder="Ulangi kata sandi baru">`,
-        showCancelButton: true,
-        confirmButtonText: "Simpan Sandi",
-        cancelButtonText: "Batal",
-        confirmButtonColor: "#2563EB",
+        showCancelButton: true, confirmButtonText: "Simpan Sandi", cancelButtonText: "Batal", confirmButtonColor: "#2563EB",
         preConfirm: async () => {
           const oldPassword = document.getElementById("chgOldPass").value.trim();
           const newPassword = document.getElementById("chgNewPass").value.trim();
@@ -2647,59 +2362,37 @@
           if (newPassword.length < 4) { Swal.showValidationMessage("Sandi baru minimal 4 karakter."); return false; }
           if (newPassword === currentUser.nik) { Swal.showValidationMessage("Sandi baru tidak boleh sama dengan NIK."); return false; }
           if (newPassword !== conf) { Swal.showValidationMessage("Konfirmasi sandi baru tidak cocok."); return false; }
-          try {
-            await callApi("changePassword", { nik: currentUser.nik, oldPassword, newPassword, isFirstLogin: false });
-            return true;
-          } catch (err) {
-            Swal.showValidationMessage(err.message);
-            return false;
-          }
+          try { await callApi("changePassword", { nik: currentUser.nik, oldPassword, newPassword, isFirstLogin: false }); return true; }
+          catch (err) { Swal.showValidationMessage(err.message); return false; }
         }
-      }).then(r => {
-        if (r.isConfirmed) Swal.fire({ icon: "success", title: "Berhasil!", text: "Kata sandi Anda telah diperbarui.", confirmButtonColor: "#2563EB" });
-      });
+      }).then(r => { if (r.isConfirmed) Swal.fire({ icon: "success", title: "Berhasil!", text: "Kata sandi Anda telah diperbarui.", confirmButtonColor: "#2563EB" }); });
     }
 
     function confirmLogout() {
       Swal.fire({
-        icon: "question",
-        title: "Keluar dari SAKU FABRIKASI?",
+        icon: "question", title: "Keluar dari SAKU FABRIKASI?",
         text: "Sesi login Anda di semua aplikasi portal akan diakhiri.",
-        showCancelButton: true,
-        confirmButtonColor: "#2563EB",
-        cancelButtonColor: "#64748B",
-        confirmButtonText: "Ya, Keluar",
-        cancelButtonText: "Batal"
+        showCancelButton: true, confirmButtonColor: "#2563EB", cancelButtonColor: "#64748B",
+        confirmButtonText: "Ya, Keluar", cancelButtonText: "Batal"
       }).then(r => {
         if (r.isConfirmed) {
-          ["saku_user", "weldcare_user", "weldcare_active_page", "weldcare_active_nav"].forEach(k => {
-            localStorage.removeItem(k);
-            sessionStorage.removeItem(k);
-          });
-          currentUser = null;
-          equipPreloadTriggered = false;
-          document.getElementById("loginPass").value = "";
-          showLoginScreen();
+          ["saku_user", "weldcare_user", "weldcare_active_page", "weldcare_active_nav"].forEach(k => { localStorage.removeItem(k); sessionStorage.removeItem(k); });
+          currentUser = null; equipPreloadTriggered = false;
+          document.getElementById("loginPass").value = ""; showLoginScreen();
         }
       });
     }
 
     // =========================================================================
-    // PANEL ADMINISTRATOR (MENU DINAMIS, AKUN, PENGATURAN)
+    // PANEL ADMINISTRATOR
     // =========================================================================
-    async function loadAdminPanel() {
-      await refreshPortalData(false);
-      switchAdminSubTab("menu");
-    }
+    async function loadAdminPanel() { await refreshPortalData(false); switchAdminSubTab("menu"); }
 
     function switchAdminSubTab(sub) {
-      ["menu", "users", "settings"].forEach(s => {
-        document.getElementById("adm-sub-" + s).style.display = s === sub ? "block" : "none";
-      });
+      ["menu", "users", "settings"].forEach(s => document.getElementById("adm-sub-" + s).style.display = s === sub ? "block" : "none");
       document.getElementById("admTabBtnMenu").className = sub === "menu" ? "btn btn-primary-3d btn-sm px-3 py-2" : "btn btn-soft-3d btn-sm px-3 py-2";
       document.getElementById("admTabBtnUser").className = sub === "users" ? "btn btn-primary-3d btn-sm px-3 py-2" : "btn btn-soft-3d btn-sm px-3 py-2";
       document.getElementById("admTabBtnSet").className = sub === "settings" ? "btn btn-primary-3d btn-sm px-3 py-2" : "btn btn-soft-3d btn-sm px-3 py-2";
-
       if (sub === "menu") renderAdminMenuTable();
       if (sub === "users") loadAdminUsers();
       if (sub === "settings") renderAdminSettingsForm();
@@ -2708,16 +2401,9 @@
     function renderAdminMenuTable() {
       const q = (document.getElementById("admSearchMenu").value || "").toLowerCase().trim();
       const tabF = document.getElementById("admFilterMenuTab").value;
-      const list = portalMenus.filter(m =>
-        (!tabF || m.TAB === tabF) &&
-        (!q || (m.JUDUL + " " + m.KATEGORI + " " + m.URL_TARGET).toLowerCase().includes(q))
-      );
-
+      const list = portalMenus.filter(m => (!tabF || m.TAB === tabF) && (!q || (m.JUDUL + " " + m.KATEGORI + " " + m.URL_TARGET).toLowerCase().includes(q)));
       const tbody = document.getElementById("admMenuTableBody");
-      if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-muted">Tidak ada menu.</td></tr>`;
-        return;
-      }
+      if (!list.length) { tbody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-muted">Tidak ada menu.</td></tr>`; return; }
 
       tbody.innerHTML = list.map(m => {
         const active = String(m.STATUS).toUpperCase() === "AKTIF";
@@ -2730,11 +2416,7 @@
               <div class="text-muted text-truncate" style="max-width:240px;font-size:0.72rem;">${esc(m.URL_TARGET || "(Link belum diisi)")}</div>
             </td>
             <td class="fw-bold">${esc(m.URUTAN)}</td>
-            <td>
-              <button type="button" class="btn btn-sm ${active ? 'btn-primary-3d' : 'btn-soft-3d'} rounded-pill py-0 px-2" style="font-size:0.7rem;font-weight:700;" onclick="toggleAdminMenuStatus('${esc(m.ID)}', '${nextSt}')">
-                ${active ? 'AKTIF' : 'NONAKTIF'}
-              </button>
-            </td>
+            <td><button type="button" class="btn btn-sm ${active ? 'btn-primary-3d' : 'btn-soft-3d'} rounded-pill py-0 px-2" style="font-size:0.7rem;font-weight:700;" onclick="toggleAdminMenuStatus('${esc(m.ID)}', '${nextSt}')">${active ? 'AKTIF' : 'NONAKTIF'}</button></td>
             <td class="text-end text-nowrap">
               <button type="button" class="btn btn-soft-3d btn-sm py-1 px-2 me-1" style="border-radius:12px;" onclick="openMenuFormModal('${esc(m.ID)}')" title="Edit"><i class="bi bi-pencil-fill"></i></button>
               <button type="button" class="btn btn-soft-3d btn-sm py-1 px-2" style="border-radius:12px;" onclick="deleteAdminMenu('${esc(m.ID)}', '${esc(m.JUDUL)}')" title="Hapus"><i class="bi bi-trash-fill"></i></button>
@@ -2749,7 +2431,6 @@
         JUDUL: "", SUBJUDUL: "", TIPE: "EXTERNAL", URL_TARGET: "", IKON: "bi-link-45deg",
         URUTAN: 1, STATUS: "AKTIF", AKSES_ROLE: "ALL"
       };
-
       const iconOptions = [
         "bi-link-45deg", "bi-file-earmark-text", "bi-file-earmark-check", "bi-clipboard-check",
         "bi-ui-checks-grid", "bi-shield-check", "bi-tools", "bi-truck", "bi-speedometer2",
@@ -2758,8 +2439,7 @@
       ].map(ic => `<option value="${ic}" ${m.IKON === ic ? "selected" : ""}>${ic}</option>`).join("");
 
       Swal.fire({
-        title: menuId ? "Edit Menu / Link" : "Tambah Menu / Link Baru",
-        width: "620px",
+        title: menuId ? "Edit Menu / Link" : "Tambah Menu / Link Baru", width: "620px",
         html: `
           <div class="text-start row g-2 small">
             <div class="col-6">
@@ -2783,14 +2463,8 @@
                 <option value="DOKUMEN_K3" ${m.KATEGORI === "DOKUMEN_K3" ? "selected" : ""}>SAFETY - DOKUMEN_K3</option>
               </select>
             </div>
-            <div class="col-12">
-              <label class="form-label">Judul Tombol / Menu</label>
-              <input type="text" id="mfJudul" class="form-control form-control-sm" value="${esc(m.JUDUL)}" placeholder="Contoh: SOP FABRIKASI">
-            </div>
-            <div class="col-12">
-              <label class="form-label">Subjudul Singkat (Opsional)</label>
-              <input type="text" id="mfSub" class="form-control form-control-sm" value="${esc(m.SUBJUDUL)}" placeholder="Contoh: Standart Operational Prosedur">
-            </div>
+            <div class="col-12"><label class="form-label">Judul Tombol / Menu</label><input type="text" id="mfJudul" class="form-control form-control-sm" value="${esc(m.JUDUL)}" placeholder="Contoh: SOP FABRIKASI"></div>
+            <div class="col-12"><label class="form-label">Subjudul Singkat (Opsional)</label><input type="text" id="mfSub" class="form-control form-control-sm" value="${esc(m.SUBJUDUL)}" placeholder="Contoh: Standart Operational Prosedur"></div>
             <div class="col-6">
               <label class="form-label">Gaya Tampilan</label>
               <select id="mfGaya" class="form-select form-select-sm">
@@ -2807,18 +2481,9 @@
                 <option value="INTERNAL" ${m.TIPE === "INTERNAL" ? "selected" : ""}>INTERNAL (#populasi / #hm / #pi / #safety)</option>
               </select>
             </div>
-            <div class="col-12">
-              <label class="form-label">URL Target</label>
-              <input type="text" id="mfUrl" class="form-control form-control-sm" value="${esc(m.URL_TARGET)}" placeholder="https://drive.google.com/... atau #populasi">
-            </div>
-            <div class="col-4">
-              <label class="form-label">Ikon</label>
-              <select id="mfIkon" class="form-select form-select-sm">${iconOptions}</select>
-            </div>
-            <div class="col-4">
-              <label class="form-label">Urutan</label>
-              <input type="number" id="mfUrut" class="form-control form-control-sm" value="${esc(m.URUTAN || 1)}">
-            </div>
+            <div class="col-12"><label class="form-label">URL Target</label><input type="text" id="mfUrl" class="form-control form-control-sm" value="${esc(m.URL_TARGET)}" placeholder="https://drive.google.com/... atau #populasi"></div>
+            <div class="col-4"><label class="form-label">Ikon</label><select id="mfIkon" class="form-select form-select-sm">${iconOptions}</select></div>
+            <div class="col-4"><label class="form-label">Urutan</label><input type="number" id="mfUrut" class="form-control form-control-sm" value="${esc(m.URUTAN || 1)}"></div>
             <div class="col-4">
               <label class="form-label">Status</label>
               <select id="mfStatus" class="form-select form-select-sm">
@@ -2827,105 +2492,65 @@
               </select>
             </div>
           </div>`,
-        showCancelButton: true,
-        confirmButtonText: "Simpan Menu",
-        cancelButtonText: "Batal",
-        confirmButtonColor: "#2563EB",
+        showCancelButton: true, confirmButtonText: "Simpan Menu", cancelButtonText: "Batal", confirmButtonColor: "#2563EB",
         preConfirm: async () => {
           const menuPayload = {
-            ID: m.ID,
-            TAB: document.getElementById("mfTab").value,
-            KATEGORI: document.getElementById("mfKat").value,
-            GAYA_TOMBOL: document.getElementById("mfGaya").value,
-            JUDUL: document.getElementById("mfJudul").value.trim(),
-            SUBJUDUL: document.getElementById("mfSub").value.trim(),
-            TIPE: document.getElementById("mfTipe").value,
-            URL_TARGET: document.getElementById("mfUrl").value.trim(),
-            IKON: document.getElementById("mfIkon").value,
-            URUTAN: Number(document.getElementById("mfUrut").value) || 1,
-            STATUS: document.getElementById("mfStatus").value,
+            ID: m.ID, TAB: document.getElementById("mfTab").value, KATEGORI: document.getElementById("mfKat").value,
+            GAYA_TOMBOL: document.getElementById("mfGaya").value, JUDUL: document.getElementById("mfJudul").value.trim(),
+            SUBJUDUL: document.getElementById("mfSub").value.trim(), TIPE: document.getElementById("mfTipe").value,
+            URL_TARGET: document.getElementById("mfUrl").value.trim(), IKON: document.getElementById("mfIkon").value,
+            URUTAN: Number(document.getElementById("mfUrut").value) || 1, STATUS: document.getElementById("mfStatus").value,
             AKSES_ROLE: m.AKSES_ROLE || "ALL"
           };
           if (!menuPayload.JUDUL) { Swal.showValidationMessage("Judul menu wajib diisi."); return false; }
-          try {
-            return await callApi("saveMenu", { adminNik: currentUser.nik, menu: menuPayload });
-          } catch (err) {
-            Swal.showValidationMessage(err.message);
-            return false;
-          }
+          try { return await callApi("saveMenu", { adminNik: currentUser.nik, menu: menuPayload }); }
+          catch (err) { Swal.showValidationMessage(err.message); return false; }
         }
       }).then(async r => {
-        if (r.isConfirmed) {
-          await refreshPortalData(false);
-          Swal.fire({ icon: "success", title: "Tersimpan!", text: r.value.message, timer: 1400, showConfirmButton: false });
-        }
+        if (r.isConfirmed) { await refreshPortalData(false); Swal.fire({ icon: "success", title: "Tersimpan!", text: r.value.message, timer: 1400, showConfirmButton: false }); }
       });
     }
 
     async function toggleAdminMenuStatus(id, newStatus) {
       const conf = await Swal.fire({
-        icon: "question",
-        title: `${newStatus === "AKTIF" ? "Aktifkan" : "Nonaktifkan"} Menu?`,
-        text: `Status menu akan diubah menjadi ${newStatus}.`,
-        showCancelButton: true,
-        confirmButtonColor: "#2563EB",
-        confirmButtonText: "Ya, Ubah",
-        cancelButtonText: "Batal"
+        icon: "question", title: `${newStatus === "AKTIF" ? "Aktifkan" : "Nonaktifkan"} Menu?`,
+        text: `Status menu akan diubah menjadi ${newStatus}.`, showCancelButton: true, confirmButtonColor: "#2563EB", confirmButtonText: "Ya, Ubah", cancelButtonText: "Batal"
       });
       if (!conf.isConfirmed) return;
-
       Swal.fire({ title: "Memperbarui...", allowOutsideClick: false, didOpen: () => Swal.showLoading() });
       try {
         await callApi("toggleMenuStatus", { adminNik: currentUser.nik, id, status: newStatus });
         await refreshPortalData(false);
         Swal.fire({ toast: true, position: "top-end", icon: "success", title: "Status menu diperbarui", showConfirmButton: false, timer: 1500 });
-      } catch (err) {
-        Swal.fire({ icon: "error", title: "Gagal", text: err.message });
-      }
+      } catch (err) { Swal.fire({ icon: "error", title: "Gagal", text: err.message }); }
     }
 
     async function deleteAdminMenu(id, judul) {
       const conf = await Swal.fire({
-        icon: "warning",
-        title: "Hapus Menu?",
-        text: `Menu "${judul}" akan dihapus permanen dari spreadsheet.`,
-        showCancelButton: true,
-        confirmButtonColor: "#2563EB",
-        confirmButtonText: "Ya, Hapus",
-        cancelButtonText: "Batal"
+        icon: "warning", title: "Hapus Menu?", text: `Menu "${judul}" akan dihapus permanen dari spreadsheet.`,
+        showCancelButton: true, confirmButtonColor: "#2563EB", confirmButtonText: "Ya, Hapus", cancelButtonText: "Batal"
       });
       if (!conf.isConfirmed) return;
-
       Swal.fire({ title: "Menghapus...", allowOutsideClick: false, didOpen: () => Swal.showLoading() });
       try {
         await callApi("deleteMenu", { adminNik: currentUser.nik, id });
         await refreshPortalData(false);
         Swal.fire({ toast: true, position: "top-end", icon: "success", title: "Menu dihapus", showConfirmButton: false, timer: 1500 });
-      } catch (err) {
-        Swal.fire({ icon: "error", title: "Gagal", text: err.message });
-      }
+      } catch (err) { Swal.fire({ icon: "error", title: "Gagal", text: err.message }); }
     }
 
-    // --- ADMIN KELOLA USER ---
     async function loadAdminUsers() {
       const tbody = document.getElementById("admUsersTableBody");
       tbody.innerHTML = `<tr><td colspan="4" class="text-center py-4 text-muted">Memuat daftar akun...</td></tr>`;
-      try {
-        adminUsersList = await callApi("getUsers", { adminNik: currentUser.nik });
-        renderAdminUsersTable();
-      } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="4" class="text-center text-accent small">${esc(err.message)}</td></tr>`;
-      }
+      try { adminUsersList = await callApi("getUsers", { adminNik: currentUser.nik }); renderAdminUsersTable(); }
+      catch (err) { tbody.innerHTML = `<tr><td colspan="4" class="text-center text-accent small">${esc(err.message)}</td></tr>`; }
     }
 
     function renderAdminUsersTable() {
       const q = (document.getElementById("admSearchUser").value || "").toLowerCase().trim();
       const filtered = adminUsersList.filter(u => !q || (u.nik + " " + u.nama + " " + u.jabatan + " " + u.rules).toLowerCase().includes(q));
       const tbody = document.getElementById("admUsersTableBody");
-      if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="4" class="text-center py-4 text-muted">Akun tidak ditemukan.</td></tr>`;
-        return;
-      }
+      if (!filtered.length) { tbody.innerHTML = `<tr><td colspan="4" class="text-center py-4 text-muted">Akun tidak ditemukan.</td></tr>`; return; }
       tbody.innerHTML = filtered.map(u => `
         <tr>
           <td class="fw-bold">${esc(u.nik)}${u.isDefaultPassword ? `<div style="font-size:0.66rem;" class="text-accent fw-bold">Sandi Default</div>` : ""}</td>
@@ -2944,22 +2569,10 @@
         title: nik ? "Edit Akun Karyawan" : "Tambah Akun Baru",
         html: `
           <div class="text-start row g-2 small">
-            <div class="col-12">
-              <label class="form-label">NIK</label>
-              <input type="text" id="ufNik" class="form-control form-control-sm" value="${esc(u.nik)}" ${nik ? "readonly" : ""} placeholder="Masukkan NIK">
-            </div>
-            <div class="col-12">
-              <label class="form-label">Nama Lengkap</label>
-              <input type="text" id="ufNama" class="form-control form-control-sm" value="${esc(u.nama)}" placeholder="Nama karyawan">
-            </div>
-            <div class="col-12">
-              <label class="form-label">Jabatan</label>
-              <input type="text" id="ufJab" class="form-control form-control-sm" value="${esc(u.jabatan)}" placeholder="Contoh: WELDER / GROUP LEADER">
-            </div>
-            <div class="col-12">
-              <label class="form-label">Company</label>
-              <input type="text" id="ufComp" class="form-control form-control-sm" value="${esc(u.company)}">
-            </div>
+            <div class="col-12"><label class="form-label">NIK</label><input type="text" id="ufNik" class="form-control form-control-sm" value="${esc(u.nik)}" ${nik ? "readonly" : ""} placeholder="Masukkan NIK"></div>
+            <div class="col-12"><label class="form-label">Nama Lengkap</label><input type="text" id="ufNama" class="form-control form-control-sm" value="${esc(u.nama)}" placeholder="Nama karyawan"></div>
+            <div class="col-12"><label class="form-label">Jabatan</label><input type="text" id="ufJab" class="form-control form-control-sm" value="${esc(u.jabatan)}" placeholder="Contoh: WELDER / GROUP LEADER"></div>
+            <div class="col-12"><label class="form-label">Company</label><input type="text" id="ufComp" class="form-control form-control-sm" value="${esc(u.company)}"></div>
             <div class="col-12">
               <label class="form-label">Rules / Akses</label>
               <select id="ufRules" class="form-select form-select-sm">
@@ -2970,60 +2583,37 @@
               </select>
             </div>
           </div>`,
-        showCancelButton: true,
-        confirmButtonText: "Simpan Akun",
-        cancelButtonText: "Batal",
-        confirmButtonColor: "#2563EB",
+        showCancelButton: true, confirmButtonText: "Simpan Akun", cancelButtonText: "Batal", confirmButtonColor: "#2563EB",
         preConfirm: async () => {
           const payload = {
-            nik: document.getElementById("ufNik").value.trim(),
-            nama: document.getElementById("ufNama").value.trim(),
-            jabatan: document.getElementById("ufJab").value.trim(),
-            company: document.getElementById("ufComp").value.trim(),
+            nik: document.getElementById("ufNik").value.trim(), nama: document.getElementById("ufNama").value.trim(),
+            jabatan: document.getElementById("ufJab").value.trim(), company: document.getElementById("ufComp").value.trim(),
             rules: document.getElementById("ufRules").value
           };
           if (!payload.nik || !payload.nama) { Swal.showValidationMessage("NIK dan Nama wajib diisi."); return false; }
-          try {
-            return await callApi("saveUser", { adminNik: currentUser.nik, user: payload });
-          } catch (err) {
-            Swal.showValidationMessage(err.message);
-            return false;
-          }
+          try { return await callApi("saveUser", { adminNik: currentUser.nik, user: payload }); }
+          catch (err) { Swal.showValidationMessage(err.message); return false; }
         }
-      }).then(r => {
-        if (r.isConfirmed) {
-          Swal.fire({ icon: "success", title: "Berhasil!", text: r.value.message, timer: 1600, showConfirmButton: false });
-          loadAdminUsers();
-        }
-      });
+      }).then(r => { if (r.isConfirmed) { Swal.fire({ icon: "success", title: "Berhasil!", text: r.value.message, timer: 1600, showConfirmButton: false }); loadAdminUsers(); } });
     }
 
     async function resetUserPass(targetNik, nama) {
       const conf = await Swal.fire({
-        icon: "question",
-        title: "Reset Kata Sandi?",
+        icon: "question", title: "Reset Kata Sandi?",
         text: `Kata sandi ${nama} (${targetNik}) akan dikembalikan sama dengan NIK. User wajib membuat sandi baru saat login berikutnya.`,
-        showCancelButton: true,
-        confirmButtonColor: "#2563EB",
-        confirmButtonText: "Ya, Reset",
-        cancelButtonText: "Batal"
+        showCancelButton: true, confirmButtonColor: "#2563EB", confirmButtonText: "Ya, Reset", cancelButtonText: "Batal"
       });
       if (!conf.isConfirmed) return;
-
       Swal.fire({ title: "Mereset Sandi...", allowOutsideClick: false, didOpen: () => Swal.showLoading() });
       try {
         const res = await callApi("resetUserPassword", { adminNik: currentUser.nik, targetNik });
         Swal.fire({ icon: "success", title: "Berhasil!", text: res.message, confirmButtonColor: "#2563EB" });
         loadAdminUsers();
-      } catch (err) {
-        Swal.fire({ icon: "error", title: "Gagal", text: err.message });
-      }
+      } catch (err) { Swal.fire({ icon: "error", title: "Gagal", text: err.message }); }
     }
 
-    // --- ADMIN PENGATURAN & GAMBAR ---
     function renderAdminSettingsForm() {
-      const wrap = document.getElementById("admSettingsFields");
-      wrap.innerHTML = portalSettingsList.map(row => `
+      document.getElementById("admSettingsFields").innerHTML = portalSettingsList.map(row => `
         <div class="col-12 col-md-6">
           <label class="form-label">${esc(row.KUNCI)}</label>
           <input type="text" class="form-control form-control-sm adm-set-input" data-key="${esc(row.KUNCI)}" value="${esc(row.NILAI || '')}" placeholder="${esc(row.KETERANGAN || '')}">
@@ -3034,18 +2624,13 @@
     async function saveAdminSettings(e) {
       e.preventDefault();
       const obj = {};
-      document.querySelectorAll(".adm-set-input").forEach(inp => {
-        obj[inp.getAttribute("data-key")] = inp.value.trim();
-      });
-
+      document.querySelectorAll(".adm-set-input").forEach(inp => { obj[inp.getAttribute("data-key")] = inp.value.trim(); });
       Swal.fire({ title: "Menyimpan Pengaturan...", allowOutsideClick: false, didOpen: () => Swal.showLoading() });
       try {
         const res = await callApi("saveSettings", { adminNik: currentUser.nik, settings: obj });
         await refreshPortalData(false);
         Swal.fire({ icon: "success", title: "Tersimpan!", text: res.message, timer: 1500, showConfirmButton: false });
-      } catch (err) {
-        Swal.fire({ icon: "error", title: "Gagal", text: err.message });
-      }
+      } catch (err) { Swal.fire({ icon: "error", title: "Gagal", text: err.message }); }
     }
   </script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
