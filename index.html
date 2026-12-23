@@ -556,8 +556,15 @@
       border: 1.5px solid var(--border-glass);
       box-shadow: var(--shadow-3d-card);
       position: relative;
+      background: var(--surface-solid);
     }
     .hero-banner-box img { width: 100%; display: block; object-fit: cover; max-height: 245px; }
+    .hero-banner-box img.banner-contain {
+      object-fit: contain;
+      max-height: 200px;
+      padding: 14px 20px;
+      background: #FFFFFF;
+    }
     .hero-fallback {
       padding: 30px 22px;
       background: var(--banner-3d-grad);
@@ -640,10 +647,16 @@
       box-shadow: var(--shadow-3d-card);
     }
     .equip-thumb {
-      background: var(--surface-subtle);
-      height: 114px; display: flex; align-items: center; justify-content: center; overflow: hidden;
+      background: #FFFFFF;
+      height: 122px; display: flex; align-items: center; justify-content: center; overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
     }
-    .equip-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    [data-theme="dark"] .equip-thumb {
+      background: rgba(255, 255, 255, 0.95);
+    }
+    .equip-thumb img {
+      width: 100%; height: 100%; object-fit: contain; display: block;
+    }
 
     .detail-row {
       display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
@@ -806,7 +819,7 @@
             </button>
           </form>
 
-          <!-- TOMBOL BANTUAN NIK RAPAT (TANPA GARIS & TANPA LABEL BANTUAN AKSES) -->
+          <!-- TOMBOL BANTUAN NIK RAPAT -->
           <div class="mt-2 pt-1">
             <button type="button" class="btn btn-soft-3d w-100 btn-sm py-2 d-flex align-items-center justify-content-center gap-2" style="border-radius: 999px; font-size: 0.8rem;" onclick="hubungiAdminWA('daftar_nik')">
               <i class="bi bi-whatsapp text-accent fs-6"></i>
@@ -814,7 +827,7 @@
             </button>
           </div>
 
-          <!-- 3 TOMBOL AKSES CEPAT 3D COMPACT (PAS TULISAN) -->
+          <!-- 3 TOMBOL AKSES CEPAT 3D COMPACT -->
           <div class="mt-3 pt-2">
             <div class="divider-text mb-3">AKSES CEPAT</div>
             <div class="quick-access-row">
@@ -941,7 +954,7 @@
                TAB 1: HOME
                =============================================================== -->
           <section id="tab-home" class="portal-tab fade-in" style="display:none;">
-            <!-- Banner Synergy -->
+            <!-- Banner Synergy (sinergy.png) -->
             <div class="hero-banner-box mb-3" id="homeBannerBox"></div>
 
             <!-- Kartu Sambutan -->
@@ -1313,7 +1326,7 @@
 
             <!-- Admin Sub-Tab 3: Pengaturan & Gambar -->
             <div id="adm-sub-settings" class="neo-card p-3 p-md-4" style="display:none;">
-              <p class="small text-muted mb-3">Tempelkan link gambar Google Drive (pastikan akses file <b>Anyone with the link</b>) atau URL gambar langsung. Sistem otomatis mengonversi link Google Drive menjadi gambar.</p>
+              <p class="small text-muted mb-3">Tempelkan link gambar Google Drive (pastikan akses file <b>Anyone with the link</b>) atau URL gambar langsung. Sistem otomatis mengonversi link Google Drive menjadi gambar ringan. Jika dikosongkan, sistem otomatis memakai gambar bawaan repository GitHub (<code>sinergy.png</code> &amp; <code>unit.jpeg</code>).</p>
               <form id="admSettingsForm" onsubmit="saveAdminSettings(event)">
                 <div class="row g-3" id="admSettingsFields"></div>
                 <div class="mt-4 text-end">
@@ -1371,6 +1384,7 @@
     let isGuestMode = false;
     let pendingRedirect = null;
     let currentTab = "home";
+    let currentEquipSub = "hub";
 
     let portalMenus = [];
     let portalSettings = {};
@@ -1381,8 +1395,11 @@
     let hmData = [], hmFiltered = [], hmLimit = 24;
     let piData = [], piFiltered = [], piLimit = 24;
 
+    const equipPromises = {};
+    let equipPreloadTriggered = false;
+
     // =========================================================================
-    // API HELPER
+    // API HELPER & AUTO-RESIZE THUMBNAIL DRIVE
     // =========================================================================
     async function callApi(action, payload = {}) {
       const resp = await fetch(API_URL, {
@@ -1402,13 +1419,13 @@
         .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
 
-    function formatImgUrl(url) {
+    function formatImgUrl(url, width = 1200) {
       if (!url) return "";
       const u = String(url).trim();
       let m = u.match(/\/d\/([a-zA-Z0-9_-]+)/);
-      if (m && m[1]) return "https://lh3.googleusercontent.com/d/" + m[1];
+      if (m && m[1]) return `https://lh3.googleusercontent.com/d/${m[1]}=w${width}`;
       m = u.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      if (m && m[1]) return "https://lh3.googleusercontent.com/d/" + m[1];
+      if (m && m[1]) return `https://lh3.googleusercontent.com/d/${m[1]}=w${width}`;
       return u;
     }
 
@@ -1685,7 +1702,7 @@
     }
 
     // =========================================================================
-    // MASUK PORTAL (MODE LOGIN & MODE TAMU)
+    // MASUK PORTAL (MODE LOGIN & MODE TAMU) + BACKGROUND PRELOAD EQUIPMENT
     // =========================================================================
     function enterPortal(guest) {
       isGuestMode = guest;
@@ -1728,6 +1745,14 @@
       renderAllPortalViews();
       switchTab(guest ? "safety" : "home");
       refreshPortalData(false);
+
+      if (!guest) {
+        hydrateEquipCache();
+        if (!equipPreloadTriggered) {
+          equipPreloadTriggered = true;
+          setTimeout(() => preloadEquipmentBackground(), 900);
+        }
+      }
     }
 
     function exitGuestToLogin() {
@@ -1807,20 +1832,22 @@
       return reqRole.split(",").map(s => s.trim()).includes(currentUser.rules);
     }
 
-    function renderBannerHtml(imgUrl, fallbackTitle, fallbackSub) {
-      const formatted = formatImgUrl(imgUrl);
+    function renderBannerHtml(imgUrl, fallbackTitle, fallbackSub, isContain = false) {
+      const formatted = formatImgUrl(imgUrl, 1200);
       if (formatted) {
-        return `<img src="${esc(formatted)}" alt="${esc(fallbackTitle)}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'hero-fallback\\'><h5 class=\\'font-display fw-bold mb-1\\'>${esc(fallbackTitle)}</h5><small style=\\'opacity:0.92;\\'>${esc(fallbackSub)}</small></div>'">`;
+        const cls = isContain ? "banner-contain" : "";
+        return `<img src="${esc(formatted)}" alt="${esc(fallbackTitle)}" class="${cls}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'hero-fallback\\'><h5 class=\\'font-display fw-bold mb-1\\'>${esc(fallbackTitle)}</h5><small style=\\'opacity:0.92;\\'>${esc(fallbackSub)}</small></div>'">`;
       }
       return `<div class="hero-fallback"><h4 class="font-display mb-1" style="font-weight:800;letter-spacing:1.2px;">${esc(fallbackTitle)}</h4><div class="small" style="opacity:0.92;letter-spacing:0.4px;">${esc(fallbackSub)}</div></div>`;
     }
 
     function renderPosterHtml(imgUrl, caption) {
-      const formatted = formatImgUrl(imgUrl);
-      if (!formatted) return "";
+      const formattedThumb = formatImgUrl(imgUrl, 1000);
+      const formattedFull = formatImgUrl(imgUrl, 1800);
+      if (!formattedThumb) return "";
       return `
-        <div class="poster-box mt-3" onclick="openLightbox('${esc(formatted)}')">
-          <img src="${esc(formatted)}" alt="${esc(caption)}" loading="lazy">
+        <div class="poster-box mt-3" onclick="openLightbox('${esc(formattedFull)}')">
+          <img src="${esc(formattedThumb)}" alt="${esc(caption)}" loading="lazy">
           <span class="poster-zoom-hint"><i class="bi bi-zoom-in me-1"></i>Ketuk untuk perbesar</span>
         </div>`;
     }
@@ -1828,12 +1855,21 @@
     function renderAllPortalViews() {
       const activeMenus = portalMenus.filter(canSeeMenu);
 
-      document.getElementById("homeBannerBox").innerHTML = renderBannerHtml(portalSettings.BANNER_HOME, "SYNERGY TO BE NUMBER 1", "Portal Digital Section Fabrikasi • PT. Putra Perkasa Abadi");
+      // Banner Home otomatis memakai sinergy.png jika BANNER_HOME di PENGATURAN kosong
+      const homeBannerSrc = portalSettings.BANNER_HOME || "sinergy.png";
+      const isDefaultSinergy = !portalSettings.BANNER_HOME;
+      document.getElementById("homeBannerBox").innerHTML = renderBannerHtml(
+        homeBannerSrc,
+        "SYNERGY TO BE NUMBER 1",
+        "Portal Digital Section Fabrikasi • PT. Putra Perkasa Abadi",
+        isDefaultSinergy
+      );
+
       document.getElementById("adminBannerBox").innerHTML = renderBannerHtml(portalSettings.BANNER_ADMIN, "ADMINISTRASI FABRIKASI", "Regulasi, Form Pengajuan, Layanan & Pengambilan");
       document.getElementById("safetyBannerBox").innerHTML = renderBannerHtml(portalSettings.BANNER_SAFETY, "SAFETY & K3 FABRIKASI", "Zero Harm • IKK Hot Work Permit • SOP & IK");
       document.getElementById("equipBannerBox").innerHTML = renderBannerHtml(portalSettings.BANNER_EQUIPMENT, "EQUIPMENT MONITORING", "Populasi Unit • Hour Meter • Historical Periodic Inspection");
 
-      const collabImg = formatImgUrl(portalSettings.LOGO_KOLABORASI);
+      const collabImg = formatImgUrl(portalSettings.LOGO_KOLABORASI, 600);
       document.getElementById("homeCollabLogoBox").innerHTML = collabImg
         ? `<img src="${esc(collabImg)}" alt="PPA x Fabrication" style="max-height:110px;max-width:100%;object-fit:contain;">`
         : `<div class="d-inline-flex align-items-center gap-3 px-4 py-2 rounded-pill sub-card font-display" style="font-weight:800;letter-spacing:0.6px;"><span style="color:var(--accent-royal);">PT. PPA</span><span class="text-muted">&times;</span><span style="color:var(--accent-indigo);">FABRICATION</span></div>`;
@@ -1951,9 +1987,79 @@
     }
 
     // =========================================================================
-    // MODUL 4: EQUIPMENT (SINKRON DENGAN HEADER SPREADSHEET)
+    // MODUL 4: EQUIPMENT (UNIT.JPEG + BACKGROUND PRELOAD & CACHE PERMANEN)
     // =========================================================================
+    function hydrateEquipCache() {
+      try {
+        const p = localStorage.getItem("saku_eq_populasi");
+        if (p && !populasiData.length) populasiData = JSON.parse(p);
+      } catch (e) {}
+      try {
+        const h = localStorage.getItem("saku_eq_hm");
+        if (h && !hmData.length) hmData = JSON.parse(h);
+      } catch (e) {}
+      try {
+        const i = localStorage.getItem("saku_eq_pi");
+        if (i && !piData.length) piData = JSON.parse(i);
+      } catch (e) {}
+    }
+
+    async function fetchEquipDataset(type, force = false) {
+      const cfgMap = {
+        populasi: { action: "getPopulasiUnit", cacheKey: "saku_eq_populasi" },
+        hm: { action: "getHMUnit", cacheKey: "saku_eq_hm" },
+        pi: { action: "getHistoricalPI", cacheKey: "saku_eq_pi" }
+      };
+      const cfg = cfgMap[type];
+      if (!force && equipPromises[type]) return equipPromises[type];
+
+      equipPromises[type] = callApi(cfg.action)
+        .then(rows => {
+          const list = Array.isArray(rows) ? rows : [];
+          if (type === "populasi") populasiData = list;
+          if (type === "hm") hmData = list;
+          if (type === "pi") piData = list;
+          try { localStorage.setItem(cfg.cacheKey, JSON.stringify(list)); } catch (e) {}
+          return list;
+        })
+        .finally(() => {
+          delete equipPromises[type];
+        });
+
+      return equipPromises[type];
+    }
+
+    async function preloadEquipmentBackground() {
+      // Preload gambar unit.jpeg ke cache browser
+      const imgPreload = new Image();
+      imgPreload.src = portalSettings.IMG_UNIT_DEFAULT ? formatImgUrl(portalSettings.IMG_UNIT_DEFAULT, 400) : "unit.jpeg";
+
+      // Tarik data 3 sub-modul secara diam-diam di latar belakang
+      const tasks = [
+        fetchEquipDataset("populasi", false).then(() => {
+          if (currentTab === "equipment" && currentEquipSub === "populasi") {
+            populatePopulasiFilters();
+            filterPopulasi();
+          }
+        }).catch(() => {}),
+        fetchEquipDataset("hm", false).then(() => {
+          if (currentTab === "equipment" && currentEquipSub === "hm") {
+            populateHMFilters();
+            filterHM();
+          }
+        }).catch(() => {}),
+        fetchEquipDataset("pi", false).then(() => {
+          if (currentTab === "equipment" && currentEquipSub === "pi") {
+            populatePIFilters();
+            filterPI();
+          }
+        }).catch(() => {})
+      ];
+      await Promise.allSettled(tasks);
+    }
+
     function openEquipModule(sub) {
+      currentEquipSub = sub;
       const views = ["equip-hub", "equip-populasi", "equip-populasi-detail", "equip-hm", "equip-hm-detail", "equip-pi", "equip-pi-detail"];
       views.forEach(v => document.getElementById(v).style.display = "none");
       document.getElementById("equip-" + sub).style.display = "block";
@@ -1964,41 +2070,43 @@
       if (sub === "pi") loadPI(false);
     }
 
-    function getUnitThumbHtml() {
-      const url = formatImgUrl(portalSettings.IMG_UNIT_DEFAULT);
-      if (url) return `<img src="${esc(url)}" alt="Unit" loading="lazy">`;
-      return FALLBACK_UNIT_SVG;
+    function getUnitThumbHtml(isDetail = false) {
+      const customUrl = portalSettings.IMG_UNIT_DEFAULT ? formatImgUrl(portalSettings.IMG_UNIT_DEFAULT, isDetail ? 900 : 400) : "";
+      const src = customUrl || "unit.jpeg";
+      const pad = isDetail ? "10px" : "6px";
+      return `<img src="${esc(src)}" alt="Unit" loading="lazy" style="padding:${pad};" onerror="this.outerHTML=FALLBACK_UNIT_SVG">`;
     }
 
     // --- 4.1 POPULASI UNIT (DATABASE_POPULASI) ---
     async function loadPopulasi(force) {
       const grid = document.getElementById("populasiGrid");
-      if (!force && populasiData.length > 0) { filterPopulasi(); return; }
-
-      if (!force) {
-        try {
-          const cached = sessionStorage.getItem("saku_cache_populasi");
-          if (cached) {
-            populasiData = JSON.parse(cached);
-            populatePopulasiFilters();
-            filterPopulasi();
-            return;
-          }
-        } catch (e) {}
-      }
-
-      grid.innerHTML = `<div class="col-12 text-center py-5"><div class="spinner-border text-primary"></div><div class="small text-muted mt-2">Memuat data Populasi Unit...</div></div>`;
-      try {
-        populasiData = await callApi("getPopulasiUnit");
-        try { sessionStorage.setItem("saku_cache_populasi", JSON.stringify(populasiData)); } catch (e) {}
+      if (!force && populasiData.length > 0) {
         populatePopulasiFilters();
         filterPopulasi();
+        return;
+      }
+
+      grid.innerHTML = `<div class="col-12 text-center py-5"><div class="spinner-border text-primary"></div><div class="small text-muted mt-2">${force ? "Menyinkronkan" : "Memuat"} data Populasi Unit...</div></div>`;
+      try {
+        await fetchEquipDataset("populasi", force);
+        populatePopulasiFilters();
+        filterPopulasi();
+        if (force) Swal.fire({ toast: true, position: "top-end", icon: "success", title: "Populasi Unit diperbarui", showConfirmButton: false, timer: 1500 });
       } catch (err) {
-        grid.innerHTML = `<div class="col-12"><div class="neo-card p-3 small text-accent">${esc(err.message)}</div></div>`;
+        if (populasiData.length > 0) {
+          populatePopulasiFilters();
+          filterPopulasi();
+        } else {
+          grid.innerHTML = `<div class="col-12"><div class="neo-card p-3 small text-accent">${esc(err.message)}</div></div>`;
+        }
       }
     }
 
     function populatePopulasiFilters() {
+      const elSec = document.getElementById("filterPopSection");
+      const elType = document.getElementById("filterPopType");
+      const prevSec = elSec.value, prevType = elType.value;
+
       const secs = new Set(), types = new Set();
       populasiData.forEach(r => {
         const s = getField(r, ["SECTION", "Section"], "");
@@ -2006,8 +2114,10 @@
         if (s) secs.add(s);
         if (t) types.add(t);
       });
-      document.getElementById("filterPopSection").innerHTML = `<option value="">Semua Section</option>` + Array.from(secs).sort().map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
-      document.getElementById("filterPopType").innerHTML = `<option value="">Semua Type</option>` + Array.from(types).sort().map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
+      elSec.innerHTML = `<option value="">Semua Section</option>` + Array.from(secs).sort().map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
+      elType.innerHTML = `<option value="">Semua Type</option>` + Array.from(types).sort().map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
+      elSec.value = prevSec;
+      elType.value = prevType;
     }
 
     function filterPopulasi() {
@@ -2039,7 +2149,7 @@
       }
 
       const slice = populasiFiltered.slice(0, populasiLimit);
-      const thumb = getUnitThumbHtml();
+      const thumb = getUnitThumbHtml(false);
       grid.innerHTML = slice.map((r, i) => {
         const code = getField(r, ["CODE UNIT", "CODE_UNIT", "UNIT_CODE", "Unit Code", "UNIT"]);
         const sec = getField(r, ["SECTION", "Section"]);
@@ -2072,7 +2182,7 @@
       const html = `
         <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3 mb-3" onclick="openEquipModule('populasi')"><i class="bi bi-arrow-left me-1"></i>Kembali ke Populasi</button>
         <div class="neo-card overflow-hidden mb-3">
-          <div class="equip-thumb" style="height:180px;">${getUnitThumbHtml()}</div>
+          <div class="equip-thumb" style="height:190px;">${getUnitThumbHtml(true)}</div>
           <div class="p-4">
             <div class="section-eyebrow">${esc(type)}</div>
             <h3 class="font-display mb-1" style="font-weight:800;">${esc(code)}</h3>
@@ -2128,32 +2238,33 @@
     // --- 4.2 HM UNIT (DATABASE_HM) ---
     async function loadHM(force) {
       const grid = document.getElementById("hmGrid");
-      if (!force && hmData.length > 0) { filterHM(); return; }
-
-      if (!force) {
-        try {
-          const cached = sessionStorage.getItem("saku_cache_hm");
-          if (cached) {
-            hmData = JSON.parse(cached);
-            populateHMFilters();
-            filterHM();
-            return;
-          }
-        } catch (e) {}
-      }
-
-      grid.innerHTML = `<div class="col-12 text-center py-5"><div class="spinner-border text-primary"></div><div class="small text-muted mt-2">Memuat data HM Unit...</div></div>`;
-      try {
-        hmData = await callApi("getHMUnit");
-        try { sessionStorage.setItem("saku_cache_hm", JSON.stringify(hmData)); } catch (e) {}
+      if (!force && hmData.length > 0) {
         populateHMFilters();
         filterHM();
+        return;
+      }
+
+      grid.innerHTML = `<div class="col-12 text-center py-5"><div class="spinner-border text-primary"></div><div class="small text-muted mt-2">${force ? "Menyinkronkan" : "Memuat"} data HM Unit...</div></div>`;
+      try {
+        await fetchEquipDataset("hm", force);
+        populateHMFilters();
+        filterHM();
+        if (force) Swal.fire({ toast: true, position: "top-end", icon: "success", title: "HM Unit diperbarui", showConfirmButton: false, timer: 1500 });
       } catch (err) {
-        grid.innerHTML = `<div class="col-12"><div class="neo-card p-3 small text-accent">${esc(err.message)}</div></div>`;
+        if (hmData.length > 0) {
+          populateHMFilters();
+          filterHM();
+        } else {
+          grid.innerHTML = `<div class="col-12"><div class="neo-card p-3 small text-accent">${esc(err.message)}</div></div>`;
+        }
       }
     }
 
     function populateHMFilters() {
+      const elDept = document.getElementById("filterHMDept");
+      const elShift = document.getElementById("filterHMShift");
+      const prevDept = elDept.value, prevShift = elShift.value;
+
       const depts = new Set(), shifts = new Set();
       hmData.forEach(r => {
         const d = getField(r, ["DEPT", "DEPARTMENT", "Department"], "");
@@ -2161,8 +2272,10 @@
         if (d) depts.add(d);
         if (s) shifts.add(s);
       });
-      document.getElementById("filterHMDept").innerHTML = `<option value="">Semua Dept</option>` + Array.from(depts).sort().map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
-      document.getElementById("filterHMShift").innerHTML = `<option value="">Semua Shift</option>` + Array.from(shifts).sort().map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
+      elDept.innerHTML = `<option value="">Semua Dept</option>` + Array.from(depts).sort().map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
+      elShift.innerHTML = `<option value="">Semua Shift</option>` + Array.from(shifts).sort().map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
+      elDept.value = prevDept;
+      elShift.value = prevShift;
     }
 
     function filterHM() {
@@ -2194,7 +2307,7 @@
       }
 
       const slice = hmFiltered.slice(0, hmLimit);
-      const thumb = getUnitThumbHtml();
+      const thumb = getUnitThumbHtml(false);
       grid.innerHTML = slice.map((r, i) => {
         const unit = getField(r, ["UNIT", "Unit", "UNIT_CODE", "CODE_UNIT"]);
         const dept = getField(r, ["DEPT", "DEPARTMENT", "Department"]);
@@ -2225,7 +2338,7 @@
       const html = `
         <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3 mb-3" onclick="openEquipModule('hm')"><i class="bi bi-arrow-left me-1"></i>Kembali ke HM Unit</button>
         <div class="neo-card overflow-hidden mb-3">
-          <div class="equip-thumb" style="height:180px;">${getUnitThumbHtml()}</div>
+          <div class="equip-thumb" style="height:190px;">${getUnitThumbHtml(true)}</div>
           <div class="p-4">
             <h3 class="font-display mb-0" style="font-weight:800;">${esc(unit)}</h3>
             <div class="small text-muted mb-3">Maintenance Record</div>
@@ -2281,32 +2394,33 @@
     // --- 4.3 HISTORICAL PI UNIT (DATABASE_PI) ---
     async function loadPI(force) {
       const grid = document.getElementById("piGrid");
-      if (!force && piData.length > 0) { filterPI(); return; }
-
-      if (!force) {
-        try {
-          const cached = sessionStorage.getItem("saku_cache_pi");
-          if (cached) {
-            piData = JSON.parse(cached);
-            populatePIFilters();
-            filterPI();
-            return;
-          }
-        } catch (e) {}
-      }
-
-      grid.innerHTML = `<div class="col-12 text-center py-5"><div class="spinner-border text-primary"></div><div class="small text-muted mt-2">Memuat data Historical PI...</div></div>`;
-      try {
-        piData = await callApi("getHistoricalPI");
-        try { sessionStorage.setItem("saku_cache_pi", JSON.stringify(piData)); } catch (e) {}
+      if (!force && piData.length > 0) {
         populatePIFilters();
         filterPI();
+        return;
+      }
+
+      grid.innerHTML = `<div class="col-12 text-center py-5"><div class="spinner-border text-primary"></div><div class="small text-muted mt-2">${force ? "Menyinkronkan" : "Memuat"} data Historical PI...</div></div>`;
+      try {
+        await fetchEquipDataset("pi", force);
+        populatePIFilters();
+        filterPI();
+        if (force) Swal.fire({ toast: true, position: "top-end", icon: "success", title: "Historical PI diperbarui", showConfirmButton: false, timer: 1500 });
       } catch (err) {
-        grid.innerHTML = `<div class="col-12"><div class="neo-card p-3 small text-accent">${esc(err.message)}</div></div>`;
+        if (piData.length > 0) {
+          populatePIFilters();
+          filterPI();
+        } else {
+          grid.innerHTML = `<div class="col-12"><div class="neo-card p-3 small text-accent">${esc(err.message)}</div></div>`;
+        }
       }
     }
 
     function populatePIFilters() {
+      const elSec = document.getElementById("filterPISection");
+      const elSt = document.getElementById("filterPIStatus");
+      const prevSec = elSec.value, prevSt = elSt.value;
+
       const secs = new Set(), stats = new Set();
       piData.forEach(r => {
         const s = getField(r, ["SECTION", "Section"], "");
@@ -2314,8 +2428,10 @@
         if (s) secs.add(s);
         if (st) stats.add(st);
       });
-      document.getElementById("filterPISection").innerHTML = `<option value="">Semua Section</option>` + Array.from(secs).sort().map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
-      document.getElementById("filterPIStatus").innerHTML = `<option value="">Semua Status</option>` + Array.from(stats).sort().map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
+      elSec.innerHTML = `<option value="">Semua Section</option>` + Array.from(secs).sort().map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
+      elSt.innerHTML = `<option value="">Semua Status</option>` + Array.from(stats).sort().map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
+      elSec.value = prevSec;
+      elSt.value = prevSt;
     }
 
     function filterPI() {
@@ -2347,7 +2463,7 @@
       }
 
       const slice = piFiltered.slice(0, piLimit);
-      const thumb = getUnitThumbHtml();
+      const thumb = getUnitThumbHtml(false);
       grid.innerHTML = slice.map((r, i) => {
         const code = getField(r, ["CODE UNIT", "CODE_UNIT", "UNIT_CODE", "Unit Code"]);
         const sec = getField(r, ["SECTION", "Section"]);
@@ -2375,12 +2491,12 @@
       const model = getField(r, ["MODEL UNIT", "MODEL_UNIT", "MODEL"]);
       const temuan = getField(r, ["TEMUAN PI TERAKHIR", "TEMUAN_PI_TERAKHIR", "TEMUAN", "Temuan"]);
       const fotoLink = getField(r, ["LINK FOTO", "LINK_FOTO", "LINK_FOTO_TEMUAN", "FOTO_TEMUAN", "Foto"], "");
-      const adminPhoto = formatImgUrl(portalSettings.FOTO_ADMIN_PI);
+      const adminPhoto = formatImgUrl(portalSettings.FOTO_ADMIN_PI, 400);
 
       const html = `
         <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3 mb-3" onclick="openEquipModule('pi')"><i class="bi bi-arrow-left me-1"></i>Kembali ke Historical PI</button>
         <div class="neo-card overflow-hidden mb-3">
-          <div class="equip-thumb" style="height:180px;">${getUnitThumbHtml()}</div>
+          <div class="equip-thumb" style="height:190px;">${getUnitThumbHtml(true)}</div>
           <div class="p-4">
             <div class="section-eyebrow">${esc(type)}</div>
             <h3 class="font-display mb-0" style="font-weight:800;">${esc(code)}</h3>
@@ -2506,6 +2622,7 @@
             sessionStorage.removeItem(k);
           });
           currentUser = null;
+          equipPreloadTriggered = false;
           document.getElementById("loginPass").value = "";
           showLoginScreen();
         }
