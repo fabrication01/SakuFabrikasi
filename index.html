@@ -11,13 +11,13 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
   <!-- Google Fonts: Outfit (Heading/Display) & Plus Jakarta Sans (Body) -->
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <!-- SweetAlert2 -->
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
   <style>
     /* =====================================================================
-       TEMA GLOBAL: 3D ICE-BLUE GLASS & NEUMORPHISM (100% BEBAS MERAH)
+       TEMA GLOBAL: 3D ICE-BLUE GLASS & EXTRUDED 3D SLAB MENUS (BEBAS MERAH)
        ===================================================================== */
     :root, [data-theme="light"] {
       --bg-page: linear-gradient(155deg, #F6F9FF 0%, #EBF2FF 46%, #DFEAFE 100%);
@@ -30,7 +30,6 @@
       --border-glass: rgba(255, 255, 255, 0.96);
       --border-subtle: rgba(186, 208, 245, 0.75);
 
-      /* 3D Tactile Shadows */
       --shadow-3d-card:
         12px 18px 36px rgba(98, 134, 206, 0.16),
         -8px -8px 22px rgba(255, 255, 255, 0.92),
@@ -66,7 +65,6 @@
       --accent-soft-text: #1D4ED8;
       --accent-soft-border: rgba(96, 165, 250, 0.36);
 
-      /* Primary 3D Glossy Pill Button */
       --btn-3d-grad: linear-gradient(95deg, #2FA4FF 0%, #1F6BFF 52%, #4C3DF7 100%);
       --btn-3d-grad-hover: linear-gradient(95deg, #2193F0 0%, #1959E0 52%, #3E2FE6 100%);
       --btn-3d-shadow:
@@ -75,11 +73,16 @@
         inset 0 2px 3px rgba(255, 255, 255, 0.45),
         inset 0 -3px 6px rgba(22, 46, 145, 0.28);
 
-      --banner-3d-grad: linear-gradient(115deg, #1E5BFF 0%, #2B89FF 48%, #4C3DF7 100%);
-
       --nav-bg: rgba(246, 250, 255, 0.88);
       --nav-border: rgba(214, 228, 252, 0.92);
       --nav-inactive: #667899;
+
+      /* Ice Slab Variant (Light Mode) */
+      --slab-ice-bg: linear-gradient(135deg, #FFFFFF 0%, #E7F0FF 100%);
+      --slab-ice-lip: #B8CFF6;
+      --slab-ice-glow: rgba(86, 126, 208, 0.22);
+      --slab-ice-text: #0A1334;
+      --slab-ice-sub: #4E5F80;
 
       --swal-bg: #F8FBFF;
       --swal-text: #0A1334;
@@ -136,11 +139,16 @@
         0 14px 28px rgba(37, 99, 235, 0.42),
         inset 0 1.5px 2px rgba(255, 255, 255, 0.30);
 
-      --banner-3d-grad: linear-gradient(115deg, #1E3A8A 0%, #2563EB 52%, #4F46E5 100%);
-
       --nav-bg: rgba(13, 22, 44, 0.92);
       --nav-border: rgba(125, 162, 230, 0.16);
       --nav-inactive: #8FA4CA;
+
+      /* Ice Slab Variant (Dark Mode) */
+      --slab-ice-bg: linear-gradient(135deg, #22345C 0%, #15223E 100%);
+      --slab-ice-lip: #0B1326;
+      --slab-ice-glow: rgba(0, 0, 0, 0.48);
+      --slab-ice-text: #F8FAFF;
+      --slab-ice-sub: #B8CBEB;
 
       --swal-bg: #15213B;
       --swal-text: #F8FAFF;
@@ -207,7 +215,6 @@
 
     .app-layer { position: relative; z-index: 2; }
 
-    /* ANIMASI HALUS */
     .fade-in { animation: fadeSlide 0.34s cubic-bezier(0.25, 0.8, 0.25, 1) forwards; }
     @keyframes fadeSlide {
       from { opacity: 0; transform: translateY(12px); }
@@ -233,6 +240,299 @@
       box-shadow: inset 0 2px 6px rgba(120, 152, 214, 0.10);
     }
 
+    /* =====================================================================
+       KARTU MENU BALOK 3D TIMBUL (GAYA REFERENSI GAMBAR)
+       ===================================================================== */
+    .slab-menu-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      min-height: 104px;
+      padding: 16px 18px;
+      border-radius: 26px;
+      border: 1.5px solid rgba(255, 255, 255, 0.36);
+      cursor: pointer;
+      text-align: left;
+      overflow: hidden;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+      user-select: none;
+    }
+
+    /* Ornamen Kilau & Garis Melengkung 3D di Dalam Balok */
+    .slab-menu-card::before {
+      content: "";
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 72%);
+      top: -54px;
+      right: -28px;
+      pointer-events: none;
+    }
+    .slab-menu-card::after {
+      content: "";
+      position: absolute;
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.20);
+      bottom: -36px;
+      left: 38px;
+      pointer-events: none;
+    }
+
+    /* 4 Variasi Balok 3D Selaras Tema Ice-Blue (Bebas Merah) */
+    .slab-sky {
+      background: linear-gradient(135deg, #4CC9FF 0%, #199BFF 56%, #0B7EE8 100%);
+      color: #FFFFFF;
+      box-shadow:
+        0 8px 0 #075EB4,
+        0 18px 28px rgba(25, 155, 255, 0.32),
+        inset 0 3px 4px rgba(255, 255, 255, 0.48),
+        inset 0 -3px 6px rgba(6, 72, 148, 0.24);
+    }
+    .slab-sky:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 11px 0 #075EB4,
+        0 24px 34px rgba(25, 155, 255, 0.38),
+        inset 0 3px 4px rgba(255, 255, 255, 0.55);
+    }
+    .slab-sky:active {
+      transform: translateY(5px);
+      box-shadow: 0 3px 0 #075EB4, 0 8px 14px rgba(25, 155, 255, 0.28);
+    }
+
+    .slab-royal {
+      background: linear-gradient(135deg, #4B8BFF 0%, #2563EB 55%, #1D4ED8 100%);
+      color: #FFFFFF;
+      box-shadow:
+        0 8px 0 #163AA3,
+        0 18px 28px rgba(37, 99, 235, 0.34),
+        inset 0 3px 4px rgba(255, 255, 255, 0.44),
+        inset 0 -3px 6px rgba(15, 38, 120, 0.26);
+    }
+    .slab-royal:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 11px 0 #163AA3,
+        0 24px 34px rgba(37, 99, 235, 0.40),
+        inset 0 3px 4px rgba(255, 255, 255, 0.52);
+    }
+    .slab-royal:active {
+      transform: translateY(5px);
+      box-shadow: 0 3px 0 #163AA3, 0 8px 14px rgba(37, 99, 235, 0.28);
+    }
+
+    .slab-indigo {
+      background: linear-gradient(135deg, #8F8BFF 0%, #6366F1 55%, #4F46E5 100%);
+      color: #FFFFFF;
+      box-shadow:
+        0 8px 0 #3730A3,
+        0 18px 28px rgba(99, 102, 241, 0.34),
+        inset 0 3px 4px rgba(255, 255, 255, 0.46),
+        inset 0 -3px 6px rgba(39, 32, 130, 0.26);
+    }
+    .slab-indigo:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 11px 0 #3730A3,
+        0 24px 34px rgba(99, 102, 241, 0.40),
+        inset 0 3px 4px rgba(255, 255, 255, 0.54);
+    }
+    .slab-indigo:active {
+      transform: translateY(5px);
+      box-shadow: 0 3px 0 #3730A3, 0 8px 14px rgba(99, 102, 241, 0.28);
+    }
+
+    .slab-ice {
+      background: var(--slab-ice-bg);
+      color: var(--slab-ice-text);
+      border-color: var(--border-glass);
+      box-shadow:
+        0 8px 0 var(--slab-ice-lip),
+        0 18px 28px var(--slab-ice-glow),
+        inset 0 3px 4px rgba(255, 255, 255, 0.85),
+        inset 0 -2px 5px rgba(130, 165, 228, 0.18);
+    }
+    [data-theme="dark"] .slab-ice {
+      box-shadow:
+        0 8px 0 var(--slab-ice-lip),
+        0 18px 28px var(--slab-ice-glow),
+        inset 0 2px 3px rgba(147, 197, 253, 0.20);
+    }
+    .slab-ice:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 11px 0 var(--slab-ice-lip),
+        0 22px 34px var(--slab-ice-glow),
+        inset 0 3px 4px rgba(255, 255, 255, 0.92);
+    }
+    .slab-ice:active {
+      transform: translateY(5px);
+      box-shadow: 0 3px 0 var(--slab-ice-lip), 0 8px 14px var(--slab-ice-glow);
+    }
+
+    /* Panggung Ikon 3D Melayang di Kiri Kartu */
+    .slab-icon-stage {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      min-width: 68px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #FFFFFF 0%, #E7F0FF 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      transform: rotate(-5deg);
+      box-shadow:
+        0 6px 0 rgba(15, 38, 100, 0.22),
+        0 12px 20px rgba(10, 25, 70, 0.22),
+        inset 0 2px 3px #FFFFFF;
+      z-index: 2;
+      transition: transform 0.22s ease;
+    }
+    .slab-menu-card:hover .slab-icon-stage {
+      transform: rotate(0deg) scale(1.06);
+    }
+    .slab-sky .slab-icon-stage { color: #0284C7; }
+    .slab-royal .slab-icon-stage { color: #1D4ED8; }
+    .slab-indigo .slab-icon-stage { color: #4F46E5; }
+    .slab-ice .slab-icon-stage {
+      background: var(--btn-3d-grad);
+      color: #FFFFFF;
+      box-shadow:
+        0 6px 0 #163AA3,
+        0 12px 18px rgba(37, 99, 235, 0.28),
+        inset 0 2px 3px rgba(255, 255, 255, 0.45);
+    }
+
+    /* Lencana Mini 3D di Sudut Panggung Ikon */
+    .slab-mini-dot {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 22px;
+      height: 22px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #DBEAFE 100%);
+      color: #1D4ED8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      font-weight: 900;
+      box-shadow: 0 4px 8px rgba(15, 35, 95, 0.22);
+    }
+    .slab-ice .slab-mini-dot {
+      background: linear-gradient(135deg, #38BDF8 0%, #2563EB 100%);
+      color: #FFFFFF;
+    }
+
+    /* Area Teks Kanan Balok 3D */
+    .slab-content {
+      position: relative;
+      z-index: 2;
+      min-width: 0;
+      flex: 1;
+    }
+    .slab-dots-accent {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 5px;
+    }
+    .slab-dots-accent span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.65);
+    }
+    .slab-dots-accent span:first-child { width: 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); }
+    .slab-ice .slab-dots-accent span { background: rgba(37, 99, 235, 0.28); }
+    .slab-ice .slab-dots-accent span:first-child { background: var(--accent-royal); }
+
+    .slab-title {
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.06rem;
+      line-height: 1.18;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin: 0;
+      text-shadow: 0 2px 5px rgba(10, 22, 65, 0.18);
+      word-break: break-word;
+    }
+    .slab-ice .slab-title { text-shadow: none; }
+
+    .slab-sub {
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-top: 4px;
+      opacity: 0.90;
+    }
+    .slab-ice .slab-sub { color: var(--slab-ice-sub); opacity: 1; }
+
+    .slab-arrow {
+      position: relative;
+      z-index: 2;
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: #FFFFFF;
+      transition: transform 0.2s ease;
+    }
+    .slab-ice .slab-arrow {
+      background: var(--accent-soft-bg);
+      border-color: var(--accent-soft-border);
+      color: var(--accent-primary);
+    }
+    .slab-menu-card:hover .slab-arrow { transform: translateX(3px); }
+
+    /* Pembatas Kategori Simpel (Tipis & Rapi) */
+    .cat-pill-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 22px 0 12px 0;
+    }
+    .cat-pill-divider:first-child { margin-top: 4px; }
+    .cat-pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--surface-soft-3d);
+      border: 1.5px solid var(--border-glass);
+      box-shadow: var(--shadow-3d-soft);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      color: var(--accent-primary);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .cat-pill-line {
+      flex: 1;
+      height: 1.5px;
+      background: var(--border-subtle);
+      border-radius: 999px;
+    }
+
     /* LOGO SQUIRCLE 3D */
     .logo-squircle-lg {
       width: 96px;
@@ -251,13 +551,7 @@
       overflow: hidden;
       padding: 0;
     }
-    .logo-squircle-lg img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 26px;
-      display: block;
-    }
+    .logo-squircle-lg img { width: 100%; height: 100%; object-fit: cover; border-radius: 26px; display: block; }
 
     .logo-squircle-sm {
       width: 44px;
@@ -272,21 +566,10 @@
       justify-content: center;
       overflow: hidden;
     }
-    .logo-squircle-sm img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 13px;
-      display: block;
-    }
+    .logo-squircle-sm img { width: 100%; height: 100%; object-fit: cover; border-radius: 13px; display: block; }
 
     /* INPUT 3D FROSTED GLASS BAR */
-    .form-label {
-      color: var(--text-secondary);
-      font-weight: 700;
-      font-size: 0.78rem;
-      letter-spacing: 0.2px;
-    }
+    .form-label { color: var(--text-secondary); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.2px; }
     .form-control, .form-select {
       border-radius: 18px;
       background: var(--surface-input) !important;
@@ -317,9 +600,7 @@
     }
     .password-toggle:hover { color: var(--accent-primary); }
 
-    /* =====================================================================
-       TOMBOL 3D GLOSSY BLUE & 3D EMBOSSED ICE-WHITE (TANPA MERAH)
-       ===================================================================== */
+    /* TOMBOL 3D */
     .btn-primary-3d {
       background: var(--btn-3d-grad);
       border: 1px solid rgba(255, 255, 255, 0.28);
@@ -336,16 +617,10 @@
     .btn-primary-3d:hover {
       background: var(--btn-3d-grad-hover);
       transform: translateY(-2px);
-      box-shadow:
-        0 18px 32px rgba(37, 99, 235, 0.42),
-        inset 0 2px 3px rgba(255, 255, 255, 0.5);
+      box-shadow: 0 18px 32px rgba(37, 99, 235, 0.42), inset 0 2px 3px rgba(255, 255, 255, 0.5);
     }
     .btn-primary-3d:active { transform: translateY(1px) scale(0.99); }
-
-    .btn-block-3d {
-      border-radius: 20px;
-      padding: 14px 20px;
-    }
+    .btn-block-3d { border-radius: 20px; padding: 14px 20px; }
 
     .btn-soft-3d {
       background: var(--surface-soft-3d);
@@ -358,33 +633,18 @@
       box-shadow: var(--shadow-3d-soft);
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
-    .btn-soft-3d:hover {
-      border-color: var(--accent-sky);
-      color: var(--accent-primary) !important;
-      transform: translateY(-2px);
-    }
+    .btn-soft-3d:hover { border-color: var(--accent-sky); color: var(--accent-primary) !important; transform: translateY(-2px); }
     .btn-soft-3d:active { box-shadow: var(--shadow-3d-pressed); transform: translateY(1px); }
 
-    .btn-login-pill {
-      display: flex; align-items: center; justify-content: center;
-      padding: 13px 20px; font-size: 1.02rem;
-    }
+    .btn-login-pill { display: flex; align-items: center; justify-content: center; padding: 13px 20px; font-size: 1.02rem; }
     .btn-login-arrow {
       position: absolute; right: 8px; width: 35px; height: 35px; border-radius: 50%;
-      background: rgba(255, 255, 255, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.30);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.08rem;
+      background: rgba(255, 255, 255, 0.22); border: 1px solid rgba(255, 255, 255, 0.30);
+      display: flex; align-items: center; justify-content: center; font-size: 1.08rem;
     }
 
-    /* 3 TOMBOL AKSES CEPAT 3D COMPACT (PAS TULISAN & TIMBUL 3D) */
-    .quick-access-row {
-      display: flex;
-      align-items: stretch;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: nowrap;
-    }
+    /* 3 TOMBOL AKSES CEPAT 3D COMPACT DI LOGIN */
+    .quick-access-row { display: flex; align-items: stretch; justify-content: center; gap: 12px; flex-wrap: nowrap; }
     .quick-3d-chip {
       background: var(--surface-soft-3d);
       border: 1.5px solid var(--border-glass);
@@ -395,62 +655,34 @@
       cursor: pointer;
       box-shadow: var(--shadow-3d-tile);
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
       color: var(--text-primary);
       flex: 0 1 auto;
     }
     .quick-3d-chip:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent-sky);
-      box-shadow:
-        10px 14px 26px rgba(37, 99, 235, 0.26),
-        -6px -6px 16px rgba(255, 255, 255, 0.96),
-        inset 0 2px 3px rgba(255, 255, 255, 1);
+      transform: translateY(-4px); border-color: var(--accent-sky);
+      box-shadow: 10px 14px 26px rgba(37, 99, 235, 0.26), -6px -6px 16px rgba(255, 255, 255, 0.96), inset 0 2px 3px rgba(255, 255, 255, 1);
     }
-    .quick-3d-chip:active {
-      box-shadow: var(--shadow-3d-pressed);
-      transform: translateY(1px);
-    }
+    .quick-3d-chip:active { box-shadow: var(--shadow-3d-pressed); transform: translateY(1px); }
     .quick-3d-orb {
       width: 36px; height: 36px; border-radius: 13px;
-      display: flex; align-items: center; justify-content: center; font-size: 1.08rem;
-      color: #FFFFFF;
-      box-shadow:
-        0 7px 14px rgba(37, 99, 235, 0.28),
-        inset 0 2px 2px rgba(255, 255, 255, 0.45),
-        inset 0 -2px 4px rgba(15, 35, 110, 0.28);
+      display: flex; align-items: center; justify-content: center; font-size: 1.08rem; color: #FFFFFF;
+      box-shadow: 0 7px 14px rgba(37, 99, 235, 0.28), inset 0 2px 2px rgba(255, 255, 255, 0.45), inset 0 -2px 4px rgba(15, 35, 110, 0.28);
     }
-    .quick-3d-label {
-      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 800;
-      line-height: 1.1;
-      white-space: nowrap;
-      letter-spacing: 0.2px;
-    }
+    .quick-3d-label { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-size: 0.72rem; font-weight: 800; line-height: 1.1; white-space: nowrap; }
 
-    /* TOMBOL TEMA 3D SQUIRCLE POJOK KANAN ATAS LOGIN */
     .theme-fab-login {
       position: fixed; top: 16px; right: 16px; width: 46px; height: 46px;
       border-radius: 16px; border: 1.5px solid var(--border-glass);
-      background: var(--surface-soft-3d);
-      color: var(--text-primary); display: flex; align-items: center; justify-content: center;
+      background: var(--surface-soft-3d); color: var(--text-primary);
+      display: flex; align-items: center; justify-content: center;
       font-size: 1.15rem; box-shadow: var(--shadow-3d-soft); cursor: pointer; z-index: 1060;
       transition: transform 0.2s ease;
     }
     .theme-fab-login:hover { transform: translateY(-2px) scale(1.04); }
 
-    .divider-text {
-      display: flex; align-items: center; gap: 10px;
-      font-size: 0.68rem; font-weight: 800; letter-spacing: 2px; color: var(--text-muted);
-    }
-    .divider-text::before, .divider-text::after {
-      content: ""; flex: 1; height: 1px; background: var(--border-subtle);
-    }
+    .divider-text { display: flex; align-items: center; gap: 10px; font-size: 0.68rem; font-weight: 800; letter-spacing: 2px; color: var(--text-muted); }
+    .divider-text::before, .divider-text::after { content: ""; flex: 1; height: 1px; background: var(--border-subtle); }
 
     /* =====================================================================
        PORTAL LAYOUT: AUTO-RESPONSIVE (HP BOTTOM NAV <-> PC SIDEBAR)
@@ -459,13 +691,9 @@
     .desktop-sidebar {
       display: none;
       position: fixed; top: 0; left: 0; bottom: 0; width: 262px;
-      background: var(--nav-bg);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: var(--nav-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
       border-right: 1.5px solid var(--nav-border);
-      padding: 22px 16px;
-      z-index: 1040;
-      flex-direction: column;
+      padding: 22px 16px; z-index: 1040; flex-direction: column;
       box-shadow: 8px 0 30px rgba(74, 118, 206, 0.08);
     }
     .sidebar-nav-btn {
@@ -477,48 +705,28 @@
       transition: all 0.22s ease; cursor: pointer; margin-bottom: 8px;
     }
     .sidebar-nav-btn i { font-size: 1.2rem; }
-    .sidebar-nav-btn:hover {
-      background: var(--surface-soft-3d);
-      border-color: var(--border-glass);
-      color: var(--accent-primary);
-      box-shadow: var(--shadow-3d-soft);
-    }
-    .sidebar-nav-btn.active {
-      background: var(--btn-3d-grad); color: #FFFFFF !important;
-      border-color: rgba(255, 255, 255, 0.28);
-      box-shadow: var(--btn-3d-shadow);
-    }
+    .sidebar-nav-btn:hover { background: var(--surface-soft-3d); border-color: var(--border-glass); color: var(--accent-primary); box-shadow: var(--shadow-3d-soft); }
+    .sidebar-nav-btn.active { background: var(--btn-3d-grad); color: #FFFFFF !important; border-color: rgba(255, 255, 255, 0.28); box-shadow: var(--btn-3d-shadow); }
 
     .portal-main { width: 100%; padding-bottom: 94px; }
-
     .portal-topbar {
       position: sticky; top: 0; z-index: 1030;
-      background: var(--nav-bg);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: var(--nav-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
       border-bottom: 1.5px solid var(--nav-border);
-      border-bottom-left-radius: 26px;
-      border-bottom-right-radius: 26px;
-      padding: 12px 16px;
-      box-shadow: 0 8px 24px rgba(74, 118, 206, 0.08);
+      border-bottom-left-radius: 26px; border-bottom-right-radius: 26px;
+      padding: 12px 16px; box-shadow: 0 8px 24px rgba(74, 118, 206, 0.08);
     }
-
     .topbar-icon-btn {
       width: 40px; height: 40px; border-radius: 14px;
-      border: 1.5px solid var(--border-glass);
-      background: var(--surface-soft-3d); color: var(--text-primary);
-      box-shadow: var(--shadow-3d-soft);
-      display: inline-flex; align-items: center; justify-content: center;
+      border: 1.5px solid var(--border-glass); background: var(--surface-soft-3d); color: var(--text-primary);
+      box-shadow: var(--shadow-3d-soft); display: inline-flex; align-items: center; justify-content: center;
       cursor: pointer; transition: all 0.2s ease;
     }
     .topbar-icon-btn:hover { border-color: var(--accent-sky); color: var(--accent-primary); transform: translateY(-2px); }
 
-    /* BOTTOM NAV MOBILE 3D */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; width: 100%;
-      background: var(--nav-bg);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: var(--nav-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
       border-top: 1.5px solid var(--nav-border);
       display: flex; justify-content: space-around; align-items: center;
       padding: 10px 6px 16px 6px;
@@ -530,15 +738,11 @@
       border: none; background: transparent; color: var(--nav-inactive);
       display: flex; flex-direction: column; align-items: center; gap: 3px;
       font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.72rem; font-weight: 700; cursor: pointer; width: 78px;
-      transition: all 0.22s ease;
+      font-size: 0.72rem; font-weight: 700; cursor: pointer; width: 78px; transition: all 0.22s ease;
     }
     .bottom-nav .nav-item i { font-size: 1.38rem; transition: transform 0.22s ease; }
     .bottom-nav .nav-item.active { color: var(--accent-royal); }
-    .bottom-nav .nav-item.active i {
-      transform: translateY(-4px) scale(1.12);
-      filter: drop-shadow(0 6px 10px rgba(37, 99, 235, 0.35));
-    }
+    .bottom-nav .nav-item.active i { transform: translateY(-4px) scale(1.12); filter: drop-shadow(0 6px 10px rgba(37, 99, 235, 0.35)); }
 
     @media (min-width: 992px) {
       .desktop-sidebar { display: flex; }
@@ -548,89 +752,30 @@
       .mobile-only-brand { display: none !important; }
     }
 
-    /* =====================================================================
-       KOMPONEN KONTEN PORTAL (3D ICE-BLUE)
-       ===================================================================== */
+    @media (max-width: 575.98px) {
+      .slab-menu-card { min-height: 92px; padding: 13px 14px; gap: 13px; border-radius: 22px; }
+      .slab-icon-stage { width: 58px; height: 58px; min-width: 58px; font-size: 1.55rem; border-radius: 17px; }
+      .slab-title { font-size: 0.96rem; }
+      .slab-sub { font-size: 0.74rem; }
+    }
+
+    /* BANNER GAMBAR OPSIONAL */
     .hero-banner-box {
       border-radius: 26px; overflow: hidden;
       border: 1.5px solid var(--border-glass);
       box-shadow: var(--shadow-3d-card);
       position: relative;
-      background: var(--surface-solid);
-    }
-    .hero-banner-box img { width: 100%; display: block; object-fit: cover; max-height: 245px; }
-    .hero-banner-box img.banner-contain {
-      object-fit: contain;
-      max-height: 200px;
-      padding: 14px 20px;
       background: #FFFFFF;
     }
-    .hero-fallback {
-      padding: 30px 22px;
-      background: var(--banner-3d-grad);
-      color: #FFFFFF;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.35);
-    }
-    .hero-fallback::after {
-      content: "";
-      position: absolute;
-      width: 220px; height: 220px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 70%);
-      top: -90px; right: -50px; pointer-events: none;
+    .hero-banner-box img { width: 100%; display: block; object-fit: cover; max-height: 220px; }
+    .hero-banner-box img.banner-contain {
+      object-fit: contain;
+      max-height: 155px;
+      padding: 10px 18px;
+      background: #FFFFFF;
     }
 
-    .list-link-card {
-      background: var(--surface-card);
-      border: 1.5px solid var(--border-glass);
-      border-radius: 22px;
-      padding: 14px 16px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      box-shadow: var(--shadow-3d-soft);
-      cursor: pointer;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-      text-decoration: none;
-      color: var(--text-primary);
-    }
-    .list-link-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent-sky);
-      box-shadow: var(--shadow-3d-card);
-    }
-    .list-link-icon {
-      width: 44px; height: 44px; min-width: 44px; border-radius: 15px;
-      background: var(--btn-3d-grad); color: #FFFFFF;
-      box-shadow: 0 8px 16px rgba(37, 99, 235, 0.26), inset 0 1.5px 2px rgba(255, 255, 255, 0.4);
-      display: flex; align-items: center; justify-content: center; font-size: 1.15rem;
-    }
-
-    .section-header-card {
-      display: flex; align-items: center; gap: 14px;
-      padding: 15px 18px; border-radius: 24px;
-      background: var(--surface-card);
-      border: 1.5px solid var(--border-glass);
-      box-shadow: var(--shadow-3d-soft);
-      margin-top: 24px; margin-bottom: 14px;
-    }
-    .section-3d-badge {
-      width: 54px; height: 54px; min-width: 54px; border-radius: 18px;
-      background: var(--btn-3d-grad); color: #FFFFFF;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.5rem;
-      box-shadow: var(--btn-3d-shadow);
-    }
-    .section-eyebrow {
-      font-family: 'Outfit', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--accent-primary);
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-    }
-
-    /* KARTU EQUIPMENT 3D */
+    /* KARTU EQUIPMENT 3D (GRID DATA UNIT) */
     .equip-unit-card {
       background: var(--surface-card);
       border: 1.5px solid var(--border-glass);
@@ -641,27 +786,24 @@
       transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
       height: 100%;
     }
-    .equip-unit-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent-sky);
-      box-shadow: var(--shadow-3d-card);
-    }
+    .equip-unit-card:hover { transform: translateY(-4px); border-color: var(--accent-sky); box-shadow: var(--shadow-3d-card); }
     .equip-thumb {
       background: #FFFFFF;
       height: 122px; display: flex; align-items: center; justify-content: center; overflow: hidden;
       border-bottom: 1px solid var(--border-subtle);
     }
-    [data-theme="dark"] .equip-thumb {
-      background: rgba(255, 255, 255, 0.95);
-    }
-    .equip-thumb img {
-      width: 100%; height: 100%; object-fit: contain; display: block;
+    [data-theme="dark"] .equip-thumb { background: rgba(255, 255, 255, 0.95); }
+    .equip-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+    .section-eyebrow {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.7rem; font-weight: 800; color: var(--accent-primary);
+      letter-spacing: 1.2px; text-transform: uppercase;
     }
 
     .detail-row {
       display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
-      padding: 10px 0; border-bottom: 1px solid var(--border-subtle);
-      font-size: 0.88rem;
+      padding: 10px 0; border-bottom: 1px solid var(--border-subtle); font-size: 0.88rem;
     }
     .detail-row:last-child { border-bottom: none; }
     .detail-label { color: var(--text-muted); font-weight: 600; flex-shrink: 0; }
@@ -669,87 +811,45 @@
 
     .poster-box {
       border-radius: 24px; overflow: hidden;
-      border: 1.5px solid var(--border-glass);
-      box-shadow: var(--shadow-3d-card);
-      cursor: zoom-in; position: relative;
-      background: var(--surface-card);
+      border: 1.5px solid var(--border-glass); box-shadow: var(--shadow-3d-card);
+      cursor: zoom-in; position: relative; background: var(--surface-card);
     }
     .poster-box img { width: 100%; display: block; height: auto; }
     .poster-zoom-hint {
       position: absolute; bottom: 12px; right: 12px;
       background: rgba(10, 19, 52, 0.78); color: #FFFFFF;
-      padding: 6px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
-      backdrop-filter: blur(8px);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; backdrop-filter: blur(8px);
     }
 
-    /* BADGES & TEXT */
-    .badge-soft-blue {
-      background: var(--accent-soft-bg); color: var(--accent-soft-text);
-      border: 1px solid var(--accent-soft-border); font-weight: 700;
-    }
-    .badge-role {
-      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.5px;
-      padding: 4px 10px; border-radius: 999px;
-    }
+    .badge-soft-blue { background: var(--accent-soft-bg); color: var(--accent-soft-text); border: 1px solid var(--accent-soft-border); font-weight: 700; }
+    .badge-role { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.5px; padding: 4px 10px; border-radius: 999px; }
     .text-accent { color: var(--accent-primary) !important; }
     .text-muted { color: var(--text-muted) !important; }
     .divider-soft { border-color: var(--border-subtle) !important; opacity: 1; }
 
-    /* CHECKBOX BIRU 3D */
-    .form-check-input {
-      border: 1.5px solid var(--border-subtle);
-      border-radius: 7px !important;
-      box-shadow: var(--shadow-3d-soft);
-    }
-    .form-check-input:checked {
-      background-color: var(--accent-royal);
-      border-color: var(--accent-royal);
-    }
+    .form-check-input { border: 1.5px solid var(--border-subtle); border-radius: 7px !important; box-shadow: var(--shadow-3d-soft); }
+    .form-check-input:checked { background-color: var(--accent-royal); border-color: var(--accent-royal); }
 
-    /* TABEL ADMIN */
     .table { color: var(--text-primary) !important; margin-bottom: 0; }
-    .table th, .table td {
-      background: transparent !important; color: var(--text-primary) !important;
-      border-bottom: 1px solid var(--border-subtle) !important; vertical-align: middle;
-    }
-    .table thead th {
-      background: var(--surface-subtle) !important; color: var(--accent-soft-text) !important;
-      font-size: 0.74rem; text-transform: uppercase; font-weight: 800;
-    }
+    .table th, .table td { background: transparent !important; color: var(--text-primary) !important; border-bottom: 1px solid var(--border-subtle) !important; vertical-align: middle; }
+    .table thead th { background: var(--surface-subtle) !important; color: var(--accent-soft-text) !important; font-size: 0.74rem; text-transform: uppercase; font-weight: 800; }
 
-    /* SWEETALERT 3D GLASS */
-    .swal2-popup {
-      background: var(--swal-bg) !important;
-      color: var(--swal-text) !important;
-      border-radius: 28px !important;
-      border: 1.5px solid var(--border-glass) !important;
-      box-shadow: var(--shadow-3d-card) !important;
-    }
+    .swal2-popup { background: var(--swal-bg) !important; color: var(--swal-text) !important; border-radius: 28px !important; border: 1.5px solid var(--border-glass) !important; box-shadow: var(--shadow-3d-card) !important; }
     .swal2-title, .swal2-html-container { color: var(--swal-text) !important; font-family: 'Plus Jakarta Sans', sans-serif !important; }
     .swal2-title { font-family: 'Outfit', sans-serif !important; font-weight: 800 !important; }
-    .swal2-input, .swal2-select {
-      background: var(--surface-input) !important;
-      color: var(--text-primary) !important;
-      border: 1.5px solid var(--border-subtle) !important;
-      border-radius: 16px !important;
-    }
+    .swal2-input, .swal2-select { background: var(--surface-input) !important; color: var(--text-primary) !important; border: 1.5px solid var(--border-subtle) !important; border-radius: 16px !important; }
     .swal2-confirm, .swal2-cancel { border-radius: 999px !important; font-weight: 700 !important; padding: 10px 24px !important; }
 
-    /* LIGHTBOX ZOOM POSTER */
     .lightbox-overlay {
       position: fixed; inset: 0; background: rgba(7, 12, 26, 0.92);
       z-index: 99999; display: none; align-items: center; justify-content: center;
       padding: 18px; backdrop-filter: blur(10px);
     }
-    .lightbox-overlay img {
-      max-width: 100%; max-height: 88vh; border-radius: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); object-fit: contain;
-    }
+    .lightbox-overlay img { max-width: 100%; max-height: 88vh; border-radius: 18px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); object-fit: contain; }
     .lightbox-close {
       position: fixed; top: 18px; right: 18px; width: 44px; height: 44px;
       border-radius: 15px; border: 1.5px solid rgba(255,255,255,0.28);
-      background: var(--btn-3d-grad); color: #FFFFFF;
-      font-size: 1.35rem; font-weight: 800; cursor: pointer;
+      background: var(--btn-3d-grad); color: #FFFFFF; font-size: 1.35rem; font-weight: 800; cursor: pointer;
       box-shadow: var(--btn-3d-shadow);
     }
   </style>
@@ -779,7 +879,6 @@
 
       <div class="col-12 col-sm-10 col-md-6 col-lg-5 col-xl-4 mx-auto fade-in" style="max-width: 430px;">
         <div class="neo-card p-4">
-          <!-- BRAND HEADER + LOGO FOTO -->
           <div class="text-center mb-3">
             <div class="logo-squircle-lg">
               <img src="logo.jpeg" alt="Logo SAKU FABRIKASI" onerror="this.outerHTML=FALLBACK_LOGO_SVG">
@@ -788,7 +887,6 @@
             <p class="mb-0" style="color: var(--text-secondary); letter-spacing: 2.8px; font-weight: 600; font-size: 0.74rem; text-transform: uppercase;">PT. PUTRA PERKASA ABADI</p>
           </div>
 
-          <!-- FORM LOGIN -->
           <form id="loginForm" onsubmit="handleLogin(event)">
             <div class="mb-2">
               <div class="input-icon-group">
@@ -819,7 +917,6 @@
             </button>
           </form>
 
-          <!-- TOMBOL BANTUAN NIK RAPAT -->
           <div class="mt-2 pt-1">
             <button type="button" class="btn btn-soft-3d w-100 btn-sm py-2 d-flex align-items-center justify-content-center gap-2" style="border-radius: 999px; font-size: 0.8rem;" onclick="hubungiAdminWA('daftar_nik')">
               <i class="bi bi-whatsapp text-accent fs-6"></i>
@@ -827,7 +924,6 @@
             </button>
           </div>
 
-          <!-- 3 TOMBOL AKSES CEPAT 3D COMPACT -->
           <div class="mt-3 pt-2">
             <div class="divider-text mb-3">AKSES CEPAT</div>
             <div class="quick-access-row">
@@ -854,7 +950,6 @@
             </div>
           </div>
 
-          <!-- FOOTER LOGIN -->
           <div class="text-center mt-3 pt-2">
             <div class="font-display" style="color: var(--accent-primary); font-weight: 800; font-size: 0.7rem; letter-spacing: 2px;">&bull; SAFE &amp; STRONG &bull;</div>
             <div style="color: var(--text-muted); font-weight: 600; font-size: 0.65rem; letter-spacing: 1.6px; margin-top: 2px;">SECTION FABRIKASI &bull; SITE BIB</div>
@@ -948,195 +1043,134 @@
         </header>
 
         <!-- CONTAINER HALAMAN -->
-        <div class="container-fluid px-3 px-md-4 py-3" style="max-width: 1180px;">
+        <div class="container-fluid px-3 px-md-4 py-3" style="max-width: 1120px;">
 
           <!-- ===============================================================
-               TAB 1: HOME
+               TAB 1: HOME (SUPER SIMPEL — HANYA MENU BALOK 3D TANPA TEKS PANJANG)
                =============================================================== -->
           <section id="tab-home" class="portal-tab fade-in" style="display:none;">
-            <!-- Banner Synergy (sinergy.png) -->
             <div class="hero-banner-box mb-3" id="homeBannerBox"></div>
 
-            <!-- Kartu Sambutan -->
-            <div class="neo-card p-4 text-center mb-4">
-              <h4 class="font-display mb-2" style="font-weight:800;letter-spacing:0.4px;">FABRIKASI PPA SITE BIB</h4>
-              <p class="small mb-2" style="color:var(--text-secondary);line-height:1.68;">
-                <b>- Selamat Datang di Portal Fabrikasi PPA -</b><br>
-                Aplikasi ini dirancang untuk mendukung efektivitas kerja, meningkatkan keselamatan, dan mempermudah pemantauan unit serta kinerja tim di lingkungan kerja.
-              </p>
-              <p class="small mb-3" style="color:var(--text-secondary);line-height:1.68;">
-                Dengan semangat <b>"Sinergy To Number 1"</b>, mari kita terus tingkatkan kolaborasi, disiplin, dan inovasi demi mencapai target bersama. Selamat bekerja dan tetap utamakan safety!
-              </p>
-              <div class="small fw-bold text-accent">Salam,<br>Admin Fabrikasi</div>
-            </div>
+            <div class="row g-3 g-md-4 mb-4" id="homeQuickAccessGrid"></div>
 
-            <!-- Akses Cepat Home (Dinamis dari MASTER_MENU — 3D Ice-Blue) -->
-            <div class="d-flex align-items-center justify-content-center gap-2 mb-3">
-              <i class="bi bi-rocket-takeoff-fill text-accent"></i>
-              <span class="font-display small" style="font-weight:800;letter-spacing:1.8px;color:var(--accent-primary);">AKSES CEPAT</span>
-            </div>
-            <div class="row g-2 g-md-3 mb-4" id="homeQuickAccessGrid"></div>
-
-            <!-- Kolaborasi & Hubungi Admin -->
-            <div class="neo-card p-4 text-center mb-4">
-              <div id="homeCollabLogoBox" class="mb-3"></div>
-              <p class="small mb-3" style="color:var(--text-secondary);line-height:1.65;">
-                Masukan dan saran Anda sangat berarti bagi kami dalam meningkatkan kualitas aplikasi ini. Silakan sampaikan ide, kritik, maupun kendala yang Anda temui, agar kami dapat terus melakukan perbaikan dan inovasi. Terima kasih 🙏
-              </p>
-              <button type="button" class="btn btn-primary-3d w-100 py-3" style="max-width:420px;" onclick="hubungiAdminWA('masukan')">
-                <i class="bi bi-telephone-fill me-2"></i>Hubungi Admin
-              </button>
-            </div>
-
-            <!-- Poster 9 Risiko Fatal -->
             <div id="homePosterBox"></div>
           </section>
 
           <!-- ===============================================================
-               TAB 2: ADMINISTRASI
+               TAB 2: ADMINISTRASI (SEMUA MENU BALOK 3D TIMBUL)
                =============================================================== -->
           <section id="tab-administrasi" class="portal-tab fade-in" style="display:none;">
-            <div class="hero-banner-box mb-3" id="adminBannerBox"></div>
+            <div class="hero-banner-box mb-3" id="adminBannerBox" style="display:none;"></div>
 
-            <!-- Regulasi -->
-            <div class="d-grid gap-2 mb-3" id="adminRegulasiList"></div>
-
-            <!-- Seksi Form Pengajuan -->
-            <div class="section-header-card">
-              <div class="section-3d-badge"><i class="bi bi-file-earmark-text-fill"></i></div>
-              <div>
-                <div class="section-eyebrow">ADMINISTRASI</div>
-                <div class="font-display" style="font-weight:800;font-size:1.15rem;line-height:1.15;">FORM PENGAJUAN</div>
-                <div class="small text-muted">Section Fabrikasi</div>
-              </div>
+            <div id="adminRegulasiWrap">
+              <div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-journal-bookmark"></i>Regulasi</span><span class="cat-pill-line"></span></div>
+              <div class="row g-3 g-md-4 mb-2" id="adminRegulasiList"></div>
             </div>
-            <div class="row g-2 g-md-3 mb-3" id="adminPengajuanList"></div>
 
-            <!-- Layanan & Unduhan -->
-            <div class="d-grid gap-2 my-3" id="adminLayananList"></div>
-
-            <!-- Seksi Form Pengambilan -->
-            <div class="section-header-card">
-              <div class="section-3d-badge" style="background:linear-gradient(135deg,#38BDF8,#1D4ED8);"><i class="bi bi-box-seam-fill"></i></div>
-              <div>
-                <div class="section-eyebrow">ADMINISTRASI</div>
-                <div class="font-display" style="font-weight:800;font-size:1.15rem;line-height:1.15;">FORM PENGAMBILAN</div>
-                <div class="small text-muted">Section Fabrikasi</div>
-              </div>
+            <div id="adminPengajuanWrap">
+              <div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-file-earmark-text"></i>Form Pengajuan</span><span class="cat-pill-line"></span></div>
+              <div class="row g-3 g-md-4 mb-2" id="adminPengajuanList"></div>
             </div>
-            <div class="row g-2 g-md-3 mb-4" id="adminPengambilanList"></div>
 
-            <!-- Poster 5R -->
+            <div id="adminLayananWrap">
+              <div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-laptop"></i>Layanan &amp; Unduhan</span><span class="cat-pill-line"></span></div>
+              <div class="row g-3 g-md-4 mb-2" id="adminLayananList"></div>
+            </div>
+
+            <div id="adminPengambilanWrap">
+              <div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-box-seam"></i>Form Pengambilan</span><span class="cat-pill-line"></span></div>
+              <div class="row g-3 g-md-4 mb-3" id="adminPengambilanList"></div>
+            </div>
+
             <div id="adminPosterBox"></div>
           </section>
 
           <!-- ===============================================================
-               TAB 3: SAFETY (JUGA BISA DIAKSES MODE TAMU DARI LOGIN)
+               TAB 3: SAFETY (SEMUA MENU BALOK 3D TIMBUL + MODE TAMU)
                =============================================================== -->
           <section id="tab-safety" class="portal-tab fade-in" style="display:none;">
             <div id="guestBannerAlert" class="neo-card p-3 mb-3 d-none" style="border-left: 5px solid var(--accent-royal);">
               <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
                 <div class="small">
-                  <b class="text-accent"><i class="bi bi-info-circle-fill me-1"></i>Mode Tamu (IKK &amp; SOP)</b><br>
-                  <span class="text-muted">Masuk dengan NIK untuk mengakses P2H, APD &amp; Tools, Administrasi, dan Data Equipment.</span>
+                  <b class="text-accent"><i class="bi bi-info-circle-fill me-1"></i>Mode Tamu (IKK &amp; SOP)</b>
                 </div>
                 <button type="button" class="btn btn-primary-3d btn-sm py-1 px-3" onclick="exitGuestToLogin()">Masuk Sekarang</button>
               </div>
             </div>
 
-            <div class="hero-banner-box mb-3" id="safetyBannerBox"></div>
+            <div class="hero-banner-box mb-3" id="safetyBannerBox" style="display:none;"></div>
 
-            <!-- Aturan & Kontrol K3 -->
-            <div class="d-grid gap-2 mb-3" id="safetyAturanList"></div>
-
-            <!-- Seksi IKK Fabrikasi -->
-            <div class="section-header-card">
-              <div class="section-3d-badge" style="background:linear-gradient(135deg,#2DA3FF,#4C3DF7);"><i class="bi bi-fire"></i></div>
-              <div>
-                <div class="section-eyebrow">SAFETY</div>
-                <div class="font-display" style="font-weight:800;font-size:1.15rem;line-height:1.15;">IKK FABRIKASI</div>
-                <div class="small text-muted">Hot Work Permit</div>
-              </div>
+            <div id="safetyAturanWrap">
+              <div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-shield-check"></i>Aturan K3</span><span class="cat-pill-line"></span></div>
+              <div class="row g-3 g-md-4 mb-2" id="safetyAturanList"></div>
             </div>
-            <div class="row g-2 g-md-3 mb-3" id="safetyIkkList"></div>
 
-            <!-- Seksi Dokumen Safety -->
-            <div class="section-header-card">
-              <div class="section-3d-badge" style="background:linear-gradient(135deg,#0EA5E9,#0284C7);"><i class="bi bi-clipboard2-check-fill"></i></div>
-              <div>
-                <div class="section-eyebrow">SAFETY</div>
-                <div class="font-display" style="font-weight:800;font-size:1.15rem;line-height:1.15;">DOKUMEN</div>
-                <div class="small text-muted">Section Fabrikasi</div>
-              </div>
+            <div id="safetyIkkWrap">
+              <div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-fire"></i>IKK Fabrikasi</span><span class="cat-pill-line"></span></div>
+              <div class="row g-3 g-md-4 mb-2" id="safetyIkkList"></div>
             </div>
-            <div class="row g-2 g-md-3 mb-4" id="safetyDokumenList"></div>
 
-            <!-- Poster SOP -->
+            <div id="safetyDokumenWrap">
+              <div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-clipboard2-check"></i>Dokumen K3</span><span class="cat-pill-line"></span></div>
+              <div class="row g-3 g-md-4 mb-3" id="safetyDokumenList"></div>
+            </div>
+
             <div id="safetyPosterBox"></div>
           </section>
 
           <!-- ===============================================================
-               TAB 4: EQUIPMENT (HUB + 3 SUB-MODUL DATA SPREADSHEET)
+               TAB 4: EQUIPMENT (HUB BALOK 3D + 3 SUB-MODUL DATA SPREADSHEET)
                =============================================================== -->
           <section id="tab-equipment" class="portal-tab fade-in" style="display:none;">
 
-            <!-- HUB EQUIPMENT -->
+            <!-- HUB EQUIPMENT (3 BALOK 3D TIMBUL) -->
             <div id="equip-hub">
-              <div class="hero-banner-box mb-4" id="equipBannerBox"></div>
+              <div class="hero-banner-box mb-3" id="equipBannerBox" style="display:none;"></div>
 
-              <div class="row g-3">
-                <div class="col-12 col-md-4">
-                  <div class="neo-card p-4 h-100 d-flex flex-column">
-                    <div class="d-flex align-items-center gap-3 mb-3">
-                      <div class="section-3d-badge" style="width:60px;height:60px;min-width:60px;font-size:1.7rem;">
-                        <i class="bi bi-clipboard2-data-fill"></i>
-                      </div>
-                      <div>
-                        <div class="section-eyebrow" style="font-size:0.65rem;">PT. PUTRA PERKASA ABADI SITE BIB</div>
-                        <h5 class="font-display mb-0" style="font-weight:800;">POPULASI &amp; STATUS UNIT</h5>
-                        <div class="small text-muted">A2B &amp; A2S</div>
-                      </div>
+              <div class="row g-3 g-md-4">
+                <div class="col-12 col-md-6">
+                  <button type="button" class="slab-menu-card slab-sky" onclick="openEquipModule('populasi')">
+                    <div class="slab-icon-stage">
+                      <i class="bi bi-clipboard2-data-fill"></i>
+                      <span class="slab-mini-dot"><i class="bi bi-search"></i></span>
                     </div>
-                    <button type="button" class="btn btn-primary-3d btn-block-3d w-100 mt-auto" onclick="openEquipModule('populasi')">
-                      <i class="bi bi-search me-2"></i>Cek PN &amp; Status Unit
-                    </button>
-                  </div>
+                    <div class="slab-content">
+                      <div class="slab-dots-accent"><span></span><span></span><span></span></div>
+                      <h5 class="slab-title">POPULASI &amp; STATUS UNIT</h5>
+                      <div class="slab-sub">A2B &amp; A2S • Cek PN &amp; Status</div>
+                    </div>
+                    <div class="slab-arrow"><i class="bi bi-chevron-right"></i></div>
+                  </button>
                 </div>
 
-                <div class="col-12 col-md-4">
-                  <div class="neo-card p-4 h-100 d-flex flex-column">
-                    <div class="d-flex align-items-center gap-3 mb-3">
-                      <div class="section-3d-badge" style="width:60px;height:60px;min-width:60px;font-size:1.7rem;background:linear-gradient(135deg,#38BDF8,#1D4ED8);">
-                        <i class="bi bi-speedometer2"></i>
-                      </div>
-                      <div>
-                        <div class="section-eyebrow" style="font-size:0.65rem;">PT. PUTRA PERKASA ABADI SITE BIB</div>
-                        <h5 class="font-display mb-0" style="font-weight:800;">HM UNIT</h5>
-                        <div class="small text-muted">A2B &amp; A2S</div>
-                      </div>
+                <div class="col-12 col-md-6">
+                  <button type="button" class="slab-menu-card slab-royal" onclick="openEquipModule('hm')">
+                    <div class="slab-icon-stage">
+                      <i class="bi bi-speedometer2"></i>
+                      <span class="slab-mini-dot"><i class="bi bi-clock"></i></span>
                     </div>
-                    <button type="button" class="btn btn-primary-3d btn-block-3d w-100 mt-auto" onclick="openEquipModule('hm')">
-                      <i class="bi bi-search me-2"></i>Cek HM Unit
-                    </button>
-                  </div>
+                    <div class="slab-content">
+                      <div class="slab-dots-accent"><span></span><span></span><span></span></div>
+                      <h5 class="slab-title">HM UNIT</h5>
+                      <div class="slab-sub">A2B &amp; A2S • Cek Hour Meter</div>
+                    </div>
+                    <div class="slab-arrow"><i class="bi bi-chevron-right"></i></div>
+                  </button>
                 </div>
 
-                <div class="col-12 col-md-4">
-                  <div class="neo-card p-4 h-100 d-flex flex-column">
-                    <div class="d-flex align-items-center gap-3 mb-3">
-                      <div class="section-3d-badge" style="width:60px;height:60px;min-width:60px;font-size:1.7rem;background:linear-gradient(135deg,#6366F1,#3730A3);">
-                        <i class="bi bi-globe-asia-australia"></i>
-                      </div>
-                      <div>
-                        <div class="section-eyebrow" style="font-size:0.65rem;">PT. PUTRA PERKASA ABADI SITE BIB</div>
-                        <h5 class="font-display mb-0" style="font-weight:800;">HISTORY PERIODIC INSPECTION</h5>
-                        <div class="small text-muted">A2B &amp; A2S</div>
-                      </div>
+                <div class="col-12 col-md-6">
+                  <button type="button" class="slab-menu-card slab-indigo" onclick="openEquipModule('pi')">
+                    <div class="slab-icon-stage">
+                      <i class="bi bi-globe-asia-australia"></i>
+                      <span class="slab-mini-dot"><i class="bi bi-check2"></i></span>
                     </div>
-                    <button type="button" class="btn btn-primary-3d btn-block-3d w-100 mt-auto" onclick="openEquipModule('pi')">
-                      <i class="bi bi-search me-2"></i>Cek History PI Unit
-                    </button>
-                  </div>
+                    <div class="slab-content">
+                      <div class="slab-dots-accent"><span></span><span></span><span></span></div>
+                      <h5 class="slab-title">HISTORY PERIODIC INSPECTION</h5>
+                      <div class="slab-sub">A2B &amp; A2S • Cek Riwayat &amp; Foto PI</div>
+                    </div>
+                    <div class="slab-arrow"><i class="bi bi-chevron-right"></i></div>
+                  </button>
                 </div>
               </div>
             </div>
@@ -1258,7 +1292,6 @@
               </div>
             </div>
 
-            <!-- Sub-tab Admin -->
             <div class="d-flex gap-2 mb-3 flex-wrap">
               <button type="button" class="btn btn-primary-3d btn-sm px-3 py-2" id="admTabBtnMenu" onclick="switchAdminSubTab('menu')"><i class="bi bi-link-45deg me-1"></i>Kelola Menu &amp; Link</button>
               <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2" id="admTabBtnUser" onclick="switchAdminSubTab('users')"><i class="bi bi-people-fill me-1"></i>Kelola Akun (MP)</button>
@@ -1326,7 +1359,7 @@
 
             <!-- Admin Sub-Tab 3: Pengaturan & Gambar -->
             <div id="adm-sub-settings" class="neo-card p-3 p-md-4" style="display:none;">
-              <p class="small text-muted mb-3">Tempelkan link gambar Google Drive (pastikan akses file <b>Anyone with the link</b>) atau URL gambar langsung. Sistem otomatis mengonversi link Google Drive menjadi gambar ringan. Jika dikosongkan, sistem otomatis memakai gambar bawaan repository GitHub (<code>sinergy.png</code> &amp; <code>unit.jpeg</code>).</p>
+              <p class="small text-muted mb-3">Tempelkan link gambar Google Drive (akses <b>Anyone with the link</b>) atau URL gambar langsung. Jika dikosongkan, sistem otomatis memakai aset bawaan GitHub (<code>sinergy.png</code> &amp; <code>unit.jpeg</code>).</p>
               <form id="admSettingsForm" onsubmit="saveAdminSettings(event)">
                 <div class="row g-3" id="admSettingsFields"></div>
                 <div class="mt-4 text-end">
@@ -1379,6 +1412,9 @@
         <circle cx="32" cy="64" r="11" fill="#0F172A"/><circle cx="32" cy="64" r="5" fill="#93C5FD"/>
         <circle cx="84" cy="64" r="11" fill="#0F172A"/><circle cx="84" cy="64" r="5" fill="#93C5FD"/>
       </svg>`;
+
+    // Urutan variasi warna balok 3D (selaras tema Ice-Blue)
+    const SLAB_VARIANTS = ["slab-sky", "slab-royal", "slab-indigo", "slab-ice"];
 
     let currentUser = null;
     let isGuestMode = false;
@@ -1552,9 +1588,9 @@
         desc = "Hubungi Admin via WhatsApp untuk mendaftarkan NIK Anda di database SAKU FABRIKASI.";
         msg = "Halo Admin Fabrikasi, saya belum memiliki akun SAKU FABRIKASI. Mohon bantuannya untuk pendaftaran. Nama: ... | NIK: ... | Jabatan: ...";
       } else if (context === "masukan") {
-        title = "Kirim Masukan / Kendala";
-        desc = "Sampaikan ide, kritik, atau kendala aplikasi melalui WhatsApp Admin.";
-        msg = `Halo Admin Fabrikasi, saya ${currentUser ? currentUser.nama + " (" + currentUser.nik + ")" : ""} ingin menyampaikan masukan/kendala terkait SAKU FABRIKASI: `;
+        title = "Hubungi Admin Fabrikasi";
+        desc = "Sampaikan ide, masukan, atau kendala aplikasi melalui WhatsApp Admin.";
+        msg = `Halo Admin Fabrikasi, saya ${currentUser ? currentUser.nama + " (" + currentUser.nik + ")" : ""} ingin menghubungi Admin terkait SAKU FABRIKASI: `;
       } else if (context === "hm_help") {
         title = "Bantuan Tanggal HM Unit";
         desc = "Hubungi Admin untuk konfirmasi tanggal HM unit yang belum ditemukan.";
@@ -1622,18 +1658,9 @@
         preConfirm: async () => {
           const p1 = document.getElementById("firstNewPass").value.trim();
           const p2 = document.getElementById("firstConfirmPass").value.trim();
-          if (!p1 || p1.length < 4) {
-            Swal.showValidationMessage("Kata sandi baru minimal 4 karakter.");
-            return false;
-          }
-          if (p1 === user.nik) {
-            Swal.showValidationMessage("Kata sandi baru tidak boleh sama dengan NIK.");
-            return false;
-          }
-          if (p1 !== p2) {
-            Swal.showValidationMessage("Konfirmasi kata sandi tidak cocok.");
-            return false;
-          }
+          if (!p1 || p1.length < 4) { Swal.showValidationMessage("Kata sandi baru minimal 4 karakter."); return false; }
+          if (p1 === user.nik) { Swal.showValidationMessage("Kata sandi baru tidak boleh sama dengan NIK."); return false; }
+          if (p1 !== p2) { Swal.showValidationMessage("Konfirmasi kata sandi tidak cocok."); return false; }
           try {
             await callApi("changePassword", { nik: user.nik, newPassword: p1, isFirstLogin: true });
             return true;
@@ -1801,7 +1828,7 @@
     }
 
     // =========================================================================
-    // MUAT & RENDER DATA PORTAL (MASTER_MENU + PENGATURAN)
+    // MUAT & RENDER DATA PORTAL (SEMUA MENU MENGGUNAKAN BALOK 3D TIMBUL)
     // =========================================================================
     async function refreshPortalData(showToast) {
       try {
@@ -1832,13 +1859,18 @@
       return reqRole.split(",").map(s => s.trim()).includes(currentUser.rules);
     }
 
-    function renderBannerHtml(imgUrl, fallbackTitle, fallbackSub, isContain = false) {
+    function renderOptionalBanner(elId, imgUrl, isContain = false) {
+      const box = document.getElementById(elId);
+      if (!box) return;
       const formatted = formatImgUrl(imgUrl, 1200);
-      if (formatted) {
-        const cls = isContain ? "banner-contain" : "";
-        return `<img src="${esc(formatted)}" alt="${esc(fallbackTitle)}" class="${cls}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'hero-fallback\\'><h5 class=\\'font-display fw-bold mb-1\\'>${esc(fallbackTitle)}</h5><small style=\\'opacity:0.92;\\'>${esc(fallbackSub)}</small></div>'">`;
+      if (!formatted) {
+        box.style.display = "none";
+        box.innerHTML = "";
+        return;
       }
-      return `<div class="hero-fallback"><h4 class="font-display mb-1" style="font-weight:800;letter-spacing:1.2px;">${esc(fallbackTitle)}</h4><div class="small" style="opacity:0.92;letter-spacing:0.4px;">${esc(fallbackSub)}</div></div>`;
+      box.style.display = "block";
+      const cls = isContain ? "banner-contain" : "";
+      box.innerHTML = `<img src="${esc(formatted)}" alt="Banner" class="${cls}" loading="lazy" onerror="this.parentElement.style.display='none'">`;
     }
 
     function renderPosterHtml(imgUrl, caption) {
@@ -1852,82 +1884,107 @@
         </div>`;
     }
 
+    function getDefaultSubtitle(m) {
+      if (m.SUBJUDUL && String(m.SUBJUDUL).trim() !== "") return m.SUBJUDUL;
+      const tipe = String(m.TIPE || "").toUpperCase();
+      if (tipe === "SSO_APP") return "Aplikasi Internal Terhubung";
+      if (tipe === "INTERNAL") return "Akses Cepat Modul";
+      const katMap = {
+        AKSES_CEPAT: "Menu Pintasan",
+        REGULASI: "Dokumen Regulasi",
+        FORM_PENGAJUAN: "Formulir Pengajuan",
+        LAYANAN: "Portal & Unduhan",
+        FORM_PENGAMBILAN: "Formulir Pengambilan",
+        ATURAN_K3: "Panduan Keselamatan",
+        IKK_FABRIKASI: "Hot Work Permit",
+        DOKUMEN_K3: "Dokumen Standar K3"
+      };
+      return katMap[String(m.KATEGORI || "").toUpperCase()] || "Buka Tautan";
+    }
+
+    function buildSlabCardHtml(m, idx, offset = 0) {
+      const variant = SLAB_VARIANTS[(idx + offset) % SLAB_VARIANTS.length];
+      const sub = getDefaultSubtitle(m);
+      const tipe = String(m.TIPE || "EXTERNAL").toUpperCase();
+      const miniIcon = tipe === "INTERNAL" ? "bi-lightning-fill" : (tipe === "SSO_APP" ? "bi-stars" : "bi-arrow-up-right");
+
+      return `
+        <div class="col-12 col-md-6">
+          <button type="button" class="slab-menu-card ${variant}" onclick="openMenuTarget('${esc(m.ID)}')">
+            <div class="slab-icon-stage">
+              <i class="bi ${esc(m.IKON || 'bi-grid-fill')}"></i>
+              <span class="slab-mini-dot"><i class="bi ${miniIcon}"></i></span>
+            </div>
+            <div class="slab-content">
+              <div class="slab-dots-accent"><span></span><span></span><span></span></div>
+              <h5 class="slab-title">${esc(m.JUDUL)}</h5>
+              <div class="slab-sub text-truncate">${esc(sub)}</div>
+            </div>
+            <div class="slab-arrow"><i class="bi bi-chevron-right"></i></div>
+          </button>
+        </div>`;
+    }
+
+    function renderSlabGroup(wrapId, listId, list, variantOffset = 0) {
+      const wrap = document.getElementById(wrapId);
+      const el = document.getElementById(listId);
+      if (!el) return;
+      if (!list.length) {
+        if (wrap) wrap.style.display = "none";
+        el.innerHTML = "";
+        return;
+      }
+      if (wrap) wrap.style.display = "block";
+      el.innerHTML = list.map((m, i) => buildSlabCardHtml(m, i, variantOffset)).join("");
+    }
+
     function renderAllPortalViews() {
       const activeMenus = portalMenus.filter(canSeeMenu);
 
-      // Banner Home otomatis memakai sinergy.png jika BANNER_HOME di PENGATURAN kosong
+      // Banner: Home memakai sinergy.png (ringkas), tab lain hanya muncul jika diisi di PENGATURAN
       const homeBannerSrc = portalSettings.BANNER_HOME || "sinergy.png";
-      const isDefaultSinergy = !portalSettings.BANNER_HOME;
-      document.getElementById("homeBannerBox").innerHTML = renderBannerHtml(
-        homeBannerSrc,
-        "SYNERGY TO BE NUMBER 1",
-        "Portal Digital Section Fabrikasi • PT. Putra Perkasa Abadi",
-        isDefaultSinergy
-      );
+      renderOptionalBanner("homeBannerBox", homeBannerSrc, !portalSettings.BANNER_HOME);
+      renderOptionalBanner("adminBannerBox", portalSettings.BANNER_ADMIN, false);
+      renderOptionalBanner("safetyBannerBox", portalSettings.BANNER_SAFETY, false);
+      renderOptionalBanner("equipBannerBox", portalSettings.BANNER_EQUIPMENT, false);
 
-      document.getElementById("adminBannerBox").innerHTML = renderBannerHtml(portalSettings.BANNER_ADMIN, "ADMINISTRASI FABRIKASI", "Regulasi, Form Pengajuan, Layanan & Pengambilan");
-      document.getElementById("safetyBannerBox").innerHTML = renderBannerHtml(portalSettings.BANNER_SAFETY, "SAFETY & K3 FABRIKASI", "Zero Harm • IKK Hot Work Permit • SOP & IK");
-      document.getElementById("equipBannerBox").innerHTML = renderBannerHtml(portalSettings.BANNER_EQUIPMENT, "EQUIPMENT MONITORING", "Populasi Unit • Hour Meter • Historical Periodic Inspection");
-
-      const collabImg = formatImgUrl(portalSettings.LOGO_KOLABORASI, 600);
-      document.getElementById("homeCollabLogoBox").innerHTML = collabImg
-        ? `<img src="${esc(collabImg)}" alt="PPA x Fabrication" style="max-height:110px;max-width:100%;object-fit:contain;">`
-        : `<div class="d-inline-flex align-items-center gap-3 px-4 py-2 rounded-pill sub-card font-display" style="font-weight:800;letter-spacing:0.6px;"><span style="color:var(--accent-royal);">PT. PPA</span><span class="text-muted">&times;</span><span style="color:var(--accent-indigo);">FABRICATION</span></div>`;
-
+      // Poster K3 (tampil jika diisi di PENGATURAN)
       document.getElementById("homePosterBox").innerHTML = renderPosterHtml(portalSettings.POSTER_HOME, "Poster 9 Risiko Fatal");
       document.getElementById("adminPosterBox").innerHTML = renderPosterHtml(portalSettings.POSTER_ADMIN, "Poster 5R");
       document.getElementById("safetyPosterBox").innerHTML = renderPosterHtml(portalSettings.POSTER_SAFETY, "Poster SOP Safety");
 
+      // TAB 1: HOME — Langsung deretan menu balok 3D + 1 kartu Hubungi Admin
       const homeQuick = activeMenus.filter(m => m.TAB === "HOME");
-      document.getElementById("homeQuickAccessGrid").innerHTML = homeQuick.map((m, idx) => {
-        const isPrimary = idx % 2 === 0;
-        const btnCls = isPrimary ? "btn-primary-3d btn-block-3d" : "btn-soft-3d";
-        return `
-          <div class="col-6 col-md-4 col-lg-2">
-            <button type="button" class="btn ${btnCls} w-100 h-100 py-3 d-flex align-items-center justify-content-center gap-2" style="font-size:0.86rem;" onclick="openMenuTarget('${esc(m.ID)}')">
-              <i class="bi ${esc(m.IKON || 'bi-link-45deg')}"></i>
-              <span class="text-truncate">${esc(m.JUDUL)}</span>
-            </button>
-          </div>`;
-      }).join("") || `<div class="col-12 text-center text-muted small">Memuat menu akses cepat...</div>`;
-
-      const admMenus = activeMenus.filter(m => m.TAB === "ADMINISTRASI");
-      renderMenuGroup("adminRegulasiList", admMenus.filter(m => m.KATEGORI === "REGULASI"), false);
-      renderMenuGroup("adminPengajuanList", admMenus.filter(m => m.KATEGORI === "FORM_PENGAJUAN"), true);
-      renderMenuGroup("adminLayananList", admMenus.filter(m => m.KATEGORI === "LAYANAN"), false);
-      renderMenuGroup("adminPengambilanList", admMenus.filter(m => m.KATEGORI === "FORM_PENGAMBILAN"), true);
-
-      const safMenus = activeMenus.filter(m => m.TAB === "SAFETY");
-      renderMenuGroup("safetyAturanList", safMenus.filter(m => m.KATEGORI === "ATURAN_K3"), false);
-      renderMenuGroup("safetyIkkList", safMenus.filter(m => m.KATEGORI === "IKK_FABRIKASI"), true);
-      renderMenuGroup("safetyDokumenList", safMenus.filter(m => m.KATEGORI === "DOKUMEN_K3"), true);
-    }
-
-    function renderMenuGroup(containerId, list, useGrid) {
-      const el = document.getElementById(containerId);
-      if (!el) return;
-      if (!list.length) { el.innerHTML = ""; return; }
-
-      el.innerHTML = list.map(m => {
-        const isBig = String(m.GAYA_TOMBOL || "").toUpperCase() === "TOMBOL_BESAR";
-        if (isBig) {
-          const btnHtml = `
-            <button type="button" class="btn btn-primary-3d btn-block-3d w-100 d-flex align-items-center justify-content-center gap-2 text-uppercase" style="font-size:0.86rem;letter-spacing:0.6px;" onclick="openMenuTarget('${esc(m.ID)}')">
-              <i class="bi ${esc(m.IKON || 'bi-file-earmark-text')} fs-6"></i>
-              <span>${esc(m.JUDUL)}</span>
-            </button>`;
-          return useGrid ? `<div class="col-12">${btnHtml}</div>` : btnHtml;
-        }
-        const cardHtml = `
-          <div class="list-link-card" onclick="openMenuTarget('${esc(m.ID)}')">
-            <div class="min-w-0">
-              <div class="font-display text-truncate" style="font-weight:700;font-size:0.95rem;">${esc(m.JUDUL)}</div>
-              ${m.SUBJUDUL ? `<div class="small text-muted text-truncate">${esc(m.SUBJUDUL)}</div>` : ""}
+      let homeHtml = homeQuick.map((m, i) => buildSlabCardHtml(m, i, 0)).join("");
+      homeHtml += `
+        <div class="col-12 col-md-6">
+          <button type="button" class="slab-menu-card slab-ice" onclick="hubungiAdminWA('masukan')">
+            <div class="slab-icon-stage">
+              <i class="bi bi-whatsapp"></i>
+              <span class="slab-mini-dot"><i class="bi bi-chat-dots-fill"></i></span>
             </div>
-            <div class="list-link-icon"><i class="bi ${esc(m.IKON || 'bi-chevron-right')}"></i></div>
-          </div>`;
-        return useGrid ? `<div class="col-12 col-md-6">${cardHtml}</div>` : cardHtml;
-      }).join("");
+            <div class="slab-content">
+              <div class="slab-dots-accent"><span></span><span></span><span></span></div>
+              <h5 class="slab-title">HUBUNGI ADMIN</h5>
+              <div class="slab-sub text-truncate">Bantuan &amp; Masukan via WhatsApp</div>
+            </div>
+            <div class="slab-arrow"><i class="bi bi-chevron-right"></i></div>
+          </button>
+        </div>`;
+      document.getElementById("homeQuickAccessGrid").innerHTML = homeHtml;
+
+      // TAB 2: ADMINISTRASI — Semua menu balok 3D
+      const admMenus = activeMenus.filter(m => m.TAB === "ADMINISTRASI");
+      renderSlabGroup("adminRegulasiWrap", "adminRegulasiList", admMenus.filter(m => m.KATEGORI === "REGULASI"), 0);
+      renderSlabGroup("adminPengajuanWrap", "adminPengajuanList", admMenus.filter(m => m.KATEGORI === "FORM_PENGAJUAN"), 1);
+      renderSlabGroup("adminLayananWrap", "adminLayananList", admMenus.filter(m => m.KATEGORI === "LAYANAN"), 2);
+      renderSlabGroup("adminPengambilanWrap", "adminPengambilanList", admMenus.filter(m => m.KATEGORI === "FORM_PENGAMBILAN"), 0);
+
+      // TAB 3: SAFETY — Semua menu balok 3D
+      const safMenus = activeMenus.filter(m => m.TAB === "SAFETY");
+      renderSlabGroup("safetyAturanWrap", "safetyAturanList", safMenus.filter(m => m.KATEGORI === "ATURAN_K3"), 0);
+      renderSlabGroup("safetyIkkWrap", "safetyIkkList", safMenus.filter(m => m.KATEGORI === "IKK_FABRIKASI"), 1);
+      renderSlabGroup("safetyDokumenWrap", "safetyDokumenList", safMenus.filter(m => m.KATEGORI === "DOKUMEN_K3"), 2);
     }
 
     function openMenuTarget(menuId) {
@@ -2030,11 +2087,9 @@
     }
 
     async function preloadEquipmentBackground() {
-      // Preload gambar unit.jpeg ke cache browser
       const imgPreload = new Image();
       imgPreload.src = portalSettings.IMG_UNIT_DEFAULT ? formatImgUrl(portalSettings.IMG_UNIT_DEFAULT, 400) : "unit.jpeg";
 
-      // Tarik data 3 sub-modul secara diam-diam di latar belakang
       const tasks = [
         fetchEquipDataset("populasi", false).then(() => {
           if (currentTab === "equipment" && currentEquipSub === "populasi") {
@@ -2733,7 +2788,7 @@
               <input type="text" id="mfJudul" class="form-control form-control-sm" value="${esc(m.JUDUL)}" placeholder="Contoh: SOP FABRIKASI">
             </div>
             <div class="col-12">
-              <label class="form-label">Subjudul (Opsional, tampil pada gaya List)</label>
+              <label class="form-label">Subjudul Singkat (Opsional)</label>
               <input type="text" id="mfSub" class="form-control form-control-sm" value="${esc(m.SUBJUDUL)}" placeholder="Contoh: Standart Operational Prosedur">
             </div>
             <div class="col-6">
