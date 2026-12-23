@@ -20,8 +20,8 @@
        TEMA GLOBAL: 3D ICE-BLUE GLASS & EXTRUDED 3D SLAB (LIGHT & DARK MODE)
        ===================================================================== */
     :root, [data-theme="light"] {
-      --bg-page: linear-gradient(155deg, #F3F7FF 0%, #E7F0FF 48%, #DCE8FE 100%);
-      --surface-card: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(238, 245, 255, 0.92));
+      --bg-page: linear-gradient(155deg, #F6F9FF 0%, #ECF3FF 48%, #E1ECFE 100%);
+      --surface-card: linear-gradient(145deg, rgba(255, 255, 255, 0.97), rgba(242, 247, 255, 0.94));
       --surface-solid: #FFFFFF;
       --surface-soft-3d: linear-gradient(180deg, #FFFFFF 0%, #EEF4FF 100%);
       --surface-subtle: rgba(232, 241, 255, 0.84);
@@ -29,23 +29,31 @@
 
       --border-glass: rgba(255, 255, 255, 0.98);
       --border-white-3d: #C2D6F7;
-      --border-subtle: rgba(164, 192, 238, 0.78);
+      --border-subtle: rgba(164, 192, 238, 0.65);
 
       --slab-ice-bg: linear-gradient(180deg, #FFFFFF 0%, #EAF2FF 100%);
       --slab-ice-lip: #92B1E4;
-      --slab-ice-glow: rgba(34, 72, 156, 0.26);
-      --slab-ice-glow-soft: rgba(34, 72, 156, 0.18);
+      --slab-ice-glow: rgba(34, 72, 156, 0.24);
+      --slab-ice-glow-soft: rgba(34, 72, 156, 0.16);
       --slab-ice-text: #0A1334;
       --slab-ice-sub: #47597B;
 
-      --puzzle-bg: linear-gradient(150deg, #FFFFFF 0%, #E8F1FF 65%, #DCE9FF 100%);
-      --puzzle-nub-bg: #E6F0FF;
-      --puzzle-lip: #96B5E8;
-      --puzzle-ring-color: rgba(37, 99, 235, 0.34);
+      /* Warna 3D Isometric Puzzle (Ice-Blue — Persis Gaya Referensi) */
+      --iso-top-a: #FFFFFF;
+      --iso-top-b: #EAF2FF;
+      --iso-top-c: #D8E7FE;
+      --iso-wall-a: #BDD5FA;
+      --iso-wall-b: #8CB0EC;
+      --iso-wall-c: #6D95E0;
+      --iso-stroke: rgba(255, 255, 255, 0.96);
+      --iso-shadow: rgba(37, 99, 235, 0.18);
+      --iso-text: #0E1738;
+      --iso-icon: #2563EB;
+      --iso-arrow: #3B82F6;
 
       --shadow-3d-card:
         0 6px 0 #AFC6EC,
-        0 18px 34px rgba(34, 72, 156, 0.18),
+        0 18px 34px rgba(34, 72, 156, 0.16),
         inset 0 2px 3px #FFFFFF;
       --shadow-3d-soft:
         0 5px 0 var(--slab-ice-lip),
@@ -65,8 +73,8 @@
         inset 3px 3px 8px rgba(72, 108, 180, 0.28),
         inset -3px -3px 8px rgba(255, 255, 255, 0.9);
 
-      --text-primary: #0A1334;
-      --text-secondary: #4E5F80;
+      --text-primary: #0D122B;
+      --text-secondary: #3E4C6B;
       --text-muted: #6C7D9D;
 
       --accent-sky: #2DA3FF;
@@ -92,7 +100,7 @@
 
       --swal-bg: #F8FBFF;
       --swal-text: #0A1334;
-      --orb-opacity: 1;
+      --orb-opacity: 0.72;
     }
 
     [data-theme="dark"] {
@@ -114,10 +122,18 @@
       --slab-ice-text: #F8FAFF;
       --slab-ice-sub: #B8CBEB;
 
-      --puzzle-bg: linear-gradient(150deg, #273C69 0%, #1B2C52 65%, #142240 100%);
-      --puzzle-nub-bg: #1B2C52;
-      --puzzle-lip: #091124;
-      --puzzle-ring-color: rgba(96, 165, 250, 0.45);
+      /* Warna 3D Isometric Puzzle (Dark Mode) */
+      --iso-top-a: #2E457A;
+      --iso-top-b: #21345E;
+      --iso-top-c: #18274A;
+      --iso-wall-a: #1A2B50;
+      --iso-wall-b: #101D38;
+      --iso-wall-c: #091124;
+      --iso-stroke: rgba(147, 197, 253, 0.34);
+      --iso-shadow: rgba(0, 0, 0, 0.55);
+      --iso-text: #F8FAFF;
+      --iso-icon: #60A5FA;
+      --iso-arrow: #60A5FA;
 
       --shadow-3d-card:
         0 6px 0 #091020,
@@ -165,7 +181,7 @@
 
       --swal-bg: #15213B;
       --swal-text: #F8FAFF;
-      --orb-opacity: 0.24;
+      --orb-opacity: 0.22;
     }
 
     * { box-sizing: border-box; }
@@ -194,25 +210,25 @@
       width: 310px; height: 310px; top: -110px; left: -110px;
       background: radial-gradient(circle at 38% 38%, #FFFFFF 0%, #E7F0FF 56%, #79A8FF 88%, #3B7BFF 100%);
       border: 4px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 24px 54px rgba(59, 123, 255, 0.28), inset -14px -14px 32px rgba(59, 123, 255, 0.30);
+      box-shadow: 0 24px 54px rgba(59, 123, 255, 0.24), inset -14px -14px 32px rgba(59, 123, 255, 0.26);
     }
     .bg-orb-2 {
       width: 175px; height: 175px; top: 18%; right: -68px;
       background: radial-gradient(circle at 32% 30%, #FFFFFF 0%, #DCE9FF 55%, #9BBCFF 100%);
       border: 2px solid rgba(255, 255, 255, 0.88);
-      box-shadow: 0 20px 44px rgba(79, 124, 232, 0.24);
+      box-shadow: 0 20px 44px rgba(79, 124, 232, 0.20);
     }
     .bg-orb-3 {
       width: 260px; height: 260px; bottom: -105px; right: -85px;
       background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, #E6F0FF 62%, #B2CEFF 100%);
       border: 3px solid rgba(255, 255, 255, 0.82);
-      box-shadow: 0 18px 42px rgba(59, 130, 246, 0.20);
+      box-shadow: 0 18px 42px rgba(59, 130, 246, 0.18);
     }
     .bg-orb-4 {
       width: 190px; height: 190px; bottom: -95px; left: -65px;
       background: radial-gradient(circle at 40% 30%, #FFFFFF 0%, #E3EEFF 60%, #9EC0FF 100%);
       border: 3px solid rgba(255, 255, 255, 0.82);
-      box-shadow: 0 14px 36px rgba(59, 130, 246, 0.18);
+      box-shadow: 0 14px 36px rgba(59, 130, 246, 0.16);
     }
 
     .app-layer { position: relative; z-index: 2; }
@@ -227,107 +243,84 @@
        LOGO TUNGGAL 3D (TANPA DOUBLE 3D FRAME — AUTO-CROP MARGIN PUTIH)
        ===================================================================== */
     .logo-squircle-lg {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 14px auto;
-      border-radius: 26px;
-      background: transparent;
-      border: none;
-      padding: 0;
+      width: 96px; height: 96px; margin: 0 auto 14px auto; border-radius: 26px;
+      background: transparent; border: none; padding: 0;
       box-shadow: 0 14px 28px rgba(34, 72, 156, 0.22);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
-    .logo-squircle-lg img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: scale(1.16);
-      display: block;
-    }
+    .logo-squircle-lg img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.16); display: block; }
 
     .logo-squircle-sm {
-      width: 42px;
-      height: 42px;
-      min-width: 42px;
-      border-radius: 13px;
-      background: transparent;
-      border: none;
-      padding: 0;
+      width: 42px; height: 42px; min-width: 42px; border-radius: 13px;
+      background: transparent; border: none; padding: 0;
       box-shadow: 0 6px 14px rgba(34, 72, 156, 0.20);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
-    .logo-squircle-sm img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: scale(1.16);
-      display: block;
-    }
+    .logo-squircle-sm img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.16); display: block; }
 
     /* =====================================================================
-       HOME HERO (HEADLINE + SINERGY 3D MELAYANG JELAS DI DARK MODE)
+       HALAMAN HOME — PERSIS REFERENSI (PALET ICE-BLUE & EDITABLE ADMIN)
        ===================================================================== */
-    .home-wrapper { max-width: 780px; margin: 0 auto; }
+    .home-sheet {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 6px 4px 10px 4px;
+    }
 
-    .home-hero-grid {
+    /* Baris Brand Atas (Kiri: Logo + Brand | Kanan: Sinergy 3D + Edit Admin) */
+    .home-brand-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 4px 4px 12px 4px;
+      gap: 12px;
+      margin-bottom: 14px;
     }
-
-    .home-hero-headline {
+    .home-brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .home-brand-name {
       font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-      font-weight: 900;
-      font-size: clamp(1.7rem, 4.4vw, 2.7rem);
-      line-height: 1.08;
-      letter-spacing: -0.6px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.2px;
       color: var(--text-primary);
-      margin: 0;
     }
-    .home-hero-headline .hero-grad-line {
-      background: linear-gradient(95deg, #2DA3FF 0%, #2563EB 50%, #4F46E5 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      display: block;
-    }
-    [data-theme="dark"] .home-hero-headline .hero-grad-line {
-      background: linear-gradient(95deg, #38BDF8 0%, #60A5FA 52%, #818CF8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .home-brand-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .home-hero-bar {
-      width: 44px; height: 4px; border-radius: 999px;
-      background: var(--btn-3d-grad); margin: 10px 0 8px 0;
-    }
-    .home-hero-sub { font-size: 0.84rem; font-weight: 600; color: var(--text-secondary); line-height: 1.4; margin: 0; }
-    .home-hero-sub b { color: var(--accent-primary); }
-
+    /* Logo Sinergy 3D Melayang Rapi di Kanan Atas (Tajam di Dark Mode) */
     .sinergy-hero-3d {
-      position: relative; display: flex; justify-content: center; align-items: center;
-      flex-shrink: 0; padding: 4px; background: transparent; border: none; box-shadow: none; perspective: 800px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      background: transparent;
+      border: none;
     }
     [data-theme="dark"] .sinergy-hero-3d::before {
-      content: ""; position: absolute; width: 220px; height: 100px; border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(219, 234, 254, 0.38) 0%, rgba(96, 165, 250, 0.14) 48%, rgba(0, 0, 0, 0) 75%);
-      filter: blur(10px); pointer-events: none; z-index: 0;
+      content: "";
+      position: absolute;
+      width: 130px; height: 62px; border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(219, 234, 254, 0.36) 0%, rgba(96, 165, 250, 0.14) 50%, rgba(0,0,0,0) 76%);
+      filter: blur(8px);
+      pointer-events: none;
+      z-index: 0;
     }
     .sinergy-hero-3d img {
-      position: relative; z-index: 1; max-height: 108px; max-width: 185px;
-      width: auto; height: auto; object-fit: contain; display: block; transform: rotateX(4deg);
+      position: relative; z-index: 1;
+      max-height: 54px; max-width: 118px; width: auto; height: auto;
+      object-fit: contain; display: block;
       filter:
-        drop-shadow(0 2px 0 rgba(255, 255, 255, 0.92))
-        drop-shadow(0 5px 0 rgba(124, 156, 214, 0.72))
-        drop-shadow(0 14px 22px rgba(20, 48, 122, 0.30));
-      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.28s ease;
+        drop-shadow(0 1.5px 0 rgba(255, 255, 255, 0.92))
+        drop-shadow(0 4px 0 rgba(124, 156, 214, 0.65))
+        drop-shadow(0 10px 16px rgba(20, 48, 122, 0.24));
+      transition: transform 0.25s ease;
     }
     [data-theme="dark"] .sinergy-hero-3d img {
       filter:
@@ -335,126 +328,267 @@
         drop-shadow(-1.5px 0 0 rgba(255, 255, 255, 0.96))
         drop-shadow(0 1.5px 0 rgba(255, 255, 255, 0.96))
         drop-shadow(0 -1.5px 0 rgba(255, 255, 255, 0.96))
-        drop-shadow(0 5px 0 rgba(15, 28, 62, 0.95))
-        drop-shadow(0 0 18px rgba(191, 219, 254, 0.58));
+        drop-shadow(0 4px 0 rgba(15, 28, 62, 0.95))
+        drop-shadow(0 0 14px rgba(191, 219, 254, 0.55));
     }
-    .sinergy-hero-3d img:hover { transform: translateY(-4px) rotateX(0deg) scale(1.04); }
 
-    /* =====================================================================
-       HOME HUB: LAMPU 3D MENYALA + 4 MENU PUZZLE 3D DI SEKITARNYA
-       ===================================================================== */
-    .home-hub-stage { position: relative; max-width: 620px; margin: 16px auto 24px auto; padding: 14px 6px; }
-    .hub-orbit-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
-    .hub-puzzle-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 26px; }
+    .btn-edit-home-admin {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 12px; border-radius: 999px;
+      background: var(--surface-soft-3d); border: 1.5px solid var(--border-white-3d);
+      color: var(--accent-primary); font-family: 'Outfit', sans-serif;
+      font-size: 0.72rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 3px 0 var(--slab-ice-lip), 0 6px 12px var(--slab-ice-glow-soft);
+      transition: transform 0.16s ease;
+    }
+    .btn-edit-home-admin:hover { transform: translateY(-2px); border-color: var(--accent-sky); }
 
-    .puzzle-tile-3d {
-      position: relative; display: flex; flex-direction: column; justify-content: center;
-      min-height: 130px; border-radius: 26px; border: 1.5px solid var(--border-white-3d);
-      background: var(--puzzle-bg); color: var(--text-primary); cursor: pointer;
-      box-shadow: 0 9px 0 var(--puzzle-lip), 0 20px 32px var(--slab-ice-glow), inset 0 3px 4px rgba(255, 255, 255, 0.92);
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    /* Headline 3 Baris Besar (Persis Referensi) */
+    .home-hero-headline {
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 6.2vw, 3.35rem);
+      line-height: 1.07;
+      letter-spacing: -1px;
+      color: var(--text-primary);
+      margin: 0;
+    }
+    .home-hero-headline .hero-line-1,
+    .home-hero-headline .hero-line-3 {
+      display: block;
+      color: var(--text-primary);
+    }
+    .home-hero-headline .hero-line-2 {
+      display: block;
+      background: linear-gradient(92deg, #2DA3FF 0%, #2563EB 52%, #4C3DF7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    [data-theme="dark"] .home-hero-headline .hero-line-2 {
+      background: linear-gradient(92deg, #38BDF8 0%, #60A5FA 52%, #818CF8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Garis Aksen Pendek + Penjelasan 3 Baris Kiri (Persis Referensi) */
+    .home-accent-rule {
+      width: 58px;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2DA3FF 0%, #2563EB 60%, #4C3DF7 100%);
+      margin: 18px 0 14px 0;
+    }
+
+    .home-scene-block {
+      position: relative;
+      margin-top: 2px;
+      margin-bottom: 14px;
+    }
+    .home-subcopy {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(0.95rem, 2.5vw, 1.18rem);
+      font-weight: 600;
+      line-height: 1.38;
+      color: var(--text-primary);
+      max-width: 260px;
+      position: relative;
+      z-index: 4;
+      margin-bottom: -44px;
+    }
+    .home-subcopy .sub-accent {
+      display: block;
+      font-weight: 800;
+      color: var(--accent-royal);
+    }
+    [data-theme="dark"] .home-subcopy .sub-accent {
+      color: var(--accent-sky);
+    }
+
+    /* PANGGUNG 3D ISOMETRIK PUZZLE + BOHLAM MENYALA */
+    .iso-scene-wrap {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .iso-scene-svg {
+      width: 100%;
+      height: auto;
+      display: block;
       overflow: visible;
     }
-    [data-theme="dark"] .puzzle-tile-3d {
-      box-shadow: 0 9px 0 var(--puzzle-lip), 0 20px 32px rgba(0, 0, 0, 0.55), inset 0 2px 3px rgba(147, 197, 253, 0.24);
+    .iso-puzzle-btn {
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.22s ease;
     }
-    .puzzle-tile-3d:hover {
-      transform: translateY(-4px); border-color: var(--accent-sky);
-      box-shadow: 0 13px 0 var(--puzzle-lip), 0 26px 40px rgba(37, 99, 235, 0.30), inset 0 3px 4px #FFFFFF;
+    .iso-puzzle-btn:hover {
+      transform: translateY(-7px);
+      filter: drop-shadow(0 12px 18px rgba(37, 99, 235, 0.28));
     }
-    .puzzle-tile-3d:active { transform: translateY(5px); box-shadow: 0 4px 0 var(--puzzle-lip), 0 10px 18px var(--slab-ice-glow); }
+    .iso-puzzle-btn:active {
+      transform: translateY(2px);
+    }
+    .iso-bulb-glow-anim {
+      animation: isoBulbPulse 3.2s ease-in-out infinite;
+      transform-origin: 330px 128px;
+    }
+    @keyframes isoBulbPulse {
+      0%, 100% { opacity: 0.78; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
 
-    .puzzle-tile-3d::after {
-      content: ""; position: absolute; width: 22px; height: 22px; border-radius: 50%;
-      background: var(--puzzle-nub-bg); border: 1.5px solid var(--border-white-3d);
-      box-shadow: 0 4px 0 var(--puzzle-lip); z-index: 1; pointer-events: none;
+    /* DOCK AKSES CEPAT PERSIS REFERENSI (KARTU PUTIH BERSEKAT TIPIS) */
+    .ref-quick-dock {
+      background: var(--surface-solid);
+      border: 1.5px solid var(--border-white-3d);
+      border-radius: 22px;
+      padding: 16px 8px;
+      box-shadow:
+        0 6px 0 var(--slab-ice-lip),
+        0 18px 34px rgba(34, 72, 156, 0.14),
+        inset 0 2px 3px rgba(255, 255, 255, 0.96);
+      margin-bottom: 16px;
     }
-    .tile-tl { padding: 18px 54px 20px 22px; align-items: flex-start; text-align: left; }
-    .tile-tl::after { bottom: -11px; left: 26%; }
-    .tile-tr { padding: 18px 22px 20px 54px; align-items: flex-end; text-align: right; }
-    .tile-tr::after { bottom: -11px; right: 26%; }
-    .tile-bl { padding: 20px 54px 18px 22px; align-items: flex-start; text-align: left; }
-    .tile-bl::after { top: -11px; left: 26%; box-shadow: inset 0 2px 3px rgba(255,255,255,0.85); }
-    .tile-br { padding: 20px 22px 18px 54px; align-items: flex-end; text-align: right; }
-    .tile-br::after { top: -11px; right: 26%; box-shadow: inset 0 2px 3px rgba(255,255,255,0.85); }
+    [data-theme="dark"] .ref-quick-dock {
+      background: var(--surface-card);
+      box-shadow:
+        0 6px 0 var(--slab-ice-lip),
+        0 18px 32px rgba(0, 0, 0, 0.50),
+        inset 0 1.5px 2px rgba(147, 197, 253, 0.20);
+    }
+    .ref-quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px 0;
+    }
+    @media (min-width: 640px) {
+      .ref-quick-grid {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      }
+    }
+    .ref-quick-item {
+      position: relative;
+      border: none;
+      background: transparent;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--text-primary);
+      border-radius: 14px;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    /* Sekat vertikal tipis antar kolom (persis gambar referensi) */
+    .ref-quick-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 16%;
+      bottom: 16%;
+      width: 1px;
+      background: var(--border-subtle);
+    }
+    @media (max-width: 639.98px) {
+      .ref-quick-item:nth-child(3n)::after { display: none; }
+    }
+    .ref-quick-item:hover {
+      background: var(--accent-soft-bg);
+      transform: translateY(-2px);
+    }
+    .ref-quick-icon {
+      font-size: 1.95rem;
+      line-height: 1;
+      background: linear-gradient(135deg, #2DA3FF 0%, #2563EB 58%, #4C3DF7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 8px rgba(37, 99, 235, 0.22));
+    }
+    [data-theme="dark"] .ref-quick-icon {
+      background: linear-gradient(135deg, #38BDF8 0%, #60A5FA 58%, #818CF8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .ref-quick-label {
+      font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
 
-    .puzzle-icon-3d {
-      width: 48px; height: 48px; border-radius: 16px; display: flex; align-items: center; justify-content: center;
-      font-size: 1.45rem; color: #FFFFFF; margin-bottom: 10px;
-      box-shadow: 0 5px 0 rgba(18, 45, 128, 0.28), 0 10px 18px rgba(37, 99, 235, 0.28), inset 0 2px 2px rgba(255, 255, 255, 0.48);
-      transition: transform 0.22s ease;
-    }
-    .puzzle-tile-3d:hover .puzzle-icon-3d { transform: scale(1.1) rotate(-4deg); }
-    .puzzle-title { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 0.96rem; letter-spacing: 0.6px; text-transform: uppercase; color: var(--text-primary); line-height: 1.15; }
-    .puzzle-sub { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); margin-top: 3px; }
-
-    .hub-bulb-center {
-      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -53%);
-      z-index: 6; width: 132px; height: 156px; display: flex; align-items: center; justify-content: center; pointer-events: none;
-    }
-    .hub-bulb-aura {
-      position: absolute; width: 112px; height: 112px; border-radius: 50%; top: 12px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.42) 0%, rgba(59, 130, 246, 0.22) 48%, rgba(79, 70, 229, 0) 75%);
-      filter: blur(8px); animation: bulbPulse 3.2s ease-in-out infinite;
-    }
-    [data-theme="dark"] .hub-bulb-aura {
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.56) 0%, rgba(59, 130, 246, 0.28) 50%, rgba(79, 70, 229, 0) 78%);
-    }
-    @keyframes bulbPulse { 0%, 100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.12); opacity: 1; } }
-    .hub-bulb-svg { position: relative; z-index: 2; width: 128px; height: 152px; filter: drop-shadow(0 16px 22px rgba(25, 68, 170, 0.28)); }
-
-    /* DOCK AKSES CEPAT 3D DI BAWAH HOME */
-    .quick-dock-3d {
-      background: var(--surface-card); border: 1.5px solid var(--border-white-3d); border-radius: 26px;
-      padding: 16px 14px;
-      box-shadow: 0 7px 0 var(--slab-ice-lip), 0 18px 32px var(--slab-ice-glow), inset 0 2px 3px rgba(255, 255, 255, 0.92);
-      margin-bottom: 18px;
-    }
-    [data-theme="dark"] .quick-dock-3d {
-      box-shadow: 0 7px 0 var(--slab-ice-lip), 0 18px 32px rgba(0, 0, 0, 0.52), inset 0 1.5px 2px rgba(147, 197, 253, 0.20);
-    }
-    .quick-dock-header {
-      display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 12px;
-      font-family: 'Outfit', sans-serif; font-size: 0.72rem; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; color: var(--accent-primary);
-    }
-    .quick-dock-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    @media (min-width: 768px) { .quick-dock-grid { grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 12px; } }
-
-    .quick-dock-item {
-      border: 1.5px solid transparent; background: transparent; border-radius: 18px; padding: 10px 6px;
-      display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 7px;
-      text-align: center; cursor: pointer; color: var(--text-primary);
-      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-    .quick-dock-item:hover {
-      background: var(--surface-subtle); border-color: var(--border-white-3d); transform: translateY(-3px);
-      box-shadow: 0 5px 0 var(--slab-ice-lip), 0 10px 18px var(--slab-ice-glow-soft);
-    }
-    .quick-dock-item:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--slab-ice-lip); }
-    .quick-dock-icon {
-      width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
-      font-size: 1.28rem; color: #FFFFFF;
-      box-shadow: 0 4px 0 rgba(16, 42, 118, 0.26), 0 8px 14px rgba(37, 99, 235, 0.24), inset 0 1.5px 2px rgba(255, 255, 255, 0.45);
-    }
-    .quick-dock-label { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-size: 0.76rem; font-weight: 700; line-height: 1.2; color: var(--text-primary); word-break: break-word; }
-
-    /* BAR CTA BAWAH HOME */
+    /* BAR CTA BAWAH PERSIS REFERENSI */
     .home-cta-bar-3d {
-      position: relative; display: flex; align-items: center; gap: 14px; width: 100%; padding: 15px 18px;
-      border-radius: 24px; border: 1.5px solid rgba(255, 255, 255, 0.34); background: var(--btn-3d-grad);
-      color: #FFFFFF; text-align: left; cursor: pointer; overflow: hidden;
-      box-shadow: 0 7px 0 var(--btn-3d-lip), 0 18px 28px rgba(37, 99, 235, 0.36), inset 0 2px 3px rgba(255, 255, 255, 0.42);
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 22px;
+      border: 1.5px solid rgba(255, 255, 255, 0.34);
+      background: var(--btn-3d-grad);
+      color: #FFFFFF;
+      text-align: left;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow:
+        0 7px 0 var(--btn-3d-lip),
+        0 18px 28px rgba(37, 99, 235, 0.34),
+        inset 0 2px 3px rgba(255, 255, 255, 0.42);
       transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
-    .home-cta-bar-3d:hover { transform: translateY(-2px); box-shadow: 0 9px 0 var(--btn-3d-lip), 0 22px 34px rgba(37, 99, 235, 0.44), inset 0 2px 3px rgba(255, 255, 255, 0.50); }
-    .home-cta-bar-3d:active { transform: translateY(4px); box-shadow: 0 3px 0 var(--btn-3d-lip), 0 8px 14px rgba(37, 99, 235, 0.28); }
+    .home-cta-bar-3d:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 9px 0 var(--btn-3d-lip), 0 22px 34px rgba(37, 99, 235, 0.42), inset 0 2px 3px rgba(255, 255, 255, 0.50);
+    }
+    .home-cta-bar-3d:active {
+      transform: translateY(4px);
+      box-shadow: 0 3px 0 var(--btn-3d-lip), 0 8px 14px rgba(37, 99, 235, 0.28);
+    }
     .cta-arrow-circle {
-      width: 44px; height: 44px; min-width: 44px; border-radius: 50%; background: #FFFFFF; color: #1D4ED8;
-      display: flex; align-items: center; justify-content: center; font-size: 1.25rem;
-      box-shadow: 0 4px 12px rgba(15, 34, 96, 0.28); transition: transform 0.2s ease;
+      width: 48px; height: 48px; min-width: 48px; border-radius: 50%;
+      background: #FFFFFF; color: #1D4ED8;
+      display: flex; align-items: center; justify-content: center; font-size: 1.35rem;
+      box-shadow: 0 4px 12px rgba(15, 34, 96, 0.26); transition: transform 0.2s ease;
+      position: relative; z-index: 2;
     }
     .home-cta-bar-3d:hover .cta-arrow-circle { transform: translateX(3px); }
-    .cta-decor-icon { font-size: 2.5rem; opacity: 0.22; margin-left: auto; line-height: 1; pointer-events: none; }
+    .cta-title-txt {
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: clamp(0.96rem, 2.5vw, 1.15rem);
+      line-height: 1.2;
+      position: relative; z-index: 2;
+    }
+    .cta-sub-txt {
+      font-size: clamp(0.76rem, 2vw, 0.88rem);
+      opacity: 0.90;
+      margin-top: 3px;
+      position: relative; z-index: 2;
+    }
+    .cta-synergy-art {
+      position: absolute;
+      right: 14px;
+      bottom: -4px;
+      width: 96px;
+      height: 76px;
+      opacity: 0.24;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @media (max-width: 575.98px) {
+      .home-subcopy { margin-bottom: -14px; max-width: 215px; }
+      .sinergy-hero-3d img { max-height: 44px; max-width: 96px; }
+      .cta-arrow-circle { width: 42px; height: 42px; min-width: 42px; font-size: 1.2rem; }
+      .cta-synergy-art { width: 72px; height: 58px; right: 8px; }
+    }
 
     /* =====================================================================
        HALAMAN PROFIL 3D (GAYA REFERENSI + TTD KANVAS + DOKUMEN)
@@ -498,9 +632,7 @@
     [data-theme="dark"] .profile-stats-card {
       box-shadow: 0 7px 0 var(--slab-ice-lip), 0 18px 30px rgba(0, 0, 0, 0.52), inset 0 1.5px 2px rgba(147, 197, 253, 0.20);
     }
-    .profile-stat-col {
-      display: flex; align-items: center; justify-content: center; gap: 12px; padding: 4px 10px;
-    }
+    .profile-stat-col { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 4px 10px; }
     .profile-stat-col:first-child { border-right: 1.5px solid var(--border-subtle); }
     .profile-stat-icon { font-size: 1.65rem; color: var(--accent-primary); }
     .profile-stat-val { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.2rem; line-height: 1.1; color: var(--text-primary); }
@@ -517,10 +649,7 @@
     [data-theme="dark"] .profile-menu-bar {
       box-shadow: 0 6px 0 var(--slab-ice-lip), 0 14px 26px rgba(0, 0, 0, 0.48), inset 0 1.5px 2px rgba(147, 197, 253, 0.20);
     }
-    .profile-menu-bar:hover {
-      transform: translateY(-2px); border-color: var(--accent-sky);
-      box-shadow: 0 8px 0 var(--slab-ice-lip), 0 20px 30px var(--slab-ice-glow);
-    }
+    .profile-menu-bar:hover { transform: translateY(-2px); border-color: var(--accent-sky); box-shadow: 0 8px 0 var(--slab-ice-lip), 0 20px 30px var(--slab-ice-glow); }
     .profile-menu-bar:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--slab-ice-lip); }
     .profile-bar-icon {
       width: 50px; height: 50px; min-width: 50px; border-radius: 16px;
@@ -528,14 +657,9 @@
       box-shadow: 0 4px 0 rgba(16, 42, 118, 0.28), 0 8px 16px rgba(37, 99, 235, 0.28), inset 0 2px 2px rgba(255, 255, 255, 0.45);
     }
 
-    /* KANVAS TANDA TANGAN ONLINE */
     .ttd-canvas-wrap {
-      background: #FFFFFF;
-      border: 2px dashed var(--border-white-3d);
-      border-radius: 20px;
-      overflow: hidden;
-      touch-action: none;
-      position: relative;
+      background: #FFFFFF; border: 2px dashed var(--border-white-3d); border-radius: 20px;
+      overflow: hidden; touch-action: none; position: relative;
     }
     #ttdCanvas { width: 100%; height: 170px; display: block; cursor: crosshair; }
 
@@ -619,7 +743,6 @@
       box-shadow: 0 6px 0 #163AA3, 0 12px 18px rgba(37, 99, 235, 0.32), inset 0 2px 3px rgba(255, 255, 255, 0.45);
     }
 
-    /* PANGGUNG UNIT.PNG (UTUH + 3D DROP SHADOW) */
     .slab-unit-stage {
       position: relative; width: 74px; height: 74px; min-width: 74px; border-radius: 20px;
       background: linear-gradient(145deg, rgba(255,255,255,0.96), rgba(232,242,255,0.92));
@@ -630,10 +753,7 @@
     }
     .slab-ice .slab-unit-stage { border-color: var(--border-white-3d); box-shadow: 0 5px 0 var(--slab-ice-lip), 0 10px 18px var(--slab-ice-glow-soft); }
     .slab-menu-card:hover .slab-unit-stage { transform: rotate(0deg) scale(1.06); }
-    .slab-unit-stage img {
-      width: 100%; height: 100%; object-fit: contain; display: block;
-      filter: drop-shadow(0 5px 7px rgba(10, 25, 70, 0.30));
-    }
+    .slab-unit-stage img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 5px 7px rgba(10, 25, 70, 0.30)); }
 
     .slab-unit-badge {
       display: inline-block; padding: 2px 9px; border-radius: 999px;
@@ -674,7 +794,6 @@
     .slab-ice .slab-arrow { background: var(--accent-soft-bg); border-color: var(--accent-soft-border); color: var(--accent-primary); }
     .slab-menu-card:hover .slab-arrow { transform: translateX(3px); }
 
-    /* PEMBATAS KATEGORI */
     .cat-pill-divider { display: flex; align-items: center; gap: 10px; margin: 22px 0 12px 0; }
     .cat-pill-divider:first-child { margin-top: 4px; }
     .cat-pill-badge {
@@ -734,7 +853,6 @@
       display: flex; align-items: center; justify-content: center; font-size: 1.08rem;
     }
 
-    /* 3 TOMBOL AKSES CEPAT 3D COMPACT DI LOGIN */
     .quick-access-row { display: flex; align-items: stretch; justify-content: center; gap: 12px; flex-wrap: nowrap; }
     .quick-3d-chip {
       background: var(--surface-soft-3d); border: 1.5px solid var(--border-white-3d); border-radius: 20px;
@@ -823,23 +941,6 @@
     }
 
     @media (max-width: 575.98px) {
-      .home-hero-grid { gap: 10px; }
-      .sinergy-hero-3d img { max-height: 76px; max-width: 122px; }
-      .home-hub-stage { margin: 12px auto 22px auto; padding: 12px 2px; }
-      .hub-puzzle-grid { gap: 16px 14px; }
-      .puzzle-tile-3d { min-height: 112px; border-radius: 22px; }
-      .puzzle-tile-3d::after { width: 18px; height: 18px; }
-      .tile-tl { padding: 14px 36px 16px 14px; }
-      .tile-tr { padding: 14px 14px 16px 36px; }
-      .tile-bl { padding: 16px 36px 14px 14px; }
-      .tile-br { padding: 16px 14px 14px 36px; }
-      .puzzle-icon-3d { width: 40px; height: 40px; border-radius: 13px; font-size: 1.2rem; margin-bottom: 7px; }
-      .puzzle-title { font-size: 0.78rem; letter-spacing: 0.3px; }
-      .puzzle-sub { font-size: 0.66rem; }
-      .hub-bulb-center { width: 92px; height: 112px; }
-      .hub-bulb-svg { width: 90px; height: 110px; }
-      .hub-bulb-aura { width: 82px; height: 82px; }
-
       .slab-menu-card { min-height: 92px; padding: 13px 14px; gap: 13px; border-radius: 22px; }
       .slab-icon-stage, .slab-unit-stage { width: 60px; height: 60px; min-width: 60px; font-size: 1.55rem; border-radius: 17px; }
       .slab-title { font-size: 0.96rem; }
@@ -852,7 +953,6 @@
     }
     .hero-banner-box img { width: 100%; display: block; object-fit: cover; max-height: 220px; }
 
-    /* HEADER DETAIL UNIT 3D (UNIT.PNG UTUH) */
     .detail-unit-hero {
       display: flex; align-items: center; gap: 18px; padding: 20px;
       background: linear-gradient(135deg, rgba(47, 164, 255, 0.12) 0%, rgba(76, 61, 247, 0.10) 100%);
@@ -1117,120 +1217,294 @@
         <div class="container-fluid px-3 px-md-4 py-3" style="max-width: 1120px;">
 
           <!-- ===============================================================
-               TAB 1: HOME (HERO + HUB LAMPU 3D + 4 PUZZLE + DOCK AKSES CEPAT)
+               TAB 1: HOME — PERSIS REFERENSI (PALET ICE-BLUE & EDITABLE ADMIN)
                =============================================================== -->
           <section id="tab-home" class="portal-tab fade-in" style="display:none;">
-            <div class="home-wrapper">
+            <div class="home-sheet">
 
-              <div class="home-hero-grid">
-                <div>
-                  <h1 class="home-hero-headline">
-                    Safe &amp; Strong.
-                    <span class="hero-grad-line">Synergy Together.</span>
-                    Number One.
-                  </h1>
-                  <div class="home-hero-bar"></div>
-                  <p class="home-hero-sub">Portal Digital <b>Section Fabrikasi</b> &bull; Site BIB</p>
+              <!-- BARIS BRAND ATAS + SINERGY 3D + TOMBOL EDIT ADMIN -->
+              <div class="home-brand-row">
+                <div class="home-brand-left">
+                  <div class="logo-squircle-sm" style="width:36px;height:36px;min-width:36px;border-radius:11px;">
+                    <img src="https://fabrication01.github.io/SakuFabrikasi/logo.jpeg" alt="SAKU" onerror="this.src='logo.jpeg'">
+                  </div>
+                  <span class="home-brand-name" id="homeBrandText">SakuFabrikasi</span>
                 </div>
-                <div id="homeBannerContainer"></div>
+                <div class="home-brand-right">
+                  <div id="homeBannerContainer"></div>
+                  <button type="button" class="btn-edit-home-admin d-none" id="homeAdminEditBtn" onclick="openEditHomeTextModal()" title="Edit teks halaman Home">
+                    <i class="bi bi-pencil-fill"></i><span class="d-none d-sm-inline">Edit Teks</span>
+                  </button>
+                </div>
               </div>
 
-              <!-- HUB TENGAH: LAMPU 3D + 4 MENU PUZZLE -->
-              <div class="home-hub-stage">
-                <svg class="hub-orbit-svg" viewBox="0 0 600 320" preserveAspectRatio="none" fill="none">
-                  <ellipse cx="300" cy="160" rx="228" ry="132" stroke="var(--puzzle-ring-color)" stroke-width="2.5" stroke-dasharray="7 8"/>
-                </svg>
+              <!-- HEADLINE 3 BARIS BESAR (EDITABLE BY ADMIN) -->
+              <h1 class="home-hero-headline">
+                <span class="hero-line-1" id="homeTitle1">Better Ideas.</span>
+                <span class="hero-line-2" id="homeTitle2">Stronger Together.</span>
+                <span class="hero-line-3" id="homeTitle3">Smarter Solutions.</span>
+              </h1>
 
-                <div class="hub-puzzle-grid">
-                  <button type="button" class="puzzle-tile-3d tile-tl" onclick="switchTab('administrasi')">
-                    <div class="puzzle-icon-3d" style="background: linear-gradient(135deg, #38BDF8 0%, #2563EB 100%);">
-                      <i class="bi bi-briefcase-fill"></i>
-                    </div>
-                    <div class="puzzle-title">ADMINISTRASI</div>
-                    <div class="puzzle-sub">Regulasi &amp; Form</div>
-                  </button>
+              <!-- GARIS AKSEN PENDEK -->
+              <div class="home-accent-rule"></div>
 
-                  <button type="button" class="puzzle-tile-3d tile-tr" onclick="switchTab('safety')">
-                    <div class="puzzle-icon-3d" style="background: linear-gradient(135deg, #2DD4BF 0%, #0284C7 100%);">
-                      <i class="bi bi-shield-check"></i>
-                    </div>
-                    <div class="puzzle-title">SAFETY</div>
-                    <div class="puzzle-sub">IKK, SOP &amp; K3</div>
-                  </button>
-
-                  <button type="button" class="puzzle-tile-3d tile-bl" onclick="switchTab('equipment')">
-                    <div class="puzzle-icon-3d" style="background: linear-gradient(135deg, #60A5FA 0%, #1D4ED8 100%);">
-                      <i class="bi bi-truck-front-fill"></i>
-                    </div>
-                    <div class="puzzle-title">EQUIPMENT</div>
-                    <div class="puzzle-sub">Populasi, HM &amp; PI</div>
-                  </button>
-
-                  <button type="button" class="puzzle-tile-3d tile-br" onclick="switchTab('profil')">
-                    <div class="puzzle-icon-3d" style="background: linear-gradient(135deg, #818CF8 0%, #4F46E5 100%);">
-                      <i class="bi bi-person-badge-fill"></i>
-                    </div>
-                    <div class="puzzle-title">PROFIL</div>
-                    <div class="puzzle-sub">Biodata &amp; Sandi</div>
-                  </button>
+              <!-- PENJELASAN KIRI + PANGGUNG 3D ISOMETRIK PUZZLE & BOHLAM -->
+              <div class="home-scene-block">
+                <div class="home-subcopy">
+                  <div id="homeSub1">Great solutions happen</div>
+                  <div id="homeSub2">when diverse minds</div>
+                  <span class="sub-accent" id="homeSub3">work as one.</span>
                 </div>
 
-                <!-- LAMPU 3D MENYALA -->
-                <div class="hub-bulb-center" aria-hidden="true">
-                  <div class="hub-bulb-aura"></div>
-                  <svg class="hub-bulb-svg" viewBox="0 0 140 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- ADEGAN 3D ISOMETRIK: 4 KEPING PUZZLE + PODIUM + BOHLAM MENYALA -->
+                <div class="iso-scene-wrap">
+                  <svg class="iso-scene-svg" viewBox="0 0 660 400" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <defs>
-                      <radialGradient id="bulbGlass" cx="38%" cy="32%" r="68%">
+                      <!-- Gradien Wajah Atas Puzzle 3D -->
+                      <linearGradient id="isoTopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="var(--iso-top-a)"/>
+                        <stop offset="58%" stop-color="var(--iso-top-b)"/>
+                        <stop offset="100%" stop-color="var(--iso-top-c)"/>
+                      </linearGradient>
+                      <!-- Gradien Dinding Tebal 3D Puzzle -->
+                      <linearGradient id="isoWallGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="var(--iso-wall-a)"/>
+                        <stop offset="55%" stop-color="var(--iso-wall-b)"/>
+                        <stop offset="100%" stop-color="var(--iso-wall-c)"/>
+                      </linearGradient>
+                      <!-- Gradien Ikon Biru 3D -->
+                      <linearGradient id="isoIconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#38BDF8"/>
+                        <stop offset="52%" stop-color="#2563EB"/>
+                        <stop offset="100%" stop-color="#4F46E5"/>
+                      </linearGradient>
+                      <!-- Gradien Kaca Bohlam 3D Ice-Blue -->
+                      <radialGradient id="isoBulbGlass" cx="38%" cy="30%" r="68%">
                         <stop offset="0%" stop-color="#FFFFFF"/>
-                        <stop offset="32%" stop-color="#BAE6FD"/>
-                        <stop offset="70%" stop-color="#3B82F6"/>
-                        <stop offset="100%" stop-color="#4338CA"/>
+                        <stop offset="28%" stop-color="#E0F2FE"/>
+                        <stop offset="64%" stop-color="#60A5FA"/>
+                        <stop offset="100%" stop-color="#3B49DF"/>
                       </radialGradient>
-                      <linearGradient id="podiumTop" x1="20" y1="112" x2="120" y2="144" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#DBEAFE"/>
+                      <radialGradient id="isoBulbAura" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45"/>
+                        <stop offset="55%" stop-color="#3B82F6" stop-opacity="0.16"/>
+                        <stop offset="100%" stop-color="#4F46E5" stop-opacity="0"/>
+                      </radialGradient>
+                      <linearGradient id="isoPodTop" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="var(--iso-top-a)"/>
+                        <stop offset="100%" stop-color="var(--iso-top-c)"/>
                       </linearGradient>
-                      <linearGradient id="podiumSide" x1="20" y1="125" x2="120" y2="154" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#C7DCFC"/><stop offset="0.5" stop-color="#93B4EC"/><stop offset="1" stop-color="#6F95DC"/>
+                      <linearGradient id="isoPodSide" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="var(--iso-wall-a)"/>
+                        <stop offset="50%" stop-color="var(--iso-wall-b)"/>
+                        <stop offset="100%" stop-color="var(--iso-wall-c)"/>
                       </linearGradient>
-                      <linearGradient id="screwGrad" x1="52" y1="98" x2="88" y2="122" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#93C5FD"/><stop offset="0.5" stop-color="#3B82F6"/><stop offset="1" stop-color="#1E40AF"/>
+                      <linearGradient id="isoScrewGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#93C5FD"/>
+                        <stop offset="45%" stop-color="#3B82F6"/>
+                        <stop offset="100%" stop-color="#1E3A8A"/>
                       </linearGradient>
+
+                      <!-- Filter Bayangan Lembut -->
+                      <filter id="isoSoftBlur" x="-30%" y="-30%" width="160%" height="160%">
+                        <feGaussianBlur stdDeviation="8"/>
+                      </filter>
+
+                      <!-- Marker Panah Putus-Putus -->
+                      <marker id="isoArrowHead" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--iso-arrow)"/>
+                      </marker>
+
+                      <!-- BENTUK KEPING PUZZLE ISOMETRIK 3D TIPE A (KIRI: Tab Bawah-Kanan, Lekuk Atas-Kanan) -->
+                      <path id="puzzleShapeA" d="
+                        M -6 -50
+                        Q 0 -54 6 -50
+                        L 31 -35
+                        C 39 -30 33 -17 44 -11
+                        C 55 -5 64 -16 70 -13
+                        L 88 -3
+                        Q 94 0 88 4
+                        L 61 19
+                        C 56 22 69 27 65 36
+                        C 61 45 45 45 38 39
+                        C 33 35 39 32 33 35
+                        L 6 50
+                        Q 0 54 -6 50
+                        L -88 4
+                        Q -94 0 -88 -4
+                        Z" />
+
+                      <!-- BENTUK KEPING PUZZLE ISOMETRIK 3D TIPE B (KANAN: Tab Bawah-Kiri, Lekuk Atas-Kiri) -->
+                      <path id="puzzleShapeB" d="
+                        M 6 -50
+                        Q 0 -54 -6 -50
+                        L -31 -35
+                        C -39 -30 -33 -17 -44 -11
+                        C -55 -5 -64 -16 -70 -13
+                        L -88 -3
+                        Q -94 0 -88 4
+                        L -61 19
+                        C -56 22 -69 27 -65 36
+                        C -61 45 -45 45 -38 39
+                        C -33 35 -39 32 -33 35
+                        L -6 50
+                        Q 0 54 6 50
+                        L 88 4
+                        Q 94 0 88 -4
+                        Z" />
                     </defs>
-                    <rect x="67" y="4" width="6" height="16" rx="3" fill="#2563EB"/>
-                    <rect x="44" y="10" width="5.5" height="14" rx="2.75" transform="rotate(-26 44 10)" fill="#38BDF8"/>
-                    <rect x="90" y="10" width="5.5" height="14" rx="2.75" transform="rotate(26 90 10)" fill="#6366F1"/>
-                    <ellipse cx="70" cy="144" rx="52" ry="15" fill="rgba(29, 78, 216, 0.22)"/>
-                    <path d="M22 128 V140 C22 148 43 154 70 154 C97 154 118 148 118 140 V128 Z" fill="url(#podiumSide)"/>
-                    <ellipse cx="70" cy="128" rx="48" ry="14" fill="url(#podiumTop)" stroke="#FFFFFF" stroke-width="2"/>
-                    <path d="M36 118 V126 C36 131 51 135 70 135 C89 135 104 131 104 126 V118 Z" fill="#A9C4F2"/>
-                    <ellipse cx="70" cy="118" rx="34" ry="10" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1.5"/>
-                    <rect x="55" y="101" width="30" height="6" rx="3" fill="url(#screwGrad)"/>
-                    <rect x="57" y="108" width="26" height="5.5" rx="2.75" fill="url(#screwGrad)"/>
-                    <rect x="60" y="114.5" width="20" height="4.5" rx="2.25" fill="#1E40AF"/>
-                    <path d="M70 28 C47 28 33 45 33 65 C33 78 41 88 49 95 C52 98 54 101 55 103 H85 C86 101 88 98 91 95 C99 88 107 78 107 65 C107 45 93 28 70 28 Z" fill="url(#bulbGlass)" stroke="rgba(255,255,255,0.85)" stroke-width="2"/>
-                    <ellipse cx="52" cy="52" rx="9" ry="15" transform="rotate(-22 52 52)" fill="rgba(255,255,255,0.58)"/>
-                    <path d="M61 98 L56 69 C55 62 61 58 66 63 L70 67 L74 63 C79 58 85 62 84 69 L79 98" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+                    <!-- GARIS PANAH PUTUS-PUTUS MELINGKAR (PERSIS REFERENSI) -->
+                    <path d="M 218 112 Q 248 92 276 98" stroke="var(--iso-arrow)" stroke-width="2.2" stroke-dasharray="5 6" stroke-linecap="round" marker-end="url(#isoArrowHead)"/>
+                    <path d="M 442 112 Q 412 92 384 98" stroke="var(--iso-arrow)" stroke-width="2.2" stroke-dasharray="5 6" stroke-linecap="round" marker-end="url(#isoArrowHead)"/>
+                    <path d="M 556 228 Q 584 258 560 288" stroke="var(--iso-arrow)" stroke-width="2.2" stroke-dasharray="5 6" stroke-linecap="round" marker-end="url(#isoArrowHead)"/>
+                    <path d="M 392 362 Q 330 384 268 362" stroke="var(--iso-arrow)" stroke-width="2.2" stroke-dasharray="5 6" stroke-linecap="round" marker-end="url(#isoArrowHead)"/>
+                    <path d="M 104 288 Q 76 258 100 228" stroke="var(--iso-arrow)" stroke-width="2.2" stroke-dasharray="5 6" stroke-linecap="round" marker-end="url(#isoArrowHead)"/>
+
+                    <!-- 1. PUZZLE KIRI ATAS: ADMINISTRASI -->
+                    <g class="iso-puzzle-btn" onclick="switchTab('administrasi')">
+                      <g transform="translate(148, 174)">
+                        <use href="#puzzleShapeA" y="25" fill="var(--iso-shadow)" filter="url(#isoSoftBlur)"/>
+                        <use href="#puzzleShapeA" y="18" fill="var(--iso-wall-c)"/>
+                        <use href="#puzzleShapeA" y="15" fill="url(#isoWallGrad)"/>
+                        <use href="#puzzleShapeA" y="12" fill="url(#isoWallGrad)"/>
+                        <use href="#puzzleShapeA" y="9" fill="url(#isoWallGrad)"/>
+                        <use href="#puzzleShapeA" y="6" fill="url(#isoWallGrad)"/>
+                        <use href="#puzzleShapeA" y="3" fill="url(#isoWallGrad)"/>
+                        <use href="#puzzleShapeA" y="0" fill="url(#isoTopGrad)" stroke="var(--iso-stroke)" stroke-width="1.8"/>
+                        <!-- Ikon Briefcase 3D -->
+                        <g transform="translate(-26, -34)">
+                          <rect x="6" y="12" width="38" height="26" rx="7" fill="url(#isoIconGrad)"/>
+                          <path d="M17 12 V8 C17 5.8 18.8 4 21 4 H29 C31.2 4 33 5.8 33 8 V12" stroke="url(#isoIconGrad)" stroke-width="3.6" fill="none"/>
+                          <rect x="20" y="22" width="10" height="4.5" rx="2.2" fill="#FFFFFF"/>
+                        </g>
+                        <text id="isoLabel1" x="-2" y="21" text-anchor="middle" fill="var(--iso-text)" font-family="Outfit, sans-serif" font-weight="800" font-size="12.5" letter-spacing="0.6">ADMINISTRASI</text>
+                      </g>
+                    </g>
+
+                    <!-- 2. PUZZLE KANAN ATAS: SAFETY -->
+                    <g class="iso-puzzle-btn" onclick="switchTab('safety')">
+                      <g transform="translate(512, 174)">
+                        <use href="#puzzleShapeB" y="25" fill="var(--iso-shadow)" filter="url(#isoSoftBlur)"/>
+                        <use href="#puzzleShapeB" y="18" fill="var(--iso-wall-c)"/>
+                        <use href="#puzzleShapeB" y="15" fill="url(#isoWallGrad)"/>
+                        <use href="#puzzleShapeB" y="12" fill="url(#isoWallGrad)"/>
+                        <use href="#puzzleShapeB" y="9" fill="url(#isoWallGrad)"/>
+                        <use href="#puzzleShapeB" y="6" fill="url(#isoWallGrad)"/>
+                        <use href="#puzzleShapeB" y="3" fill="url(#isoWallGrad)"/>
+                        <use href="#puzzleShapeB" y="0" fill="url(#isoTopGrad)" stroke="var(--iso-stroke)" stroke-width="1.8"/>
+                        <!-- Ikon Shield Check 3D -->
+                        <g transform="translate(-22, -36)">
+                          <path d="M22 3 L38 9 V21 C38 31 31 38 22 41 C13 38 6 31 6 21 V9 Z" fill="url(#isoIconGrad)"/>
+                          <path d="M15 21 L20 26 L30 16" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                        </g>
+                        <text id="isoLabel2" x="2" y="21" text-anchor="middle" fill="var(--iso-text)" font-family="Outfit, sans-serif" font-weight="800" font-size="12.5" letter-spacing="0.6">SAFETY</text>
+                      </g>
+                    </g>
+
+                    <!-- PODIUM 3D BERTINGKAT + BOHLAM KACA MENYALA (TENGAH) -->
+                    <g>
+                      <ellipse cx="330" cy="244" rx="84" ry="42" fill="var(--iso-shadow)" filter="url(#isoSoftBlur)"/>
+                      <!-- Tier 1 Podium Bawah -->
+                      <path d="M 256 216 V 236 C 256 255 289 270 330 270 C 371 270 404 255 404 236 V 216 Z" fill="url(#isoPodSide)"/>
+                      <ellipse cx="330" cy="216" rx="74" ry="34" fill="url(#isoPodTop)" stroke="var(--iso-stroke)" stroke-width="2"/>
+                      <!-- Tier 2 Podium Atas -->
+                      <path d="M 278 202 V 216 C 278 228 301 238 330 238 C 359 238 382 228 382 216 V 202 Z" fill="url(#isoPodSide)"/>
+                      <ellipse cx="330" cy="202" rx="52" ry="23" fill="url(#isoPodTop)" stroke="var(--iso-stroke)" stroke-width="1.8"/>
+                      <ellipse cx="330" cy="202" rx="30" ry="13" fill="var(--iso-wall-a)" opacity="0.55"/>
+
+                      <!-- Pendaran Cahaya Bohlam -->
+                      <circle class="iso-bulb-glow-anim" cx="330" cy="116" r="88" fill="url(#isoBulbAura)"/>
+
+                      <!-- 3 Sinar Lampu di Atas -->
+                      <rect x="326.5" y="14" width="7" height="22" rx="3.5" fill="#2563EB"/>
+                      <rect x="294" y="22" width="6.5" height="20" rx="3.25" transform="rotate(-24 294 22)" fill="#38BDF8"/>
+                      <rect x="360" y="22" width="6.5" height="20" rx="3.25" transform="rotate(24 360 22)" fill="#6366F1"/>
+
+                      <!-- Ulir Bawah Bohlam -->
+                      <rect x="309" y="178" width="42" height="8" rx="4" fill="url(#isoScrewGrad)"/>
+                      <rect x="312" y="188" width="36" height="7.5" rx="3.75" fill="url(#isoScrewGrad)"/>
+                      <rect x="316" y="197.5" width="28" height="6.5" rx="3.25" fill="#1E3A8A"/>
+
+                      <!-- Kaca Bohlam 3D Besar -->
+                      <path d="M 330 50 C 292 50 270 78 270 112 C 270 134 283 151 297 163 C 303 168 307 174 309 179 H 351 C 353 174 357 168 363 163 C 377 151 390 134 390 112 C 390 78 368 50 330 50 Z" fill="url(#isoBulbGlass)" stroke="rgba(255,255,255,0.88)" stroke-width="2.2"/>
+
+                      <!-- Kilau Kaca Kiri Atas & Kanan Bawah -->
+                      <ellipse cx="300" cy="92" rx="14" ry="25" transform="rotate(-24 300 92)" fill="#FFFFFF" opacity="0.58"/>
+                      <path d="M 366 138 Q 376 122 374 102" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.42"/>
+
+                      <!-- Filamen Menyala Putih -->
+                      <path d="M 317 177 L 309 124 C 307 112 318 106 325 115 L 330 120 L 335 115 C 342 106 353 112 351 124 L 343 177" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    </g>
+
+                    <!-- 3. PUZZLE KIRI BAWAH: EQUIPMENT -->
+                    <g class="iso-puzzle-btn" onclick="switchTab('equipment')">
+                      <g transform="translate(184, 304)">
+                        <use href="#puzzleShapeA" y="25" fill="var(--iso-shadow)" filter="url(#isoSoftBlur)"/>
+                        <use href="#puzzleShapeA" y="18" fill="var(--iso-wall-c)"/>
+                        <use href="#puzzleShapeA" y="15" fill="url(#isoWallGrad)"/>
+                        <use href="#puzzleShapeA" y="12" fill="url(#isoWallGrad)"/>
+                        <use href="#puzzleShapeA" y="9" fill="url(#isoWallGrad)"/>
+                        <use href="#puzzleShapeA" y="6" fill="url(#isoWallGrad)"/>
+                        <use href="#puzzleShapeA" y="3" fill="url(#isoWallGrad)"/>
+                        <use href="#puzzleShapeA" y="0" fill="url(#isoTopGrad)" stroke="var(--iso-stroke)" stroke-width="1.8"/>
+                        <!-- Ikon Heavy Equipment Truck 3D -->
+                        <g transform="translate(-28, -36)">
+                          <rect x="4" y="14" width="28" height="17" rx="4" fill="url(#isoIconGrad)"/>
+                          <path d="M33 17 H45 L51 25 V31 H33 Z" fill="url(#isoIconGrad)"/>
+                          <rect x="36" y="20" width="9" height="5" rx="1.5" fill="#FFFFFF"/>
+                          <circle cx="14" cy="34" r="5.5" fill="#1D4ED8"/><circle cx="14" cy="34" r="2.2" fill="#FFFFFF"/>
+                          <circle cx="42" cy="34" r="5.5" fill="#1D4ED8"/><circle cx="42" cy="34" r="2.2" fill="#FFFFFF"/>
+                        </g>
+                        <text id="isoLabel3" x="-2" y="21" text-anchor="middle" fill="var(--iso-text)" font-family="Outfit, sans-serif" font-weight="800" font-size="12.5" letter-spacing="0.6">EQUIPMENT</text>
+                      </g>
+                    </g>
+
+                    <!-- 4. PUZZLE KANAN BAWAH: PROFIL -->
+                    <g class="iso-puzzle-btn" onclick="switchTab('profil')">
+                      <g transform="translate(476, 304)">
+                        <use href="#puzzleShapeB" y="25" fill="var(--iso-shadow)" filter="url(#isoSoftBlur)"/>
+                        <use href="#puzzleShapeB" y="18" fill="var(--iso-wall-c)"/>
+                        <use href="#puzzleShapeB" y="15" fill="url(#isoWallGrad)"/>
+                        <use href="#puzzleShapeB" y="12" fill="url(#isoWallGrad)"/>
+                        <use href="#puzzleShapeB" y="9" fill="url(#isoWallGrad)"/>
+                        <use href="#puzzleShapeB" y="6" fill="url(#isoWallGrad)"/>
+                        <use href="#puzzleShapeB" y="3" fill="url(#isoWallGrad)"/>
+                        <use href="#puzzleShapeB" y="0" fill="url(#isoTopGrad)" stroke="var(--iso-stroke)" stroke-width="1.8"/>
+                        <!-- Ikon Profil 3D -->
+                        <g transform="translate(-22, -37)">
+                          <circle cx="22" cy="14" r="8.5" fill="url(#isoIconGrad)"/>
+                          <path d="M6 37 C6 28.5 13 24.5 22 24.5 C31 24.5 38 28.5 38 37 Z" fill="url(#isoIconGrad)"/>
+                        </g>
+                        <text id="isoLabel4" x="2" y="21" text-anchor="middle" fill="var(--iso-text)" font-family="Outfit, sans-serif" font-weight="800" font-size="12.5" letter-spacing="0.6">PROFIL</text>
+                      </g>
+                    </g>
                   </svg>
                 </div>
               </div>
 
-              <!-- DOCK AKSES CEPAT DI BAWAH -->
-              <div class="quick-dock-3d">
-                <div class="quick-dock-header">
-                  <i class="bi bi-lightning-charge-fill"></i>
-                  <span>AKSES CEPAT</span>
-                </div>
-                <div class="quick-dock-grid" id="homeQuickAccessGrid"></div>
+              <!-- DOCK AKSES CEPAT DI BAGIAN BAWAH (PERSIS REFERENSI: BAR PUTIH BERSEKAT) -->
+              <div class="ref-quick-dock">
+                <div class="ref-quick-grid" id="homeQuickAccessGrid"></div>
               </div>
 
-              <!-- BAR BAWAH HUBUNGI ADMIN -->
+              <!-- BAR CTA PALING BAWAH (PERSIS REFERENSI: PANAH KIRI + TEKS EDITABLE + ILUSTRASI KANAN) -->
               <button type="button" class="home-cta-bar-3d mb-3" onclick="hubungiAdminWA('masukan')">
                 <span class="cta-arrow-circle"><i class="bi bi-arrow-right"></i></span>
                 <div class="min-w-0">
-                  <div class="font-display" style="font-weight:800;font-size:1rem;line-height:1.2;">Hubungi Admin Fabrikasi</div>
-                  <div style="font-size:0.78rem;opacity:0.92;margin-top:2px;">Bantuan akun, masukan, atau kendala via WhatsApp.</div>
+                  <div class="cta-title-txt" id="homeCtaTitle">Unlock the power of group synergy.</div>
+                  <div class="cta-sub-txt" id="homeCtaSub">Achieve your targets with Saku Fabrikasi.</div>
                 </div>
-                <i class="bi bi-whatsapp cta-decor-icon d-none d-sm-block"></i>
+                <!-- Ilustrasi Garis Tipis Group Synergy di Kanan (Persis Referensi) -->
+                <svg class="cta-synergy-art" viewBox="0 0 110 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="55" cy="40" r="9" stroke="#FFFFFF" stroke-width="2.4"/>
+                  <path d="M39 74 C39 62 46 56 55 56 C64 56 71 62 71 74" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+                  <circle cx="27" cy="48" r="7" stroke="#FFFFFF" stroke-width="2.2"/>
+                  <path d="M15 74 C15 65 20 60 27 60 C32 60 36 63 38 67" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="83" cy="48" r="7" stroke="#FFFFFF" stroke-width="2.2"/>
+                  <path d="M95 74 C95 65 90 60 83 60 C78 60 74 63 72 67" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M55 8 V20 M37 13 L43 23 M73 13 L67 23 M23 26 L33 32 M87 26 L77 32" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
               </button>
 
               <div id="homePosterBox"></div>
@@ -1466,7 +1740,6 @@
                   </button>
                 </div>
 
-                <!-- KARTU RINGKASAN 2 KOLOM -->
                 <div class="profile-stats-card mb-4">
                   <div class="profile-stat-col">
                     <i class="bi bi-person-check-fill profile-stat-icon"></i>
@@ -1484,7 +1757,6 @@
                   </div>
                 </div>
 
-                <!-- PENGINGAT JIKA DATA BELUM LENGKAP -->
                 <div id="profilIncompleteBanner" class="neo-card p-3 mb-3 d-none" style="border-left: 5px solid var(--accent-royal); cursor:pointer;" onclick="openProfilSubview('edit')">
                   <div class="d-flex align-items-center justify-content-between gap-2">
                     <div class="small">
@@ -1495,7 +1767,6 @@
                   </div>
                 </div>
 
-                <!-- MENU PROFIL BAR 3D -->
                 <div class="font-display fw-bold mb-2 px-1" style="font-size:0.95rem;">Kelola Akun &amp; Berkas</div>
                 <div class="d-grid gap-3">
                   <button type="button" class="profile-menu-bar" onclick="openProfilSubview('biodata')">
@@ -1689,7 +1960,7 @@
             <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
               <div>
                 <h4 class="font-display mb-0" style="font-weight:800;"><i class="bi bi-sliders me-2 text-accent"></i>Panel Administrator</h4>
-                <small class="text-muted">Kelola link dinamis, akun karyawan, monitoring profil &amp; dokumen, dan pengaturan portal.</small>
+                <small class="text-muted">Kelola link dinamis, akun karyawan, monitoring profil &amp; dokumen, dan teks/gambar portal.</small>
               </div>
             </div>
 
@@ -1697,7 +1968,7 @@
               <button type="button" class="btn btn-primary-3d btn-sm px-3 py-2" id="admTabBtnMenu" onclick="switchAdminSubTab('menu')"><i class="bi bi-link-45deg me-1"></i>Menu &amp; Link</button>
               <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2" id="admTabBtnUser" onclick="switchAdminSubTab('users')"><i class="bi bi-people-fill me-1"></i>Akun (MP)</button>
               <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2" id="admTabBtnProfil" onclick="switchAdminSubTab('profiles')"><i class="bi bi-person-vcard-fill me-1"></i>Data Profil</button>
-              <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2" id="admTabBtnSet" onclick="switchAdminSubTab('settings')"><i class="bi bi-image me-1"></i>Pengaturan</button>
+              <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2" id="admTabBtnSet" onclick="switchAdminSubTab('settings')"><i class="bi bi-image me-1"></i>Pengaturan &amp; Teks</button>
             </div>
 
             <!-- Sub-tab 1: Menu & Link -->
@@ -1795,9 +2066,9 @@
               </div>
             </div>
 
-            <!-- Sub-tab 4: Pengaturan & Gambar -->
+            <!-- Sub-tab 4: Pengaturan, Teks Home & Gambar -->
             <div id="adm-sub-settings" class="neo-card p-3 p-md-4" style="display:none;">
-              <p class="small text-muted mb-3">Tempelkan link gambar Google Drive (akses <b>Anyone with the link</b>) atau URL gambar langsung. Jika dikosongkan, sistem otomatis memakai aset GitHub (<code>sinergy.png</code> &amp; <code>unit.png</code>).</p>
+              <p class="small text-muted mb-3">Ubah teks halaman Home, nomor WhatsApp Admin, link aplikasi, atau URL gambar Google Drive (akses <b>Anyone with the link</b>). Semua perubahan langsung tersimpan ke tab <code>PENGATURAN</code>.</p>
               <form id="admSettingsForm" onsubmit="saveAdminSettings(event)">
                 <div class="row g-3" id="admSettingsFields"></div>
                 <div class="mt-4 text-end">
@@ -1810,7 +2081,7 @@
         </div>
       </main>
 
-      <!-- BOTTOM NAVIGATION MOBILE (5 MENU UTAMA TERMASUK PROFIL) -->
+      <!-- BOTTOM NAVIGATION MOBILE -->
       <nav class="bottom-nav" id="mobileBottomNav">
         <button type="button" class="nav-item active" data-tab="home" onclick="switchTab('home')">
           <i class="bi bi-house-door-fill"></i><span>Home</span>
@@ -1833,7 +2104,7 @@
   </div>
 <!-- ==================== BATAS BAGIAN 1 ==================== -->
   <!-- =====================================================================
-       LOGIKA JAVASCRIPT TERPADU SAKU FABRIKASI v2.0
+       LOGIKA JAVASCRIPT TERPADU SAKU FABRIKASI v2.1 (HOME EDITABLE + PROFIL)
        ===================================================================== -->
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbyfPEUHwGbUBG8yVfAj_XWw5kjkjsfu5YGduYzjaWNJPEU_SILkmsoWxgzJ4SxHsPfP/exec";
@@ -1854,13 +2125,22 @@
       </svg>`;
 
     const SLAB_VARIANTS = ["slab-sky", "slab-royal", "slab-indigo", "slab-ice"];
-    const DOCK_ICON_GRADS = [
-      "linear-gradient(135deg, #38BDF8 0%, #2563EB 100%)",
-      "linear-gradient(135deg, #4B8BFF 0%, #1D4ED8 100%)",
-      "linear-gradient(135deg, #818CF8 0%, #4F46E5 100%)",
-      "linear-gradient(135deg, #2DD4BF 0%, #0284C7 100%)",
-      "linear-gradient(135deg, #60A5FA 0%, #3730A3 100%)",
-      "linear-gradient(135deg, #0EA5E9 0%, #4338CA 100%)"
+
+    // Teks Halaman Home (Default persis referensi & bisa diubah Administrator)
+    const HOME_TEXT_FIELDS = [
+      { key: "HOME_BRAND",     el: "homeBrandText", label: "Nama Brand Kiri Atas",       def: "SakuFabrikasi" },
+      { key: "HOME_TITLE_1",   el: "homeTitle1",    label: "Headline Baris 1",           def: "Better Ideas." },
+      { key: "HOME_TITLE_2",   el: "homeTitle2",    label: "Headline Baris 2 (Biru)",    def: "Stronger Together." },
+      { key: "HOME_TITLE_3",   el: "homeTitle3",    label: "Headline Baris 3",           def: "Smarter Solutions." },
+      { key: "HOME_SUB_1",     el: "homeSub1",      label: "Penjelasan Baris 1",         def: "Great solutions happen" },
+      { key: "HOME_SUB_2",     el: "homeSub2",      label: "Penjelasan Baris 2",         def: "when diverse minds" },
+      { key: "HOME_SUB_3",     el: "homeSub3",      label: "Penjelasan Baris 3 (Biru)",  def: "work as one." },
+      { key: "HOME_PUZZLE_1",  el: "isoLabel1",     label: "Label Puzzle 1 (Kiri Atas)", def: "ADMINISTRASI" },
+      { key: "HOME_PUZZLE_2",  el: "isoLabel2",     label: "Label Puzzle 2 (Kanan Atas)",def: "SAFETY" },
+      { key: "HOME_PUZZLE_3",  el: "isoLabel3",     label: "Label Puzzle 3 (Kiri Bawah)",def: "EQUIPMENT" },
+      { key: "HOME_PUZZLE_4",  el: "isoLabel4",     label: "Label Puzzle 4 (Kanan Bawah)",def: "PROFIL" },
+      { key: "HOME_CTA_TITLE", el: "homeCtaTitle",  label: "Judul Bar Bawah (CTA)",      def: "Unlock the power of group synergy." },
+      { key: "HOME_CTA_SUB",   el: "homeCtaSub",    label: "Subjudul Bar Bawah (CTA)",   def: "Achieve your targets with Saku Fabrikasi." }
     ];
 
     let currentUser = null;
@@ -1941,7 +2221,6 @@
       return (parts[0][0] + parts[1][0]).toUpperCase();
     }
 
-    // Kompresi foto di browser agar upload ke Google Drive ringan & cepat
     function compressImageFile(file, maxDim = 1100, quality = 0.74) {
       return new Promise((resolve, reject) => {
         if (!file) { resolve(""); return; }
@@ -1971,7 +2250,7 @@
     }
 
     // =========================================================================
-    // TEMA LIGHT / DARK MODE (TERHUBUNG KE SEMUA APLIKASI EKOSISTEM)
+    // TEMA LIGHT / DARK MODE (SINKRON KE SEMUA APLIKASI EKOSISTEM)
     // =========================================================================
     function applyTheme(theme) {
       const t = theme === "dark" ? "dark" : "light";
@@ -2177,18 +2456,9 @@
       const target = pendingRedirect;
       pendingRedirect = null;
 
-      if (target === "weldcare") {
-        window.location.href = portalSettings.URL_P2H || DEFAULT_P2H_URL;
-        return true;
-      }
-      if (target === "apd") {
-        window.location.href = portalSettings.URL_APD || DEFAULT_APD_URL;
-        return true;
-      }
-      if (target === "ikk") {
-        window.location.href = portalSettings.URL_IKK || DEFAULT_IKK_URL;
-        return true;
-      }
+      if (target === "weldcare") { window.location.href = portalSettings.URL_P2H || DEFAULT_P2H_URL; return true; }
+      if (target === "apd") { window.location.href = portalSettings.URL_APD || DEFAULT_APD_URL; return true; }
+      if (target === "ikk") { window.location.href = portalSettings.URL_IKK || DEFAULT_IKK_URL; return true; }
       return false;
     }
 
@@ -2203,6 +2473,7 @@
       syncUserHeaderLabels();
 
       document.getElementById("topbarAdminBtn").classList.toggle("d-none", !isAdmin);
+      document.getElementById("homeAdminEditBtn").classList.toggle("d-none", !isAdmin);
       document.getElementById("sidebarAdminBtn").style.display = isAdmin ? "flex" : "none";
       document.getElementById("sidebarAdminDivider").style.display = isAdmin ? "block" : "none";
 
@@ -2210,7 +2481,6 @@
       switchTab("home");
       refreshPortalData(false);
 
-      // Muat profil & 3 data equipment di latar belakang
       loadUserProfile(false, false);
       hydrateEquipCache();
       if (!equipPreloadTriggered) {
@@ -2260,7 +2530,7 @@
     }
 
     // =========================================================================
-    // MUAT & RENDER PORTAL (HOME, ADMINISTRASI, SAFETY)
+    // MUAT & RENDER PORTAL (HOME EDITABLE + ADMINISTRASI + SAFETY)
     // =========================================================================
     async function refreshPortalData(showToast) {
       try {
@@ -2271,7 +2541,10 @@
         portalSettingsList = data.settingsList || [];
         localStorage.setItem("saku_init_cache", JSON.stringify(data));
         renderAllPortalViews();
-        if (currentTab === "admin") renderAdminMenuTable();
+        if (currentTab === "admin") {
+          renderAdminMenuTable();
+          if (document.getElementById("adm-sub-settings").style.display === "block") renderAdminSettingsForm();
+        }
         if (currentTab === "profil") loadUserProfile(true, false);
         if (showToast) Swal.fire({ toast: true, position: "top-end", icon: "success", title: "Data portal diperbarui", showConfirmButton: false, timer: 1600 });
       } catch (err) {
@@ -2352,10 +2625,70 @@
       el.innerHTML = list.map((m, i) => buildSlabCardHtml(m, i, variantOffset)).join("");
     }
 
+    // Terapkan seluruh teks dinamis halaman Home dari tab PENGATURAN
+    function renderHomeCopy() {
+      HOME_TEXT_FIELDS.forEach(f => {
+        const el = document.getElementById(f.el);
+        if (!el) return;
+        const val = (portalSettings[f.key] !== undefined && String(portalSettings[f.key]).trim() !== "")
+          ? String(portalSettings[f.key]).trim()
+          : f.def;
+        el.textContent = val;
+      });
+    }
+
+    // Modal Cepat Edit Seluruh Teks Home Khusus Administrator
+    function openEditHomeTextModal() {
+      if (!currentUser || currentUser.rules !== "ADMINISTRATOR") return;
+      const fieldsHtml = HOME_TEXT_FIELDS.map(f => {
+        const curr = (portalSettings[f.key] !== undefined && String(portalSettings[f.key]).trim() !== "")
+          ? String(portalSettings[f.key]).trim()
+          : f.def;
+        const colClass = f.key.startsWith("HOME_PUZZLE_") ? "col-6" : "col-12";
+        return `
+          <div class="${colClass}">
+            <label class="form-label mb-1">${esc(f.label)}</label>
+            <input type="text" class="form-control form-control-sm home-copy-inp" data-key="${esc(f.key)}" value="${esc(curr)}" placeholder="${esc(f.def)}">
+          </div>`;
+      }).join("");
+
+      Swal.fire({
+        title: "Edit Teks Halaman Home",
+        width: "620px",
+        html: `
+          <div class="text-start small text-muted mb-2">Perubahan langsung tersimpan ke tab <b>PENGATURAN</b> dan tampil untuk semua pengguna.</div>
+          <div class="text-start row g-2 small" style="max-height:58vh;overflow-y:auto;padding-right:4px;">${fieldsHtml}</div>`,
+        showCancelButton: true,
+        confirmButtonText: '<i class="bi bi-save me-1"></i>Simpan Teks',
+        cancelButtonText: "Batal",
+        confirmButtonColor: "#2563EB",
+        preConfirm: async () => {
+          const obj = {};
+          document.querySelectorAll(".home-copy-inp").forEach(inp => {
+            obj[inp.getAttribute("data-key")] = inp.value.trim();
+          });
+          try {
+            return await callApi("saveSettings", { adminNik: currentUser.nik, settings: obj });
+          } catch (err) {
+            Swal.showValidationMessage(err.message);
+            return false;
+          }
+        }
+      }).then(async r => {
+        if (r.isConfirmed) {
+          await refreshPortalData(false);
+          Swal.fire({ icon: "success", title: "Teks Home Diperbarui!", timer: 1400, showConfirmButton: false });
+        }
+      });
+    }
+
     function renderAllPortalViews() {
       const activeMenus = portalMenus.filter(canSeeMenu);
 
-      // Home: sinergy.png melayang 3D tanpa kotak putih
+      // Terapkan teks halaman Home (default referensi / hasil edit Admin)
+      renderHomeCopy();
+
+      // Logo Sinergy 3D Melayang
       const homeBannerContainer = document.getElementById("homeBannerContainer");
       const bannerSrc = portalSettings.BANNER_HOME ? formatImgUrl(portalSettings.BANNER_HOME, 800) : "sinergy.png";
       homeBannerContainer.innerHTML = `<div class="sinergy-hero-3d"><img src="${esc(bannerSrc)}" alt="Synergy To Be Number 1" loading="lazy" onerror="this.parentElement.style.display='none'"></div>`;
@@ -2368,18 +2701,13 @@
       document.getElementById("adminPosterBox").innerHTML = renderPosterHtml(portalSettings.POSTER_ADMIN, "Poster 5R");
       document.getElementById("safetyPosterBox").innerHTML = renderPosterHtml(portalSettings.POSTER_SAFETY, "Poster SOP Safety");
 
-      // HOME — Dock Akses Cepat di Bagian Bawah
+      // HOME — Dock Akses Cepat Bawah (Gaya Kartu Putih Bersekat Tipis Persis Referensi)
       const homeQuick = activeMenus.filter(m => m.TAB === "HOME");
-      document.getElementById("homeQuickAccessGrid").innerHTML = homeQuick.map((m, i) => {
-        const grad = DOCK_ICON_GRADS[i % DOCK_ICON_GRADS.length];
-        return `
-          <button type="button" class="quick-dock-item" onclick="openMenuTarget('${esc(m.ID)}')">
-            <div class="quick-dock-icon" style="background: ${grad};">
-              <i class="bi ${esc(m.IKON || 'bi-lightning-charge-fill')}"></i>
-            </div>
-            <span class="quick-dock-label">${esc(m.JUDUL)}</span>
-          </button>`;
-      }).join("") || `<div class="text-center text-muted small py-2" style="grid-column:1/-1;">Memuat akses cepat...</div>`;
+      document.getElementById("homeQuickAccessGrid").innerHTML = homeQuick.map(m => `
+        <button type="button" class="ref-quick-item" onclick="openMenuTarget('${esc(m.ID)}')">
+          <i class="bi ${esc(m.IKON || 'bi-lightning-charge-fill')} ref-quick-icon"></i>
+          <span class="ref-quick-label">${esc(m.JUDUL)}</span>
+        </button>`).join("") || `<div class="text-center text-muted small py-2" style="grid-column:1/-1;">Memuat akses cepat...</div>`;
 
       const admMenus = activeMenus.filter(m => m.TAB === "ADMINISTRASI");
       renderSlabGroup("adminRegulasiWrap", "adminRegulasiList", admMenus.filter(m => m.KATEGORI === "REGULASI"), 0);
@@ -2410,7 +2738,6 @@
         if (target === "#home") { switchTab("home"); return; }
       }
 
-      // Fallback pintar jika link aplikasi ekosistem belum diisi di sheet
       let finalTarget = target;
       const judulUpper = String(m.JUDUL || "").toUpperCase();
       if (!finalTarget) {
@@ -2935,7 +3262,6 @@
     async function loadUserProfile(force = false, promptIfIncomplete = false) {
       if (!currentUser) return;
 
-      // Render cepat dari cache/sesi sementara server dihubungi
       if (!currentProfile) {
         try {
           const cached = sessionStorage.getItem("saku_profile_" + currentUser.nik);
@@ -3001,7 +3327,6 @@
       document.getElementById("profilPermitVal").innerText = ph.text;
       document.getElementById("profilPermitStatus").innerText = ph.label;
 
-      // Banner pengingat di halaman overview
       const banner = document.getElementById("profilIncompleteBanner");
       if (!p.isComplete) {
         banner.classList.remove("d-none");
@@ -3014,7 +3339,6 @@
       const docCount = [p.hasTtd, p.hasKtp, p.hasPermitFront, p.hasPermitBack, p.hasDangertagFront, p.hasPermitTiaFront, p.hasPermitTiaBack].filter(Boolean).length;
       document.getElementById("profilSubDokumen").innerText = `${docCount} berkas tersimpan${p.hasFolder ? " • Folder Drive aktif" : ""}`;
 
-      // Subview Biodata
       document.getElementById("profilBiodataContent").innerHTML = `
         <h5 class="font-display fw-bold mb-3 text-accent"><i class="bi bi-person-vcard-fill me-2"></i>Data Pribadi &amp; Kontak</h5>
         <div class="sub-card px-3 py-1 mb-3">
@@ -3033,7 +3357,6 @@
           <div class="detail-row"><span class="detail-label">Permit TIA</span><span class="detail-val">${esc(p.permitTiaDate || "-")}</span></div>
         </div>`;
 
-      // Subview Dokumen & Foto Saya
       const docs = [
         { label: "Tanda Tangan (TTD)", url: p.ttdUrl },
         { label: "Foto KTP", url: p.ktpUrl },
@@ -3118,7 +3441,6 @@
       document.getElementById("pfEmail").value = p.email || "";
       document.getElementById("pfPermitDate").value = (/^\d{4}-\d{2}-\d{2}$/.test(p.permitDate || "")) ? p.permitDate : "";
 
-      // Parse Dangertag (contoh: "2027-12-28 (PERMANEN)" / "2026-12-15 (TEMPORARY)" / "TIDAK PUNYA")
       const dtRaw = String(p.dangertagDate || "").toUpperCase();
       const dtMatch = dtRaw.match(/(\d{4}-\d{2}-\d{2})/);
       if (dtRaw.includes("TIDAK PUNYA")) {
@@ -3133,7 +3455,6 @@
       }
       toggleDangertagFields();
 
-      // Parse Permit TIA
       const tiaRaw = String(p.permitTiaDate || "").toUpperCase();
       const tiaMatch = tiaRaw.match(/(\d{4}-\d{2}-\d{2})/);
       if (tiaMatch) {
@@ -3145,7 +3466,6 @@
       }
       toggleTiaFields();
 
-      // Reset file inputs & tampilkan status file lama
       ["pfKtpPhoto", "pfPermitFrontPhoto", "pfPermitBackPhoto", "pfDangertagPhoto", "pfPermitTiaFrontPhoto", "pfPermitTiaBackPhoto"].forEach(id => {
         const inp = document.getElementById(id);
         if (inp) inp.value = "";
@@ -3276,7 +3596,6 @@
         currentProfile = res.profile;
         try { sessionStorage.setItem("saku_profile_" + currentUser.nik, JSON.stringify(currentProfile)); } catch (err) {}
 
-        // Sinkronkan perubahan nama/jabatan ke sesi login aktif
         currentUser.nama = currentProfile.name;
         currentUser.jabatan = currentProfile.position;
         currentUser.company = currentProfile.company;
@@ -3694,9 +4013,7 @@
             <div>${esc(p.phone || "-")}</div>
             <div class="text-muted">BIB: ${esc(p.permitDate || "-")}</div>
           </td>
-          <td>
-            <span class="badge ${p.isComplete ? 'badge-soft-ok' : 'badge-soft-warn'}">${p.completenessPct}%</span>
-          </td>
+          <td><span class="badge ${p.isComplete ? 'badge-soft-ok' : 'badge-soft-warn'}">${p.completenessPct}%</span></td>
           <td class="text-end text-nowrap">
             <button type="button" class="btn btn-soft-3d btn-sm py-1 px-2 me-1" style="border-radius:12px;" onclick="openAdminProfileDetail('${esc(p.nik)}')" title="Lihat Detail & Foto"><i class="bi bi-eye-fill text-accent"></i></button>
             <button type="button" class="btn btn-soft-3d btn-sm py-1 px-2 me-1" style="border-radius:12px;" onclick="openAdminEditProfileModal('${esc(p.nik)}')" title="Edit Data Profil"><i class="bi bi-pencil-fill"></i></button>
@@ -3827,9 +4144,30 @@
       });
     }
 
-    // --- ADMIN 4: PENGATURAN & GAMBAR ---
+    // --- ADMIN 4: PENGATURAN, TEKS HOME & GAMBAR ---
     function renderAdminSettingsForm() {
-      document.getElementById("admSettingsFields").innerHTML = portalSettingsList.map(row => `
+      const existingMap = {};
+      const merged = [];
+
+      portalSettingsList.forEach(row => {
+        const k = String(row.KUNCI || "").trim();
+        if (!k) return;
+        existingMap[k] = true;
+        merged.push({ KUNCI: k, NILAI: row.NILAI || "", KETERANGAN: row.KETERANGAN || "" });
+      });
+
+      // Pastikan seluruh field teks Home muncul di form Pengaturan meski belum ada di sheet
+      HOME_TEXT_FIELDS.forEach(f => {
+        if (!existingMap[f.key]) {
+          merged.push({
+            KUNCI: f.key,
+            NILAI: portalSettings[f.key] !== undefined ? portalSettings[f.key] : f.def,
+            KETERANGAN: f.label
+          });
+        }
+      });
+
+      document.getElementById("admSettingsFields").innerHTML = merged.map(row => `
         <div class="col-12 col-md-6">
           <label class="form-label">${esc(row.KUNCI)}</label>
           <input type="text" class="form-control form-control-sm adm-set-input" data-key="${esc(row.KUNCI)}" value="${esc(row.NILAI || '')}" placeholder="${esc(row.KETERANGAN || '')}">
