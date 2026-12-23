@@ -38,7 +38,6 @@
       --slab-ice-text: #0A1334;
       --slab-ice-sub: #47597B;
 
-      /* Warna 3D Isometric Puzzle (Ice-Blue — Persis Gaya Referensi) */
       --iso-top-a: #FFFFFF;
       --iso-top-b: #EAF2FF;
       --iso-top-c: #D8E7FE;
@@ -122,7 +121,6 @@
       --slab-ice-text: #F8FAFF;
       --slab-ice-sub: #B8CBEB;
 
-      /* Warna 3D Isometric Puzzle (Dark Mode) */
       --iso-top-a: #2E457A;
       --iso-top-b: #21345E;
       --iso-top-c: #18274A;
@@ -239,9 +237,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* =====================================================================
-       LOGO TUNGGAL 3D (TANPA DOUBLE 3D FRAME — AUTO-CROP MARGIN PUTIH)
-       ===================================================================== */
+    /* LOGO TUNGGAL 3D (TANPA DOUBLE 3D FRAME) */
     .logo-squircle-lg {
       width: 96px; height: 96px; margin: 0 auto 14px auto; border-radius: 26px;
       background: transparent; border: none; padding: 0;
@@ -261,65 +257,22 @@
     /* =====================================================================
        HALAMAN HOME — PERSIS REFERENSI (PALET ICE-BLUE & EDITABLE ADMIN)
        ===================================================================== */
-    .home-sheet {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 6px 4px 10px 4px;
-    }
+    .home-sheet { max-width: 720px; margin: 0 auto; padding: 6px 4px 10px 4px; }
+    .home-brand-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .home-brand-left { display: flex; align-items: center; gap: 10px; }
+    .home-brand-name { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.25rem; letter-spacing: -0.2px; color: var(--text-primary); }
+    .home-brand-right { display: flex; align-items: center; gap: 8px; }
 
-    /* Baris Brand Atas (Kiri: Logo + Brand | Kanan: Sinergy 3D + Edit Admin) */
-    .home-brand-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .home-brand-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .home-brand-name {
-      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 1.25rem;
-      letter-spacing: -0.2px;
-      color: var(--text-primary);
-    }
-    .home-brand-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* Logo Sinergy 3D Melayang Rapi di Kanan Atas (Tajam di Dark Mode) */
-    .sinergy-hero-3d {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2px;
-      background: transparent;
-      border: none;
-    }
+    .sinergy-hero-3d { position: relative; display: flex; align-items: center; justify-content: center; padding: 2px; background: transparent; border: none; }
     [data-theme="dark"] .sinergy-hero-3d::before {
-      content: "";
-      position: absolute;
-      width: 130px; height: 62px; border-radius: 50%;
+      content: ""; position: absolute; width: 130px; height: 62px; border-radius: 50%;
       background: radial-gradient(ellipse at center, rgba(219, 234, 254, 0.36) 0%, rgba(96, 165, 250, 0.14) 50%, rgba(0,0,0,0) 76%);
-      filter: blur(8px);
-      pointer-events: none;
-      z-index: 0;
+      filter: blur(8px); pointer-events: none; z-index: 0;
     }
     .sinergy-hero-3d img {
-      position: relative; z-index: 1;
-      max-height: 54px; max-width: 118px; width: auto; height: auto;
+      position: relative; z-index: 1; max-height: 54px; max-width: 118px; width: auto; height: auto;
       object-fit: contain; display: block;
-      filter:
-        drop-shadow(0 1.5px 0 rgba(255, 255, 255, 0.92))
-        drop-shadow(0 4px 0 rgba(124, 156, 214, 0.65))
-        drop-shadow(0 10px 16px rgba(20, 48, 122, 0.24));
+      filter: drop-shadow(0 1.5px 0 rgba(255, 255, 255, 0.92)) drop-shadow(0 4px 0 rgba(124, 156, 214, 0.65)) drop-shadow(0 10px 16px rgba(20, 48, 122, 0.24));
       transition: transform 0.25s ease;
     }
     [data-theme="dark"] .sinergy-hero-3d img {
@@ -333,255 +286,98 @@
     }
 
     .btn-edit-home-admin {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 6px 12px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 999px;
       background: var(--surface-soft-3d); border: 1.5px solid var(--border-white-3d);
-      color: var(--accent-primary); font-family: 'Outfit', sans-serif;
-      font-size: 0.72rem; font-weight: 800; cursor: pointer;
-      box-shadow: 0 3px 0 var(--slab-ice-lip), 0 6px 12px var(--slab-ice-glow-soft);
-      transition: transform 0.16s ease;
+      color: var(--accent-primary); font-family: 'Outfit', sans-serif; font-size: 0.72rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 3px 0 var(--slab-ice-lip), 0 6px 12px var(--slab-ice-glow-soft); transition: transform 0.16s ease;
     }
     .btn-edit-home-admin:hover { transform: translateY(-2px); border-color: var(--accent-sky); }
 
-    /* Headline 3 Baris Besar (Persis Referensi) */
     .home-hero-headline {
-      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: clamp(2rem, 6.2vw, 3.35rem);
-      line-height: 1.07;
-      letter-spacing: -1px;
-      color: var(--text-primary);
-      margin: 0;
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-weight: 800;
+      font-size: clamp(2rem, 6.2vw, 3.35rem); line-height: 1.07; letter-spacing: -1px; color: var(--text-primary); margin: 0;
     }
-    .home-hero-headline .hero-line-1,
-    .home-hero-headline .hero-line-3 {
-      display: block;
-      color: var(--text-primary);
-    }
+    .home-hero-headline .hero-line-1, .home-hero-headline .hero-line-3 { display: block; color: var(--text-primary); }
     .home-hero-headline .hero-line-2 {
-      display: block;
-      background: linear-gradient(92deg, #2DA3FF 0%, #2563EB 52%, #4C3DF7 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      display: block; background: linear-gradient(92deg, #2DA3FF 0%, #2563EB 52%, #4C3DF7 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     [data-theme="dark"] .home-hero-headline .hero-line-2 {
       background: linear-gradient(92deg, #38BDF8 0%, #60A5FA 52%, #818CF8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
 
-    /* Garis Aksen Pendek + Penjelasan 3 Baris Kiri (Persis Referensi) */
     .home-accent-rule {
-      width: 58px;
-      height: 4px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #2DA3FF 0%, #2563EB 60%, #4C3DF7 100%);
-      margin: 18px 0 14px 0;
+      width: 58px; height: 4px; border-radius: 999px;
+      background: linear-gradient(90deg, #2DA3FF 0%, #2563EB 60%, #4C3DF7 100%); margin: 18px 0 14px 0;
     }
-
-    .home-scene-block {
-      position: relative;
-      margin-top: 2px;
-      margin-bottom: 14px;
-    }
+    .home-scene-block { position: relative; margin-top: 2px; margin-bottom: 14px; }
     .home-subcopy {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(0.95rem, 2.5vw, 1.18rem);
-      font-weight: 600;
-      line-height: 1.38;
-      color: var(--text-primary);
-      max-width: 260px;
-      position: relative;
-      z-index: 4;
-      margin-bottom: -44px;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(0.95rem, 2.5vw, 1.18rem);
+      font-weight: 600; line-height: 1.38; color: var(--text-primary); max-width: 260px;
+      position: relative; z-index: 4; margin-bottom: -44px;
     }
-    .home-subcopy .sub-accent {
-      display: block;
-      font-weight: 800;
-      color: var(--accent-royal);
-    }
-    [data-theme="dark"] .home-subcopy .sub-accent {
-      color: var(--accent-sky);
-    }
+    .home-subcopy .sub-accent { display: block; font-weight: 800; color: var(--accent-royal); }
+    [data-theme="dark"] .home-subcopy .sub-accent { color: var(--accent-sky); }
 
-    /* PANGGUNG 3D ISOMETRIK PUZZLE + BOHLAM MENYALA */
-    .iso-scene-wrap {
-      width: 100%;
-      max-width: 680px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 2;
-    }
-    .iso-scene-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-      overflow: visible;
-    }
-    .iso-puzzle-btn {
-      cursor: pointer;
-      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.22s ease;
-    }
-    .iso-puzzle-btn:hover {
-      transform: translateY(-7px);
-      filter: drop-shadow(0 12px 18px rgba(37, 99, 235, 0.28));
-    }
-    .iso-puzzle-btn:active {
-      transform: translateY(2px);
-    }
-    .iso-bulb-glow-anim {
-      animation: isoBulbPulse 3.2s ease-in-out infinite;
-      transform-origin: 330px 128px;
-    }
-    @keyframes isoBulbPulse {
-      0%, 100% { opacity: 0.78; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.08); }
-    }
+    .iso-scene-wrap { width: 100%; max-width: 680px; margin: 0 auto; position: relative; z-index: 2; }
+    .iso-scene-svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .iso-puzzle-btn { cursor: pointer; transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.22s ease; }
+    .iso-puzzle-btn:hover { transform: translateY(-7px); filter: drop-shadow(0 12px 18px rgba(37, 99, 235, 0.28)); }
+    .iso-puzzle-btn:active { transform: translateY(2px); }
+    .iso-bulb-glow-anim { animation: isoBulbPulse 3.2s ease-in-out infinite; transform-origin: 330px 128px; }
+    @keyframes isoBulbPulse { 0%, 100% { opacity: 0.78; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
 
-    /* DOCK AKSES CEPAT PERSIS REFERENSI (KARTU PUTIH BERSEKAT TIPIS) */
     .ref-quick-dock {
-      background: var(--surface-solid);
-      border: 1.5px solid var(--border-white-3d);
-      border-radius: 22px;
-      padding: 16px 8px;
-      box-shadow:
-        0 6px 0 var(--slab-ice-lip),
-        0 18px 34px rgba(34, 72, 156, 0.14),
-        inset 0 2px 3px rgba(255, 255, 255, 0.96);
+      background: var(--surface-solid); border: 1.5px solid var(--border-white-3d); border-radius: 22px; padding: 16px 8px;
+      box-shadow: 0 6px 0 var(--slab-ice-lip), 0 18px 34px rgba(34, 72, 156, 0.14), inset 0 2px 3px rgba(255, 255, 255, 0.96);
       margin-bottom: 16px;
     }
     [data-theme="dark"] .ref-quick-dock {
       background: var(--surface-card);
-      box-shadow:
-        0 6px 0 var(--slab-ice-lip),
-        0 18px 32px rgba(0, 0, 0, 0.50),
-        inset 0 1.5px 2px rgba(147, 197, 253, 0.20);
+      box-shadow: 0 6px 0 var(--slab-ice-lip), 0 18px 32px rgba(0, 0, 0, 0.50), inset 0 1.5px 2px rgba(147, 197, 253, 0.20);
     }
-    .ref-quick-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px 0;
-    }
-    @media (min-width: 640px) {
-      .ref-quick-grid {
-        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-      }
-    }
+    .ref-quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 0; }
+    @media (min-width: 640px) { .ref-quick-grid { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); } }
     .ref-quick-item {
-      position: relative;
-      border: none;
-      background: transparent;
-      padding: 10px 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 8px;
-      text-align: center;
-      cursor: pointer;
-      color: var(--text-primary);
-      border-radius: 14px;
+      position: relative; border: none; background: transparent; padding: 10px 8px;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px;
+      text-align: center; cursor: pointer; color: var(--text-primary); border-radius: 14px;
       transition: transform 0.18s ease, background 0.18s ease;
     }
-    /* Sekat vertikal tipis antar kolom (persis gambar referensi) */
-    .ref-quick-item:not(:last-child)::after {
-      content: "";
-      position: absolute;
-      right: 0;
-      top: 16%;
-      bottom: 16%;
-      width: 1px;
-      background: var(--border-subtle);
-    }
-    @media (max-width: 639.98px) {
-      .ref-quick-item:nth-child(3n)::after { display: none; }
-    }
-    .ref-quick-item:hover {
-      background: var(--accent-soft-bg);
-      transform: translateY(-2px);
-    }
+    .ref-quick-item:not(:last-child)::after { content: ""; position: absolute; right: 0; top: 16%; bottom: 16%; width: 1px; background: var(--border-subtle); }
+    @media (max-width: 639.98px) { .ref-quick-item:nth-child(3n)::after { display: none; } }
+    .ref-quick-item:hover { background: var(--accent-soft-bg); transform: translateY(-2px); }
     .ref-quick-icon {
-      font-size: 1.95rem;
-      line-height: 1;
+      font-size: 1.95rem; line-height: 1;
       background: linear-gradient(135deg, #2DA3FF 0%, #2563EB 58%, #4C3DF7 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 4px 8px rgba(37, 99, 235, 0.22));
     }
     [data-theme="dark"] .ref-quick-icon {
       background: linear-gradient(135deg, #38BDF8 0%, #60A5FA 58%, #818CF8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .ref-quick-label {
-      font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 700;
-      line-height: 1.25;
-      color: var(--text-primary);
-      word-break: break-word;
-    }
+    .ref-quick-label { font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif; font-size: 0.78rem; font-weight: 700; line-height: 1.25; color: var(--text-primary); word-break: break-word; }
 
-    /* BAR CTA BAWAH PERSIS REFERENSI */
     .home-cta-bar-3d {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      width: 100%;
-      padding: 16px 20px;
-      border-radius: 22px;
-      border: 1.5px solid rgba(255, 255, 255, 0.34);
-      background: var(--btn-3d-grad);
-      color: #FFFFFF;
-      text-align: left;
-      cursor: pointer;
-      overflow: hidden;
-      box-shadow:
-        0 7px 0 var(--btn-3d-lip),
-        0 18px 28px rgba(37, 99, 235, 0.34),
-        inset 0 2px 3px rgba(255, 255, 255, 0.42);
+      position: relative; display: flex; align-items: center; gap: 16px; width: 100%; padding: 16px 20px;
+      border-radius: 22px; border: 1.5px solid rgba(255, 255, 255, 0.34); background: var(--btn-3d-grad);
+      color: #FFFFFF; text-align: left; cursor: pointer; overflow: hidden;
+      box-shadow: 0 7px 0 var(--btn-3d-lip), 0 18px 28px rgba(37, 99, 235, 0.34), inset 0 2px 3px rgba(255, 255, 255, 0.42);
       transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
-    .home-cta-bar-3d:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 9px 0 var(--btn-3d-lip), 0 22px 34px rgba(37, 99, 235, 0.42), inset 0 2px 3px rgba(255, 255, 255, 0.50);
-    }
-    .home-cta-bar-3d:active {
-      transform: translateY(4px);
-      box-shadow: 0 3px 0 var(--btn-3d-lip), 0 8px 14px rgba(37, 99, 235, 0.28);
-    }
+    .home-cta-bar-3d:hover { transform: translateY(-2px); box-shadow: 0 9px 0 var(--btn-3d-lip), 0 22px 34px rgba(37, 99, 235, 0.42), inset 0 2px 3px rgba(255, 255, 255, 0.50); }
+    .home-cta-bar-3d:active { transform: translateY(4px); box-shadow: 0 3px 0 var(--btn-3d-lip), 0 8px 14px rgba(37, 99, 235, 0.28); }
     .cta-arrow-circle {
-      width: 48px; height: 48px; min-width: 48px; border-radius: 50%;
-      background: #FFFFFF; color: #1D4ED8;
+      width: 48px; height: 48px; min-width: 48px; border-radius: 50%; background: #FFFFFF; color: #1D4ED8;
       display: flex; align-items: center; justify-content: center; font-size: 1.35rem;
-      box-shadow: 0 4px 12px rgba(15, 34, 96, 0.26); transition: transform 0.2s ease;
-      position: relative; z-index: 2;
+      box-shadow: 0 4px 12px rgba(15, 34, 96, 0.26); transition: transform 0.2s ease; position: relative; z-index: 2;
     }
     .home-cta-bar-3d:hover .cta-arrow-circle { transform: translateX(3px); }
-    .cta-title-txt {
-      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      font-size: clamp(0.96rem, 2.5vw, 1.15rem);
-      line-height: 1.2;
-      position: relative; z-index: 2;
-    }
-    .cta-sub-txt {
-      font-size: clamp(0.76rem, 2vw, 0.88rem);
-      opacity: 0.90;
-      margin-top: 3px;
-      position: relative; z-index: 2;
-    }
-    .cta-synergy-art {
-      position: absolute;
-      right: 14px;
-      bottom: -4px;
-      width: 96px;
-      height: 76px;
-      opacity: 0.24;
-      pointer-events: none;
-      z-index: 1;
-    }
+    .cta-title-txt { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: clamp(0.96rem, 2.5vw, 1.15rem); line-height: 1.2; position: relative; z-index: 2; }
+    .cta-sub-txt { font-size: clamp(0.76rem, 2vw, 0.88rem); opacity: 0.90; margin-top: 3px; position: relative; z-index: 2; }
+    .cta-synergy-art { position: absolute; right: 14px; bottom: -4px; width: 96px; height: 76px; opacity: 0.24; pointer-events: none; z-index: 1; }
 
     @media (max-width: 575.98px) {
       .home-subcopy { margin-bottom: -14px; max-width: 215px; }
@@ -591,31 +387,28 @@
     }
 
     /* =====================================================================
-       HALAMAN PROFIL 3D (GAYA REFERENSI + TTD KANVAS + DOKUMEN)
+       HALAMAN PROFIL 3D + BAR MASA AKTIF PERMIT + UPDATE PERMIT MANDIRI
        ===================================================================== */
     .profile-shell { max-width: 620px; margin: 0 auto; }
 
     .profile-avatar-3d {
       width: 112px; height: 112px; margin: 0 auto 14px auto; border-radius: 50%;
-      background: var(--btn-3d-grad);
-      border: 4px solid var(--border-glass);
+      background: var(--btn-3d-grad); border: 4px solid var(--border-glass);
       box-shadow: 0 8px 0 var(--slab-ice-lip), 0 18px 34px rgba(37, 99, 235, 0.30), inset 0 3px 6px rgba(255, 255, 255, 0.48);
       display: flex; align-items: center; justify-content: center;
-      font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 2.4rem; color: #FFFFFF;
-      letter-spacing: 1px; position: relative;
+      font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 2.4rem; color: #FFFFFF; letter-spacing: 1px; position: relative;
     }
     .profile-avatar-badge {
       position: absolute; bottom: 2px; right: 2px; width: 32px; height: 32px; border-radius: 50%;
-      background: var(--surface-solid); border: 2px solid var(--border-white-3d);
-      color: var(--accent-royal); display: flex; align-items: center; justify-content: center;
-      font-size: 0.9rem; box-shadow: 0 4px 10px rgba(20, 48, 122, 0.24);
+      background: var(--surface-solid); border: 2px solid var(--border-white-3d); color: var(--accent-royal);
+      display: flex; align-items: center; justify-content: center; font-size: 0.9rem; box-shadow: 0 4px 10px rgba(20, 48, 122, 0.24);
     }
 
     .profile-edit-pill {
       display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      padding: 10px 24px; border-radius: 999px;
-      background: var(--surface-soft-3d); border: 1.5px solid var(--border-white-3d);
-      color: var(--text-primary); font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.92rem;
+      padding: 10px 24px; border-radius: 999px; background: var(--surface-soft-3d);
+      border: 1.5px solid var(--border-white-3d); color: var(--text-primary);
+      font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.92rem;
       box-shadow: 0 5px 0 var(--slab-ice-lip), 0 12px 22px var(--slab-ice-glow-soft), inset 0 2px 3px #FFFFFF;
       cursor: pointer; transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
@@ -625,8 +418,7 @@
 
     .profile-stats-card {
       display: grid; grid-template-columns: 1fr 1fr;
-      background: var(--surface-card); border: 1.5px solid var(--border-white-3d);
-      border-radius: 26px; padding: 16px 10px;
+      background: var(--surface-card); border: 1.5px solid var(--border-white-3d); border-radius: 26px; padding: 16px 10px;
       box-shadow: 0 7px 0 var(--slab-ice-lip), 0 18px 30px var(--slab-ice-glow), inset 0 2px 3px rgba(255, 255, 255, 0.92);
     }
     [data-theme="dark"] .profile-stats-card {
@@ -638,11 +430,66 @@
     .profile-stat-val { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.2rem; line-height: 1.1; color: var(--text-primary); }
     .profile-stat-lbl { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); margin-top: 2px; }
 
+    /* BAR MASA AKTIF PERMIT (MERAH KEDIP <=3 BLN, KUNING 3-5 BLN, HIJAU >5 BLN) */
+    .permit-status-bar {
+      border-radius: 22px; padding: 14px 18px; margin-bottom: 18px;
+      border: 2px solid transparent; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16); transition: all 0.25s ease;
+    }
+    .permit-bar-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .permit-bar-title { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 0.82rem; letter-spacing: 0.9px; text-transform: uppercase; display: flex; align-items: center; gap: 7px; }
+    .permit-bar-date { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 0.92rem; }
+    .permit-bar-track { width: 100%; height: 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.30); overflow: hidden; margin-bottom: 7px; }
+    .permit-bar-fill { height: 100%; border-radius: 999px; background: #FFFFFF; transition: width 0.5s ease; }
+    .permit-bar-sub { font-size: 0.78rem; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+    .permit-bar-green {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%); color: #FFFFFF; border-color: #6EE7B7;
+      box-shadow: 0 6px 0 #047857, 0 14px 26px rgba(16, 185, 129, 0.36);
+    }
+    .permit-bar-yellow {
+      background: linear-gradient(135deg, #FACC15 0%, #EAB308 100%); color: #1E1B08; border-color: #FEF08A;
+      box-shadow: 0 6px 0 #CA8A04, 0 14px 26px rgba(234, 179, 8, 0.38);
+    }
+    .permit-bar-yellow .permit-bar-track { background: rgba(30, 27, 8, 0.16); }
+    .permit-bar-yellow .permit-bar-fill { background: #1E1B08; }
+    .permit-bar-red {
+      background: linear-gradient(135deg, #FF2A4B 0%, #DC2626 100%); color: #FFFFFF; border-color: #FCA5A5;
+      box-shadow: 0 6px 0 #991B1B, 0 14px 28px rgba(220, 38, 38, 0.50);
+      animation: permitBlinkRed 0.9s ease-in-out infinite;
+    }
+    @keyframes permitBlinkRed {
+      0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 6px 0 #991B1B, 0 14px 28px rgba(220, 38, 38, 0.55); }
+      50% { opacity: 0.62; transform: scale(0.99); box-shadow: 0 6px 0 #991B1B, 0 0 34px rgba(255, 42, 75, 0.92); }
+    }
+    .permit-bar-empty {
+      background: var(--surface-card); color: var(--text-secondary); border-color: var(--border-white-3d); box-shadow: var(--shadow-3d-soft);
+    }
+    .permit-bar-empty .permit-bar-track { background: var(--border-subtle); }
+    .permit-bar-empty .permit-bar-fill { background: var(--accent-primary); }
+
+    .btn-permit-bar-update {
+      margin-top: 10px; width: 100%; padding: 8px 14px; border-radius: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.55); background: rgba(255, 255, 255, 0.22); color: inherit;
+      font-family: 'Outfit', sans-serif; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.4px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
+      backdrop-filter: blur(6px); transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .btn-permit-bar-update:hover { background: rgba(255, 255, 255, 0.34); transform: translateY(-1px); }
+    .permit-bar-yellow .btn-permit-bar-update { border-color: rgba(30, 27, 8, 0.28); background: rgba(30, 27, 8, 0.12); }
+    .permit-bar-empty .btn-permit-bar-update { border-color: var(--accent-soft-border); background: var(--accent-soft-bg); color: var(--accent-soft-text); }
+
+    .upload-preview-box {
+      margin-top: 8px; border-radius: 14px; border: 1.5px dashed var(--border-white-3d);
+      background: var(--surface-subtle); padding: 8px; text-align: center;
+    }
+    .upload-preview-box img { max-height: 115px; max-width: 100%; border-radius: 10px; object-fit: contain; cursor: zoom-in; display: block; margin: 0 auto; }
+
+    .permit-target-highlight { animation: targetPulseRing 0.9s ease-in-out 4; outline: 3px solid #FACC15; outline-offset: 4px; }
+    @keyframes targetPulseRing { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+
     .profile-menu-bar {
-      width: 100%; display: flex; align-items: center; gap: 14px;
-      padding: 14px 16px; border-radius: 24px;
-      background: var(--slab-ice-bg); border: 1.5px solid var(--border-white-3d);
-      color: var(--text-primary); text-align: left; cursor: pointer;
+      width: 100%; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 24px;
+      background: var(--slab-ice-bg); border: 1.5px solid var(--border-white-3d); color: var(--text-primary); text-align: left; cursor: pointer;
       box-shadow: 0 6px 0 var(--slab-ice-lip), 0 14px 26px var(--slab-ice-glow-soft), inset 0 2px 3px #FFFFFF;
       transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
@@ -657,10 +504,7 @@
       box-shadow: 0 4px 0 rgba(16, 42, 118, 0.28), 0 8px 16px rgba(37, 99, 235, 0.28), inset 0 2px 2px rgba(255, 255, 255, 0.45);
     }
 
-    .ttd-canvas-wrap {
-      background: #FFFFFF; border: 2px dashed var(--border-white-3d); border-radius: 20px;
-      overflow: hidden; touch-action: none; position: relative;
-    }
+    .ttd-canvas-wrap { background: #FFFFFF; border: 2px dashed var(--border-white-3d); border-radius: 20px; overflow: hidden; touch-action: none; position: relative; }
     #ttdCanvas { width: 100%; height: 170px; display: block; cursor: crosshair; }
 
     /* =====================================================================
@@ -668,13 +512,9 @@
        ===================================================================== */
     .neo-card {
       background: var(--surface-card); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border: 1.5px solid var(--border-white-3d); border-radius: 28px;
-      box-shadow: var(--shadow-3d-card); color: var(--text-primary);
+      border: 1.5px solid var(--border-white-3d); border-radius: 28px; box-shadow: var(--shadow-3d-card); color: var(--text-primary);
     }
-    .sub-card {
-      background: var(--surface-subtle); border: 1.5px solid var(--border-white-3d);
-      border-radius: 20px; box-shadow: inset 0 2px 6px rgba(84, 118, 188, 0.12);
-    }
+    .sub-card { background: var(--surface-subtle); border: 1.5px solid var(--border-white-3d); border-radius: 20px; box-shadow: inset 0 2px 6px rgba(84, 118, 188, 0.12); }
 
     .slab-menu-card {
       position: relative; display: flex; align-items: center; gap: 16px; width: 100%;
@@ -717,20 +557,14 @@
       background: var(--slab-ice-bg); color: var(--slab-ice-text); border: 1.5px solid var(--border-white-3d);
       box-shadow: 0 8px 0 var(--slab-ice-lip), 0 20px 32px var(--slab-ice-glow), inset 0 3px 4px #FFFFFF, inset 0 -3px 6px rgba(108, 144, 212, 0.26);
     }
-    [data-theme="dark"] .slab-ice {
-      box-shadow: 0 8px 0 var(--slab-ice-lip), 0 20px 32px var(--slab-ice-glow), inset 0 2px 3px rgba(147, 197, 253, 0.24);
-    }
-    .slab-ice:hover {
-      transform: translateY(-3px); border-color: var(--accent-sky);
-      box-shadow: 0 11px 0 var(--slab-ice-lip), 0 26px 38px rgba(34, 72, 156, 0.32), inset 0 3px 4px #FFFFFF;
-    }
+    [data-theme="dark"] .slab-ice { box-shadow: 0 8px 0 var(--slab-ice-lip), 0 20px 32px var(--slab-ice-glow), inset 0 2px 3px rgba(147, 197, 253, 0.24); }
+    .slab-ice:hover { transform: translateY(-3px); border-color: var(--accent-sky); box-shadow: 0 11px 0 var(--slab-ice-lip), 0 26px 38px rgba(34, 72, 156, 0.32), inset 0 3px 4px #FFFFFF; }
     .slab-ice:active { transform: translateY(5px); box-shadow: 0 3px 0 var(--slab-ice-lip), 0 8px 14px var(--slab-ice-glow); }
 
     .slab-icon-stage {
       position: relative; width: 68px; height: 68px; min-width: 68px; border-radius: 20px;
       background: linear-gradient(145deg, #FFFFFF 0%, #E7F0FF 100%);
-      display: flex; align-items: center; justify-content: center; font-size: 1.9rem;
-      transform: rotate(-5deg);
+      display: flex; align-items: center; justify-content: center; font-size: 1.9rem; transform: rotate(-5deg);
       box-shadow: 0 6px 0 rgba(15, 38, 100, 0.24), 0 12px 20px rgba(10, 25, 70, 0.24), inset 0 2px 3px #FFFFFF;
       z-index: 2; transition: transform 0.22s ease;
     }
@@ -748,8 +582,7 @@
       background: linear-gradient(145deg, rgba(255,255,255,0.96), rgba(232,242,255,0.92));
       border: 2px solid rgba(255, 255, 255, 0.96); overflow: hidden; padding: 4px;
       display: flex; align-items: center; justify-content: center; transform: rotate(-3deg);
-      box-shadow: 0 6px 0 rgba(15, 38, 100, 0.26), 0 12px 20px rgba(10, 25, 70, 0.26);
-      z-index: 2; transition: transform 0.22s ease;
+      box-shadow: 0 6px 0 rgba(15, 38, 100, 0.26), 0 12px 20px rgba(10, 25, 70, 0.26); z-index: 2; transition: transform 0.22s ease;
     }
     .slab-ice .slab-unit-stage { border-color: var(--border-white-3d); box-shadow: 0 5px 0 var(--slab-ice-lip), 0 10px 18px var(--slab-ice-glow-soft); }
     .slab-menu-card:hover .slab-unit-stage { transform: rotate(0deg) scale(1.06); }
@@ -765,8 +598,7 @@
     .slab-mini-dot {
       position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; border-radius: 8px;
       background: linear-gradient(135deg, #FFFFFF 0%, #DBEAFE 100%); color: #1D4ED8;
-      display: flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 900;
-      box-shadow: 0 4px 8px rgba(15, 35, 95, 0.24);
+      display: flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 900; box-shadow: 0 4px 8px rgba(15, 35, 95, 0.24);
     }
     .slab-ice .slab-mini-dot { background: linear-gradient(135deg, #38BDF8 0%, #2563EB 100%); color: #FFFFFF; }
 
@@ -778,9 +610,8 @@
     .slab-ice .slab-dots-accent span:first-child { background: var(--accent-royal); }
 
     .slab-title {
-      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800; font-size: 1.06rem; line-height: 1.18; letter-spacing: 0.4px; text-transform: uppercase;
-      margin: 0; text-shadow: 0 2px 5px rgba(10, 22, 65, 0.18); word-break: break-word;
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.06rem; line-height: 1.18;
+      letter-spacing: 0.4px; text-transform: uppercase; margin: 0; text-shadow: 0 2px 5px rgba(10, 22, 65, 0.18); word-break: break-word;
     }
     .slab-ice .slab-title { text-shadow: none; }
     .slab-sub { font-size: 0.78rem; font-weight: 600; line-height: 1.3; margin-top: 4px; opacity: 0.90; }
@@ -858,14 +689,12 @@
       background: var(--surface-soft-3d); border: 1.5px solid var(--border-white-3d); border-radius: 20px;
       padding: 10px 13px; min-width: 82px; text-align: center; cursor: pointer; box-shadow: var(--shadow-3d-tile);
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-      display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-      color: var(--text-primary); flex: 0 1 auto;
+      display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--text-primary); flex: 0 1 auto;
     }
     .quick-3d-chip:hover { transform: translateY(-3px); border-color: var(--accent-sky); box-shadow: 0 8px 0 var(--slab-ice-lip), 0 18px 28px var(--slab-ice-glow), inset 0 2px 3px #FFFFFF; }
     .quick-3d-chip:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--slab-ice-lip); }
     .quick-3d-orb {
-      width: 36px; height: 36px; border-radius: 13px;
-      display: flex; align-items: center; justify-content: center; font-size: 1.08rem; color: #FFFFFF;
+      width: 36px; height: 36px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 1.08rem; color: #FFFFFF;
       box-shadow: 0 5px 0 rgba(15, 38, 100, 0.24), 0 9px 14px rgba(37, 99, 235, 0.28), inset 0 2px 2px rgba(255, 255, 255, 0.45);
     }
     .quick-3d-label { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-size: 0.72rem; font-weight: 800; line-height: 1.1; white-space: nowrap; }
@@ -947,10 +776,7 @@
       .slab-sub { font-size: 0.74rem; }
     }
 
-    .hero-banner-box {
-      border-radius: 26px; overflow: hidden; border: 1.5px solid var(--border-white-3d);
-      box-shadow: var(--shadow-3d-card); position: relative; background: #FFFFFF;
-    }
+    .hero-banner-box { border-radius: 26px; overflow: hidden; border: 1.5px solid var(--border-white-3d); box-shadow: var(--shadow-3d-card); position: relative; background: #FFFFFF; }
     .hero-banner-box img { width: 100%; display: block; object-fit: cover; max-height: 220px; }
 
     .detail-unit-hero {
@@ -961,34 +787,19 @@
     .detail-unit-thumb-3d {
       width: 96px; height: 96px; min-width: 96px; border-radius: 24px;
       overflow: hidden; background: linear-gradient(145deg, #FFFFFF, #EAF2FF); border: 3px solid #FFFFFF; padding: 6px;
-      box-shadow: 0 6px 0 #8FAEE4, 0 14px 24px rgba(40, 78, 158, 0.28);
-      cursor: zoom-in; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 0 #8FAEE4, 0 14px 24px rgba(40, 78, 158, 0.28); cursor: zoom-in; display: flex; align-items: center; justify-content: center;
     }
     .detail-unit-thumb-3d img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 6px 8px rgba(10,25,70,0.28)); }
 
-    .section-eyebrow {
-      font-family: 'Outfit', sans-serif; font-size: 0.72rem; font-weight: 800;
-      color: var(--accent-primary); letter-spacing: 1.2px; text-transform: uppercase;
-    }
-
-    .detail-row {
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
-      padding: 10px 0; border-bottom: 1px solid var(--border-subtle); font-size: 0.88rem;
-    }
+    .section-eyebrow { font-family: 'Outfit', sans-serif; font-size: 0.72rem; font-weight: 800; color: var(--accent-primary); letter-spacing: 1.2px; text-transform: uppercase; }
+    .detail-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border-subtle); font-size: 0.88rem; }
     .detail-row:last-child { border-bottom: none; }
     .detail-label { color: var(--text-muted); font-weight: 600; flex-shrink: 0; }
     .detail-val { color: var(--text-primary); font-weight: 700; text-align: right; word-break: break-word; }
 
-    .poster-box {
-      border-radius: 24px; overflow: hidden; border: 1.5px solid var(--border-white-3d);
-      box-shadow: var(--shadow-3d-card); cursor: zoom-in; position: relative; background: var(--surface-card);
-    }
+    .poster-box { border-radius: 24px; overflow: hidden; border: 1.5px solid var(--border-white-3d); box-shadow: var(--shadow-3d-card); cursor: zoom-in; position: relative; background: var(--surface-card); }
     .poster-box img { width: 100%; display: block; height: auto; }
-    .poster-zoom-hint {
-      position: absolute; bottom: 12px; right: 12px;
-      background: rgba(10, 19, 52, 0.78); color: #FFFFFF;
-      padding: 6px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; backdrop-filter: blur(8px);
-    }
+    .poster-zoom-hint { position: absolute; bottom: 12px; right: 12px; background: rgba(10, 19, 52, 0.78); color: #FFFFFF; padding: 6px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; backdrop-filter: blur(8px); }
 
     .badge-soft-blue { background: var(--accent-soft-bg); color: var(--accent-soft-text); border: 1px solid var(--accent-soft-border); font-weight: 700; }
     .badge-soft-ok { background: rgba(16, 185, 129, 0.14); color: #059669; border: 1px solid rgba(16, 185, 129, 0.35); font-weight: 700; }
@@ -1007,12 +818,7 @@
     .table th, .table td { background: transparent !important; color: var(--text-primary) !important; border-bottom: 1px solid var(--border-subtle) !important; vertical-align: middle; }
     .table thead th { background: var(--surface-subtle) !important; color: var(--accent-soft-text) !important; font-size: 0.74rem; text-transform: uppercase; font-weight: 800; }
 
-    .swal2-popup { background: var(--swal-bg) !important; color: var(--swal-text) !important; border-radius: 28px !important; border: 1.5px solid var(--border-white-3d) !important; box-shadow: var(--shadow-3d-card) !important; }
-    .swal2-title, .swal2-html-container { color: var(--swal-text) !important; font-family: 'Plus Jakarta Sans', sans-serif !important; }
-    .swal2-title { font-family: 'Outfit', sans-serif !important; font-weight: 800 !important; }
-    .swal2-input, .swal2-select { background: var(--surface-input) !important; color: var(--text-primary) !important; border: 1.5px solid var(--border-white-3d) !important; border-radius: 16px !important; }
-    .swal2-confirm, .swal2-cancel { border-radius: 999px !important; font-weight: 700 !important; padding: 10px 24px !important; }
-/* FIX POSISI POPUP SWEETALERT2 AGAR PRESISI DI TENGAH (HP & PC DENGAN SIDEBAR) */
+    /* FIX POSISI POPUP SWEETALERT2 AGAR PRESISI DI TENGAH (HP & PC DENGAN SIDEBAR) */
     .swal2-container {
       display: flex !important;
       align-items: center !important;
@@ -1024,136 +830,15 @@
         padding-left: 278px !important;
       }
     }
+    .swal2-popup { background: var(--swal-bg) !important; color: var(--swal-text) !important; border-radius: 28px !important; border: 1.5px solid var(--border-white-3d) !important; box-shadow: var(--shadow-3d-card) !important; }
+    .swal2-title, .swal2-html-container { color: var(--swal-text) !important; font-family: 'Plus Jakarta Sans', sans-serif !important; }
+    .swal2-title { font-family: 'Outfit', sans-serif !important; font-weight: 800 !important; }
+    .swal2-input, .swal2-select { background: var(--surface-input) !important; color: var(--text-primary) !important; border: 1.5px solid var(--border-white-3d) !important; border-radius: 16px !important; }
+    .swal2-confirm, .swal2-cancel { border-radius: 999px !important; font-weight: 700 !important; padding: 10px 24px !important; }
 
-    /* BAR MASA AKTIF PERMIT (MERAH KEDIP <=3 BLN, KUNING 3-5 BLN, HIJAU >5 BLN) */
-    .permit-status-bar {
-      border-radius: 22px;
-      padding: 14px 18px;
-      margin-bottom: 18px;
-      border: 2px solid transparent;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
-      transition: all 0.25s ease;
-    }
-    .permit-bar-top {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px;
-    }
-    .permit-bar-title {
-      font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 0.82rem;
-      letter-spacing: 0.9px; text-transform: uppercase; display: flex; align-items: center; gap: 7px;
-    }
-    .permit-bar-date { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 0.92rem; }
-    .permit-bar-track {
-      width: 100%; height: 11px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.30); overflow: hidden; margin-bottom: 7px;
-    }
-    .permit-bar-fill { height: 100%; border-radius: 999px; background: #FFFFFF; transition: width 0.5s ease; }
-    .permit-bar-sub {
-      font-size: 0.78rem; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    }
-
-    /* HIJAU (> 5 Bulan) */
-    .permit-bar-green {
-      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
-      color: #FFFFFF; border-color: #6EE7B7;
-      box-shadow: 0 6px 0 #047857, 0 14px 26px rgba(16, 185, 129, 0.36);
-    }
-
-    /* KUNING (3 s/d 5 Bulan) */
-    .permit-bar-yellow {
-      background: linear-gradient(135deg, #FACC15 0%, #EAB308 100%);
-      color: #1E1B08; border-color: #FEF08A;
-      box-shadow: 0 6px 0 #CA8A04, 0 14px 26px rgba(234, 179, 8, 0.38);
-    }
-    .permit-bar-yellow .permit-bar-track { background: rgba(30, 27, 8, 0.16); }
-    .permit-bar-yellow .permit-bar-fill { background: #1E1B08; }
-
-    /* MERAH KEDIP-KEDIP (<= 3 Bulan / Expired) */
-    .permit-bar-red {
-      background: linear-gradient(135deg, #FF2A4B 0%, #DC2626 100%);
-      color: #FFFFFF; border-color: #FCA5A5;
-      box-shadow: 0 6px 0 #991B1B, 0 14px 28px rgba(220, 38, 38, 0.50);
-      animation: permitBlinkRed 0.9s ease-in-out infinite;
-    }
-    @keyframes permitBlinkRed {
-      0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 6px 0 #991B1B, 0 14px 28px rgba(220, 38, 38, 0.55); }
-      50% { opacity: 0.62; transform: scale(0.99); box-shadow: 0 6px 0 #991B1B, 0 0 34px rgba(255, 42, 75, 0.92); }
-    }
-
-    /* KOSONG */
-    .permit-bar-empty {
-      background: var(--surface-card); color: var(--text-secondary);
-      border-color: var(--border-white-3d); box-shadow: var(--shadow-3d-soft);
-    }
-    .permit-bar-empty .permit-bar-track { background: var(--border-subtle); }
-    .permit-bar-empty .permit-bar-fill { background: var(--accent-primary); }
-
-    /* SOROTAN MENU PERPANJANGAN PERMIT DI TAB ADMINISTRASI */
-    .permit-target-highlight {
-      animation: targetPulseRing 0.9s ease-in-out 4;
-      outline: 3px solid #FACC15;
-      outline-offset: 4px;
-    }
-    @keyframes targetPulseRing {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.03); }
-    }
-    /* TOMBOL UPDATE PERMIT DI DALAM BAR MASA AKTIF */
-    .btn-permit-bar-update {
-      margin-top: 10px;
-      width: 100%;
-      padding: 8px 14px;
-      border-radius: 14px;
-      border: 1.5px solid rgba(255, 255, 255, 0.55);
-      background: rgba(255, 255, 255, 0.22);
-      color: inherit;
-      font-family: 'Outfit', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      cursor: pointer;
-      backdrop-filter: blur(6px);
-      transition: transform 0.16s ease, background 0.16s ease;
-    }
-    .btn-permit-bar-update:hover {
-      background: rgba(255, 255, 255, 0.34);
-      transform: translateY(-1px);
-    }
-    .permit-bar-yellow .btn-permit-bar-update {
-      border-color: rgba(30, 27, 8, 0.28);
-      background: rgba(30, 27, 8, 0.12);
-    }
-    .permit-bar-empty .btn-permit-bar-update {
-      border-color: var(--accent-soft-border);
-      background: var(--accent-soft-bg);
-      color: var(--accent-soft-text);
-    }
-
-    /* KOTAK PRATINJAU FOTO LAMA / BARU */
-    .upload-preview-box {
-      margin-top: 8px;
-      border-radius: 14px;
-      border: 1.5px dashed var(--border-white-3d);
-      background: var(--surface-subtle);
-      padding: 8px;
-      text-align: center;
-    }
-    .upload-preview-box img {
-      max-height: 115px;
-      max-width: 100%;
-      border-radius: 10px;
-      object-fit: contain;
-      cursor: zoom-in;
-      display: block;
-      margin: 0 auto;
-    }
     .lightbox-overlay {
       position: fixed; inset: 0; background: rgba(7, 12, 26, 0.92);
-      z-index: 99999; display: none; align-items: center; justify-content: center;
-      padding: 18px; backdrop-filter: blur(10px);
+      z-index: 99999; display: none; align-items: center; justify-content: center; padding: 18px; backdrop-filter: blur(10px);
     }
     .lightbox-overlay img { max-width: 100%; max-height: 88vh; border-radius: 18px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); object-fit: contain; }
     .lightbox-close {
@@ -1237,23 +922,15 @@
             <div class="divider-text mb-3">AKSES CEPAT</div>
             <div class="quick-access-row">
               <button type="button" class="quick-3d-chip" onclick="quickLoginAction('weldcare')">
-                <div class="quick-3d-orb" style="background: linear-gradient(135deg, #38BDF8 0%, #2563EB 100%);">
-                  <i class="bi bi-ui-checks-grid"></i>
-                </div>
+                <div class="quick-3d-orb" style="background: linear-gradient(135deg, #38BDF8 0%, #2563EB 100%);"><i class="bi bi-ui-checks-grid"></i></div>
                 <span class="quick-3d-label">P2H</span>
               </button>
-
               <button type="button" class="quick-3d-chip" onclick="quickLoginAction('apd')">
-                <div class="quick-3d-orb" style="background: linear-gradient(135deg, #60A5FA 0%, #4F46E5 100%);">
-                  <i class="bi bi-tools"></i>
-                </div>
+                <div class="quick-3d-orb" style="background: linear-gradient(135deg, #60A5FA 0%, #4F46E5 100%);"><i class="bi bi-tools"></i></div>
                 <span class="quick-3d-label">APD &amp; Tools</span>
               </button>
-
               <button type="button" class="quick-3d-chip" onclick="quickLoginAction('ikk')">
-                <div class="quick-3d-orb" style="background: linear-gradient(135deg, #2DD4BF 0%, #0284C7 100%);">
-                  <i class="bi bi-shield-check"></i>
-                </div>
+                <div class="quick-3d-orb" style="background: linear-gradient(135deg, #2DD4BF 0%, #0284C7 100%);"><i class="bi bi-shield-check"></i></div>
                 <span class="quick-3d-label">IKK &amp; SOP</span>
               </button>
             </div>
@@ -1285,26 +962,14 @@
         </div>
 
         <div id="sidebarNavMenu" class="flex-grow-1">
-          <button type="button" class="sidebar-nav-btn active" data-tab="home" onclick="switchTab('home')">
-            <i class="bi bi-house-door-fill"></i><span>Home</span>
-          </button>
-          <button type="button" class="sidebar-nav-btn" data-tab="administrasi" onclick="switchTab('administrasi')">
-            <i class="bi bi-briefcase-fill"></i><span>Administrasi</span>
-          </button>
-          <button type="button" class="sidebar-nav-btn" data-tab="safety" onclick="switchTab('safety')">
-            <i class="bi bi-shield-check"></i><span>Safety</span>
-          </button>
-          <button type="button" class="sidebar-nav-btn" data-tab="equipment" onclick="switchTab('equipment')">
-            <i class="bi bi-truck-front-fill"></i><span>Equipment</span>
-          </button>
-          <button type="button" class="sidebar-nav-btn" data-tab="profil" onclick="switchTab('profil')">
-            <i class="bi bi-person-badge-fill"></i><span>Profil Saya</span>
-          </button>
+          <button type="button" class="sidebar-nav-btn active" data-tab="home" onclick="switchTab('home')"><i class="bi bi-house-door-fill"></i><span>Home</span></button>
+          <button type="button" class="sidebar-nav-btn" data-tab="administrasi" onclick="switchTab('administrasi')"><i class="bi bi-briefcase-fill"></i><span>Administrasi</span></button>
+          <button type="button" class="sidebar-nav-btn" data-tab="safety" onclick="switchTab('safety')"><i class="bi bi-shield-check"></i><span>Safety</span></button>
+          <button type="button" class="sidebar-nav-btn" data-tab="equipment" onclick="switchTab('equipment')"><i class="bi bi-truck-front-fill"></i><span>Equipment</span></button>
+          <button type="button" class="sidebar-nav-btn" data-tab="profil" onclick="switchTab('profil')"><i class="bi bi-person-badge-fill"></i><span>Profil Saya</span></button>
 
           <hr class="divider-soft my-3" id="sidebarAdminDivider" style="display:none;">
-          <button type="button" class="sidebar-nav-btn" id="sidebarAdminBtn" data-tab="admin" style="display:none;" onclick="switchTab('admin')">
-            <i class="bi bi-sliders"></i><span>Panel Admin</span>
-          </button>
+          <button type="button" class="sidebar-nav-btn" id="sidebarAdminBtn" data-tab="admin" style="display:none;" onclick="switchTab('admin')"><i class="bi bi-sliders"></i><span>Panel Admin</span></button>
         </div>
 
         <div class="sub-card p-3 mt-auto" id="sidebarUserBox">
@@ -1336,30 +1001,18 @@
           </div>
 
           <div class="d-flex align-items-center gap-2 flex-shrink-0">
-            <button type="button" class="topbar-icon-btn d-none" id="topbarAdminBtn" onclick="switchTab('admin')" title="Panel Administrator">
-              <i class="bi bi-sliders"></i>
-            </button>
-            <button type="button" class="topbar-icon-btn" onclick="refreshPortalData(true)" title="Muat Ulang Data">
-              <i class="bi bi-arrow-clockwise"></i>
-            </button>
-            <button type="button" class="topbar-icon-btn" onclick="toggleTheme()" title="Ganti Tema Terang / Gelap">
-              <i class="bi bi-moon-fill theme-icon-sync"></i>
-            </button>
-            <button type="button" class="topbar-icon-btn" id="topbarAccountBtn" onclick="switchTab('profil')" title="Profil Saya">
-              <i class="bi bi-person-circle"></i>
-            </button>
+            <button type="button" class="topbar-icon-btn d-none" id="topbarAdminBtn" onclick="switchTab('admin')" title="Panel Administrator"><i class="bi bi-sliders"></i></button>
+            <button type="button" class="topbar-icon-btn" onclick="refreshPortalData(true)" title="Muat Ulang Data"><i class="bi bi-arrow-clockwise"></i></button>
+            <button type="button" class="topbar-icon-btn" onclick="toggleTheme()" title="Ganti Tema Terang / Gelap"><i class="bi bi-moon-fill theme-icon-sync"></i></button>
+            <button type="button" class="topbar-icon-btn" id="topbarAccountBtn" onclick="switchTab('profil')" title="Profil Saya"><i class="bi bi-person-circle"></i></button>
           </div>
         </header>
 
         <div class="container-fluid px-3 px-md-4 py-3" style="max-width: 1120px;">
 
-          <!-- ===============================================================
-               TAB 1: HOME — PERSIS REFERENSI (PALET ICE-BLUE & EDITABLE ADMIN)
-               =============================================================== -->
+          <!-- TAB 1: HOME -->
           <section id="tab-home" class="portal-tab fade-in" style="display:none;">
             <div class="home-sheet">
-
-              <!-- BARIS BRAND ATAS + SINERGY 3D + TOMBOL EDIT ADMIN -->
               <div class="home-brand-row">
                 <div class="home-brand-left">
                   <div class="logo-squircle-sm" style="width:36px;height:36px;min-width:36px;border-radius:11px;">
@@ -1375,17 +1028,13 @@
                 </div>
               </div>
 
-              <!-- HEADLINE 3 BARIS BESAR (EDITABLE BY ADMIN) -->
               <h1 class="home-hero-headline">
                 <span class="hero-line-1" id="homeTitle1">Better Ideas.</span>
                 <span class="hero-line-2" id="homeTitle2">Stronger Together.</span>
                 <span class="hero-line-3" id="homeTitle3">Smarter Solutions.</span>
               </h1>
-
-              <!-- GARIS AKSEN PENDEK -->
               <div class="home-accent-rule"></div>
 
-              <!-- PENJELASAN KIRI + PANGGUNG 3D ISOMETRIK PUZZLE & BOHLAM -->
               <div class="home-scene-block">
                 <div class="home-subcopy">
                   <div id="homeSub1">Great solutions happen</div>
@@ -1393,29 +1042,24 @@
                   <span class="sub-accent" id="homeSub3">work as one.</span>
                 </div>
 
-                <!-- ADEGAN 3D ISOMETRIK: 4 KEPING PUZZLE + PODIUM + BOHLAM MENYALA -->
                 <div class="iso-scene-wrap">
                   <svg class="iso-scene-svg" viewBox="0 0 660 400" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <defs>
-                      <!-- Gradien Wajah Atas Puzzle 3D -->
                       <linearGradient id="isoTopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stop-color="var(--iso-top-a)"/>
                         <stop offset="58%" stop-color="var(--iso-top-b)"/>
                         <stop offset="100%" stop-color="var(--iso-top-c)"/>
                       </linearGradient>
-                      <!-- Gradien Dinding Tebal 3D Puzzle -->
                       <linearGradient id="isoWallGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stop-color="var(--iso-wall-a)"/>
                         <stop offset="55%" stop-color="var(--iso-wall-b)"/>
                         <stop offset="100%" stop-color="var(--iso-wall-c)"/>
                       </linearGradient>
-                      <!-- Gradien Ikon Biru 3D -->
                       <linearGradient id="isoIconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stop-color="#38BDF8"/>
                         <stop offset="52%" stop-color="#2563EB"/>
                         <stop offset="100%" stop-color="#4F46E5"/>
                       </linearGradient>
-                      <!-- Gradien Kaca Bohlam 3D Ice-Blue -->
                       <radialGradient id="isoBulbGlass" cx="38%" cy="30%" r="68%">
                         <stop offset="0%" stop-color="#FFFFFF"/>
                         <stop offset="28%" stop-color="#E0F2FE"/>
@@ -1441,64 +1085,21 @@
                         <stop offset="45%" stop-color="#3B82F6"/>
                         <stop offset="100%" stop-color="#1E3A8A"/>
                       </linearGradient>
-
-                      <!-- Filter Bayangan Lembut -->
-                      <filter id="isoSoftBlur" x="-30%" y="-30%" width="160%" height="160%">
-                        <feGaussianBlur stdDeviation="8"/>
-                      </filter>
-
-                      <!-- Marker Panah Putus-Putus -->
+                      <filter id="isoSoftBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
                       <marker id="isoArrowHead" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                         <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--iso-arrow)"/>
                       </marker>
-
-                      <!-- BENTUK KEPING PUZZLE ISOMETRIK 3D TIPE A (KIRI: Tab Bawah-Kanan, Lekuk Atas-Kanan) -->
-                      <path id="puzzleShapeA" d="
-                        M -6 -50
-                        Q 0 -54 6 -50
-                        L 31 -35
-                        C 39 -30 33 -17 44 -11
-                        C 55 -5 64 -16 70 -13
-                        L 88 -3
-                        Q 94 0 88 4
-                        L 61 19
-                        C 56 22 69 27 65 36
-                        C 61 45 45 45 38 39
-                        C 33 35 39 32 33 35
-                        L 6 50
-                        Q 0 54 -6 50
-                        L -88 4
-                        Q -94 0 -88 -4
-                        Z" />
-
-                      <!-- BENTUK KEPING PUZZLE ISOMETRIK 3D TIPE B (KANAN: Tab Bawah-Kiri, Lekuk Atas-Kiri) -->
-                      <path id="puzzleShapeB" d="
-                        M 6 -50
-                        Q 0 -54 -6 -50
-                        L -31 -35
-                        C -39 -30 -33 -17 -44 -11
-                        C -55 -5 -64 -16 -70 -13
-                        L -88 -3
-                        Q -94 0 -88 4
-                        L -61 19
-                        C -56 22 -69 27 -65 36
-                        C -61 45 -45 45 -38 39
-                        C -33 35 -39 32 -33 35
-                        L -6 50
-                        Q 0 54 6 50
-                        L 88 4
-                        Q 94 0 88 -4
-                        Z" />
+                      <path id="puzzleShapeA" d="M -6 -50 Q 0 -54 6 -50 L 31 -35 C 39 -30 33 -17 44 -11 C 55 -5 64 -16 70 -13 L 88 -3 Q 94 0 88 4 L 61 19 C 56 22 69 27 65 36 C 61 45 45 45 38 39 C 33 35 39 32 33 35 L 6 50 Q 0 54 -6 50 L -88 4 Q -94 0 -88 -4 Z" />
+                      <path id="puzzleShapeB" d="M 6 -50 Q 0 -54 -6 -50 L -31 -35 C -39 -30 -33 -17 -44 -11 C -55 -5 -64 -16 -70 -13 L -88 -3 Q -94 0 -88 4 L -61 19 C -56 22 -69 27 -65 36 C -61 45 -45 45 -38 39 C -33 35 -39 32 -33 35 L -6 50 Q 0 54 6 50 L 88 4 Q 94 0 88 -4 Z" />
                     </defs>
 
-                    <!-- GARIS PANAH PUTUS-PUTUS MELINGKAR (PERSIS REFERENSI) -->
                     <path d="M 218 112 Q 248 92 276 98" stroke="var(--iso-arrow)" stroke-width="2.2" stroke-dasharray="5 6" stroke-linecap="round" marker-end="url(#isoArrowHead)"/>
                     <path d="M 442 112 Q 412 92 384 98" stroke="var(--iso-arrow)" stroke-width="2.2" stroke-dasharray="5 6" stroke-linecap="round" marker-end="url(#isoArrowHead)"/>
                     <path d="M 556 228 Q 584 258 560 288" stroke="var(--iso-arrow)" stroke-width="2.2" stroke-dasharray="5 6" stroke-linecap="round" marker-end="url(#isoArrowHead)"/>
                     <path d="M 392 362 Q 330 384 268 362" stroke="var(--iso-arrow)" stroke-width="2.2" stroke-dasharray="5 6" stroke-linecap="round" marker-end="url(#isoArrowHead)"/>
                     <path d="M 104 288 Q 76 258 100 228" stroke="var(--iso-arrow)" stroke-width="2.2" stroke-dasharray="5 6" stroke-linecap="round" marker-end="url(#isoArrowHead)"/>
 
-                    <!-- 1. PUZZLE KIRI ATAS: ADMINISTRASI -->
+                    <!-- 1. ADMINISTRASI -->
                     <g class="iso-puzzle-btn" onclick="switchTab('administrasi')">
                       <g transform="translate(148, 174)">
                         <use href="#puzzleShapeA" y="25" fill="var(--iso-shadow)" filter="url(#isoSoftBlur)"/>
@@ -1509,7 +1110,6 @@
                         <use href="#puzzleShapeA" y="6" fill="url(#isoWallGrad)"/>
                         <use href="#puzzleShapeA" y="3" fill="url(#isoWallGrad)"/>
                         <use href="#puzzleShapeA" y="0" fill="url(#isoTopGrad)" stroke="var(--iso-stroke)" stroke-width="1.8"/>
-                        <!-- Ikon Briefcase 3D -->
                         <g transform="translate(-26, -34)">
                           <rect x="6" y="12" width="38" height="26" rx="7" fill="url(#isoIconGrad)"/>
                           <path d="M17 12 V8 C17 5.8 18.8 4 21 4 H29 C31.2 4 33 5.8 33 8 V12" stroke="url(#isoIconGrad)" stroke-width="3.6" fill="none"/>
@@ -1519,7 +1119,7 @@
                       </g>
                     </g>
 
-                    <!-- 2. PUZZLE KANAN ATAS: SAFETY -->
+                    <!-- 2. SAFETY -->
                     <g class="iso-puzzle-btn" onclick="switchTab('safety')">
                       <g transform="translate(512, 174)">
                         <use href="#puzzleShapeB" y="25" fill="var(--iso-shadow)" filter="url(#isoSoftBlur)"/>
@@ -1530,7 +1130,6 @@
                         <use href="#puzzleShapeB" y="6" fill="url(#isoWallGrad)"/>
                         <use href="#puzzleShapeB" y="3" fill="url(#isoWallGrad)"/>
                         <use href="#puzzleShapeB" y="0" fill="url(#isoTopGrad)" stroke="var(--iso-stroke)" stroke-width="1.8"/>
-                        <!-- Ikon Shield Check 3D -->
                         <g transform="translate(-22, -36)">
                           <path d="M22 3 L38 9 V21 C38 31 31 38 22 41 C13 38 6 31 6 21 V9 Z" fill="url(#isoIconGrad)"/>
                           <path d="M15 21 L20 26 L30 16" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
@@ -1539,42 +1138,28 @@
                       </g>
                     </g>
 
-                    <!-- PODIUM 3D BERTINGKAT + BOHLAM KACA MENYALA (TENGAH) -->
+                    <!-- PODIUM + BOHLAM -->
                     <g>
                       <ellipse cx="330" cy="244" rx="84" ry="42" fill="var(--iso-shadow)" filter="url(#isoSoftBlur)"/>
-                      <!-- Tier 1 Podium Bawah -->
                       <path d="M 256 216 V 236 C 256 255 289 270 330 270 C 371 270 404 255 404 236 V 216 Z" fill="url(#isoPodSide)"/>
                       <ellipse cx="330" cy="216" rx="74" ry="34" fill="url(#isoPodTop)" stroke="var(--iso-stroke)" stroke-width="2"/>
-                      <!-- Tier 2 Podium Atas -->
                       <path d="M 278 202 V 216 C 278 228 301 238 330 238 C 359 238 382 228 382 216 V 202 Z" fill="url(#isoPodSide)"/>
                       <ellipse cx="330" cy="202" rx="52" ry="23" fill="url(#isoPodTop)" stroke="var(--iso-stroke)" stroke-width="1.8"/>
                       <ellipse cx="330" cy="202" rx="30" ry="13" fill="var(--iso-wall-a)" opacity="0.55"/>
-
-                      <!-- Pendaran Cahaya Bohlam -->
                       <circle class="iso-bulb-glow-anim" cx="330" cy="116" r="88" fill="url(#isoBulbAura)"/>
-
-                      <!-- 3 Sinar Lampu di Atas -->
                       <rect x="326.5" y="14" width="7" height="22" rx="3.5" fill="#2563EB"/>
                       <rect x="294" y="22" width="6.5" height="20" rx="3.25" transform="rotate(-24 294 22)" fill="#38BDF8"/>
                       <rect x="360" y="22" width="6.5" height="20" rx="3.25" transform="rotate(24 360 22)" fill="#6366F1"/>
-
-                      <!-- Ulir Bawah Bohlam -->
                       <rect x="309" y="178" width="42" height="8" rx="4" fill="url(#isoScrewGrad)"/>
                       <rect x="312" y="188" width="36" height="7.5" rx="3.75" fill="url(#isoScrewGrad)"/>
                       <rect x="316" y="197.5" width="28" height="6.5" rx="3.25" fill="#1E3A8A"/>
-
-                      <!-- Kaca Bohlam 3D Besar -->
                       <path d="M 330 50 C 292 50 270 78 270 112 C 270 134 283 151 297 163 C 303 168 307 174 309 179 H 351 C 353 174 357 168 363 163 C 377 151 390 134 390 112 C 390 78 368 50 330 50 Z" fill="url(#isoBulbGlass)" stroke="rgba(255,255,255,0.88)" stroke-width="2.2"/>
-
-                      <!-- Kilau Kaca Kiri Atas & Kanan Bawah -->
                       <ellipse cx="300" cy="92" rx="14" ry="25" transform="rotate(-24 300 92)" fill="#FFFFFF" opacity="0.58"/>
                       <path d="M 366 138 Q 376 122 374 102" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.42"/>
-
-                      <!-- Filamen Menyala Putih -->
                       <path d="M 317 177 L 309 124 C 307 112 318 106 325 115 L 330 120 L 335 115 C 342 106 353 112 351 124 L 343 177" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
                     </g>
 
-                    <!-- 3. PUZZLE KIRI BAWAH: EQUIPMENT -->
+                    <!-- 3. EQUIPMENT -->
                     <g class="iso-puzzle-btn" onclick="switchTab('equipment')">
                       <g transform="translate(184, 304)">
                         <use href="#puzzleShapeA" y="25" fill="var(--iso-shadow)" filter="url(#isoSoftBlur)"/>
@@ -1585,7 +1170,6 @@
                         <use href="#puzzleShapeA" y="6" fill="url(#isoWallGrad)"/>
                         <use href="#puzzleShapeA" y="3" fill="url(#isoWallGrad)"/>
                         <use href="#puzzleShapeA" y="0" fill="url(#isoTopGrad)" stroke="var(--iso-stroke)" stroke-width="1.8"/>
-                        <!-- Ikon Heavy Equipment Truck 3D -->
                         <g transform="translate(-28, -36)">
                           <rect x="4" y="14" width="28" height="17" rx="4" fill="url(#isoIconGrad)"/>
                           <path d="M33 17 H45 L51 25 V31 H33 Z" fill="url(#isoIconGrad)"/>
@@ -1597,7 +1181,7 @@
                       </g>
                     </g>
 
-                    <!-- 4. PUZZLE KANAN BAWAH: PROFIL -->
+                    <!-- 4. PROFIL -->
                     <g class="iso-puzzle-btn" onclick="switchTab('profil')">
                       <g transform="translate(476, 304)">
                         <use href="#puzzleShapeB" y="25" fill="var(--iso-shadow)" filter="url(#isoSoftBlur)"/>
@@ -1608,7 +1192,6 @@
                         <use href="#puzzleShapeB" y="6" fill="url(#isoWallGrad)"/>
                         <use href="#puzzleShapeB" y="3" fill="url(#isoWallGrad)"/>
                         <use href="#puzzleShapeB" y="0" fill="url(#isoTopGrad)" stroke="var(--iso-stroke)" stroke-width="1.8"/>
-                        <!-- Ikon Profil 3D -->
                         <g transform="translate(-22, -37)">
                           <circle cx="22" cy="14" r="8.5" fill="url(#isoIconGrad)"/>
                           <path d="M6 37 C6 28.5 13 24.5 22 24.5 C31 24.5 38 28.5 38 37 Z" fill="url(#isoIconGrad)"/>
@@ -1620,19 +1203,14 @@
                 </div>
               </div>
 
-              <!-- DOCK AKSES CEPAT DI BAGIAN BAWAH (PERSIS REFERENSI: BAR PUTIH BERSEKAT) -->
-              <div class="ref-quick-dock">
-                <div class="ref-quick-grid" id="homeQuickAccessGrid"></div>
-              </div>
+              <div class="ref-quick-dock"><div class="ref-quick-grid" id="homeQuickAccessGrid"></div></div>
 
-              <!-- BAR CTA PALING BAWAH (PERSIS REFERENSI: PANAH KIRI + TEKS EDITABLE + ILUSTRASI KANAN) -->
               <button type="button" class="home-cta-bar-3d mb-3" onclick="hubungiAdminWA('masukan')">
                 <span class="cta-arrow-circle"><i class="bi bi-arrow-right"></i></span>
                 <div class="min-w-0">
                   <div class="cta-title-txt" id="homeCtaTitle">Unlock the power of group synergy.</div>
                   <div class="cta-sub-txt" id="homeCtaSub">Achieve your targets with Saku Fabrikasi.</div>
                 </div>
-                <!-- Ilustrasi Garis Tipis Group Synergy di Kanan (Persis Referensi) -->
                 <svg class="cta-synergy-art" viewBox="0 0 110 86" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <circle cx="55" cy="40" r="9" stroke="#FFFFFF" stroke-width="2.4"/>
                   <path d="M39 74 C39 62 46 56 55 56 C64 56 71 62 71 74" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
@@ -1648,62 +1226,47 @@
             </div>
           </section>
 
-          <!-- ===============================================================
-               TAB 2: ADMINISTRASI
-               =============================================================== -->
+          <!-- TAB 2: ADMINISTRASI -->
           <section id="tab-administrasi" class="portal-tab fade-in" style="display:none;">
             <div class="hero-banner-box mb-3" id="adminBannerBox" style="display:none;"></div>
-
             <div id="adminRegulasiWrap">
               <div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-journal-bookmark"></i>Regulasi</span><span class="cat-pill-line"></span></div>
               <div class="row g-3 g-md-4 mb-2" id="adminRegulasiList"></div>
             </div>
-
             <div id="adminPengajuanWrap">
               <div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-file-earmark-text"></i>Form Pengajuan</span><span class="cat-pill-line"></span></div>
               <div class="row g-3 g-md-4 mb-2" id="adminPengajuanList"></div>
             </div>
-
             <div id="adminLayananWrap">
               <div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-laptop"></i>Layanan &amp; Unduhan</span><span class="cat-pill-line"></span></div>
               <div class="row g-3 g-md-4 mb-2" id="adminLayananList"></div>
             </div>
-
             <div id="adminPengambilanWrap">
               <div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-box-seam"></i>Form Pengambilan</span><span class="cat-pill-line"></span></div>
               <div class="row g-3 g-md-4 mb-3" id="adminPengambilanList"></div>
             </div>
-
             <div id="adminPosterBox"></div>
           </section>
 
-          <!-- ===============================================================
-               TAB 3: SAFETY
-               =============================================================== -->
+          <!-- TAB 3: SAFETY -->
           <section id="tab-safety" class="portal-tab fade-in" style="display:none;">
             <div class="hero-banner-box mb-3" id="safetyBannerBox" style="display:none;"></div>
-
             <div id="safetyAturanWrap">
               <div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-shield-check"></i>Aturan K3</span><span class="cat-pill-line"></span></div>
               <div class="row g-3 g-md-4 mb-2" id="safetyAturanList"></div>
             </div>
-
             <div id="safetyIkkWrap">
               <div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-fire"></i>IKK Fabrikasi</span><span class="cat-pill-line"></span></div>
               <div class="row g-3 g-md-4 mb-2" id="safetyIkkList"></div>
             </div>
-
             <div id="safetyDokumenWrap">
               <div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-clipboard2-check"></i>Dokumen K3</span><span class="cat-pill-line"></span></div>
               <div class="row g-3 g-md-4 mb-3" id="safetyDokumenList"></div>
             </div>
-
             <div id="safetyPosterBox"></div>
           </section>
 
-          <!-- ===============================================================
-               TAB 4: EQUIPMENT
-               =============================================================== -->
+          <!-- TAB 4: EQUIPMENT -->
           <section id="tab-equipment" class="portal-tab fade-in" style="display:none;">
             <div id="equip-hub">
               <div class="hero-banner-box mb-3" id="equipBannerBox" style="display:none;"></div>
@@ -1711,42 +1274,27 @@
                 <div class="col-12 col-md-6">
                   <button type="button" class="slab-menu-card slab-sky" onclick="openEquipModule('populasi')">
                     <div class="slab-icon-stage"><i class="bi bi-clipboard2-data-fill"></i><span class="slab-mini-dot"><i class="bi bi-search"></i></span></div>
-                    <div class="slab-content">
-                      <div class="slab-dots-accent"><span></span><span></span><span></span></div>
-                      <h5 class="slab-title">POPULASI &amp; STATUS UNIT</h5>
-                      <div class="slab-sub">A2B &amp; A2S • Cek PN &amp; Status</div>
-                    </div>
+                    <div class="slab-content"><div class="slab-dots-accent"><span></span><span></span><span></span></div><h5 class="slab-title">POPULASI &amp; STATUS UNIT</h5><div class="slab-sub">A2B &amp; A2S • Cek PN &amp; Status</div></div>
                     <div class="slab-arrow"><i class="bi bi-chevron-right"></i></div>
                   </button>
                 </div>
-
                 <div class="col-12 col-md-6">
                   <button type="button" class="slab-menu-card slab-royal" onclick="openEquipModule('hm')">
                     <div class="slab-icon-stage"><i class="bi bi-speedometer2"></i><span class="slab-mini-dot"><i class="bi bi-clock"></i></span></div>
-                    <div class="slab-content">
-                      <div class="slab-dots-accent"><span></span><span></span><span></span></div>
-                      <h5 class="slab-title">HM UNIT</h5>
-                      <div class="slab-sub">A2B &amp; A2S • Cek Hour Meter</div>
-                    </div>
+                    <div class="slab-content"><div class="slab-dots-accent"><span></span><span></span><span></span></div><h5 class="slab-title">HM UNIT</h5><div class="slab-sub">A2B &amp; A2S • Cek Hour Meter</div></div>
                     <div class="slab-arrow"><i class="bi bi-chevron-right"></i></div>
                   </button>
                 </div>
-
                 <div class="col-12 col-md-6">
                   <button type="button" class="slab-menu-card slab-indigo" onclick="openEquipModule('pi')">
                     <div class="slab-icon-stage"><i class="bi bi-globe-asia-australia"></i><span class="slab-mini-dot"><i class="bi bi-check2"></i></span></div>
-                    <div class="slab-content">
-                      <div class="slab-dots-accent"><span></span><span></span><span></span></div>
-                      <h5 class="slab-title">HISTORY PERIODIC INSPECTION</h5>
-                      <div class="slab-sub">A2B &amp; A2S • Cek Riwayat &amp; Foto PI</div>
-                    </div>
+                    <div class="slab-content"><div class="slab-dots-accent"><span></span><span></span><span></span></div><h5 class="slab-title">HISTORY PERIODIC INSPECTION</h5><div class="slab-sub">A2B &amp; A2S • Cek Riwayat &amp; Foto PI</div></div>
                     <div class="slab-arrow"><i class="bi bi-chevron-right"></i></div>
                   </button>
                 </div>
               </div>
             </div>
 
-            <!-- SUB-MODUL 4.1: POPULASI UNIT -->
             <div id="equip-populasi" style="display:none;">
               <div class="d-flex align-items-center justify-content-between mb-3">
                 <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openEquipModule('hub')"><i class="bi bi-arrow-left me-1"></i>Equipment</button>
@@ -1756,30 +1304,17 @@
                 <div class="col-6"><button type="button" class="btn btn-soft-3d w-100 btn-sm py-2" onclick="openEquipModule('hm')"><i class="bi bi-speedometer2 me-1"></i>Cek HM Unit</button></div>
                 <div class="col-6"><button type="button" class="btn btn-primary-3d btn-block-3d w-100 btn-sm py-2" onclick="openEquipModule('pi')"><i class="bi bi-graph-up me-1"></i>Historical PI</button></div>
               </div>
-
               <h4 class="font-display mb-3" style="font-weight:800;">Populasi Unit <span class="badge badge-soft-blue ms-1" id="populasiCountBadge">0</span></h4>
               <div class="row g-2 mb-3">
-                <div class="col-12 col-md-6">
-                  <div class="input-icon-group">
-                    <i class="bi bi-search input-icon-left"></i>
-                    <input type="text" class="form-control input-with-icon" id="searchPopulasi" placeholder="Cari Code Unit, Type, Model, Serial Number..." oninput="filterPopulasi()">
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <select class="form-select" id="filterPopSection" onchange="filterPopulasi()"><option value="">Semua Section</option></select>
-                </div>
-                <div class="col-6 col-md-3">
-                  <select class="form-select" id="filterPopType" onchange="filterPopulasi()"><option value="">Semua Type</option></select>
-                </div>
+                <div class="col-12 col-md-6"><div class="input-icon-group"><i class="bi bi-search input-icon-left"></i><input type="text" class="form-control input-with-icon" id="searchPopulasi" placeholder="Cari Code Unit, Type, Model, Serial Number..." oninput="filterPopulasi()"></div></div>
+                <div class="col-6 col-md-3"><select class="form-select" id="filterPopSection" onchange="filterPopulasi()"><option value="">Semua Section</option></select></div>
+                <div class="col-6 col-md-3"><select class="form-select" id="filterPopType" onchange="filterPopulasi()"><option value="">Semua Type</option></select></div>
               </div>
               <div class="row g-3 g-md-4" id="populasiGrid"></div>
-              <div class="text-center mt-4" id="populasiLoadMoreWrap" style="display:none;">
-                <button type="button" class="btn btn-soft-3d px-4" onclick="loadMorePopulasi()">Tampilkan Lebih Banyak</button>
-              </div>
+              <div class="text-center mt-4" id="populasiLoadMoreWrap" style="display:none;"><button type="button" class="btn btn-soft-3d px-4" onclick="loadMorePopulasi()">Tampilkan Lebih Banyak</button></div>
             </div>
             <div id="equip-populasi-detail" style="display:none;"></div>
 
-            <!-- SUB-MODUL 4.2: HM UNIT -->
             <div id="equip-hm" style="display:none;">
               <div class="d-flex align-items-center justify-content-between mb-3">
                 <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openEquipModule('hub')"><i class="bi bi-arrow-left me-1"></i>Equipment</button>
@@ -1789,30 +1324,17 @@
                 <div class="col-6"><button type="button" class="btn btn-soft-3d w-100 btn-sm py-2" onclick="openEquipModule('populasi')"><i class="bi bi-truck me-1"></i>Populasi Unit</button></div>
                 <div class="col-6"><button type="button" class="btn btn-primary-3d btn-block-3d w-100 btn-sm py-2" onclick="openEquipModule('pi')"><i class="bi bi-graph-up me-1"></i>Historical PI</button></div>
               </div>
-
               <h4 class="font-display mb-3" style="font-weight:800;">HM Unit <span class="badge badge-soft-blue ms-1" id="hmCountBadge">0</span></h4>
               <div class="row g-2 mb-3">
-                <div class="col-12 col-md-6">
-                  <div class="input-icon-group">
-                    <i class="bi bi-search input-icon-left"></i>
-                    <input type="text" class="form-control input-with-icon" id="searchHM" placeholder="Cari Kode Unit, Tanggal, Operator, Dept..." oninput="filterHM()">
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <select class="form-select" id="filterHMDept" onchange="filterHM()"><option value="">Semua Dept</option></select>
-                </div>
-                <div class="col-6 col-md-3">
-                  <select class="form-select" id="filterHMShift" onchange="filterHM()"><option value="">Semua Shift</option></select>
-                </div>
+                <div class="col-12 col-md-6"><div class="input-icon-group"><i class="bi bi-search input-icon-left"></i><input type="text" class="form-control input-with-icon" id="searchHM" placeholder="Cari Kode Unit, Tanggal, Operator, Dept..." oninput="filterHM()"></div></div>
+                <div class="col-6 col-md-3"><select class="form-select" id="filterHMDept" onchange="filterHM()"><option value="">Semua Dept</option></select></div>
+                <div class="col-6 col-md-3"><select class="form-select" id="filterHMShift" onchange="filterHM()"><option value="">Semua Shift</option></select></div>
               </div>
               <div class="row g-3 g-md-4" id="hmGrid"></div>
-              <div class="text-center mt-4" id="hmLoadMoreWrap" style="display:none;">
-                <button type="button" class="btn btn-soft-3d px-4" onclick="loadMoreHM()">Tampilkan Lebih Banyak</button>
-              </div>
+              <div class="text-center mt-4" id="hmLoadMoreWrap" style="display:none;"><button type="button" class="btn btn-soft-3d px-4" onclick="loadMoreHM()">Tampilkan Lebih Banyak</button></div>
             </div>
             <div id="equip-hm-detail" style="display:none;"></div>
 
-            <!-- SUB-MODUL 4.3: HISTORICAL PI UNIT -->
             <div id="equip-pi" style="display:none;">
               <div class="d-flex align-items-center justify-content-between mb-3">
                 <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openEquipModule('hub')"><i class="bi bi-arrow-left me-1"></i>Equipment</button>
@@ -1822,44 +1344,28 @@
                 <div class="col-6"><button type="button" class="btn btn-soft-3d w-100 btn-sm py-2" onclick="openEquipModule('populasi')"><i class="bi bi-truck me-1"></i>Populasi Unit</button></div>
                 <div class="col-6"><button type="button" class="btn btn-primary-3d btn-block-3d w-100 btn-sm py-2" onclick="openEquipModule('hm')"><i class="bi bi-speedometer2 me-1"></i>HM Unit</button></div>
               </div>
-
               <h4 class="font-display mb-3" style="font-weight:800;">Historical PI Unit <span class="badge badge-soft-blue ms-1" id="piCountBadge">0</span></h4>
               <div class="row g-2 mb-3">
-                <div class="col-12 col-md-6">
-                  <div class="input-icon-group">
-                    <i class="bi bi-search input-icon-left"></i>
-                    <input type="text" class="form-control input-with-icon" id="searchPI" placeholder="Cari Code Unit, Model, Inspector, Temuan..." oninput="filterPI()">
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <select class="form-select" id="filterPISection" onchange="filterPI()"><option value="">Semua Section</option></select>
-                </div>
-                <div class="col-6 col-md-3">
-                  <select class="form-select" id="filterPIStatus" onchange="filterPI()"><option value="">Semua Status</option></select>
-                </div>
+                <div class="col-12 col-md-6"><div class="input-icon-group"><i class="bi bi-search input-icon-left"></i><input type="text" class="form-control input-with-icon" id="searchPI" placeholder="Cari Code Unit, Model, Inspector, Temuan..." oninput="filterPI()"></div></div>
+                <div class="col-6 col-md-3"><select class="form-select" id="filterPISection" onchange="filterPI()"><option value="">Semua Section</option></select></div>
+                <div class="col-6 col-md-3"><select class="form-select" id="filterPIStatus" onchange="filterPI()"><option value="">Semua Status</option></select></div>
               </div>
               <div class="row g-3 g-md-4" id="piGrid"></div>
-              <div class="text-center mt-4" id="piLoadMoreWrap" style="display:none;">
-                <button type="button" class="btn btn-soft-3d px-4" onclick="loadMorePI()">Tampilkan Lebih Banyak</button>
-              </div>
+              <div class="text-center mt-4" id="piLoadMoreWrap" style="display:none;"><button type="button" class="btn btn-soft-3d px-4" onclick="loadMorePI()">Tampilkan Lebih Banyak</button></div>
             </div>
             <div id="equip-pi-detail" style="display:none;"></div>
           </section>
 
-          <!-- ===============================================================
-               TAB 5: PROFIL SAYA (DATABASE_PROFIL + UBAH SANDI + UPLOAD DRIVE)
-               =============================================================== -->
+          <!-- TAB 5: PROFIL SAYA -->
           <section id="tab-profil" class="portal-tab fade-in" style="display:none;">
             <div class="profile-shell">
 
-              <!-- SUBVIEW 5.1: RINGKASAN PROFIL 3D -->
+              <!-- SUBVIEW 5.1: RINGKASAN PROFIL -->
               <div id="profil-overview">
                 <div class="d-flex align-items-center justify-content-between mb-3">
                   <div style="width:40px;"></div>
                   <h4 class="font-display mb-0" style="font-weight:800;">Profil Saya</h4>
-                  <button type="button" class="topbar-icon-btn" onclick="onProfileGearClick()" title="Pengaturan / Admin">
-                    <i class="bi bi-gear-fill"></i>
-                  </button>
+                  <button type="button" class="topbar-icon-btn" onclick="onProfileGearClick()" title="Pengaturan / Admin"><i class="bi bi-gear-fill"></i></button>
                 </div>
 
                 <div class="text-center mb-4">
@@ -1877,24 +1383,20 @@
                   </button>
                 </div>
 
-                <div class="profile-stats-card mb-4">
+                <div class="profile-stats-card mb-3">
                   <div class="profile-stat-col">
                     <i class="bi bi-person-check-fill profile-stat-icon"></i>
-                    <div>
-                      <div class="profile-stat-val" id="profilPctVal">...</div>
-                      <div class="profile-stat-lbl" id="profilPctStatus">Kelengkapan</div>
-                    </div>
+                    <div><div class="profile-stat-val" id="profilPctVal">...</div><div class="profile-stat-lbl" id="profilPctStatus">Kelengkapan</div></div>
                   </div>
                   <div class="profile-stat-col">
                     <i class="bi bi-card-checklist profile-stat-icon"></i>
-                    <div>
-                      <div class="profile-stat-val" id="profilPermitVal">...</div>
-                      <div class="profile-stat-lbl" id="profilPermitStatus">Permit BIB</div>
-                    </div>
+                    <div><div class="profile-stat-val" id="profilPermitVal">...</div><div class="profile-stat-lbl" id="profilPermitStatus">Permit BIB</div></div>
                   </div>
                 </div>
-<!-- BAR MASA AKTIF PERMIT MENCOLOK (MERAH KEDIP / KUNING / HIJAU) -->
+
+                <!-- BAR MASA AKTIF PERMIT MENCOLOK -->
                 <div id="profilPermitBarWrap"></div>
+
                 <div id="profilIncompleteBanner" class="neo-card p-3 mb-3 d-none" style="border-left: 5px solid var(--accent-royal); cursor:pointer;" onclick="openProfilSubview('edit')">
                   <div class="d-flex align-items-center justify-content-between gap-2">
                     <div class="small">
@@ -1915,6 +1417,7 @@
                     </div>
                     <i class="bi bi-chevron-right text-muted"></i>
                   </button>
+
                   <button type="button" class="profile-menu-bar" onclick="openProfilSubview('biodata')">
                     <div class="profile-bar-icon" style="background:linear-gradient(135deg,#38BDF8,#2563EB);"><i class="bi bi-person-vcard-fill"></i></div>
                     <div class="min-w-0 flex-grow-1">
@@ -1957,7 +1460,7 @@
               <div id="profil-biodata" style="display:none;">
                 <div class="d-flex align-items-center justify-content-between mb-3">
                   <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openProfilSubview('overview')"><i class="bi bi-arrow-left me-1"></i>Profil</button>
-                  <button type="button" class="btn btn-primary-3d btn-sm py-1 px-3" onclick="openProfilSubview('edit')"><i class="bi bi-pencil me-1"></i>Edit Data</button>
+                  <button type="button" class="btn btn-primary-3d btn-sm py-1 px-3" onclick="openUpdatePermitView('lain')"><i class="bi bi-pencil me-1"></i>Edit Data</button>
                 </div>
                 <div class="neo-card p-4" id="profilBiodataContent"></div>
               </div>
@@ -1966,18 +1469,18 @@
               <div id="profil-dokumen" style="display:none;">
                 <div class="d-flex align-items-center justify-content-between mb-3">
                   <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openProfilSubview('overview')"><i class="bi bi-arrow-left me-1"></i>Profil</button>
-                  <button type="button" class="btn btn-primary-3d btn-sm py-1 px-3" onclick="openProfilSubview('edit')"><i class="bi bi-upload me-1"></i>Perbarui Foto</button>
+                  <button type="button" class="btn btn-primary-3d btn-sm py-1 px-3" onclick="openUpdatePermitView('bib')"><i class="bi bi-upload me-1"></i>Perbarui Foto</button>
                 </div>
                 <div class="neo-card p-4" id="profilDokumenContent"></div>
               </div>
-<!-- SUBVIEW 5.3B: UPDATE PERMIT & DATA BARU (MANDIRI UNTUK SEMUA USER) -->
+
+              <!-- SUBVIEW 5.3B: UPDATE PERMIT & DATA BARU (MANDIRI) -->
               <div id="profil-update-permit" style="display:none;">
                 <div class="d-flex align-items-center justify-content-between mb-3">
                   <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openProfilSubview('overview')"><i class="bi bi-arrow-left me-1"></i>Profil</button>
                   <span class="font-display fw-bold text-accent">Update Permit &amp; Data</span>
                 </div>
 
-                <!-- PILIHAN JENIS DATA YANG INGIN DIUPDATE -->
                 <div class="d-flex gap-2 mb-3 flex-wrap">
                   <button type="button" class="btn btn-primary-3d btn-sm px-3 py-2" id="upTabBtnBib" onclick="switchUpdatePermitTab('bib')"><i class="bi bi-card-heading me-1"></i>Permit BIB</button>
                   <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2" id="upTabBtnDt" onclick="switchUpdatePermitTab('dt')"><i class="bi bi-tag-fill me-1"></i>Dangertag</button>
@@ -1985,15 +1488,11 @@
                   <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2" id="upTabBtnLain" onclick="switchUpdatePermitTab('lain')"><i class="bi bi-person-lines-fill me-1"></i>KTP &amp; Biodata</button>
                 </div>
 
-                <!-- TAB 1: UPDATE PERMIT BIB -->
                 <form id="upPaneBib" class="neo-card p-4" onsubmit="submitUpdatePermit('bib', event)">
                   <h6 class="font-display fw-bold text-accent mb-1"><i class="bi bi-card-heading me-1"></i>Perbarui Permit BIB</h6>
                   <p class="small text-muted mb-3">Jika Permit BIB baru sudah rilis &amp; diterima, perbarui tanggal masa aktif dan unggah foto permit terbarunya di sini.</p>
                   <div class="row g-3 mb-4">
-                    <div class="col-12">
-                      <label class="form-label">Tanggal Masa Aktif Permit BIB Baru *</label>
-                      <input type="date" class="form-control" id="upBibDate" required>
-                    </div>
+                    <div class="col-12"><label class="form-label">Tanggal Masa Aktif Permit BIB Baru *</label><input type="date" class="form-control" id="upBibDate" required></div>
                     <div class="col-12 col-md-6">
                       <label class="form-label">Foto Permit BIB Depan Baru</label>
                       <input type="file" class="form-control form-control-sm" id="upBibFront" accept="image/*" onchange="previewUploadImg(this, 'upBibFrontPrev')">
@@ -2008,7 +1507,6 @@
                   <button type="submit" class="btn btn-primary-3d w-100 py-2"><i class="bi bi-cloud-arrow-up-fill me-2"></i>Simpan Pembaruan Permit BIB</button>
                 </form>
 
-                <!-- TAB 2: UPDATE DANGERTAG -->
                 <form id="upPaneDt" class="neo-card p-4" style="display:none;" onsubmit="submitUpdatePermit('dt', event)">
                   <h6 class="font-display fw-bold text-accent mb-1"><i class="bi bi-tag-fill me-1"></i>Perbarui Dangertag</h6>
                   <p class="small text-muted mb-3">Perbarui status, tanggal masa aktif, dan foto Dangertag terbaru Anda.</p>
@@ -2021,10 +1519,7 @@
                         <option value="TIDAK PUNYA">TIDAK PUNYA</option>
                       </select>
                     </div>
-                    <div class="col-6" id="upDtDateWrap">
-                      <label class="form-label">Tanggal Berakhir Baru</label>
-                      <input type="date" class="form-control" id="upDtDate">
-                    </div>
+                    <div class="col-6" id="upDtDateWrap"><label class="form-label">Tanggal Berakhir Baru</label><input type="date" class="form-control" id="upDtDate"></div>
                     <div class="col-12" id="upDtPhotoWrap">
                       <label class="form-label">Foto Dangertag Depan Baru</label>
                       <input type="file" class="form-control form-control-sm" id="upDtPhoto" accept="image/*" onchange="previewUploadImg(this, 'upDtPhotoPrev')">
@@ -2034,7 +1529,6 @@
                   <button type="submit" class="btn btn-primary-3d w-100 py-2"><i class="bi bi-cloud-arrow-up-fill me-2"></i>Simpan Pembaruan Dangertag</button>
                 </form>
 
-                <!-- TAB 3: UPDATE PERMIT TIA -->
                 <form id="upPaneTia" class="neo-card p-4" style="display:none;" onsubmit="submitUpdatePermit('tia', event)">
                   <h6 class="font-display fw-bold text-accent mb-1"><i class="bi bi-card-checklist me-1"></i>Perbarui Permit TIA</h6>
                   <p class="small text-muted mb-3">Khusus karyawan yang memiliki atau baru menerima Permit TIA terbaru.</p>
@@ -2046,10 +1540,7 @@
                         <option value="PUNYA">PUNYA PERMIT TIA</option>
                       </select>
                     </div>
-                    <div class="col-6" id="upTiaDateWrap" style="display:none;">
-                      <label class="form-label">Tanggal Masa Aktif Baru</label>
-                      <input type="date" class="form-control" id="upTiaDate">
-                    </div>
+                    <div class="col-6" id="upTiaDateWrap" style="display:none;"><label class="form-label">Tanggal Masa Aktif Baru</label><input type="date" class="form-control" id="upTiaDate"></div>
                     <div class="col-12 col-md-6" id="upTiaFrontWrap" style="display:none;">
                       <label class="form-label">Foto Permit TIA Depan Baru</label>
                       <input type="file" class="form-control form-control-sm" id="upTiaFront" accept="image/*" onchange="previewUploadImg(this, 'upTiaFrontPrev')">
@@ -2064,35 +1555,16 @@
                   <button type="submit" class="btn btn-primary-3d w-100 py-2"><i class="bi bi-cloud-arrow-up-fill me-2"></i>Simpan Pembaruan Permit TIA</button>
                 </form>
 
-                <!-- TAB 4: UPDATE KTP, KONTAK & BIODATA -->
                 <form id="upPaneLain" class="neo-card p-4" style="display:none;" onsubmit="submitUpdatePermit('lain', event)">
                   <h6 class="font-display fw-bold text-accent mb-1"><i class="bi bi-person-lines-fill me-1"></i>Perbarui KTP &amp; Biodata</h6>
                   <p class="small text-muted mb-3">Perbarui data pribadi, nomor WA, email, atau unggah foto KTP terbaru Anda.</p>
                   <div class="row g-3 mb-4">
-                    <div class="col-6">
-                      <label class="form-label">NIK BIB</label>
-                      <input type="text" class="form-control text-uppercase" id="upNikBib">
-                    </div>
-                    <div class="col-6">
-                      <label class="form-label">Nomor WA</label>
-                      <input type="tel" class="form-control" id="upPhone">
-                    </div>
-                    <div class="col-12">
-                      <label class="form-label">Nama Lengkap</label>
-                      <input type="text" class="form-control text-uppercase" id="upName" required>
-                    </div>
-                    <div class="col-6">
-                      <label class="form-label">Jabatan</label>
-                      <input type="text" class="form-control text-uppercase" id="upPosition">
-                    </div>
-                    <div class="col-6">
-                      <label class="form-label">Perusahaan</label>
-                      <input type="text" class="form-control text-uppercase" id="upCompany" list="companyOptionsList">
-                    </div>
-                    <div class="col-12">
-                      <label class="form-label">Email</label>
-                      <input type="email" class="form-control" id="upEmail">
-                    </div>
+                    <div class="col-6"><label class="form-label">NIK BIB</label><input type="text" class="form-control text-uppercase" id="upNikBib"></div>
+                    <div class="col-6"><label class="form-label">Nomor WA</label><input type="tel" class="form-control" id="upPhone"></div>
+                    <div class="col-12"><label class="form-label">Nama Lengkap</label><input type="text" class="form-control text-uppercase" id="upName" required></div>
+                    <div class="col-6"><label class="form-label">Jabatan</label><input type="text" class="form-control text-uppercase" id="upPosition"></div>
+                    <div class="col-6"><label class="form-label">Perusahaan</label><input type="text" class="form-control text-uppercase" id="upCompany" list="companyOptionsList"></div>
+                    <div class="col-12"><label class="form-label">Email</label><input type="email" class="form-control" id="upEmail"></div>
                     <div class="col-12">
                       <label class="form-label">Foto KTP Baru (Opsional)</label>
                       <input type="file" class="form-control form-control-sm" id="upKtpPhoto" accept="image/*" onchange="previewUploadImg(this, 'upKtpPrev')">
@@ -2105,7 +1577,8 @@
                   </div>
                 </form>
               </div>
-              <!-- SUBVIEW 5.4: FORM EDIT & LENGKAPI PROFIL + TTD KANVAS + UPLOAD DRIVE -->
+
+              <!-- SUBVIEW 5.4: FORM EDIT LENGKAP + TTD KANVAS -->
               <div id="profil-edit" style="display:none;">
                 <div class="d-flex align-items-center justify-content-between mb-3">
                   <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openProfilSubview('overview')"><i class="bi bi-arrow-left me-1"></i>Batal</button>
@@ -2115,22 +1588,10 @@
                 <form id="profilEditForm" class="neo-card p-4" onsubmit="handleSaveProfile(event)">
                   <h6 class="font-display fw-bold text-accent mb-3"><i class="bi bi-person-lines-fill me-1"></i>Identitas &amp; Kontak</h6>
                   <div class="row g-3 mb-4">
-                    <div class="col-6">
-                      <label class="form-label">NIK</label>
-                      <input type="text" class="form-control" id="pfNik" readonly>
-                    </div>
-                    <div class="col-6">
-                      <label class="form-label">NIK BIB *</label>
-                      <input type="text" class="form-control text-uppercase" id="pfNikBib" placeholder="Contoh: C-012345">
-                    </div>
-                    <div class="col-12">
-                      <label class="form-label">Nama Lengkap *</label>
-                      <input type="text" class="form-control text-uppercase" id="pfName" required>
-                    </div>
-                    <div class="col-6">
-                      <label class="form-label">Jabatan</label>
-                      <input type="text" class="form-control text-uppercase" id="pfPosition">
-                    </div>
+                    <div class="col-6"><label class="form-label">NIK</label><input type="text" class="form-control" id="pfNik" readonly></div>
+                    <div class="col-6"><label class="form-label">NIK BIB *</label><input type="text" class="form-control text-uppercase" id="pfNikBib" placeholder="Contoh: C-012345"></div>
+                    <div class="col-12"><label class="form-label">Nama Lengkap *</label><input type="text" class="form-control text-uppercase" id="pfName" required></div>
+                    <div class="col-6"><label class="form-label">Jabatan</label><input type="text" class="form-control text-uppercase" id="pfPosition"></div>
                     <div class="col-6">
                       <label class="form-label">Perusahaan</label>
                       <input type="text" class="form-control text-uppercase" id="pfCompany" list="companyOptionsList">
@@ -2141,22 +1602,13 @@
                         <option value="CV. SUMBER REZEKI JAYA"></option>
                       </datalist>
                     </div>
-                    <div class="col-12 col-md-6">
-                      <label class="form-label">Nomor WhatsApp *</label>
-                      <input type="tel" class="form-control" id="pfPhone" placeholder="Contoh: 0812xxxxxxxx">
-                    </div>
-                    <div class="col-12 col-md-6">
-                      <label class="form-label">Email *</label>
-                      <input type="email" class="form-control" id="pfEmail" placeholder="nama@gmail.com">
-                    </div>
+                    <div class="col-12 col-md-6"><label class="form-label">Nomor WhatsApp *</label><input type="tel" class="form-control" id="pfPhone" placeholder="Contoh: 0812xxxxxxxx"></div>
+                    <div class="col-12 col-md-6"><label class="form-label">Email *</label><input type="email" class="form-control" id="pfEmail" placeholder="nama@gmail.com"></div>
                   </div>
 
                   <h6 class="font-display fw-bold text-accent mb-3"><i class="bi bi-calendar-check-fill me-1"></i>Masa Aktif Permit &amp; Dangertag</h6>
                   <div class="row g-3 mb-4">
-                    <div class="col-12">
-                      <label class="form-label">Masa Aktif Permit BIB *</label>
-                      <input type="date" class="form-control" id="pfPermitDate">
-                    </div>
+                    <div class="col-12"><label class="form-label">Masa Aktif Permit BIB *</label><input type="date" class="form-control" id="pfPermitDate"></div>
                     <div class="col-6">
                       <label class="form-label">Status Dangertag *</label>
                       <select class="form-select" id="pfDangertagType" onchange="toggleDangertagFields()">
@@ -2165,10 +1617,7 @@
                         <option value="TIDAK PUNYA">TIDAK PUNYA</option>
                       </select>
                     </div>
-                    <div class="col-6" id="pfDangertagDateWrap">
-                      <label class="form-label">Tgl Berakhir Dangertag</label>
-                      <input type="date" class="form-control" id="pfDangertagDate">
-                    </div>
+                    <div class="col-6" id="pfDangertagDateWrap"><label class="form-label">Tgl Berakhir Dangertag</label><input type="date" class="form-control" id="pfDangertagDate"></div>
                     <div class="col-6">
                       <label class="form-label">Status Permit TIA *</label>
                       <select class="form-select" id="pfPermitTiaStatus" onchange="toggleTiaFields()">
@@ -2176,66 +1625,37 @@
                         <option value="PUNYA">PUNYA PERMIT TIA</option>
                       </select>
                     </div>
-                    <div class="col-6" id="pfPermitTiaDateWrap" style="display:none;">
-                      <label class="form-label">Masa Aktif Permit TIA</label>
-                      <input type="date" class="form-control" id="pfPermitTiaDate">
-                    </div>
+                    <div class="col-6" id="pfPermitTiaDateWrap" style="display:none;"><label class="form-label">Masa Aktif Permit TIA</label><input type="date" class="form-control" id="pfPermitTiaDate"></div>
                   </div>
 
                   <h6 class="font-display fw-bold text-accent mb-2"><i class="bi bi-camera-fill me-1"></i>Upload Foto Dokumen (Otomatis Kompres Ringan)</h6>
                   <p class="small text-muted mb-3">Biarkan kosong jika tidak ingin mengganti foto yang sudah tersimpan.</p>
-
                   <div class="row g-3 mb-4">
-                    <div class="col-12 col-md-6">
-                      <label class="form-label d-flex justify-content-between"><span>Foto KTP *</span><span id="pfKtpStatus"></span></label>
-                      <input type="file" class="form-control form-control-sm" id="pfKtpPhoto" accept="image/*">
-                    </div>
-                    <div class="col-12 col-md-6">
-                      <label class="form-label d-flex justify-content-between"><span>Foto Permit BIB Depan *</span><span id="pfPermitFrontStatus"></span></label>
-                      <input type="file" class="form-control form-control-sm" id="pfPermitFrontPhoto" accept="image/*">
-                    </div>
-                    <div class="col-12 col-md-6">
-                      <label class="form-label d-flex justify-content-between"><span>Foto Permit BIB Belakang *</span><span id="pfPermitBackStatus"></span></label>
-                      <input type="file" class="form-control form-control-sm" id="pfPermitBackPhoto" accept="image/*">
-                    </div>
-                    <div class="col-12 col-md-6" id="pfDangertagPhotoWrap">
-                      <label class="form-label d-flex justify-content-between"><span>Foto Dangertag Depan *</span><span id="pfDangertagStatus"></span></label>
-                      <input type="file" class="form-control form-control-sm" id="pfDangertagPhoto" accept="image/*">
-                    </div>
-                    <div class="col-12 col-md-6" id="pfPermitTiaFrontWrap" style="display:none;">
-                      <label class="form-label d-flex justify-content-between"><span>Foto Permit TIA Depan</span><span id="pfPermitTiaFrontStatus"></span></label>
-                      <input type="file" class="form-control form-control-sm" id="pfPermitTiaFrontPhoto" accept="image/*">
-                    </div>
-                    <div class="col-12 col-md-6" id="pfPermitTiaBackWrap" style="display:none;">
-                      <label class="form-label d-flex justify-content-between"><span>Foto Permit TIA Belakang</span><span id="pfPermitTiaBackStatus"></span></label>
-                      <input type="file" class="form-control form-control-sm" id="pfPermitTiaBackPhoto" accept="image/*">
-                    </div>
+                    <div class="col-12 col-md-6"><label class="form-label d-flex justify-content-between"><span>Foto KTP *</span><span id="pfKtpStatus"></span></label><input type="file" class="form-control form-control-sm" id="pfKtpPhoto" accept="image/*"></div>
+                    <div class="col-12 col-md-6"><label class="form-label d-flex justify-content-between"><span>Foto Permit BIB Depan *</span><span id="pfPermitFrontStatus"></span></label><input type="file" class="form-control form-control-sm" id="pfPermitFrontPhoto" accept="image/*"></div>
+                    <div class="col-12 col-md-6"><label class="form-label d-flex justify-content-between"><span>Foto Permit BIB Belakang *</span><span id="pfPermitBackStatus"></span></label><input type="file" class="form-control form-control-sm" id="pfPermitBackPhoto" accept="image/*"></div>
+                    <div class="col-12 col-md-6" id="pfDangertagPhotoWrap"><label class="form-label d-flex justify-content-between"><span>Foto Dangertag Depan *</span><span id="pfDangertagStatus"></span></label><input type="file" class="form-control form-control-sm" id="pfDangertagPhoto" accept="image/*"></div>
+                    <div class="col-12 col-md-6" id="pfPermitTiaFrontWrap" style="display:none;"><label class="form-label d-flex justify-content-between"><span>Foto Permit TIA Depan</span><span id="pfPermitTiaFrontStatus"></span></label><input type="file" class="form-control form-control-sm" id="pfPermitTiaFrontPhoto" accept="image/*"></div>
+                    <div class="col-12 col-md-6" id="pfPermitTiaBackWrap" style="display:none;"><label class="form-label d-flex justify-content-between"><span>Foto Permit TIA Belakang</span><span id="pfPermitTiaBackStatus"></span></label><input type="file" class="form-control form-control-sm" id="pfPermitTiaBackPhoto" accept="image/*"></div>
                   </div>
 
                   <h6 class="font-display fw-bold text-accent mb-2 d-flex justify-content-between align-items-center">
-                    <span><i class="bi bi-pen-fill me-1"></i>Tanda Tangan Digital (TTD) *</span>
-                    <span id="pfTtdStatus"></span>
+                    <span><i class="bi bi-pen-fill me-1"></i>Tanda Tangan Digital (TTD) *</span><span id="pfTtdStatus"></span>
                   </h6>
-                  <div class="ttd-canvas-wrap mb-2">
-                    <canvas id="ttdCanvas"></canvas>
-                  </div>
+                  <div class="ttd-canvas-wrap mb-2"><canvas id="ttdCanvas"></canvas></div>
                   <div class="d-flex justify-content-between align-items-center mb-4">
                     <small class="text-muted">Goreskan tanda tangan di kotak putih di atas.</small>
                     <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="clearTtdCanvas()"><i class="bi bi-eraser-fill me-1"></i>Hapus TTD</button>
                   </div>
 
-                  <button type="submit" class="btn btn-primary-3d w-100 py-3">
-                    <i class="bi bi-cloud-arrow-up-fill me-2"></i>Simpan Profil &amp; Dokumen
-                  </button>
+                  <button type="submit" class="btn btn-primary-3d w-100 py-3"><i class="bi bi-cloud-arrow-up-fill me-2"></i>Simpan Profil &amp; Dokumen</button>
                 </form>
               </div>
 
             </div>
           </section>
 
-          <!-- ===============================================================
-               PANEL ADMINISTRATOR (4 SUB-TAB LENGKAP)
-               =============================================================== -->
+          <!-- PANEL ADMINISTRATOR -->
           <section id="tab-admin" class="portal-tab fade-in" style="display:none;">
             <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
               <div>
@@ -2251,109 +1671,62 @@
               <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2" id="admTabBtnSet" onclick="switchAdminSubTab('settings')"><i class="bi bi-image me-1"></i>Pengaturan &amp; Teks</button>
             </div>
 
-            <!-- Sub-tab 1: Menu & Link -->
             <div id="adm-sub-menu" class="neo-card p-3 p-md-4">
               <div class="row g-2 align-items-center mb-3">
-                <div class="col-12 col-md-4">
-                  <input type="text" class="form-control form-control-sm" id="admSearchMenu" placeholder="Cari judul menu..." oninput="renderAdminMenuTable()">
-                </div>
+                <div class="col-12 col-md-4"><input type="text" class="form-control form-control-sm" id="admSearchMenu" placeholder="Cari judul menu..." oninput="renderAdminMenuTable()"></div>
                 <div class="col-6 col-md-4">
                   <select class="form-select form-select-sm" id="admFilterMenuTab" onchange="renderAdminMenuTable()">
-                    <option value="">Semua Tab</option>
-                    <option value="HOME">HOME</option>
-                    <option value="ADMINISTRASI">ADMINISTRASI</option>
-                    <option value="SAFETY">SAFETY</option>
+                    <option value="">Semua Tab</option><option value="HOME">HOME</option><option value="ADMINISTRASI">ADMINISTRASI</option><option value="SAFETY">SAFETY</option>
                   </select>
                 </div>
-                <div class="col-6 col-md-4 text-end">
-                  <button type="button" class="btn btn-primary-3d btn-sm w-100 py-2" onclick="openMenuFormModal(null)"><i class="bi bi-plus-lg me-1"></i>Tambah Link / Menu</button>
-                </div>
+                <div class="col-6 col-md-4 text-end"><button type="button" class="btn btn-primary-3d btn-sm w-100 py-2" onclick="openMenuFormModal(null)"><i class="bi bi-plus-lg me-1"></i>Tambah Link / Menu</button></div>
               </div>
               <div class="table-responsive" style="max-height:60vh;">
                 <table class="table table-hover small">
-                  <thead>
-                    <tr>
-                      <th>Tab / Kategori</th>
-                      <th>Judul &amp; Target</th>
-                      <th>Urutan</th>
-                      <th>Status</th>
-                      <th class="text-end">Aksi</th>
-                    </tr>
-                  </thead>
+                  <thead><tr><th>Tab / Kategori</th><th>Judul &amp; Target</th><th>Urutan</th><th>Status</th><th class="text-end">Aksi</th></tr></thead>
                   <tbody id="admMenuTableBody"></tbody>
                 </table>
               </div>
             </div>
 
-            <!-- Sub-tab 2: Kelola Akun (DATABASE_MP) -->
             <div id="adm-sub-users" class="neo-card p-3 p-md-4" style="display:none;">
               <div class="row g-2 align-items-center mb-3">
-                <div class="col-7 col-md-8">
-                  <input type="text" class="form-control form-control-sm" id="admSearchUser" placeholder="Cari NIK, Nama, Jabatan..." oninput="renderAdminUsersTable()">
-                </div>
-                <div class="col-5 col-md-4 text-end">
-                  <button type="button" class="btn btn-primary-3d btn-sm w-100 py-2" onclick="openUserFormModal(null)"><i class="bi bi-person-plus-fill me-1"></i>Tambah Akun</button>
-                </div>
+                <div class="col-7 col-md-8"><input type="text" class="form-control form-control-sm" id="admSearchUser" placeholder="Cari NIK, Nama, Jabatan..." oninput="renderAdminUsersTable()"></div>
+                <div class="col-5 col-md-4 text-end"><button type="button" class="btn btn-primary-3d btn-sm w-100 py-2" onclick="openUserFormModal(null)"><i class="bi bi-person-plus-fill me-1"></i>Tambah Akun</button></div>
               </div>
               <div class="table-responsive" style="max-height:60vh;">
                 <table class="table table-hover small">
-                  <thead>
-                    <tr>
-                      <th>NIK</th>
-                      <th>Nama &amp; Jabatan</th>
-                      <th>Rules</th>
-                      <th class="text-end">Aksi</th>
-                    </tr>
-                  </thead>
+                  <thead><tr><th>NIK</th><th>Nama &amp; Jabatan</th><th>Rules</th><th class="text-end">Aksi</th></tr></thead>
                   <tbody id="admUsersTableBody"></tbody>
                 </table>
               </div>
             </div>
 
-            <!-- Sub-tab 3: Monitoring Data Profil & Download ZIP (DATABASE_PROFIL) -->
             <div id="adm-sub-profiles" class="neo-card p-3 p-md-4" style="display:none;">
               <div class="row g-2 mb-3">
-                <div class="col-12 col-md-4">
-                  <input type="text" class="form-control form-control-sm" id="admSearchProfil" placeholder="Cari NIK, Nama, NIK BIB, WA..." oninput="renderAdminProfilesTable()">
-                </div>
+                <div class="col-12 col-md-4"><input type="text" class="form-control form-control-sm" id="admSearchProfil" placeholder="Cari NIK, Nama, NIK BIB, WA..." oninput="renderAdminProfilesTable()"></div>
                 <div class="col-6 col-md-3">
                   <select class="form-select form-select-sm" id="admFilterProfilStatus" onchange="renderAdminProfilesTable()">
-                    <option value="">Semua Status</option>
-                    <option value="LENGKAP">Lengkap (100%)</option>
-                    <option value="BELUM">Belum Lengkap</option>
+                    <option value="">Semua Status</option><option value="LENGKAP">Lengkap (100%)</option><option value="BELUM">Belum Lengkap</option>
                   </select>
                 </div>
-                <div class="col-6 col-md-2">
-                  <select class="form-select form-select-sm" id="admFilterProfilPos" onchange="renderAdminProfilesTable()"><option value="">Semua Jabatan</option></select>
-                </div>
-                <div class="col-12 col-md-3">
-                  <select class="form-select form-select-sm" id="admFilterProfilComp" onchange="renderAdminProfilesTable()"><option value="">Semua Perusahaan</option></select>
-                </div>
+                <div class="col-6 col-md-2"><select class="form-select form-select-sm" id="admFilterProfilPos" onchange="renderAdminProfilesTable()"><option value="">Semua Jabatan</option></select></div>
+                <div class="col-12 col-md-3"><select class="form-select form-select-sm" id="admFilterProfilComp" onchange="renderAdminProfilesTable()"><option value="">Semua Perusahaan</option></select></div>
               </div>
               <div class="small text-muted fw-semibold mb-2" id="admProfilSummaryText">Memuat data profil...</div>
               <div class="table-responsive" style="max-height:60vh;">
                 <table class="table table-hover small">
-                  <thead>
-                    <tr>
-                      <th>NIK &amp; Nama</th>
-                      <th>Kontak &amp; Permit</th>
-                      <th>Status</th>
-                      <th class="text-end">Aksi</th>
-                    </tr>
-                  </thead>
+                  <thead><tr><th>NIK &amp; Nama</th><th>Kontak &amp; Permit</th><th>Status</th><th class="text-end">Aksi</th></tr></thead>
                   <tbody id="admProfilesTableBody"></tbody>
                 </table>
               </div>
             </div>
 
-            <!-- Sub-tab 4: Pengaturan, Teks Home & Gambar -->
             <div id="adm-sub-settings" class="neo-card p-3 p-md-4" style="display:none;">
               <p class="small text-muted mb-3">Ubah teks halaman Home, nomor WhatsApp Admin, link aplikasi, atau URL gambar Google Drive (akses <b>Anyone with the link</b>). Semua perubahan langsung tersimpan ke tab <code>PENGATURAN</code>.</p>
               <form id="admSettingsForm" onsubmit="saveAdminSettings(event)">
                 <div class="row g-3" id="admSettingsFields"></div>
-                <div class="mt-4 text-end">
-                  <button type="submit" class="btn btn-primary-3d px-4"><i class="bi bi-save me-2"></i>Simpan Pengaturan</button>
-                </div>
+                <div class="mt-4 text-end"><button type="submit" class="btn btn-primary-3d px-4"><i class="bi bi-save me-2"></i>Simpan Pengaturan</button></div>
               </form>
             </div>
           </section>
@@ -2363,28 +1736,18 @@
 
       <!-- BOTTOM NAVIGATION MOBILE -->
       <nav class="bottom-nav" id="mobileBottomNav">
-        <button type="button" class="nav-item active" data-tab="home" onclick="switchTab('home')">
-          <i class="bi bi-house-door-fill"></i><span>Home</span>
-        </button>
-        <button type="button" class="nav-item" data-tab="administrasi" onclick="switchTab('administrasi')">
-          <i class="bi bi-briefcase-fill"></i><span>Admin</span>
-        </button>
-        <button type="button" class="nav-item" data-tab="safety" onclick="switchTab('safety')">
-          <i class="bi bi-shield-check"></i><span>Safety</span>
-        </button>
-        <button type="button" class="nav-item" data-tab="equipment" onclick="switchTab('equipment')">
-          <i class="bi bi-truck-front-fill"></i><span>Unit</span>
-        </button>
-        <button type="button" class="nav-item" data-tab="profil" onclick="switchTab('profil')">
-          <i class="bi bi-person-badge-fill"></i><span>Profil</span>
-        </button>
+        <button type="button" class="nav-item active" data-tab="home" onclick="switchTab('home')"><i class="bi bi-house-door-fill"></i><span>Home</span></button>
+        <button type="button" class="nav-item" data-tab="administrasi" onclick="switchTab('administrasi')"><i class="bi bi-briefcase-fill"></i><span>Admin</span></button>
+        <button type="button" class="nav-item" data-tab="safety" onclick="switchTab('safety')"><i class="bi bi-shield-check"></i><span>Safety</span></button>
+        <button type="button" class="nav-item" data-tab="equipment" onclick="switchTab('equipment')"><i class="bi bi-truck-front-fill"></i><span>Unit</span></button>
+        <button type="button" class="nav-item" data-tab="profil" onclick="switchTab('profil')"><i class="bi bi-person-badge-fill"></i><span>Profil</span></button>
       </nav>
     </div>
 
   </div>
 <!-- ==================== BATAS BAGIAN 1 ==================== -->
   <!-- =====================================================================
-       LOGIKA JAVASCRIPT TERPADU SAKU FABRIKASI v2.1 (HOME EDITABLE + PROFIL)
+       LOGIKA JAVASCRIPT TERPADU SAKU FABRIKASI v2.2 (CLEAN & COMPLETE)
        ===================================================================== -->
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbyfPEUHwGbUBG8yVfAj_XWw5kjkjsfu5YGduYzjaWNJPEU_SILkmsoWxgzJ4SxHsPfP/exec";
@@ -2406,7 +1769,6 @@
 
     const SLAB_VARIANTS = ["slab-sky", "slab-royal", "slab-indigo", "slab-ice"];
 
-    // Teks Halaman Home (Default persis referensi & bisa diubah Administrator)
     const HOME_TEXT_FIELDS = [
       { key: "HOME_BRAND",     el: "homeBrandText", label: "Nama Brand Kiri Atas",       def: "SakuFabrikasi" },
       { key: "HOME_TITLE_1",   el: "homeTitle1",    label: "Headline Baris 1",           def: "Better Ideas." },
@@ -2452,7 +1814,7 @@
     // =========================================================================
     // API & HELPER UMUM
     // =========================================================================
-async function callApi(action, payload = {}) {
+    async function callApi(action, payload = {}) {
       const resp = await fetch(API_URL, {
         method: "POST",
         redirect: "follow",
@@ -2598,7 +1960,7 @@ async function callApi(action, payload = {}) {
       refreshPortalData(false);
     };
 
-function showLoginScreen() {
+    function showLoginScreen() {
       document.body.classList.remove("portal-active");
       document.getElementById("portalShell").style.display = "none";
       document.getElementById("loginView").style.display = "flex";
@@ -2747,7 +2109,7 @@ function showLoginScreen() {
     // =========================================================================
     // MASUK PORTAL & NAVIGASI TAB
     // =========================================================================
-function enterPortal() {
+    function enterPortal() {
       document.body.classList.add("portal-active");
       document.getElementById("loginView").style.display = "none";
       document.getElementById("portalShell").style.display = "block";
@@ -2884,7 +2246,7 @@ function enterPortal() {
 
       return `
         <div class="col-12 col-md-6">
- <button type="button" class="slab-menu-card ${variant}" data-menu-judul="${esc(String(m.JUDUL || '').toUpperCase())}" onclick="openMenuTarget('${esc(m.ID)}')">
+          <button type="button" class="slab-menu-card ${variant}" data-menu-judul="${esc(String(m.JUDUL || '').toUpperCase())}" onclick="openMenuTarget('${esc(m.ID)}')">
             <div class="slab-icon-stage">
               <i class="bi ${esc(m.IKON || 'bi-grid-fill')}"></i>
               <span class="slab-mini-dot"><i class="bi ${miniIcon}"></i></span>
@@ -2908,7 +2270,6 @@ function enterPortal() {
       el.innerHTML = list.map((m, i) => buildSlabCardHtml(m, i, variantOffset)).join("");
     }
 
-    // Terapkan seluruh teks dinamis halaman Home dari tab PENGATURAN
     function renderHomeCopy() {
       HOME_TEXT_FIELDS.forEach(f => {
         const el = document.getElementById(f.el);
@@ -2920,7 +2281,6 @@ function enterPortal() {
       });
     }
 
-    // Modal Cepat Edit Seluruh Teks Home Khusus Administrator
     function openEditHomeTextModal() {
       if (!currentUser || currentUser.rules !== "ADMINISTRATOR") return;
       const fieldsHtml = HOME_TEXT_FIELDS.map(f => {
@@ -2967,11 +2327,8 @@ function enterPortal() {
 
     function renderAllPortalViews() {
       const activeMenus = portalMenus.filter(canSeeMenu);
-
-      // Terapkan teks halaman Home (default referensi / hasil edit Admin)
       renderHomeCopy();
 
-      // Logo Sinergy 3D Melayang
       const homeBannerContainer = document.getElementById("homeBannerContainer");
       const bannerSrc = portalSettings.BANNER_HOME ? formatImgUrl(portalSettings.BANNER_HOME, 800) : "sinergy.png";
       homeBannerContainer.innerHTML = `<div class="sinergy-hero-3d"><img src="${esc(bannerSrc)}" alt="Synergy To Be Number 1" loading="lazy" onerror="this.parentElement.style.display='none'"></div>`;
@@ -2984,7 +2341,6 @@ function enterPortal() {
       document.getElementById("adminPosterBox").innerHTML = renderPosterHtml(portalSettings.POSTER_ADMIN, "Poster 5R");
       document.getElementById("safetyPosterBox").innerHTML = renderPosterHtml(portalSettings.POSTER_SAFETY, "Poster SOP Safety");
 
-      // HOME — Dock Akses Cepat Bawah (Gaya Kartu Putih Bersekat Tipis Persis Referensi)
       const homeQuick = activeMenus.filter(m => m.TAB === "HOME");
       document.getElementById("homeQuickAccessGrid").innerHTML = homeQuick.map(m => `
         <button type="button" class="ref-quick-item" onclick="openMenuTarget('${esc(m.ID)}')">
@@ -3531,7 +2887,7 @@ function enterPortal() {
     }
 
     // =========================================================================
-    // MODUL 5: HALAMAN PROFIL SAYA (DATABASE_PROFIL + TTD + DRIVE + UBAH SANDI)
+    // MODUL 5: HALAMAN PROFIL SAYA + BAR PERMIT DINAMIS + UPDATE MANDIRI
     // =========================================================================
     function onProfileGearClick() {
       if (currentUser && currentUser.rules === "ADMINISTRATOR") {
@@ -3542,7 +2898,7 @@ function enterPortal() {
       }
     }
 
-async function loadUserProfile(force = false, promptIfIncomplete = false) {
+    async function loadUserProfile(force = false, promptIfIncomplete = false) {
       if (!currentUser) return;
 
       if (!currentProfile) {
@@ -3592,7 +2948,7 @@ async function loadUserProfile(force = false, promptIfIncomplete = false) {
       document.getElementById("profilPermitVal").innerText = "...";
     }
 
-    // Hitung status Masa Aktif Permit: <=3 bln (<=90 hr) MERAH KEDIP, 3-5 bln (91-150 hr) KUNING, >5 bln (>150 hr) HIJAU
+    // Status Masa Aktif Permit: <=3 bln (<=90 hr) MERAH KEDIP, 3-5 bln (91-150 hr) KUNING, >5 bln (>150 hr) HIJAU
     function getPermitHealth(permitDateStr) {
       if (!permitDateStr || permitDateStr === "-") {
         return { level: "empty", text: "Kosong", label: "Belum Diisi", daysLeft: null, pct: 0, subText: "Tanggal Masa Aktif Permit BIB belum diisi" };
@@ -3662,12 +3018,12 @@ async function loadUserProfile(force = false, promptIfIncomplete = false) {
       document.getElementById("profilPermitVal").innerText = ph.text;
       document.getElementById("profilPermitStatus").innerText = ph.label;
 
-      // Render Bar Masa Aktif Permit Mencolok
+      // Render Bar Masa Aktif Permit Mencolok + Tombol Cepat Update
       const barClassMap = { red: "permit-bar-red", yellow: "permit-bar-yellow", green: "permit-bar-green", empty: "permit-bar-empty" };
       const barIconMap = { red: "bi-exclamation-triangle-fill", yellow: "bi-clock-history", green: "bi-shield-check", empty: "bi-calendar-x" };
       const barWrap = document.getElementById("profilPermitBarWrap");
       if (barWrap) {
-barWrap.innerHTML = `
+        barWrap.innerHTML = `
           <div class="permit-status-bar ${barClassMap[ph.level]}">
             <div class="permit-bar-top">
               <div class="permit-bar-title"><i class="bi ${barIconMap[ph.level]}"></i><span>Masa Aktif Permit</span></div>
@@ -3683,6 +3039,7 @@ barWrap.innerHTML = `
               <span>${ph.level === "red" ? "Permit Baru Sudah Rilis? Update Sekarang" : "Update Foto & Tanggal Permit"}</span>
             </button>
           </div>`;
+      }
 
       const banner = document.getElementById("profilIncompleteBanner");
       if (!p.isComplete) {
@@ -3714,7 +3071,7 @@ barWrap.innerHTML = `
           <div class="detail-row"><span class="detail-label">Permit TIA</span><span class="detail-val">${esc(p.permitTiaDate || "TIDAK PUNYA")}</span></div>
         </div>`;
 
-const docs = [
+      const docs = [
         { label: "Tanda Tangan (TTD)", url: p.ttdUrl, action: "openProfilSubview('edit')" },
         { label: "Foto KTP", url: p.ktpUrl, action: "openUpdatePermitView('lain')" },
         { label: "Permit BIB (Depan)", url: p.permitFrontUrl, action: "openUpdatePermitView('bib')" },
@@ -3761,7 +3118,6 @@ const docs = [
         if (res.isConfirmed) {
           openProfilSubview("edit");
         } else {
-          // Jika dilewati sementara, tetap cek peringatan masa aktif permit (jika merah)
           checkAndPromptPermitWarning(prof);
         }
       });
@@ -3791,7 +3147,6 @@ const docs = [
         allowOutsideClick: false
       }).then(res => {
         if (res.isConfirmed) {
-          // Notif hilang, bar merah tetap kedip-kedip sampai tanggal permit diperbarui
           localStorage.setItem(ackKey, "SUDAH");
           Swal.fire({
             toast: true, position: "top-end", icon: "success",
@@ -3824,7 +3179,8 @@ const docs = [
         }
       }, 220);
     }
-function openProfilSubview(sub) {
+
+    function openProfilSubview(sub) {
       ["overview", "biodata", "dokumen", "update-permit", "edit"].forEach(s => {
         const el = document.getElementById("profil-" + s);
         if (el) el.style.display = (s === sub) ? "block" : "none";
@@ -3894,18 +3250,15 @@ function openProfilSubview(sub) {
         company: currentUser ? currentUser.company : "PT. PUTRA PERKASA ABADI"
       };
 
-      // Reset file inputs
       ["upBibFront", "upBibBack", "upDtPhoto", "upTiaFront", "upTiaBack", "upKtpPhoto"].forEach(id => {
         const inp = document.getElementById(id);
         if (inp) inp.value = "";
       });
 
-      // Tab 1: Permit BIB
       document.getElementById("upBibDate").value = (/^\d{4}-\d{2}-\d{2}$/.test(p.permitDate || "")) ? p.permitDate : "";
       setExistingPreview("upBibFrontPrev", p.permitFrontUrl, "Belum ada foto Permit BIB Depan");
       setExistingPreview("upBibBackPrev", p.permitBackUrl, "Belum ada foto Permit BIB Belakang");
 
-      // Tab 2: Dangertag
       const dtRaw = String(p.dangertagDate || "").toUpperCase();
       const dtMatch = dtRaw.match(/(\d{4}-\d{2}-\d{2})/);
       if (dtRaw.includes("TIDAK PUNYA")) {
@@ -3921,7 +3274,6 @@ function openProfilSubview(sub) {
       toggleUpDtFields();
       setExistingPreview("upDtPhotoPrev", p.dangertagFrontUrl, "Belum ada foto Dangertag Depan");
 
-      // Tab 3: Permit TIA
       const tiaRaw = String(p.permitTiaDate || "").toUpperCase();
       const tiaMatch = tiaRaw.match(/(\d{4}-\d{2}-\d{2})/);
       if (tiaMatch) {
@@ -3935,7 +3287,6 @@ function openProfilSubview(sub) {
       setExistingPreview("upTiaFrontPrev", p.permitTiaFrontUrl, "Belum ada foto Permit TIA Depan");
       setExistingPreview("upTiaBackPrev", p.permitTiaBackUrl, "Belum ada foto Permit TIA Belakang");
 
-      // Tab 4: KTP & Biodata
       document.getElementById("upNikBib").value = p.nikBib || "";
       document.getElementById("upPhone").value = p.phone || "";
       document.getElementById("upName").value = p.name || "";
@@ -4006,12 +3357,10 @@ function openProfilSubview(sub) {
         currentProfile = res.profile;
         try { sessionStorage.setItem("saku_profile_" + currentUser.nik, JSON.stringify(currentProfile)); } catch (err) {}
 
-        // Hapus status ack permit lama jika tanggal Permit BIB berubah
         if (section === "bib" && oldPermitDate && oldPermitDate !== currentProfile.permitDate) {
           localStorage.removeItem(`saku_permit_ack_${currentUser.nik}_${oldPermitDate}`);
         }
 
-        // Sinkronkan jika biodata (nama/jabatan/company) ikut diperbarui
         if (section === "lain") {
           currentUser.nama = currentProfile.name;
           currentUser.jabatan = currentProfile.position;
@@ -4040,6 +3389,213 @@ function openProfilSubview(sub) {
         Swal.fire({ icon: "error", title: "Gagal Memperbarui", text: err.message, confirmButtonColor: "#2563EB" });
       }
     }
+
+    // --- FORM EDIT PROFIL LENGKAP & KANVAS TTD ---
+    function setDocBadge(elId, hasFile) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.innerHTML = hasFile
+        ? `<span class="badge badge-soft-ok">Tersimpan</span>`
+        : `<span class="badge badge-soft-warn">Kosong</span>`;
+    }
+
+    function populateProfileEditForm() {
+      const p = currentProfile || {
+        nik: currentUser ? currentUser.nik : "",
+        name: currentUser ? currentUser.nama : "",
+        position: currentUser ? currentUser.jabatan : "",
+        company: currentUser ? currentUser.company : "PT. PUTRA PERKASA ABADI"
+      };
+
+      document.getElementById("pfNik").value = p.nik || "";
+      document.getElementById("pfNikBib").value = p.nikBib || "";
+      document.getElementById("pfName").value = p.name || "";
+      document.getElementById("pfPosition").value = p.position || "";
+      document.getElementById("pfCompany").value = p.company || "";
+      document.getElementById("pfPhone").value = p.phone || "";
+      document.getElementById("pfEmail").value = p.email || "";
+      document.getElementById("pfPermitDate").value = (/^\d{4}-\d{2}-\d{2}$/.test(p.permitDate || "")) ? p.permitDate : "";
+
+      const dtRaw = String(p.dangertagDate || "").toUpperCase();
+      const dtMatch = dtRaw.match(/(\d{4}-\d{2}-\d{2})/);
+      if (dtRaw.includes("TIDAK PUNYA")) {
+        document.getElementById("pfDangertagType").value = "TIDAK PUNYA";
+        document.getElementById("pfDangertagDate").value = "";
+      } else if (dtRaw.includes("TEMPORARY")) {
+        document.getElementById("pfDangertagType").value = "TEMPORARY";
+        document.getElementById("pfDangertagDate").value = dtMatch ? dtMatch[1] : "";
+      } else {
+        document.getElementById("pfDangertagType").value = "PERMANEN";
+        document.getElementById("pfDangertagDate").value = dtMatch ? dtMatch[1] : "";
+      }
+      toggleDangertagFields();
+
+      const tiaRaw = String(p.permitTiaDate || "").toUpperCase();
+      const tiaMatch = tiaRaw.match(/(\d{4}-\d{2}-\d{2})/);
+      if (tiaMatch) {
+        document.getElementById("pfPermitTiaStatus").value = "PUNYA";
+        document.getElementById("pfPermitTiaDate").value = tiaMatch[1];
+      } else {
+        document.getElementById("pfPermitTiaStatus").value = "TIDAK PUNYA";
+        document.getElementById("pfPermitTiaDate").value = "";
+      }
+      toggleTiaFields();
+
+      ["pfKtpPhoto", "pfPermitFrontPhoto", "pfPermitBackPhoto", "pfDangertagPhoto", "pfPermitTiaFrontPhoto", "pfPermitTiaBackPhoto"].forEach(id => {
+        const inp = document.getElementById(id);
+        if (inp) inp.value = "";
+      });
+      setDocBadge("pfKtpStatus", p.hasKtp);
+      setDocBadge("pfPermitFrontStatus", p.hasPermitFront);
+      setDocBadge("pfPermitBackStatus", p.hasPermitBack);
+      setDocBadge("pfDangertagStatus", p.hasDangertagFront);
+      setDocBadge("pfPermitTiaFrontStatus", p.hasPermitTiaFront);
+      setDocBadge("pfPermitTiaBackStatus", p.hasPermitTiaBack);
+      setDocBadge("pfTtdStatus", p.hasTtd);
+    }
+
+    function toggleDangertagFields() {
+      const val = document.getElementById("pfDangertagType").value;
+      const show = (val !== "TIDAK PUNYA");
+      document.getElementById("pfDangertagDateWrap").style.display = show ? "block" : "none";
+      document.getElementById("pfDangertagPhotoWrap").style.display = show ? "block" : "none";
+    }
+
+    function toggleTiaFields() {
+      const val = document.getElementById("pfPermitTiaStatus").value;
+      const show = (val === "PUNYA");
+      document.getElementById("pfPermitTiaDateWrap").style.display = show ? "block" : "none";
+      document.getElementById("pfPermitTiaFrontWrap").style.display = show ? "block" : "none";
+      document.getElementById("pfPermitTiaBackWrap").style.display = show ? "block" : "none";
+    }
+
+    function initTtdCanvas() {
+      ttdCanvas = document.getElementById("ttdCanvas");
+      if (!ttdCanvas) return;
+      const rect = ttdCanvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      ttdCanvas.width = Math.max(rect.width, 280) * dpr;
+      ttdCanvas.height = 170 * dpr;
+      ttdCtx = ttdCanvas.getContext("2d");
+      ttdCtx.scale(dpr, dpr);
+      ttdCtx.lineWidth = 2.6;
+      ttdCtx.lineCap = "round";
+      ttdCtx.lineJoin = "round";
+      ttdCtx.strokeStyle = "#0A1334";
+      ttdHasStroke = false;
+
+      if (ttdEventsBound) return;
+      ttdEventsBound = true;
+
+      const getPos = ev => {
+        const r = ttdCanvas.getBoundingClientRect();
+        const pt = ev.touches ? ev.touches[0] : ev;
+        return { x: pt.clientX - r.left, y: pt.clientY - r.top };
+      };
+      const startDraw = ev => {
+        ev.preventDefault();
+        ttdIsDrawing = true;
+        const p = getPos(ev);
+        ttdCtx.beginPath();
+        ttdCtx.moveTo(p.x, p.y);
+      };
+      const moveDraw = ev => {
+        if (!ttdIsDrawing) return;
+        ev.preventDefault();
+        const p = getPos(ev);
+        ttdCtx.lineTo(p.x, p.y);
+        ttdCtx.stroke();
+        ttdHasStroke = true;
+      };
+      const endDraw = () => { ttdIsDrawing = false; };
+
+      ttdCanvas.addEventListener("mousedown", startDraw);
+      ttdCanvas.addEventListener("mousemove", moveDraw);
+      window.addEventListener("mouseup", endDraw);
+      ttdCanvas.addEventListener("touchstart", startDraw, { passive: false });
+      ttdCanvas.addEventListener("touchmove", moveDraw, { passive: false });
+      ttdCanvas.addEventListener("touchend", endDraw);
+    }
+
+    function clearTtdCanvas() {
+      if (!ttdCanvas || !ttdCtx) return;
+      ttdCtx.clearRect(0, 0, ttdCanvas.width, ttdCanvas.height);
+      ttdHasStroke = false;
+    }
+
+    async function handleSaveProfile(e) {
+      e.preventDefault();
+      Swal.fire({ title: "Mengompresi & Menyimpan...", text: "Mohon tunggu, dokumen sedang dikirim ke Google Drive.", allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+
+      try {
+        const oldPermitDate = currentProfile ? currentProfile.permitDate : "";
+        const dtType = document.getElementById("pfDangertagType").value;
+        const dtDate = document.getElementById("pfDangertagDate").value.trim();
+        let finalDangertag = "TIDAK PUNYA";
+        if (dtType !== "TIDAK PUNYA") {
+          finalDangertag = dtDate ? `${dtDate} (${dtType})` : dtType;
+        }
+
+        const tiaStatus = document.getElementById("pfPermitTiaStatus").value;
+        const tiaDate = document.getElementById("pfPermitTiaDate").value.trim();
+        const finalTia = (tiaStatus === "PUNYA" && tiaDate) ? tiaDate : "TIDAK PUNYA";
+
+        const [ktpPhoto, permitFrontPhoto, permitBackPhoto, dangertagFrontPhoto, permitTiaFrontPhoto, permitTiaBackPhoto] = await Promise.all([
+          compressImageFile(document.getElementById("pfKtpPhoto").files[0]),
+          compressImageFile(document.getElementById("pfPermitFrontPhoto").files[0]),
+          compressImageFile(document.getElementById("pfPermitBackPhoto").files[0]),
+          compressImageFile(document.getElementById("pfDangertagPhoto").files[0]),
+          compressImageFile(document.getElementById("pfPermitTiaFrontPhoto").files[0]),
+          compressImageFile(document.getElementById("pfPermitTiaBackPhoto").files[0])
+        ]);
+
+        const signature = (ttdHasStroke && ttdCanvas) ? ttdCanvas.toDataURL("image/png") : "";
+
+        const profilePayload = {
+          originalNik: currentUser.nik,
+          nik: currentUser.nik,
+          nikBib: document.getElementById("pfNikBib").value.trim().toUpperCase(),
+          name: document.getElementById("pfName").value.trim().toUpperCase(),
+          position: document.getElementById("pfPosition").value.trim().toUpperCase(),
+          company: document.getElementById("pfCompany").value.trim().toUpperCase(),
+          phone: document.getElementById("pfPhone").value.trim(),
+          email: document.getElementById("pfEmail").value.trim(),
+          permitDate: document.getElementById("pfPermitDate").value.trim(),
+          dangertagDate: finalDangertag,
+          permitTiaDate: finalTia,
+          signature, ktpPhoto, permitFrontPhoto, permitBackPhoto,
+          dangertagFrontPhoto, permitTiaFrontPhoto, permitTiaBackPhoto
+        };
+
+        const res = await callApi("saveUserProfile", { profile: profilePayload });
+        currentProfile = res.profile;
+        try { sessionStorage.setItem("saku_profile_" + currentUser.nik, JSON.stringify(currentProfile)); } catch (err) {}
+
+        if (oldPermitDate && oldPermitDate !== currentProfile.permitDate) {
+          localStorage.removeItem(`saku_permit_ack_${currentUser.nik}_${oldPermitDate}`);
+        }
+
+        currentUser.nama = currentProfile.name;
+        currentUser.jabatan = currentProfile.position;
+        currentUser.company = currentProfile.company;
+        const serialized = JSON.stringify(currentUser);
+        if (localStorage.getItem("saku_user")) {
+          localStorage.setItem("saku_user", serialized);
+          localStorage.setItem("weldcare_user", serialized);
+        } else {
+          sessionStorage.setItem("saku_user", serialized);
+          sessionStorage.setItem("weldcare_user", serialized);
+        }
+        syncUserHeaderLabels();
+        renderProfileViews();
+        openProfilSubview("overview");
+
+        Swal.fire({ icon: "success", title: "Tersimpan!", text: res.message, confirmButtonColor: "#2563EB" });
+      } catch (err) {
+        Swal.fire({ icon: "error", title: "Gagal Menyimpan", text: err.message, confirmButtonColor: "#2563EB" });
+      }
+    }
+
     // --- UBAH KATA SANDI (TAMPIL SANDI LAMA OTOMATIS DARI DATABASE_MP) ---
     async function openChangePasswordModal() {
       if (!currentUser) return;
@@ -4110,7 +3666,7 @@ function openProfilSubview(sub) {
       Swal.fire({
         icon: "question",
         title: "Keluar dari SAKU FABRIKASI?",
-        text: "Sesi login Anda di seluruh aplikasi akan diakhiri.",
+        text: "Sesi login Anda di seluruh aplikasi ekosistem (SAKU, Weldcare, APD & Tools, IKK-SOP) akan diakhiri.",
         showCancelButton: true,
         confirmButtonColor: "#2563EB",
         cancelButtonColor: "#64748B",
@@ -4470,7 +4026,7 @@ function openProfilSubview(sub) {
             <div class="detail-row"><span class="detail-label">Email</span><span class="detail-val">${esc(p.email || "-")}</span></div>
             <div class="detail-row"><span class="detail-label">Permit BIB</span><span class="detail-val">${esc(p.permitDate || "-")}</span></div>
             <div class="detail-row"><span class="detail-label">Dangertag</span><span class="detail-val">${esc(p.dangertagDate || "-")}</span></div>
-            <div class="detail-row"><span class="detail-label">Permit TIA</span><span class="detail-val">${esc(p.permitTiaDate || "-")}</span></div>
+            <div class="detail-row"><span class="detail-label">Permit TIA</span><span class="detail-val">${esc(p.permitTiaDate || "TIDAK PUNYA")}</span></div>
           </div>
           <div class="text-start small fw-bold text-accent mb-2">Pratinjau Dokumen (Klik untuk Lihat Foto)</div>
           <div class="d-flex flex-wrap gap-2 mb-3">
@@ -4579,7 +4135,6 @@ function openProfilSubview(sub) {
         merged.push({ KUNCI: k, NILAI: row.NILAI || "", KETERANGAN: row.KETERANGAN || "" });
       });
 
-      // Pastikan seluruh field teks Home muncul di form Pengaturan meski belum ada di sheet
       HOME_TEXT_FIELDS.forEach(f => {
         if (!existingMap[f.key]) {
           merged.push({
