@@ -1012,7 +1012,144 @@
     .swal2-title { font-family: 'Outfit', sans-serif !important; font-weight: 800 !important; }
     .swal2-input, .swal2-select { background: var(--surface-input) !important; color: var(--text-primary) !important; border: 1.5px solid var(--border-white-3d) !important; border-radius: 16px !important; }
     .swal2-confirm, .swal2-cancel { border-radius: 999px !important; font-weight: 700 !important; padding: 10px 24px !important; }
+/* FIX POSISI POPUP SWEETALERT2 AGAR PRESISI DI TENGAH (HP & PC DENGAN SIDEBAR) */
+    .swal2-container {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      padding: 16px !important;
+    }
+    @media (min-width: 992px) {
+      body.portal-active .swal2-container {
+        padding-left: 278px !important;
+      }
+    }
 
+    /* BAR MASA AKTIF PERMIT (MERAH KEDIP <=3 BLN, KUNING 3-5 BLN, HIJAU >5 BLN) */
+    .permit-status-bar {
+      border-radius: 22px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      border: 2px solid transparent;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+      transition: all 0.25s ease;
+    }
+    .permit-bar-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px;
+    }
+    .permit-bar-title {
+      font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 0.82rem;
+      letter-spacing: 0.9px; text-transform: uppercase; display: flex; align-items: center; gap: 7px;
+    }
+    .permit-bar-date { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 0.92rem; }
+    .permit-bar-track {
+      width: 100%; height: 11px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.30); overflow: hidden; margin-bottom: 7px;
+    }
+    .permit-bar-fill { height: 100%; border-radius: 999px; background: #FFFFFF; transition: width 0.5s ease; }
+    .permit-bar-sub {
+      font-size: 0.78rem; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+
+    /* HIJAU (> 5 Bulan) */
+    .permit-bar-green {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      color: #FFFFFF; border-color: #6EE7B7;
+      box-shadow: 0 6px 0 #047857, 0 14px 26px rgba(16, 185, 129, 0.36);
+    }
+
+    /* KUNING (3 s/d 5 Bulan) */
+    .permit-bar-yellow {
+      background: linear-gradient(135deg, #FACC15 0%, #EAB308 100%);
+      color: #1E1B08; border-color: #FEF08A;
+      box-shadow: 0 6px 0 #CA8A04, 0 14px 26px rgba(234, 179, 8, 0.38);
+    }
+    .permit-bar-yellow .permit-bar-track { background: rgba(30, 27, 8, 0.16); }
+    .permit-bar-yellow .permit-bar-fill { background: #1E1B08; }
+
+    /* MERAH KEDIP-KEDIP (<= 3 Bulan / Expired) */
+    .permit-bar-red {
+      background: linear-gradient(135deg, #FF2A4B 0%, #DC2626 100%);
+      color: #FFFFFF; border-color: #FCA5A5;
+      box-shadow: 0 6px 0 #991B1B, 0 14px 28px rgba(220, 38, 38, 0.50);
+      animation: permitBlinkRed 0.9s ease-in-out infinite;
+    }
+    @keyframes permitBlinkRed {
+      0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 6px 0 #991B1B, 0 14px 28px rgba(220, 38, 38, 0.55); }
+      50% { opacity: 0.62; transform: scale(0.99); box-shadow: 0 6px 0 #991B1B, 0 0 34px rgba(255, 42, 75, 0.92); }
+    }
+
+    /* KOSONG */
+    .permit-bar-empty {
+      background: var(--surface-card); color: var(--text-secondary);
+      border-color: var(--border-white-3d); box-shadow: var(--shadow-3d-soft);
+    }
+    .permit-bar-empty .permit-bar-track { background: var(--border-subtle); }
+    .permit-bar-empty .permit-bar-fill { background: var(--accent-primary); }
+
+    /* SOROTAN MENU PERPANJANGAN PERMIT DI TAB ADMINISTRASI */
+    .permit-target-highlight {
+      animation: targetPulseRing 0.9s ease-in-out 4;
+      outline: 3px solid #FACC15;
+      outline-offset: 4px;
+    }
+    @keyframes targetPulseRing {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    /* TOMBOL UPDATE PERMIT DI DALAM BAR MASA AKTIF */
+    .btn-permit-bar-update {
+      margin-top: 10px;
+      width: 100%;
+      padding: 8px 14px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.22);
+      color: inherit;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .btn-permit-bar-update:hover {
+      background: rgba(255, 255, 255, 0.34);
+      transform: translateY(-1px);
+    }
+    .permit-bar-yellow .btn-permit-bar-update {
+      border-color: rgba(30, 27, 8, 0.28);
+      background: rgba(30, 27, 8, 0.12);
+    }
+    .permit-bar-empty .btn-permit-bar-update {
+      border-color: var(--accent-soft-border);
+      background: var(--accent-soft-bg);
+      color: var(--accent-soft-text);
+    }
+
+    /* KOTAK PRATINJAU FOTO LAMA / BARU */
+    .upload-preview-box {
+      margin-top: 8px;
+      border-radius: 14px;
+      border: 1.5px dashed var(--border-white-3d);
+      background: var(--surface-subtle);
+      padding: 8px;
+      text-align: center;
+    }
+    .upload-preview-box img {
+      max-height: 115px;
+      max-width: 100%;
+      border-radius: 10px;
+      object-fit: contain;
+      cursor: zoom-in;
+      display: block;
+      margin: 0 auto;
+    }
     .lightbox-overlay {
       position: fixed; inset: 0; background: rgba(7, 12, 26, 0.92);
       z-index: 99999; display: none; align-items: center; justify-content: center;
@@ -1756,7 +1893,8 @@
                     </div>
                   </div>
                 </div>
-
+<!-- BAR MASA AKTIF PERMIT MENCOLOK (MERAH KEDIP / KUNING / HIJAU) -->
+                <div id="profilPermitBarWrap"></div>
                 <div id="profilIncompleteBanner" class="neo-card p-3 mb-3 d-none" style="border-left: 5px solid var(--accent-royal); cursor:pointer;" onclick="openProfilSubview('edit')">
                   <div class="d-flex align-items-center justify-content-between gap-2">
                     <div class="small">
@@ -1769,6 +1907,14 @@
 
                 <div class="font-display fw-bold mb-2 px-1" style="font-size:0.95rem;">Kelola Akun &amp; Berkas</div>
                 <div class="d-grid gap-3">
+                  <button type="button" class="profile-menu-bar" onclick="openUpdatePermitView('bib')">
+                    <div class="profile-bar-icon" style="background:linear-gradient(135deg,#10B981,#059669);"><i class="bi bi-arrow-repeat"></i></div>
+                    <div class="min-w-0 flex-grow-1">
+                      <div class="font-display fw-bold" style="font-size:0.96rem;">Update Permit &amp; Data Baru</div>
+                      <div class="small text-muted text-truncate">Perbarui tanggal &amp; foto Permit BIB, Dangertag, TIA, KTP &amp; Biodata</div>
+                    </div>
+                    <i class="bi bi-chevron-right text-muted"></i>
+                  </button>
                   <button type="button" class="profile-menu-bar" onclick="openProfilSubview('biodata')">
                     <div class="profile-bar-icon" style="background:linear-gradient(135deg,#38BDF8,#2563EB);"><i class="bi bi-person-vcard-fill"></i></div>
                     <div class="min-w-0 flex-grow-1">
@@ -1824,7 +1970,141 @@
                 </div>
                 <div class="neo-card p-4" id="profilDokumenContent"></div>
               </div>
+<!-- SUBVIEW 5.3B: UPDATE PERMIT & DATA BARU (MANDIRI UNTUK SEMUA USER) -->
+              <div id="profil-update-permit" style="display:none;">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openProfilSubview('overview')"><i class="bi bi-arrow-left me-1"></i>Profil</button>
+                  <span class="font-display fw-bold text-accent">Update Permit &amp; Data</span>
+                </div>
 
+                <!-- PILIHAN JENIS DATA YANG INGIN DIUPDATE -->
+                <div class="d-flex gap-2 mb-3 flex-wrap">
+                  <button type="button" class="btn btn-primary-3d btn-sm px-3 py-2" id="upTabBtnBib" onclick="switchUpdatePermitTab('bib')"><i class="bi bi-card-heading me-1"></i>Permit BIB</button>
+                  <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2" id="upTabBtnDt" onclick="switchUpdatePermitTab('dt')"><i class="bi bi-tag-fill me-1"></i>Dangertag</button>
+                  <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2" id="upTabBtnTia" onclick="switchUpdatePermitTab('tia')"><i class="bi bi-card-checklist me-1"></i>Permit TIA</button>
+                  <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2" id="upTabBtnLain" onclick="switchUpdatePermitTab('lain')"><i class="bi bi-person-lines-fill me-1"></i>KTP &amp; Biodata</button>
+                </div>
+
+                <!-- TAB 1: UPDATE PERMIT BIB -->
+                <form id="upPaneBib" class="neo-card p-4" onsubmit="submitUpdatePermit('bib', event)">
+                  <h6 class="font-display fw-bold text-accent mb-1"><i class="bi bi-card-heading me-1"></i>Perbarui Permit BIB</h6>
+                  <p class="small text-muted mb-3">Jika Permit BIB baru sudah rilis &amp; diterima, perbarui tanggal masa aktif dan unggah foto permit terbarunya di sini.</p>
+                  <div class="row g-3 mb-4">
+                    <div class="col-12">
+                      <label class="form-label">Tanggal Masa Aktif Permit BIB Baru *</label>
+                      <input type="date" class="form-control" id="upBibDate" required>
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <label class="form-label">Foto Permit BIB Depan Baru</label>
+                      <input type="file" class="form-control form-control-sm" id="upBibFront" accept="image/*" onchange="previewUploadImg(this, 'upBibFrontPrev')">
+                      <div class="upload-preview-box" id="upBibFrontPrev"></div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <label class="form-label">Foto Permit BIB Belakang Baru</label>
+                      <input type="file" class="form-control form-control-sm" id="upBibBack" accept="image/*" onchange="previewUploadImg(this, 'upBibBackPrev')">
+                      <div class="upload-preview-box" id="upBibBackPrev"></div>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary-3d w-100 py-2"><i class="bi bi-cloud-arrow-up-fill me-2"></i>Simpan Pembaruan Permit BIB</button>
+                </form>
+
+                <!-- TAB 2: UPDATE DANGERTAG -->
+                <form id="upPaneDt" class="neo-card p-4" style="display:none;" onsubmit="submitUpdatePermit('dt', event)">
+                  <h6 class="font-display fw-bold text-accent mb-1"><i class="bi bi-tag-fill me-1"></i>Perbarui Dangertag</h6>
+                  <p class="small text-muted mb-3">Perbarui status, tanggal masa aktif, dan foto Dangertag terbaru Anda.</p>
+                  <div class="row g-3 mb-4">
+                    <div class="col-6">
+                      <label class="form-label">Status Dangertag *</label>
+                      <select class="form-select" id="upDtType" onchange="toggleUpDtFields()">
+                        <option value="PERMANEN">PERMANEN</option>
+                        <option value="TEMPORARY">TEMPORARY</option>
+                        <option value="TIDAK PUNYA">TIDAK PUNYA</option>
+                      </select>
+                    </div>
+                    <div class="col-6" id="upDtDateWrap">
+                      <label class="form-label">Tanggal Berakhir Baru</label>
+                      <input type="date" class="form-control" id="upDtDate">
+                    </div>
+                    <div class="col-12" id="upDtPhotoWrap">
+                      <label class="form-label">Foto Dangertag Depan Baru</label>
+                      <input type="file" class="form-control form-control-sm" id="upDtPhoto" accept="image/*" onchange="previewUploadImg(this, 'upDtPhotoPrev')">
+                      <div class="upload-preview-box" id="upDtPhotoPrev"></div>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary-3d w-100 py-2"><i class="bi bi-cloud-arrow-up-fill me-2"></i>Simpan Pembaruan Dangertag</button>
+                </form>
+
+                <!-- TAB 3: UPDATE PERMIT TIA -->
+                <form id="upPaneTia" class="neo-card p-4" style="display:none;" onsubmit="submitUpdatePermit('tia', event)">
+                  <h6 class="font-display fw-bold text-accent mb-1"><i class="bi bi-card-checklist me-1"></i>Perbarui Permit TIA</h6>
+                  <p class="small text-muted mb-3">Khusus karyawan yang memiliki atau baru menerima Permit TIA terbaru.</p>
+                  <div class="row g-3 mb-4">
+                    <div class="col-6">
+                      <label class="form-label">Status Permit TIA *</label>
+                      <select class="form-select" id="upTiaStatus" onchange="toggleUpTiaFields()">
+                        <option value="TIDAK PUNYA">TIDAK PUNYA</option>
+                        <option value="PUNYA">PUNYA PERMIT TIA</option>
+                      </select>
+                    </div>
+                    <div class="col-6" id="upTiaDateWrap" style="display:none;">
+                      <label class="form-label">Tanggal Masa Aktif Baru</label>
+                      <input type="date" class="form-control" id="upTiaDate">
+                    </div>
+                    <div class="col-12 col-md-6" id="upTiaFrontWrap" style="display:none;">
+                      <label class="form-label">Foto Permit TIA Depan Baru</label>
+                      <input type="file" class="form-control form-control-sm" id="upTiaFront" accept="image/*" onchange="previewUploadImg(this, 'upTiaFrontPrev')">
+                      <div class="upload-preview-box" id="upTiaFrontPrev"></div>
+                    </div>
+                    <div class="col-12 col-md-6" id="upTiaBackWrap" style="display:none;">
+                      <label class="form-label">Foto Permit TIA Belakang Baru</label>
+                      <input type="file" class="form-control form-control-sm" id="upTiaBack" accept="image/*" onchange="previewUploadImg(this, 'upTiaBackPrev')">
+                      <div class="upload-preview-box" id="upTiaBackPrev"></div>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary-3d w-100 py-2"><i class="bi bi-cloud-arrow-up-fill me-2"></i>Simpan Pembaruan Permit TIA</button>
+                </form>
+
+                <!-- TAB 4: UPDATE KTP, KONTAK & BIODATA -->
+                <form id="upPaneLain" class="neo-card p-4" style="display:none;" onsubmit="submitUpdatePermit('lain', event)">
+                  <h6 class="font-display fw-bold text-accent mb-1"><i class="bi bi-person-lines-fill me-1"></i>Perbarui KTP &amp; Biodata</h6>
+                  <p class="small text-muted mb-3">Perbarui data pribadi, nomor WA, email, atau unggah foto KTP terbaru Anda.</p>
+                  <div class="row g-3 mb-4">
+                    <div class="col-6">
+                      <label class="form-label">NIK BIB</label>
+                      <input type="text" class="form-control text-uppercase" id="upNikBib">
+                    </div>
+                    <div class="col-6">
+                      <label class="form-label">Nomor WA</label>
+                      <input type="tel" class="form-control" id="upPhone">
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label">Nama Lengkap</label>
+                      <input type="text" class="form-control text-uppercase" id="upName" required>
+                    </div>
+                    <div class="col-6">
+                      <label class="form-label">Jabatan</label>
+                      <input type="text" class="form-control text-uppercase" id="upPosition">
+                    </div>
+                    <div class="col-6">
+                      <label class="form-label">Perusahaan</label>
+                      <input type="text" class="form-control text-uppercase" id="upCompany" list="companyOptionsList">
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label">Email</label>
+                      <input type="email" class="form-control" id="upEmail">
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label">Foto KTP Baru (Opsional)</label>
+                      <input type="file" class="form-control form-control-sm" id="upKtpPhoto" accept="image/*" onchange="previewUploadImg(this, 'upKtpPrev')">
+                      <div class="upload-preview-box" id="upKtpPrev"></div>
+                    </div>
+                  </div>
+                  <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary-3d w-100 py-2"><i class="bi bi-cloud-arrow-up-fill me-2"></i>Simpan Biodata &amp; KTP</button>
+                    <button type="button" class="btn btn-soft-3d btn-sm py-2" onclick="openProfilSubview('edit')"><i class="bi bi-pen-fill me-1"></i>Ingin Ganti Tanda Tangan (TTD)? Buka Form Lengkap</button>
+                  </div>
+                </form>
+              </div>
               <!-- SUBVIEW 5.4: FORM EDIT & LENGKAPI PROFIL + TTD KANVAS + UPLOAD DRIVE -->
               <div id="profil-edit" style="display:none;">
                 <div class="d-flex align-items-center justify-content-between mb-3">
@@ -2172,9 +2452,10 @@
     // =========================================================================
     // API & HELPER UMUM
     // =========================================================================
-    async function callApi(action, payload = {}) {
+async function callApi(action, payload = {}) {
       const resp = await fetch(API_URL, {
         method: "POST",
+        redirect: "follow",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({ action, payload })
       });
@@ -2317,7 +2598,8 @@
       refreshPortalData(false);
     };
 
-    function showLoginScreen() {
+function showLoginScreen() {
+      document.body.classList.remove("portal-active");
       document.getElementById("portalShell").style.display = "none";
       document.getElementById("loginView").style.display = "flex";
     }
@@ -2465,7 +2747,8 @@
     // =========================================================================
     // MASUK PORTAL & NAVIGASI TAB
     // =========================================================================
-    function enterPortal() {
+function enterPortal() {
+      document.body.classList.add("portal-active");
       document.getElementById("loginView").style.display = "none";
       document.getElementById("portalShell").style.display = "block";
 
@@ -2601,7 +2884,7 @@
 
       return `
         <div class="col-12 col-md-6">
-          <button type="button" class="slab-menu-card ${variant}" onclick="openMenuTarget('${esc(m.ID)}')">
+ <button type="button" class="slab-menu-card ${variant}" data-menu-judul="${esc(String(m.JUDUL || '').toUpperCase())}" onclick="openMenuTarget('${esc(m.ID)}')">
             <div class="slab-icon-stage">
               <i class="bi ${esc(m.IKON || 'bi-grid-fill')}"></i>
               <span class="slab-mini-dot"><i class="bi ${miniIcon}"></i></span>
@@ -3259,7 +3542,7 @@
       }
     }
 
-    async function loadUserProfile(force = false, promptIfIncomplete = false) {
+async function loadUserProfile(force = false, promptIfIncomplete = false) {
       if (!currentUser) return;
 
       if (!currentProfile) {
@@ -3272,7 +3555,7 @@
       else renderProfileSkeleton();
 
       if (!force && currentProfile) {
-        if (promptIfIncomplete && !currentProfile.isComplete) showIncompleteProfilePrompt(currentProfile);
+        if (promptIfIncomplete && currentTab === "profil") runProfileNotifications(currentProfile);
         return;
       }
 
@@ -3281,13 +3564,22 @@
         currentProfile = prof;
         try { sessionStorage.setItem("saku_profile_" + currentUser.nik, JSON.stringify(prof)); } catch (e) {}
         renderProfileViews();
-        if (promptIfIncomplete && !prof.isComplete && currentTab === "profil") {
-          showIncompleteProfilePrompt(prof);
+        if (promptIfIncomplete && currentTab === "profil") {
+          runProfileNotifications(prof);
         }
       } catch (err) {
         if (promptIfIncomplete) {
           Swal.fire({ icon: "error", title: "Gagal Memuat Profil", text: err.message, confirmButtonColor: "#2563EB" });
         }
+      }
+    }
+
+    function runProfileNotifications(prof) {
+      if (!prof) return;
+      if (!prof.isComplete) {
+        showIncompleteProfilePrompt(prof);
+      } else {
+        checkAndPromptPermitWarning(prof);
       }
     }
 
@@ -3300,16 +3592,59 @@
       document.getElementById("profilPermitVal").innerText = "...";
     }
 
+    // Hitung status Masa Aktif Permit: <=3 bln (<=90 hr) MERAH KEDIP, 3-5 bln (91-150 hr) KUNING, >5 bln (>150 hr) HIJAU
     function getPermitHealth(permitDateStr) {
-      if (!permitDateStr || permitDateStr === "-") return { text: "Kosong", label: "Permit BIB" };
-      const d = new Date(permitDateStr);
-      if (isNaN(d.getTime())) return { text: permitDateStr, label: "Permit BIB" };
+      if (!permitDateStr || permitDateStr === "-") {
+        return { level: "empty", text: "Kosong", label: "Belum Diisi", daysLeft: null, pct: 0, subText: "Tanggal Masa Aktif Permit BIB belum diisi" };
+      }
+      const m = String(permitDateStr).match(/^(\d{4})-(\d{2})-(\d{2})/);
+      const d = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date(permitDateStr);
+      if (isNaN(d.getTime())) {
+        return { level: "empty", text: permitDateStr, label: "Permit BIB", daysLeft: null, pct: 0, subText: "Format tanggal tidak valid" };
+      }
+
       const now = new Date();
       now.setHours(0, 0, 0, 0);
+      d.setHours(0, 0, 0, 0);
       const diffDays = Math.ceil((d - now) / (1000 * 60 * 60 * 24));
-      if (diffDays < 0) return { text: "Expired", label: permitDateStr };
-      if (diffDays <= 30) return { text: diffDays + " Hari", label: "Segera Perpanjang" };
-      return { text: "Aktif", label: permitDateStr };
+
+      const absDays = Math.abs(diffDays);
+      const months = Math.floor(absDays / 30);
+      const remDays = absDays % 30;
+      const durText = months > 0
+        ? (remDays > 0 ? `${months} bln ${remDays} hr` : `${months} bln`)
+        : `${absDays} hari`;
+
+      if (diffDays <= 90) {
+        return {
+          level: "red",
+          text: diffDays < 0 ? "EXPIRED" : "≤ 3 BULAN",
+          label: permitDateStr,
+          daysLeft: diffDays,
+          pct: diffDays <= 0 ? 100 : Math.max(15, Math.round((diffDays / 90) * 35)),
+          subText: diffDays < 0
+            ? `SUDAH HABIS (${durText} lalu) • Segera Perpanjang!`
+            : `Sisa ${durText} • Segera Perpanjang Permit!`
+        };
+      }
+      if (diffDays <= 150) {
+        return {
+          level: "yellow",
+          text: "3–5 BULAN",
+          label: permitDateStr,
+          daysLeft: diffDays,
+          pct: 62,
+          subText: `Sisa ${durText} • Siapkan perpanjangan permit`
+        };
+      }
+      return {
+        level: "green",
+        text: "AKTIF",
+        label: permitDateStr,
+        daysLeft: diffDays,
+        pct: 100,
+        subText: `Sisa ${durText} • Masa aktif permit aman`
+      };
     }
 
     function renderProfileViews() {
@@ -3326,6 +3661,28 @@
       const ph = getPermitHealth(p.permitDate);
       document.getElementById("profilPermitVal").innerText = ph.text;
       document.getElementById("profilPermitStatus").innerText = ph.label;
+
+      // Render Bar Masa Aktif Permit Mencolok
+      const barClassMap = { red: "permit-bar-red", yellow: "permit-bar-yellow", green: "permit-bar-green", empty: "permit-bar-empty" };
+      const barIconMap = { red: "bi-exclamation-triangle-fill", yellow: "bi-clock-history", green: "bi-shield-check", empty: "bi-calendar-x" };
+      const barWrap = document.getElementById("profilPermitBarWrap");
+      if (barWrap) {
+barWrap.innerHTML = `
+          <div class="permit-status-bar ${barClassMap[ph.level]}">
+            <div class="permit-bar-top">
+              <div class="permit-bar-title"><i class="bi ${barIconMap[ph.level]}"></i><span>Masa Aktif Permit</span></div>
+              <div class="permit-bar-date">${esc(p.permitDate || "-")}</div>
+            </div>
+            <div class="permit-bar-track"><div class="permit-bar-fill" style="width:${ph.pct}%;"></div></div>
+            <div class="permit-bar-sub">
+              <span>${esc(ph.subText)}</span>
+              <span>${esc(ph.text)}</span>
+            </div>
+            <button type="button" class="btn-permit-bar-update" onclick="openUpdatePermitView('bib')">
+              <i class="bi bi-arrow-repeat"></i>
+              <span>${ph.level === "red" ? "Permit Baru Sudah Rilis? Update Sekarang" : "Update Foto & Tanggal Permit"}</span>
+            </button>
+          </div>`;
 
       const banner = document.getElementById("profilIncompleteBanner");
       if (!p.isComplete) {
@@ -3354,30 +3711,31 @@
         <div class="sub-card px-3 py-1">
           <div class="detail-row"><span class="detail-label">Permit BIB</span><span class="detail-val">${esc(p.permitDate || "-")}</span></div>
           <div class="detail-row"><span class="detail-label">Dangertag</span><span class="detail-val">${esc(p.dangertagDate || "-")}</span></div>
-          <div class="detail-row"><span class="detail-label">Permit TIA</span><span class="detail-val">${esc(p.permitTiaDate || "-")}</span></div>
+          <div class="detail-row"><span class="detail-label">Permit TIA</span><span class="detail-val">${esc(p.permitTiaDate || "TIDAK PUNYA")}</span></div>
         </div>`;
 
-      const docs = [
-        { label: "Tanda Tangan (TTD)", url: p.ttdUrl },
-        { label: "Foto KTP", url: p.ktpUrl },
-        { label: "Permit BIB (Depan)", url: p.permitFrontUrl },
-        { label: "Permit BIB (Belakang)", url: p.permitBackUrl },
-        { label: "Dangertag (Depan)", url: p.dangertagFrontUrl },
-        { label: "Permit TIA (Depan)", url: p.permitTiaFrontUrl },
-        { label: "Permit TIA (Belakang)", url: p.permitTiaBackUrl }
+const docs = [
+        { label: "Tanda Tangan (TTD)", url: p.ttdUrl, action: "openProfilSubview('edit')" },
+        { label: "Foto KTP", url: p.ktpUrl, action: "openUpdatePermitView('lain')" },
+        { label: "Permit BIB (Depan)", url: p.permitFrontUrl, action: "openUpdatePermitView('bib')" },
+        { label: "Permit BIB (Belakang)", url: p.permitBackUrl, action: "openUpdatePermitView('bib')" },
+        { label: "Dangertag (Depan)", url: p.dangertagFrontUrl, action: "openUpdatePermitView('dt')" },
+        { label: "Permit TIA (Depan)", url: p.permitTiaFrontUrl, action: "openUpdatePermitView('tia')" },
+        { label: "Permit TIA (Belakang)", url: p.permitTiaBackUrl, action: "openUpdatePermitView('tia')" }
       ];
       document.getElementById("profilDokumenContent").innerHTML = `
         <h5 class="font-display fw-bold mb-3 text-accent"><i class="bi bi-folder2-open me-2"></i>Dokumen &amp; Foto Tersimpan</h5>
         <div class="d-grid gap-2 mb-3">
           ${docs.map(d => `
-            <div class="sub-card p-3 d-flex align-items-center justify-content-between gap-2">
+            <div class="sub-card p-3 d-flex align-items-center justify-content-between gap-2 flex-wrap">
               <div class="small fw-bold">${esc(d.label)}</div>
-              ${d.url
-                ? `<div class="d-flex gap-2">
-                     <button type="button" class="btn btn-soft-3d btn-sm py-1 px-2" style="font-size:0.74rem;border-radius:12px;" onclick="openLightbox('${esc(formatImgUrl(d.url, 1400))}')"><i class="bi bi-eye-fill me-1"></i>Lihat</button>
-                     <a href="${esc(d.url)}" target="_blank" rel="noopener" class="btn btn-soft-3d btn-sm py-1 px-2" style="font-size:0.74rem;border-radius:12px;" title="Buka di Drive"><i class="bi bi-box-arrow-up-right"></i></a>
-                   </div>`
-                : `<span class="badge badge-soft-warn">Belum ada</span>`}
+              <div class="d-flex align-items-center gap-2">
+                ${d.url
+                  ? `<button type="button" class="btn btn-soft-3d btn-sm py-1 px-2" style="font-size:0.74rem;border-radius:12px;" onclick="openLightbox('${esc(formatImgUrl(d.url, 1400))}')"><i class="bi bi-eye-fill me-1"></i>Lihat</button>
+                     <a href="${esc(d.url)}" target="_blank" rel="noopener" class="btn btn-soft-3d btn-sm py-1 px-2" style="font-size:0.74rem;border-radius:12px;" title="Buka di Drive"><i class="bi bi-box-arrow-up-right"></i></a>`
+                  : `<span class="badge badge-soft-warn">Kosong</span>`}
+                <button type="button" class="btn btn-primary-3d btn-sm py-1 px-2" style="font-size:0.72rem;border-radius:12px;" onclick="${d.action}"><i class="bi bi-arrow-repeat me-1"></i>Update</button>
+              </div>
             </div>`).join("")}
         </div>
         ${p.folderUrl
@@ -3400,12 +3758,74 @@
         confirmButtonText: '<i class="bi bi-pencil-fill me-1"></i>Lengkapi Sekarang',
         cancelButtonText: "Lewati Sementara"
       }).then(res => {
-        if (res.isConfirmed) openProfilSubview("edit");
+        if (res.isConfirmed) {
+          openProfilSubview("edit");
+        } else {
+          // Jika dilewati sementara, tetap cek peringatan masa aktif permit (jika merah)
+          checkAndPromptPermitWarning(prof);
+        }
       });
     }
 
-    function openProfilSubview(sub) {
-      ["overview", "biodata", "dokumen", "edit"].forEach(s => {
+    // Warning Konfirmasi Khusus Status MERAH (<= 3 Bulan)
+    function checkAndPromptPermitWarning(prof) {
+      if (!prof || !prof.permitDate) return;
+      const ph = getPermitHealth(prof.permitDate);
+      if (ph.level !== "red") return;
+
+      const ackKey = `saku_permit_ack_${prof.nik}_${prof.permitDate}`;
+      if (localStorage.getItem(ackKey) === "SUDAH") return;
+
+      Swal.fire({
+        icon: "warning",
+        title: "Peringatan Masa Aktif Permit!",
+        html: `
+          <div class="small mb-2">Masa aktif Permit BIB Anda berakhir pada <b>${esc(prof.permitDate)}</b><br>
+          <span style="color:#DC2626;font-weight:800;">(${esc(ph.subText)})</span></div>
+          <div class="small fw-semibold">Apakah Anda sudah melakukan perpanjangan permit?</div>`,
+        showCancelButton: true,
+        confirmButtonColor: "#10B981",
+        cancelButtonColor: "#DC2626",
+        confirmButtonText: '<i class="bi bi-check-circle-fill me-1"></i>Sudah Perpanjang',
+        cancelButtonText: '<i class="bi bi-arrow-right-circle-fill me-1"></i>Belum, Perpanjang',
+        allowOutsideClick: false
+      }).then(res => {
+        if (res.isConfirmed) {
+          // Notif hilang, bar merah tetap kedip-kedip sampai tanggal permit diperbarui
+          localStorage.setItem(ackKey, "SUDAH");
+          Swal.fire({
+            toast: true, position: "top-end", icon: "success",
+            title: "Notifikasi disembunyikan. Jangan lupa update tanggal & foto jika permit baru sudah terbit.",
+            showConfirmButton: false, timer: 2800
+          });
+        } else if (res.dismiss === Swal.DismissReason.cancel) {
+          goToPerpanjanganPermitAdmin();
+        }
+      });
+    }
+
+    function goToPerpanjanganPermitAdmin() {
+      switchTab("administrasi");
+      setTimeout(() => {
+        const cards = Array.from(document.querySelectorAll("#tab-administrasi .slab-menu-card"));
+        const targetCard = cards.find(el => {
+          const j = el.getAttribute("data-menu-judul") || "";
+          return j.includes("PERPANJANG") || j.includes("PERMIT");
+        });
+        if (targetCard) {
+          targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+          targetCard.classList.add("permit-target-highlight");
+          setTimeout(() => targetCard.classList.remove("permit-target-highlight"), 4500);
+          Swal.fire({
+            toast: true, position: "top-end", icon: "info",
+            title: "Silakan buka menu Perpanjangan Permit yang disorot",
+            showConfirmButton: false, timer: 3000
+          });
+        }
+      }, 220);
+    }
+function openProfilSubview(sub) {
+      ["overview", "biodata", "dokumen", "update-permit", "edit"].forEach(s => {
         const el = document.getElementById("profil-" + s);
         if (el) el.style.display = (s === sub) ? "block" : "none";
       });
@@ -3416,15 +3836,57 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function setDocBadge(elId, hasFile) {
-      const el = document.getElementById(elId);
-      if (!el) return;
-      el.innerHTML = hasFile
-        ? `<span class="badge badge-soft-ok">Tersimpan</span>`
-        : `<span class="badge badge-soft-warn">Kosong</span>`;
+    // =========================================================================
+    // MENU UPDATE PERMIT & DATA MANDIRI (BERLAKU UNTUK SEMUA USER)
+    // =========================================================================
+    function openUpdatePermitView(defaultTab = "bib") {
+      openProfilSubview("update-permit");
+      populateUpdatePermitForms();
+      switchUpdatePermitTab(defaultTab);
     }
 
-    function populateProfileEditForm() {
+    function switchUpdatePermitTab(tab) {
+      const tabs = {
+        bib:  { btn: "upTabBtnBib",  pane: "upPaneBib"  },
+        dt:   { btn: "upTabBtnDt",   pane: "upPaneDt"   },
+        tia:  { btn: "upTabBtnTia",  pane: "upPaneTia"  },
+        lain: { btn: "upTabBtnLain", pane: "upPaneLain" }
+      };
+      Object.keys(tabs).forEach(k => {
+        const b = document.getElementById(tabs[k].btn);
+        const p = document.getElementById(tabs[k].pane);
+        if (b) b.className = (k === tab) ? "btn btn-primary-3d btn-sm px-3 py-2" : "btn btn-soft-3d btn-sm px-3 py-2";
+        if (p) p.style.display = (k === tab) ? "block" : "none";
+      });
+    }
+
+    function setExistingPreview(boxId, driveUrl, emptyLabel) {
+      const box = document.getElementById(boxId);
+      if (!box) return;
+      if (driveUrl) {
+        const thumb = formatImgUrl(driveUrl, 500);
+        const full = formatImgUrl(driveUrl, 1600);
+        box.innerHTML = `
+          <img src="${esc(thumb)}" alt="Foto Tersimpan" onclick="openLightbox('${esc(full)}')">
+          <div class="text-muted mt-1" style="font-size:0.7rem;">Foto tersimpan saat ini (ketuk untuk zoom)</div>`;
+      } else {
+        box.innerHTML = `<div class="small text-muted py-2">${esc(emptyLabel)}</div>`;
+      }
+    }
+
+    function previewUploadImg(inputEl, boxId) {
+      const box = document.getElementById(boxId);
+      if (!box || !inputEl || !inputEl.files || !inputEl.files[0]) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        box.innerHTML = `
+          <img src="${ev.target.result}" alt="Preview Baru" onclick="openLightbox('${ev.target.result}')">
+          <div class="text-accent fw-bold mt-1" style="font-size:0.7rem;">Foto baru siap diunggah</div>`;
+      };
+      reader.readAsDataURL(inputEl.files[0]);
+    }
+
+    function populateUpdatePermitForms() {
       const p = currentProfile || {
         nik: currentUser ? currentUser.nik : "",
         name: currentUser ? currentUser.nama : "",
@@ -3432,191 +3894,152 @@
         company: currentUser ? currentUser.company : "PT. PUTRA PERKASA ABADI"
       };
 
-      document.getElementById("pfNik").value = p.nik || "";
-      document.getElementById("pfNikBib").value = p.nikBib || "";
-      document.getElementById("pfName").value = p.name || "";
-      document.getElementById("pfPosition").value = p.position || "";
-      document.getElementById("pfCompany").value = p.company || "";
-      document.getElementById("pfPhone").value = p.phone || "";
-      document.getElementById("pfEmail").value = p.email || "";
-      document.getElementById("pfPermitDate").value = (/^\d{4}-\d{2}-\d{2}$/.test(p.permitDate || "")) ? p.permitDate : "";
-
-      const dtRaw = String(p.dangertagDate || "").toUpperCase();
-      const dtMatch = dtRaw.match(/(\d{4}-\d{2}-\d{2})/);
-      if (dtRaw.includes("TIDAK PUNYA")) {
-        document.getElementById("pfDangertagType").value = "TIDAK PUNYA";
-        document.getElementById("pfDangertagDate").value = "";
-      } else if (dtRaw.includes("TEMPORARY")) {
-        document.getElementById("pfDangertagType").value = "TEMPORARY";
-        document.getElementById("pfDangertagDate").value = dtMatch ? dtMatch[1] : "";
-      } else {
-        document.getElementById("pfDangertagType").value = "PERMANEN";
-        document.getElementById("pfDangertagDate").value = dtMatch ? dtMatch[1] : "";
-      }
-      toggleDangertagFields();
-
-      const tiaRaw = String(p.permitTiaDate || "").toUpperCase();
-      const tiaMatch = tiaRaw.match(/(\d{4}-\d{2}-\d{2})/);
-      if (tiaMatch) {
-        document.getElementById("pfPermitTiaStatus").value = "PUNYA";
-        document.getElementById("pfPermitTiaDate").value = tiaMatch[1];
-      } else {
-        document.getElementById("pfPermitTiaStatus").value = "TIDAK PUNYA";
-        document.getElementById("pfPermitTiaDate").value = "";
-      }
-      toggleTiaFields();
-
-      ["pfKtpPhoto", "pfPermitFrontPhoto", "pfPermitBackPhoto", "pfDangertagPhoto", "pfPermitTiaFrontPhoto", "pfPermitTiaBackPhoto"].forEach(id => {
+      // Reset file inputs
+      ["upBibFront", "upBibBack", "upDtPhoto", "upTiaFront", "upTiaBack", "upKtpPhoto"].forEach(id => {
         const inp = document.getElementById(id);
         if (inp) inp.value = "";
       });
-      setDocBadge("pfKtpStatus", p.hasKtp);
-      setDocBadge("pfPermitFrontStatus", p.hasPermitFront);
-      setDocBadge("pfPermitBackStatus", p.hasPermitBack);
-      setDocBadge("pfDangertagStatus", p.hasDangertagFront);
-      setDocBadge("pfPermitTiaFrontStatus", p.hasPermitTiaFront);
-      setDocBadge("pfPermitTiaBackStatus", p.hasPermitTiaBack);
-      setDocBadge("pfTtdStatus", p.hasTtd);
+
+      // Tab 1: Permit BIB
+      document.getElementById("upBibDate").value = (/^\d{4}-\d{2}-\d{2}$/.test(p.permitDate || "")) ? p.permitDate : "";
+      setExistingPreview("upBibFrontPrev", p.permitFrontUrl, "Belum ada foto Permit BIB Depan");
+      setExistingPreview("upBibBackPrev", p.permitBackUrl, "Belum ada foto Permit BIB Belakang");
+
+      // Tab 2: Dangertag
+      const dtRaw = String(p.dangertagDate || "").toUpperCase();
+      const dtMatch = dtRaw.match(/(\d{4}-\d{2}-\d{2})/);
+      if (dtRaw.includes("TIDAK PUNYA")) {
+        document.getElementById("upDtType").value = "TIDAK PUNYA";
+        document.getElementById("upDtDate").value = "";
+      } else if (dtRaw.includes("TEMPORARY")) {
+        document.getElementById("upDtType").value = "TEMPORARY";
+        document.getElementById("upDtDate").value = dtMatch ? dtMatch[1] : "";
+      } else {
+        document.getElementById("upDtType").value = "PERMANEN";
+        document.getElementById("upDtDate").value = dtMatch ? dtMatch[1] : "";
+      }
+      toggleUpDtFields();
+      setExistingPreview("upDtPhotoPrev", p.dangertagFrontUrl, "Belum ada foto Dangertag Depan");
+
+      // Tab 3: Permit TIA
+      const tiaRaw = String(p.permitTiaDate || "").toUpperCase();
+      const tiaMatch = tiaRaw.match(/(\d{4}-\d{2}-\d{2})/);
+      if (tiaMatch) {
+        document.getElementById("upTiaStatus").value = "PUNYA";
+        document.getElementById("upTiaDate").value = tiaMatch[1];
+      } else {
+        document.getElementById("upTiaStatus").value = "TIDAK PUNYA";
+        document.getElementById("upTiaDate").value = "";
+      }
+      toggleUpTiaFields();
+      setExistingPreview("upTiaFrontPrev", p.permitTiaFrontUrl, "Belum ada foto Permit TIA Depan");
+      setExistingPreview("upTiaBackPrev", p.permitTiaBackUrl, "Belum ada foto Permit TIA Belakang");
+
+      // Tab 4: KTP & Biodata
+      document.getElementById("upNikBib").value = p.nikBib || "";
+      document.getElementById("upPhone").value = p.phone || "";
+      document.getElementById("upName").value = p.name || "";
+      document.getElementById("upPosition").value = p.position || "";
+      document.getElementById("upCompany").value = p.company || "";
+      document.getElementById("upEmail").value = p.email || "";
+      setExistingPreview("upKtpPrev", p.ktpUrl, "Belum ada foto KTP tersimpan");
     }
 
-    function toggleDangertagFields() {
-      const val = document.getElementById("pfDangertagType").value;
-      const show = (val !== "TIDAK PUNYA");
-      document.getElementById("pfDangertagDateWrap").style.display = show ? "block" : "none";
-      document.getElementById("pfDangertagPhotoWrap").style.display = show ? "block" : "none";
+    function toggleUpDtFields() {
+      const show = document.getElementById("upDtType").value !== "TIDAK PUNYA";
+      document.getElementById("upDtDateWrap").style.display = show ? "block" : "none";
+      document.getElementById("upDtPhotoWrap").style.display = show ? "block" : "none";
     }
 
-    function toggleTiaFields() {
-      const val = document.getElementById("pfPermitTiaStatus").value;
-      const show = (val === "PUNYA");
-      document.getElementById("pfPermitTiaDateWrap").style.display = show ? "block" : "none";
-      document.getElementById("pfPermitTiaFrontWrap").style.display = show ? "block" : "none";
-      document.getElementById("pfPermitTiaBackWrap").style.display = show ? "block" : "none";
+    function toggleUpTiaFields() {
+      const show = document.getElementById("upTiaStatus").value === "PUNYA";
+      document.getElementById("upTiaDateWrap").style.display = show ? "block" : "none";
+      document.getElementById("upTiaFrontWrap").style.display = show ? "block" : "none";
+      document.getElementById("upTiaBackWrap").style.display = show ? "block" : "none";
     }
 
-    // --- KANVAS TTD ONLINE (MOUSE & TOUCH) ---
-    function initTtdCanvas() {
-      ttdCanvas = document.getElementById("ttdCanvas");
-      if (!ttdCanvas) return;
-      const rect = ttdCanvas.getBoundingClientRect();
-      const dpr = window.devicePixelRatio || 1;
-      ttdCanvas.width = Math.max(rect.width, 280) * dpr;
-      ttdCanvas.height = 170 * dpr;
-      ttdCtx = ttdCanvas.getContext("2d");
-      ttdCtx.scale(dpr, dpr);
-      ttdCtx.lineWidth = 2.6;
-      ttdCtx.lineCap = "round";
-      ttdCtx.lineJoin = "round";
-      ttdCtx.strokeStyle = "#0A1334";
-      ttdHasStroke = false;
-
-      if (ttdEventsBound) return;
-      ttdEventsBound = true;
-
-      const getPos = ev => {
-        const r = ttdCanvas.getBoundingClientRect();
-        const pt = ev.touches ? ev.touches[0] : ev;
-        return { x: pt.clientX - r.left, y: pt.clientY - r.top };
-      };
-      const startDraw = ev => {
-        ev.preventDefault();
-        ttdIsDrawing = true;
-        const p = getPos(ev);
-        ttdCtx.beginPath();
-        ttdCtx.moveTo(p.x, p.y);
-      };
-      const moveDraw = ev => {
-        if (!ttdIsDrawing) return;
-        ev.preventDefault();
-        const p = getPos(ev);
-        ttdCtx.lineTo(p.x, p.y);
-        ttdCtx.stroke();
-        ttdHasStroke = true;
-      };
-      const endDraw = () => { ttdIsDrawing = false; };
-
-      ttdCanvas.addEventListener("mousedown", startDraw);
-      ttdCanvas.addEventListener("mousemove", moveDraw);
-      window.addEventListener("mouseup", endDraw);
-      ttdCanvas.addEventListener("touchstart", startDraw, { passive: false });
-      ttdCanvas.addEventListener("touchmove", moveDraw, { passive: false });
-      ttdCanvas.addEventListener("touchend", endDraw);
-    }
-
-    function clearTtdCanvas() {
-      if (!ttdCanvas || !ttdCtx) return;
-      ttdCtx.clearRect(0, 0, ttdCanvas.width, ttdCanvas.height);
-      ttdHasStroke = false;
-    }
-
-    async function handleSaveProfile(e) {
+    async function submitUpdatePermit(section, e) {
       e.preventDefault();
-      Swal.fire({ title: "Mengompresi & Menyimpan...", text: "Mohon tunggu, dokumen sedang dikirim ke Google Drive.", allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      if (!currentUser) return;
+
+      Swal.fire({
+        title: "Menyimpan Pembaruan...",
+        text: "Mengompresi & mengirim data ke DATABASE_PROFIL dan Google Drive...",
+        allowOutsideClick: false,
+        didOpen: () => Swal.showLoading()
+      });
 
       try {
-        const dtType = document.getElementById("pfDangertagType").value;
-        const dtDate = document.getElementById("pfDangertagDate").value.trim();
-        let finalDangertag = "TIDAK PUNYA";
-        if (dtType !== "TIDAK PUNYA") {
-          finalDangertag = dtDate ? `${dtDate} (${dtType})` : dtType;
+        const payload = { originalNik: currentUser.nik, nik: currentUser.nik };
+        const oldPermitDate = currentProfile ? currentProfile.permitDate : "";
+
+        if (section === "bib") {
+          const newDate = document.getElementById("upBibDate").value.trim();
+          if (!newDate) throw new Error("Tanggal Masa Aktif Permit BIB wajib diisi.");
+          payload.permitDate = newDate;
+          payload.permitFrontPhoto = await compressImageFile(document.getElementById("upBibFront").files[0]);
+          payload.permitBackPhoto  = await compressImageFile(document.getElementById("upBibBack").files[0]);
+        } else if (section === "dt") {
+          const dtType = document.getElementById("upDtType").value;
+          const dtDate = document.getElementById("upDtDate").value.trim();
+          payload.dangertagDate = (dtType === "TIDAK PUNYA") ? "TIDAK PUNYA" : (dtDate ? `${dtDate} (${dtType})` : dtType);
+          payload.dangertagFrontPhoto = (dtType === "TIDAK PUNYA") ? "" : await compressImageFile(document.getElementById("upDtPhoto").files[0]);
+        } else if (section === "tia") {
+          const tiaSt = document.getElementById("upTiaStatus").value;
+          const tiaDate = document.getElementById("upTiaDate").value.trim();
+          payload.permitTiaDate = (tiaSt === "PUNYA" && tiaDate) ? tiaDate : "TIDAK PUNYA";
+          if (payload.permitTiaDate !== "TIDAK PUNYA") {
+            payload.permitTiaFrontPhoto = await compressImageFile(document.getElementById("upTiaFront").files[0]);
+            payload.permitTiaBackPhoto  = await compressImageFile(document.getElementById("upTiaBack").files[0]);
+          }
+        } else if (section === "lain") {
+          payload.nikBib   = document.getElementById("upNikBib").value.trim().toUpperCase();
+          payload.phone    = document.getElementById("upPhone").value.trim();
+          payload.name     = document.getElementById("upName").value.trim().toUpperCase();
+          payload.position = document.getElementById("upPosition").value.trim().toUpperCase();
+          payload.company  = document.getElementById("upCompany").value.trim().toUpperCase();
+          payload.email    = document.getElementById("upEmail").value.trim();
+          payload.ktpPhoto = await compressImageFile(document.getElementById("upKtpPhoto").files[0]);
         }
 
-        const tiaStatus = document.getElementById("pfPermitTiaStatus").value;
-        const tiaDate = document.getElementById("pfPermitTiaDate").value.trim();
-        const finalTia = (tiaStatus === "PUNYA" && tiaDate) ? tiaDate : "TIDAK PUNYA";
-
-        const [ktpPhoto, permitFrontPhoto, permitBackPhoto, dangertagFrontPhoto, permitTiaFrontPhoto, permitTiaBackPhoto] = await Promise.all([
-          compressImageFile(document.getElementById("pfKtpPhoto").files[0]),
-          compressImageFile(document.getElementById("pfPermitFrontPhoto").files[0]),
-          compressImageFile(document.getElementById("pfPermitBackPhoto").files[0]),
-          compressImageFile(document.getElementById("pfDangertagPhoto").files[0]),
-          compressImageFile(document.getElementById("pfPermitTiaFrontPhoto").files[0]),
-          compressImageFile(document.getElementById("pfPermitTiaBackPhoto").files[0])
-        ]);
-
-        const signature = (ttdHasStroke && ttdCanvas) ? ttdCanvas.toDataURL("image/png") : "";
-
-        const profilePayload = {
-          originalNik: currentUser.nik,
-          nik: currentUser.nik,
-          nikBib: document.getElementById("pfNikBib").value.trim().toUpperCase(),
-          name: document.getElementById("pfName").value.trim().toUpperCase(),
-          position: document.getElementById("pfPosition").value.trim().toUpperCase(),
-          company: document.getElementById("pfCompany").value.trim().toUpperCase(),
-          phone: document.getElementById("pfPhone").value.trim(),
-          email: document.getElementById("pfEmail").value.trim(),
-          permitDate: document.getElementById("pfPermitDate").value.trim(),
-          dangertagDate: finalDangertag,
-          permitTiaDate: finalTia,
-          signature, ktpPhoto, permitFrontPhoto, permitBackPhoto,
-          dangertagFrontPhoto, permitTiaFrontPhoto, permitTiaBackPhoto
-        };
-
-        const res = await callApi("saveUserProfile", { profile: profilePayload });
+        const res = await callApi("saveUserProfile", { profile: payload });
         currentProfile = res.profile;
         try { sessionStorage.setItem("saku_profile_" + currentUser.nik, JSON.stringify(currentProfile)); } catch (err) {}
 
-        currentUser.nama = currentProfile.name;
-        currentUser.jabatan = currentProfile.position;
-        currentUser.company = currentProfile.company;
-        const serialized = JSON.stringify(currentUser);
-        if (localStorage.getItem("saku_user")) {
-          localStorage.setItem("saku_user", serialized);
-          localStorage.setItem("weldcare_user", serialized);
-        } else {
-          sessionStorage.setItem("saku_user", serialized);
-          sessionStorage.setItem("weldcare_user", serialized);
+        // Hapus status ack permit lama jika tanggal Permit BIB berubah
+        if (section === "bib" && oldPermitDate && oldPermitDate !== currentProfile.permitDate) {
+          localStorage.removeItem(`saku_permit_ack_${currentUser.nik}_${oldPermitDate}`);
         }
-        syncUserHeaderLabels();
+
+        // Sinkronkan jika biodata (nama/jabatan/company) ikut diperbarui
+        if (section === "lain") {
+          currentUser.nama = currentProfile.name;
+          currentUser.jabatan = currentProfile.position;
+          currentUser.company = currentProfile.company;
+          const serialized = JSON.stringify(currentUser);
+          if (localStorage.getItem("saku_user")) {
+            localStorage.setItem("saku_user", serialized);
+            localStorage.setItem("weldcare_user", serialized);
+          } else {
+            sessionStorage.setItem("saku_user", serialized);
+            sessionStorage.setItem("weldcare_user", serialized);
+          }
+          syncUserHeaderLabels();
+        }
+
         renderProfileViews();
         openProfilSubview("overview");
 
-        Swal.fire({ icon: "success", title: "Tersimpan!", text: res.message, confirmButtonColor: "#2563EB" });
+        Swal.fire({
+          icon: "success",
+          title: "Data Berhasil Diperbarui!",
+          text: "Perubahan sudah tersimpan di DATABASE_PROFIL & folder Google Drive Anda.",
+          confirmButtonColor: "#2563EB"
+        });
       } catch (err) {
-        Swal.fire({ icon: "error", title: "Gagal Menyimpan", text: err.message, confirmButtonColor: "#2563EB" });
+        Swal.fire({ icon: "error", title: "Gagal Memperbarui", text: err.message, confirmButtonColor: "#2563EB" });
       }
     }
-
     // --- UBAH KATA SANDI (TAMPIL SANDI LAMA OTOMATIS DARI DATABASE_MP) ---
     async function openChangePasswordModal() {
       if (!currentUser) return;
@@ -3687,7 +4110,7 @@
       Swal.fire({
         icon: "question",
         title: "Keluar dari SAKU FABRIKASI?",
-        text: "Sesi login Anda di seluruh aplikasi ekosistem (SAKU, Weldcare, APD & Tools, IKK-SOP) akan diakhiri.",
+        text: "Sesi login Anda di seluruh aplikasi akan diakhiri.",
         showCancelButton: true,
         confirmButtonColor: "#2563EB",
         cancelButtonColor: "#64748B",
