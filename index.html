@@ -232,7 +232,7 @@
     .fade-in { animation: fadeSlide 0.32s cubic-bezier(0.25, 0.8, 0.25, 1) forwards; }
     @keyframes fadeSlide { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* LOGO TUNGGAL 3D (TANPA DOUBLE FRAME) */
+    /* LOGO TUNGGAL 3D */
     .logo-squircle-lg {
       width: 96px; height: 96px; margin: 0 auto 14px auto; border-radius: 26px;
       background: transparent; border: none; padding: 0;
@@ -249,31 +249,24 @@
     .logo-squircle-sm img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.16); display: block; }
 
     /* =====================================================================
-       HALAMAN HOME — PUZZLE & LAMPU BESAR MEMENUHI LAYAR HP + AKSES CEPAT RINGKAS
+       HALAMAN HOME — PUZZLE & LAMPU BESAR + AKSES CEPAT RINGKAS
        ===================================================================== */
     .home-sheet { max-width: 760px; margin: 0 auto; padding: 4px 2px 10px 2px; }
     .home-brand-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
-    .home-brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .home-brand-left { display: flex; align-items: center; min-width: 0; flex: 1; }
     .home-brand-name {
       font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      font-size: clamp(0.95rem, 2.5vw, 1.14rem);
-      line-height: 1.22;
-      letter-spacing: -0.2px;
-      color: var(--text-secondary);
-      min-width: 0;
+      font-weight: 700; font-size: clamp(0.98rem, 2.6vw, 1.18rem);
+      line-height: 1.24; letter-spacing: -0.2px; color: var(--text-secondary); min-width: 0;
     }
     .home-greet-user {
       font-weight: 800;
       background: linear-gradient(92deg, #2DA3FF 0%, #2563EB 55%, #4C3DF7 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      display: inline-block;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block;
     }
     [data-theme="dark"] .home-greet-user {
       background: linear-gradient(92deg, #38BDF8 0%, #60A5FA 55%, #818CF8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .home-brand-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
@@ -339,7 +332,7 @@
     .iso-bulb-glow-anim { animation: isoBulbPulse 3.2s ease-in-out infinite; transform-origin: 330px 128px; }
     @keyframes isoBulbPulse { 0%, 100% { opacity: 0.78; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
 
-    /* Akses Cepat Home Dibuat Lebih Ringkas & Kecil */
+    /* Akses Cepat Home Ringkas */
     .ref-quick-dock {
       background: var(--surface-solid); border: 1.5px solid var(--border-white-3d); border-radius: 18px; padding: 8px 6px;
       box-shadow: 0 5px 0 var(--slab-ice-lip), 0 14px 24px rgba(34, 72, 156, 0.13), inset 0 2px 3px rgba(255, 255, 255, 0.96);
@@ -382,16 +375,11 @@
     .cta-sub-txt { font-size: clamp(0.74rem, 1.9vw, 0.86rem); opacity: 0.90; margin-top: 2px; position: relative; z-index: 2; }
     .cta-synergy-art { position: absolute; right: 14px; bottom: -4px; width: 90px; height: 72px; opacity: 0.24; pointer-events: none; z-index: 1; }
 
-    /* Di Layar HP: Perbesar Puzzle & Bohlam Agar Memenuhi Layar */
     @media (max-width: 575.98px) {
       .home-subcopy { margin-bottom: 2px; max-width: 100%; font-size: 0.88rem; }
       .iso-scene-wrap {
-        width: calc(100% + 26px);
-        max-width: none;
-        margin-left: -13px;
-        margin-right: -13px;
-        margin-top: 2px;
-        margin-bottom: 4px;
+        width: calc(100% + 26px); max-width: none;
+        margin-left: -13px; margin-right: -13px; margin-top: 2px; margin-bottom: 4px;
       }
       .ref-quick-dock { padding: 7px 4px; border-radius: 16px; }
       .ref-quick-item { padding: 5px 3px; gap: 4px; }
@@ -403,85 +391,75 @@
     }
 
     /* =====================================================================
-       INFOGRAFIK 4 POIN DOKUMEN REGULASI — TETAP 2x2 DI PC & HP
+       PEMBATAS KATEGORI TEGAS & MENONJOL (ADMINISTRASI & SAFETY)
        ===================================================================== */
-    .reg-infographic {
-      position: relative;
-      max-width: 860px;
-      margin: 12px auto 26px auto;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px;
+    .cat-pill-divider {
+      display: flex; align-items: center; gap: 12px;
+      margin: 30px 0 15px 0;
+    }
+    .cat-pill-divider:first-child { margin-top: 6px; }
+    .cat-pill-badge {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 7px 16px 7px 8px; border-radius: 999px;
+      background: var(--btn-3d-grad);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 5px 0 var(--btn-3d-lip), 0 10px 20px rgba(37, 99, 235, 0.28), inset 0 2px 3px rgba(255, 255, 255, 0.35);
+      font-family: 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 800; letter-spacing: 1.25px;
+      color: #FFFFFF; text-transform: uppercase; white-space: nowrap;
+    }
+    .cat-pill-ic-wrap {
+      width: 28px; height: 28px; min-width: 28px; border-radius: 50%;
+      background: linear-gradient(145deg, #FFFFFF 0%, #E7F0FF 100%);
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 6px rgba(10, 26, 76, 0.28);
+    }
+    [data-theme="dark"] .cat-pill-ic-wrap {
+      background: linear-gradient(145deg, #FFFFFF 0%, #DBEAFE 100%);
+    }
+    .cat-pill-line {
+      flex: 1; height: 3px; border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-royal) 0%, rgba(59, 130, 246, 0.34) 68%, rgba(59, 130, 246, 0.05) 100%);
+    }
+    @media (max-width: 575.98px) {
+      .cat-pill-divider { margin: 26px 0 13px 0; gap: 10px; }
+      .cat-pill-badge { font-size: 0.76rem; padding: 6px 14px 6px 7px; letter-spacing: 1px; }
+      .cat-pill-ic-wrap { width: 26px; height: 26px; min-width: 26px; }
     }
 
+    /* =====================================================================
+       GAYA 1: INFOGRAFIK 4 KUADRAN (2x2 TETAP DI PC & HP)
+       ===================================================================== */
+    .reg-infographic {
+      position: relative; max-width: 860px; margin: 12px auto 26px auto;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px;
+    }
     .reg-quad-card {
-      position: relative;
-      display: block;
-      width: 100%;
-      padding: 13px;
-      border-radius: 30px;
-      border: 1.5px solid var(--border-white-3d);
-      background: var(--surface-solid);
-      color: var(--text-primary);
-      text-align: left;
-      cursor: pointer;
-      overflow: hidden;
-      box-shadow:
-        0 9px 0 var(--slab-ice-lip),
-        0 20px 36px rgba(34, 72, 156, 0.16),
-        inset 0 2px 3px #FFFFFF;
+      position: relative; display: block; width: 100%; padding: 13px; border-radius: 30px;
+      border: 1.5px solid var(--border-white-3d); background: var(--surface-solid); color: var(--text-primary);
+      text-align: left; cursor: pointer; overflow: hidden;
+      box-shadow: 0 9px 0 var(--slab-ice-lip), 0 20px 36px rgba(34, 72, 156, 0.16), inset 0 2px 3px #FFFFFF;
       transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, border-color 0.22s ease;
     }
     [data-theme="dark"] .reg-quad-card {
       background: var(--surface-card);
-      box-shadow:
-        0 9px 0 var(--slab-ice-lip),
-        0 20px 36px rgba(0, 0, 0, 0.52),
-        inset 0 1.5px 2px rgba(147, 197, 253, 0.20);
+      box-shadow: 0 9px 0 var(--slab-ice-lip), 0 20px 36px rgba(0, 0, 0, 0.52), inset 0 1.5px 2px rgba(147, 197, 253, 0.20);
     }
-    .reg-quad-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent-sky);
-      box-shadow:
-        0 12px 0 var(--slab-ice-lip),
-        0 26px 42px rgba(37, 99, 235, 0.24),
-        inset 0 2px 3px #FFFFFF;
-    }
+    .reg-quad-card:hover { transform: translateY(-4px); border-color: var(--accent-sky); box-shadow: 0 12px 0 var(--slab-ice-lip), 0 26px 42px rgba(37, 99, 235, 0.24), inset 0 2px 3px #FFFFFF; }
     .reg-quad-card:hover .ic3d-svg { transform: scale(1.1) rotate(-4deg); }
     .reg-quad-card:active { transform: translateY(4px); box-shadow: 0 3px 0 var(--slab-ice-lip), 0 8px 16px var(--slab-ice-glow-soft); }
 
     .reg-quad-inner {
-      position: relative;
-      height: 100%;
-      min-height: 204px;
-      border-radius: 22px;
+      position: relative; height: 100%; min-height: 204px; border-radius: 22px;
       border: 1.5px solid var(--border-subtle);
       background: linear-gradient(155deg, rgba(255, 255, 255, 0.72), rgba(235, 243, 255, 0.45));
-      padding: 20px 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
+      padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
     }
-    [data-theme="dark"] .reg-quad-inner {
-      background: linear-gradient(155deg, rgba(30, 46, 82, 0.55), rgba(16, 26, 48, 0.62));
-    }
+    [data-theme="dark"] .reg-quad-inner { background: linear-gradient(155deg, rgba(30, 46, 82, 0.55), rgba(16, 26, 48, 0.62)); }
 
     .reg-num-tab {
-      position: absolute;
-      width: 66px;
-      height: 58px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Outfit', sans-serif;
-      font-weight: 900;
-      font-size: 1.32rem;
-      letter-spacing: 0.4px;
-      color: #FFFFFF;
-      z-index: 3;
-      text-shadow: 0 2px 6px rgba(10, 24, 72, 0.28);
-      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.28);
+      position: absolute; width: 66px; height: 58px; display: flex; align-items: center; justify-content: center;
+      font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 1.32rem; letter-spacing: 0.4px; color: #FFFFFF;
+      z-index: 3; text-shadow: 0 2px 6px rgba(10, 24, 72, 0.28); box-shadow: 0 6px 14px rgba(37, 99, 235, 0.28);
     }
     .reg-q1 .reg-num-tab { top: 0; left: 0; border-bottom-right-radius: 42px; padding: 0 8px 6px 0; background: linear-gradient(135deg, #38BDF8 0%, #0EA5E9 52%, #2563EB 100%); }
     .reg-q2 .reg-num-tab { top: 0; right: 0; border-bottom-left-radius: 42px; padding: 0 0 6px 8px; background: linear-gradient(135deg, #4B8BFF 0%, #2563EB 54%, #1D4ED8 100%); }
@@ -498,125 +476,45 @@
     .reg-q4 .reg-text-wrap { padding-left: 6px; padding-right: 58px; }
 
     .reg-title {
-      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 0.98rem;
-      line-height: 1.22;
-      letter-spacing: 0.2px;
-      color: var(--text-primary);
-      margin: 0 0 5px 0;
-      text-transform: uppercase;
-      word-break: break-word;
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 0.98rem;
+      line-height: 1.22; letter-spacing: 0.2px; color: var(--text-primary); margin: 0 0 5px 0; text-transform: uppercase; word-break: break-word;
     }
-    .reg-desc {
-      font-size: 0.76rem;
-      font-weight: 500;
-      line-height: 1.42;
-      color: var(--text-muted);
-      margin: 0;
-    }
+    .reg-desc { font-size: 0.76rem; font-weight: 500; line-height: 1.42; color: var(--text-muted); margin: 0; }
     .reg-icon-pill {
-      width: 58px;
-      height: 58px;
-      border-radius: 18px;
-      background: linear-gradient(145deg, #FFFFFF 0%, #E7F0FF 100%);
-      border: 1.5px solid var(--border-white-3d);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      width: 58px; height: 58px; border-radius: 18px;
+      background: linear-gradient(145deg, #FFFFFF 0%, #E7F0FF 100%); border: 1.5px solid var(--border-white-3d);
+      display: inline-flex; align-items: center; justify-content: center; overflow: hidden; padding: 4px;
       box-shadow: 0 5px 0 var(--slab-ice-lip), 0 10px 18px var(--slab-ice-glow-soft), inset 0 2px 3px #FFFFFF;
     }
-    [data-theme="dark"] .reg-icon-pill {
-      background: linear-gradient(145deg, #273D6A 0%, #18284B 100%);
-      border-color: rgba(147, 197, 253, 0.34);
-    }
+    .reg-icon-pill img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    [data-theme="dark"] .reg-icon-pill { background: linear-gradient(145deg, #273D6A 0%, #18284B 100%); border-color: rgba(147, 197, 253, 0.34); }
 
     .reg-center-hub {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: clamp(184px, 24vw, 224px);
-      height: clamp(184px, 24vw, 224px);
-      z-index: 6;
-      pointer-events: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: clamp(184px, 24vw, 224px); height: clamp(184px, 24vw, 224px);
+      z-index: 6; pointer-events: none; display: flex; align-items: center; justify-content: center;
     }
-    .reg-center-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-      filter: drop-shadow(0 14px 24px rgba(24, 58, 148, 0.24));
-    }
+    .reg-center-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 14px 24px rgba(24, 58, 148, 0.24)); }
     [data-theme="dark"] .reg-center-svg { filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.65)); }
     .reg-center-disc {
-      position: relative;
-      z-index: 2;
-      width: 68%;
-      height: 68%;
-      border-radius: 50%;
-      background: var(--surface-solid);
-      border: 2px solid var(--border-white-3d);
+      position: relative; z-index: 2; width: 68%; height: 68%; border-radius: 50%;
+      background: var(--surface-solid); border: 2px solid var(--border-white-3d);
       box-shadow: 0 10px 24px rgba(24, 58, 148, 0.20), inset 0 2px 4px #FFFFFF;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 10px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10px;
     }
     [data-theme="dark"] .reg-center-disc {
       background: linear-gradient(145deg, #1E2F54 0%, #131F3A 100%);
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.62), inset 0 1.5px 2px rgba(147, 197, 253, 0.26);
     }
-    .reg-center-title {
-      font-family: 'Outfit', sans-serif;
-      font-weight: 800;
-      font-size: clamp(0.88rem, 1.8vw, 1.08rem);
-      line-height: 1.15;
-      color: var(--text-primary);
-    }
-    .reg-center-sub {
-      font-family: 'Outfit', sans-serif;
-      font-weight: 800;
-      font-size: 0.62rem;
-      letter-spacing: 2.6px;
-      color: var(--accent-primary);
-      text-transform: uppercase;
-      margin-top: 6px;
-    }
+    .reg-center-title { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: clamp(0.84rem, 1.7vw, 1.04rem); line-height: 1.15; color: var(--text-primary); }
+    .reg-center-sub { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 0.62rem; letter-spacing: 2.2px; color: var(--accent-primary); text-transform: uppercase; margin-top: 6px; }
 
-    /* Tetap Grid 2x2 + Lingkaran Pusat di Layar HP (Skala Presisi Tanpa Tabrakan) */
     @media (max-width: 639.98px) {
-      .reg-infographic {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-        margin: 8px 0 20px 0;
-      }
-      .reg-quad-card {
-        padding: 6px;
-        border-radius: 20px;
-        box-shadow: 0 6px 0 var(--slab-ice-lip), 0 12px 20px var(--slab-ice-glow-soft), inset 0 1.5px 2px #FFFFFF;
-      }
-      [data-theme="dark"] .reg-quad-card {
-        box-shadow: 0 6px 0 var(--slab-ice-lip), 0 12px 22px rgba(0, 0, 0, 0.50), inset 0 1px 2px rgba(147, 197, 253, 0.18);
-      }
-      .reg-quad-inner {
-        min-height: 158px;
-        border-radius: 15px;
-        padding: 10px 9px;
-        gap: 8px;
-      }
-      .reg-num-tab {
-        width: 36px;
-        height: 32px;
-        font-size: 0.78rem;
-      }
+      .reg-infographic { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 8px 0 20px 0; }
+      .reg-quad-card { padding: 6px; border-radius: 20px; box-shadow: 0 6px 0 var(--slab-ice-lip), 0 12px 20px var(--slab-ice-glow-soft), inset 0 1.5px 2px #FFFFFF; }
+      [data-theme="dark"] .reg-quad-card { box-shadow: 0 6px 0 var(--slab-ice-lip), 0 12px 22px rgba(0, 0, 0, 0.50), inset 0 1px 2px rgba(147, 197, 253, 0.18); }
+      .reg-quad-inner { min-height: 158px; border-radius: 15px; padding: 10px 9px; gap: 8px; }
+      .reg-num-tab { width: 36px; height: 32px; font-size: 0.78rem; }
       .reg-q1 .reg-num-tab { border-bottom-right-radius: 24px; padding: 0 4px 3px 0; }
       .reg-q2 .reg-num-tab { border-bottom-left-radius: 24px; padding: 0 0 3px 4px; }
       .reg-q3 .reg-num-tab { border-top-right-radius: 24px; padding: 3px 4px 0 0; }
@@ -631,247 +529,191 @@
       .reg-q4 .reg-icon-wrap { align-self: flex-end; padding-left: 46px; }
       .reg-q4 .reg-text-wrap { padding-left: 2px; padding-right: 28px; text-align: right; }
 
-      .reg-icon-pill {
-        width: 36px;
-        height: 36px;
-        border-radius: 11px;
-        box-shadow: 0 3px 0 var(--slab-ice-lip), 0 6px 10px var(--slab-ice-glow-soft);
-      }
+      .reg-icon-pill { width: 36px; height: 36px; border-radius: 11px; box-shadow: 0 3px 0 var(--slab-ice-lip), 0 6px 10px var(--slab-ice-glow-soft); }
       .reg-icon-pill .ic3d-svg { width: 22px; height: 22px; }
       .reg-title { font-size: 0.69rem; line-height: 1.18; margin-bottom: 3px; }
-      .reg-desc {
-        font-size: 0.58rem;
-        line-height: 1.28;
-        display: -webkit-box;
-        -webkit-line-clamp: 3;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-      }
+      .reg-desc { font-size: 0.58rem; line-height: 1.28; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
       .reg-center-hub { width: 96px; height: 96px; }
       .reg-center-disc { width: 70%; height: 70%; padding: 4px; border-width: 1.5px; }
-      .reg-center-title { font-size: 0.62rem; line-height: 1.12; }
+      .reg-center-title { font-size: 0.60rem; line-height: 1.12; }
       .reg-center-sub { font-size: 0.44rem; letter-spacing: 1.2px; margin-top: 2px; }
     }
 
     /* =====================================================================
-       IN-APP VIEWER FULLSCREEN (PDF.JS ZOOM 2 JARI + GOOGLE FORM / WEB)
+       GAYA 2 & 3: GRID KOTAK 3D (2 KOLOM HP / 3-4 KOLOM PC) & BAR TIPIS MINIMALIS
+       ===================================================================== */
+    .grid2-wrap {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+    }
+    @media (min-width: 768px) { .grid2-wrap { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+    @media (min-width: 1024px) { .grid2-wrap { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+    .grid2-card {
+      position: relative; width: 100%; border-radius: 24px; padding: 16px 12px 14px 12px;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 10px;
+      text-align: center; cursor: pointer; overflow: hidden;
+      background: var(--slab-ice-bg); border: 1.5px solid var(--border-white-3d); color: var(--text-primary);
+      box-shadow: 0 7px 0 var(--slab-ice-lip), 0 16px 26px var(--slab-ice-glow-soft), inset 0 2px 3px #FFFFFF;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    [data-theme="dark"] .grid2-card {
+      box-shadow: 0 7px 0 var(--slab-ice-lip), 0 16px 28px rgba(0, 0, 0, 0.50), inset 0 1.5px 2px rgba(147, 197, 253, 0.20);
+    }
+    .grid2-card::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+      background: var(--btn-3d-grad);
+    }
+    .grid2-card:hover { transform: translateY(-4px); border-color: var(--accent-sky); box-shadow: 0 10px 0 var(--slab-ice-lip), 0 22px 32px var(--slab-ice-glow); }
+    .grid2-card:hover .ic3d-svg { transform: scale(1.1) translateY(-2px); }
+    .grid2-card:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--slab-ice-lip); }
+
+    .grid2-icon-box {
+      width: 60px; height: 60px; border-radius: 18px; padding: 5px;
+      background: linear-gradient(145deg, #FFFFFF 0%, #E7F0FF 100%); border: 1.5px solid var(--border-white-3d);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      box-shadow: 0 4px 0 var(--slab-ice-lip), 0 8px 14px var(--slab-ice-glow-soft), inset 0 2px 3px #FFFFFF;
+    }
+    [data-theme="dark"] .grid2-icon-box { background: linear-gradient(145deg, #273D6A 0%, #18284B 100%); border-color: rgba(147, 197, 253, 0.34); }
+    .grid2-icon-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .grid2-badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      background: var(--accent-soft-bg); border: 1px solid var(--accent-soft-border); color: var(--accent-soft-text);
+      font-family: 'Outfit', sans-serif; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
+    }
+    .grid2-title {
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 0.84rem;
+      line-height: 1.22; color: var(--text-primary); text-transform: uppercase; margin: 0; word-break: break-word;
+    }
+    .grid2-sub {
+      font-size: 0.7rem; font-weight: 500; line-height: 1.3; color: var(--text-muted); margin: 0;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+
+    .thin-bar-wrap {
+      display: grid; grid-template-columns: 1fr; gap: 11px;
+    }
+    @media (min-width: 768px) { .thin-bar-wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+
+    .thin-bar-card {
+      width: 100%; max-width: 100%; display: flex; align-items: center; gap: 12px;
+      padding: 11px 14px; border-radius: 20px; text-align: left; cursor: pointer;
+      background: var(--slab-ice-bg); border: 1.5px solid var(--border-white-3d); color: var(--text-primary);
+      box-shadow: 0 5px 0 var(--slab-ice-lip), 0 12px 22px var(--slab-ice-glow-soft), inset 0 2px 3px #FFFFFF;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    [data-theme="dark"] .thin-bar-card {
+      box-shadow: 0 5px 0 var(--slab-ice-lip), 0 12px 24px rgba(0, 0, 0, 0.46), inset 0 1.5px 2px rgba(147, 197, 253, 0.20);
+    }
+    .thin-bar-card:hover { transform: translateY(-2px); border-color: var(--accent-sky); box-shadow: 0 7px 0 var(--slab-ice-lip), 0 16px 26px var(--slab-ice-glow); }
+    .thin-bar-card:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--slab-ice-lip); }
+    .thin-bar-icon {
+      width: 46px; height: 46px; min-width: 46px; border-radius: 14px; padding: 4px;
+      background: linear-gradient(145deg, #FFFFFF 0%, #E7F0FF 100%); border: 1.5px solid var(--border-white-3d);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      box-shadow: 0 3px 0 var(--slab-ice-lip), 0 6px 12px var(--slab-ice-glow-soft), inset 0 2px 3px #FFFFFF;
+    }
+    [data-theme="dark"] .thin-bar-icon { background: linear-gradient(145deg, #253A66 0%, #172748 100%); border-color: rgba(147, 197, 253, 0.34); }
+    .thin-bar-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .thin-bar-body { flex: 1 1 0; min-width: 0; }
+    .thin-bar-title { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 0.9rem; line-height: 1.2; text-transform: uppercase; color: var(--text-primary); word-break: break-word; }
+    .thin-bar-sub { font-size: 0.74rem; font-weight: 500; line-height: 1.3; color: var(--text-muted); margin-top: 2px; word-break: break-word; }
+
+    /* =====================================================================
+       IN-APP VIEWER FULLSCREEN (FIX GESER KIRI FULL + NOTE LAYAR LUAR)
        ===================================================================== */
     .inapp-viewer-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 100000;
-      display: none;
-      flex-direction: column;
-      background: var(--bg-page);
-      color: var(--text-primary);
+      position: fixed; inset: 0; z-index: 100000; display: none; flex-direction: column;
+      background: var(--bg-page); color: var(--text-primary);
     }
     .inapp-viewer-overlay.open { display: flex; }
 
     .inapp-viewer-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 12px;
-      background: var(--nav-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1.5px solid var(--nav-border);
-      box-shadow: 0 6px 18px rgba(34, 72, 156, 0.12);
-      flex-shrink: 0;
-      z-index: 5;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px;
+      background: var(--nav-bg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1.5px solid var(--nav-border); box-shadow: 0 6px 18px rgba(34, 72, 156, 0.12);
+      flex-shrink: 0; z-index: 5;
     }
     .viewer-back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
-      border-radius: 13px;
-      border: 1.5px solid var(--border-white-3d);
-      background: var(--btn-3d-grad);
-      color: #FFFFFF;
-      font-family: 'Outfit', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 3px 0 var(--btn-3d-lip), 0 6px 14px rgba(37, 99, 235, 0.30);
-      flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 13px;
+      border: 1.5px solid var(--border-white-3d); background: var(--btn-3d-grad); color: #FFFFFF;
+      font-family: 'Outfit', sans-serif; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 3px 0 var(--btn-3d-lip), 0 6px 14px rgba(37, 99, 235, 0.30); flex-shrink: 0;
     }
     .viewer-back-btn:active { transform: translateY(2px); }
 
-    .viewer-title-box {
-      min-width: 0;
-      flex: 1;
-      text-align: left;
-      padding: 0 4px;
-    }
-    .viewer-title-txt {
-      font-family: 'Outfit', sans-serif;
-      font-weight: 800;
-      font-size: 0.9rem;
-      line-height: 1.15;
-      color: var(--text-primary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .viewer-sub-txt {
-      font-size: 0.68rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .viewer-title-box { min-width: 0; flex: 1; text-align: left; padding: 0 4px; }
+    .viewer-title-txt { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 0.9rem; line-height: 1.15; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .viewer-sub-txt { font-size: 0.68rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .viewer-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .viewer-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .viewer-tool-btn {
-      height: 34px;
-      min-width: 34px;
-      padding: 0 9px;
-      border-radius: 11px;
-      border: 1.5px solid var(--border-white-3d);
-      background: var(--surface-soft-3d);
-      color: var(--text-primary);
-      font-family: 'Outfit', sans-serif;
-      font-size: 0.76rem;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      cursor: pointer;
+      height: 34px; min-width: 34px; padding: 0 9px; border-radius: 11px;
+      border: 1.5px solid var(--border-white-3d); background: var(--surface-soft-3d); color: var(--text-primary);
+      font-family: 'Outfit', sans-serif; font-size: 0.76rem; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer;
       box-shadow: 0 3px 0 var(--slab-ice-lip);
     }
     .viewer-tool-btn:active { transform: translateY(2px); }
 
     .inapp-viewer-subbar {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 6px 12px;
-      background: var(--surface-subtle);
-      border-bottom: 1px solid var(--border-subtle);
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-      flex-shrink: 0;
+      display: none; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 12px;
+      background: var(--surface-subtle); border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.74rem; font-weight: 700; color: var(--text-secondary); flex-shrink: 0;
     }
     .inapp-viewer-subbar.show { display: flex; }
 
-    .inapp-viewer-body {
-      position: relative;
-      flex: 1;
-      min-height: 0;
-      overflow: hidden;
-      background: #E7EFFC;
-    }
+    .inapp-viewer-body { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #E7EFFC; }
     [data-theme="dark"] .inapp-viewer-body { background: #091020; }
 
     .viewer-loading {
-      position: absolute;
-      inset: 0;
-      z-index: 6;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 24px;
-      text-align: center;
-      background: var(--bg-page);
+      position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 10px; padding: 24px; text-align: center; background: var(--bg-page);
     }
 
-    /* Stage Pinch-to-Zoom 2 Jari & Pan untuk PDF.js dan Gambar */
-    .pdf-stage {
-      position: absolute;
-      inset: 0;
-      overflow: auto;
-      -webkit-overflow-scrolling: touch;
-      touch-action: pan-x pan-y;
-      padding: 14px 10px 40px 10px;
-      display: none;
-      background: #DDE7F8;
+    /* Fix Geser Kiri Penuh Saat PDF Di-Zoom + Bar Note Layar Luar */
+    .pdf-stage-wrap {
+      position: absolute; inset: 0; display: none; flex-direction: column; background: #DDE7F8;
     }
-    [data-theme="dark"] .pdf-stage { background: #0A1224; }
-    .pdf-stage.active { display: block; }
+    [data-theme="dark"] .pdf-stage-wrap { background: #0A1224; }
+    .pdf-stage-wrap.active { display: flex; }
+
+    .pdf-stage {
+      position: relative; flex: 1; min-height: 0; overflow: auto;
+      -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y;
+      padding: 14px 12px 32px 12px;
+    }
     .pdf-stage.is-zoomed { cursor: grab; }
     .pdf-stage.is-dragging { cursor: grabbing; user-select: none; }
 
     .pdf-zoom-layer {
-      transform-origin: 0 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      min-width: 100%;
-      will-change: transform;
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+      width: max-content; min-width: 100%; margin: 0 auto;
     }
     .pdf-page-card {
-      background: #FFFFFF;
-      border-radius: 10px;
-      box-shadow: 0 10px 26px rgba(15, 28, 66, 0.20);
-      overflow: hidden;
-      position: relative;
-      flex-shrink: 0;
+      background: #FFFFFF; border-radius: 10px; box-shadow: 0 10px 26px rgba(15, 28, 66, 0.20);
+      overflow: hidden; position: relative; flex-shrink: 0;
     }
-    .pdf-page-card canvas,
-    .pdf-page-card img {
-      display: block;
-      max-width: 100%;
-      height: auto;
-      user-select: none;
-      -webkit-user-drag: none;
-    }
+    .pdf-page-card canvas, .pdf-page-card img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
     .pdf-page-num {
-      position: absolute;
-      bottom: 8px;
-      right: 10px;
-      background: rgba(10, 19, 52, 0.72);
-      color: #FFFFFF;
-      font-family: 'Outfit', sans-serif;
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      pointer-events: none;
+      position: absolute; bottom: 8px; right: 10px; background: rgba(10, 19, 52, 0.72); color: #FFFFFF;
+      font-family: 'Outfit', sans-serif; font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; pointer-events: none;
     }
 
-    .iframe-stage {
-      position: absolute;
-      inset: 0;
-      display: none;
-      flex-direction: column;
-      background: #FFFFFF;
+    .pdf-hint-bar, .iframe-hint-bar {
+      padding: 8px 12px; background: var(--surface-solid); border-top: 1.5px solid var(--border-white-3d);
+      font-size: 0.72rem; line-height: 1.32; color: var(--text-secondary);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
+      box-shadow: 0 -4px 14px rgba(24, 58, 148, 0.08);
     }
+
+    .iframe-stage { position: absolute; inset: 0; display: none; flex-direction: column; background: #FFFFFF; }
     .iframe-stage.active { display: flex; }
-    .iframe-stage iframe {
-      width: 100%;
-      flex: 1;
-      border: none;
-      background: #FFFFFF;
-    }
-    .iframe-hint-bar {
-      padding: 7px 12px;
-      background: var(--surface-solid);
-      border-top: 1px solid var(--border-subtle);
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    .iframe-stage iframe { width: 100%; flex: 1; border: none; background: #FFFFFF; }
 
-    /* PROFIL 3D + BAR MASA AKTIF PERMIT + UPDATE MANDIRI */
-    .profile-shell { max-width: 620px; margin: 0 auto; }
+    /* =====================================================================
+       PROFIL SAYA (PAS 100% LAYAR HP, SUBJUDUL WRAP RAPI, TANPA TERPOTONG)
+       ===================================================================== */
+    .profile-shell { max-width: 620px; width: 100%; margin: 0 auto; overflow-x: hidden; }
     .profile-avatar-3d {
       width: 112px; height: 112px; margin: 0 auto 14px auto; border-radius: 50%;
       background: var(--btn-3d-grad); border: 4px solid var(--border-glass);
@@ -885,8 +727,8 @@
       display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(20, 48, 122, 0.24);
     }
     .profile-edit-pill {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      padding: 10px 24px; border-radius: 999px; background: var(--surface-soft-3d);
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px; max-width: 100%;
+      padding: 10px 22px; border-radius: 999px; background: var(--surface-soft-3d);
       border: 1.5px solid var(--border-white-3d); color: var(--text-primary);
       font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.92rem;
       box-shadow: 0 5px 0 var(--slab-ice-lip), 0 12px 22px var(--slab-ice-glow-soft), inset 0 2px 3px #FFFFFF;
@@ -897,28 +739,23 @@
     .profile-pill-sep { width: 1.5px; height: 16px; background: var(--border-subtle); }
 
     .profile-stats-card {
-      display: grid; grid-template-columns: 1fr 1fr;
-      background: var(--surface-card); border: 1.5px solid var(--border-white-3d); border-radius: 26px; padding: 16px 10px;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%;
+      background: var(--surface-card); border: 1.5px solid var(--border-white-3d); border-radius: 26px; padding: 14px 8px;
       box-shadow: 0 7px 0 var(--slab-ice-lip), 0 18px 30px var(--slab-ice-glow), inset 0 2px 3px rgba(255, 255, 255, 0.92);
     }
-    [data-theme="dark"] .profile-stats-card {
-      box-shadow: 0 7px 0 var(--slab-ice-lip), 0 18px 30px rgba(0, 0, 0, 0.52), inset 0 1.5px 2px rgba(147, 197, 253, 0.20);
-    }
-    .profile-stat-col { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 4px 10px; }
+    [data-theme="dark"] .profile-stats-card { box-shadow: 0 7px 0 var(--slab-ice-lip), 0 18px 30px rgba(0, 0, 0, 0.52), inset 0 1.5px 2px rgba(147, 197, 253, 0.20); }
+    .profile-stat-col { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 4px 8px; min-width: 0; }
     .profile-stat-col:first-child { border-right: 1.5px solid var(--border-subtle); }
-    .profile-stat-val { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.2rem; line-height: 1.1; color: var(--text-primary); }
-    .profile-stat-lbl { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); margin-top: 2px; }
+    .profile-stat-val { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.12rem; line-height: 1.1; color: var(--text-primary); }
+    .profile-stat-lbl { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); margin-top: 2px; word-break: break-word; }
 
-    .permit-status-bar {
-      border-radius: 22px; padding: 14px 18px; margin-bottom: 18px;
-      border: 2px solid transparent; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16); transition: all 0.25s ease;
-    }
+    .permit-status-bar { border-radius: 22px; padding: 14px 16px; margin-bottom: 18px; border: 2px solid transparent; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16); transition: all 0.25s ease; }
     .permit-bar-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
-    .permit-bar-title { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 0.82rem; letter-spacing: 0.9px; text-transform: uppercase; display: flex; align-items: center; gap: 7px; }
-    .permit-bar-date { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 0.92rem; }
+    .permit-bar-title { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 0.82rem; letter-spacing: 0.8px; text-transform: uppercase; display: flex; align-items: center; gap: 7px; }
+    .permit-bar-date { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 0.9rem; }
     .permit-bar-track { width: 100%; height: 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.30); overflow: hidden; margin-bottom: 7px; }
     .permit-bar-fill { height: 100%; border-radius: 999px; background: #FFFFFF; transition: width 0.5s ease; }
-    .permit-bar-sub { font-size: 0.78rem; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .permit-bar-sub { font-size: 0.76rem; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
     .permit-bar-green { background: linear-gradient(135deg, #10B981 0%, #059669 100%); color: #FFFFFF; border-color: #6EE7B7; box-shadow: 0 6px 0 #047857, 0 14px 26px rgba(16, 185, 129, 0.36); }
     .permit-bar-yellow { background: linear-gradient(135deg, #FACC15 0%, #EAB308 100%); color: #1E1B08; border-color: #FEF08A; box-shadow: 0 6px 0 #CA8A04, 0 14px 26px rgba(234, 179, 8, 0.38); }
@@ -944,44 +781,44 @@
     .permit-bar-yellow .btn-permit-bar-update { border-color: rgba(30, 27, 8, 0.28); background: rgba(30, 27, 8, 0.12); }
     .permit-bar-empty .btn-permit-bar-update { border-color: var(--accent-soft-border); background: var(--accent-soft-bg); color: var(--accent-soft-text); }
 
-    .upload-preview-box {
-      margin-top: 8px; border-radius: 14px; border: 1.5px dashed var(--border-white-3d);
-      background: var(--surface-subtle); padding: 8px; text-align: center;
-    }
+    .upload-preview-box { margin-top: 8px; border-radius: 14px; border: 1.5px dashed var(--border-white-3d); background: var(--surface-subtle); padding: 8px; text-align: center; }
     .upload-preview-box img { max-height: 115px; max-width: 100%; border-radius: 10px; object-fit: contain; cursor: zoom-in; display: block; margin: 0 auto; }
 
     .permit-target-highlight { animation: targetPulseRing 0.9s ease-in-out 4; outline: 3px solid #FACC15; outline-offset: 4px; }
     @keyframes targetPulseRing { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
 
+    .profile-menu-list {
+      display: flex; flex-direction: column; gap: 13px; width: 100%; max-width: 100%;
+    }
     .profile-menu-bar {
-      width: 100%; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 24px;
+      width: 100%; max-width: 100%; box-sizing: border-box;
+      display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-radius: 22px;
       background: var(--slab-ice-bg); border: 1.5px solid var(--border-white-3d); color: var(--text-primary); text-align: left; cursor: pointer;
-      box-shadow: 0 6px 0 var(--slab-ice-lip), 0 14px 26px var(--slab-ice-glow-soft), inset 0 2px 3px #FFFFFF;
+      box-shadow: 0 6px 0 var(--slab-ice-lip), 0 14px 24px var(--slab-ice-glow-soft), inset 0 2px 3px #FFFFFF;
       transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
-    [data-theme="dark"] .profile-menu-bar {
-      box-shadow: 0 6px 0 var(--slab-ice-lip), 0 14px 26px rgba(0, 0, 0, 0.48), inset 0 1.5px 2px rgba(147, 197, 253, 0.20);
-    }
-    .profile-menu-bar:hover { transform: translateY(-2px); border-color: var(--accent-sky); box-shadow: 0 8px 0 var(--slab-ice-lip), 0 20px 30px var(--slab-ice-glow); }
+    [data-theme="dark"] .profile-menu-bar { box-shadow: 0 6px 0 var(--slab-ice-lip), 0 14px 24px rgba(0, 0, 0, 0.48), inset 0 1.5px 2px rgba(147, 197, 253, 0.20); }
+    .profile-menu-bar:hover { transform: translateY(-2px); border-color: var(--accent-sky); box-shadow: 0 8px 0 var(--slab-ice-lip), 0 18px 28px var(--slab-ice-glow); }
     .profile-menu-bar:hover .ic3d-svg { transform: scale(1.08) rotate(-4deg); }
     .profile-menu-bar:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--slab-ice-lip); }
     .profile-bar-icon {
-      width: 52px; height: 52px; min-width: 52px; border-radius: 17px;
-      background: linear-gradient(145deg, #FFFFFF 0%, #E7F0FF 100%);
-      border: 1.5px solid #C8DCFA;
+      width: 48px; height: 48px; min-width: 48px; border-radius: 15px; flex-shrink: 0;
+      background: linear-gradient(145deg, #FFFFFF 0%, #E7F0FF 100%); border: 1.5px solid #C8DCFA;
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 4px 0 #A5BFE9, 0 8px 16px rgba(37, 99, 235, 0.18), inset 0 2px 3px #FFFFFF;
     }
-    [data-theme="dark"] .profile-bar-icon {
-      background: linear-gradient(145deg, #253A66 0%, #172748 100%);
-      border-color: rgba(147, 197, 253, 0.34);
-      box-shadow: 0 4px 0 #0A1328, 0 8px 16px rgba(0, 0, 0, 0.45);
-    }
+    [data-theme="dark"] .profile-bar-icon { background: linear-gradient(145deg, #253A66 0%, #172748 100%); border-color: rgba(147, 197, 253, 0.34); box-shadow: 0 4px 0 #0A1328, 0 8px 16px rgba(0, 0, 0, 0.45); }
+    .profile-bar-text { flex: 1 1 0; min-width: 0; overflow: hidden; }
+    .profile-bar-title { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 0.94rem; line-height: 1.22; color: var(--text-primary); }
+    .profile-bar-sub { font-size: 0.75rem; font-weight: 500; line-height: 1.32; color: var(--text-muted); margin-top: 2px; white-space: normal; word-break: break-word; }
+    .profile-bar-chevron { flex-shrink: 0; color: var(--text-muted); font-size: 1rem; margin-left: 2px; }
 
     .ttd-canvas-wrap { background: #FFFFFF; border: 2px dashed var(--border-white-3d); border-radius: 20px; overflow: hidden; touch-action: none; position: relative; }
     #ttdCanvas { width: 100%; height: 170px; display: block; cursor: crosshair; }
 
-    /* KARTU & BALOK MENU 3D */
+    /* =====================================================================
+       KARTU & BALOK MENU 3D (GAYA SLAB_3D & SLAB_ICE)
+       ===================================================================== */
     .neo-card {
       background: var(--surface-card); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       border: 1.5px solid var(--border-white-3d); border-radius: 28px; box-shadow: var(--shadow-3d-card); color: var(--text-primary);
@@ -1038,14 +875,8 @@
       box-shadow: 0 6px 0 rgba(15, 38, 100, 0.24), 0 12px 20px rgba(10, 25, 70, 0.22), inset 0 2px 3px #FFFFFF;
       z-index: 2; transition: transform 0.22s ease;
     }
-    .slab-ice .slab-icon-stage {
-      border-color: var(--border-white-3d);
-      box-shadow: 0 5px 0 var(--slab-ice-lip), 0 10px 18px var(--slab-ice-glow-soft), inset 0 2px 3px #FFFFFF;
-    }
-    [data-theme="dark"] .slab-ice .slab-icon-stage {
-      background: linear-gradient(145deg, #273D6A 0%, #18284B 100%);
-      border-color: rgba(147, 197, 253, 0.34);
-    }
+    .slab-ice .slab-icon-stage { border-color: var(--border-white-3d); box-shadow: 0 5px 0 var(--slab-ice-lip), 0 10px 18px var(--slab-ice-glow-soft), inset 0 2px 3px #FFFFFF; }
+    [data-theme="dark"] .slab-ice .slab-icon-stage { background: linear-gradient(145deg, #273D6A 0%, #18284B 100%); border-color: rgba(147, 197, 253, 0.34); }
     .slab-menu-card:hover .slab-icon-stage { transform: rotate(0deg) scale(1.06); }
 
     .slab-unit-stage {
@@ -1080,10 +911,7 @@
     .slab-ice .slab-dots-accent span { background: rgba(37, 99, 235, 0.28); }
     .slab-ice .slab-dots-accent span:first-child { background: var(--accent-royal); }
 
-    .slab-title {
-      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.06rem; line-height: 1.18;
-      letter-spacing: 0.4px; text-transform: uppercase; margin: 0; text-shadow: 0 2px 5px rgba(10, 22, 65, 0.18); word-break: break-word;
-    }
+    .slab-title { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.06rem; line-height: 1.18; letter-spacing: 0.4px; text-transform: uppercase; margin: 0; text-shadow: 0 2px 5px rgba(10, 22, 65, 0.18); word-break: break-word; }
     .slab-ice .slab-title { text-shadow: none; }
     .slab-sub { font-size: 0.78rem; font-weight: 600; line-height: 1.3; margin-top: 4px; opacity: 0.90; }
     .slab-ice .slab-sub { color: var(--slab-ice-sub); opacity: 1; }
@@ -1095,17 +923,6 @@
     }
     .slab-ice .slab-arrow { background: var(--accent-soft-bg); border-color: var(--accent-soft-border); color: var(--accent-primary); }
     .slab-menu-card:hover .slab-arrow { transform: translateX(3px); }
-
-    .cat-pill-divider { display: flex; align-items: center; gap: 10px; margin: 22px 0 12px 0; }
-    .cat-pill-divider:first-child { margin-top: 4px; }
-    .cat-pill-badge {
-      display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 10px; border-radius: 999px;
-      background: var(--surface-soft-3d); border: 1.5px solid var(--border-white-3d);
-      box-shadow: 0 4px 0 var(--slab-ice-lip), 0 8px 14px var(--slab-ice-glow-soft);
-      font-family: 'Outfit', sans-serif; font-size: 0.72rem; font-weight: 800; letter-spacing: 1.4px;
-      color: var(--accent-primary); text-transform: uppercase; white-space: nowrap;
-    }
-    .cat-pill-line { flex: 1; height: 1.5px; background: var(--border-subtle); border-radius: 999px; }
 
     /* INPUTS */
     .form-label { color: var(--text-secondary); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.2px; }
@@ -1178,7 +995,7 @@
     .divider-text { display: flex; align-items: center; gap: 10px; font-size: 0.68rem; font-weight: 800; letter-spacing: 2px; color: var(--text-muted); }
     .divider-text::before, .divider-text::after { content: ""; flex: 1; height: 1px; background: var(--border-subtle); }
 
-    /* PORTAL LAYOUT (HP BOTTOM NAV <-> PC SIDEBAR) */
+    /* PORTAL LAYOUT (HP 4-MENU BOTTOM NAV <-> PC SIDEBAR) */
     .portal-shell { display: none; min-height: 100vh; }
     .desktop-sidebar {
       display: none; position: fixed; top: 0; left: 0; bottom: 0; width: 262px;
@@ -1217,17 +1034,21 @@
     }
     .topbar-icon-btn:hover { border-color: var(--accent-sky); transform: translateY(-2px); }
     .topbar-icon-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--slab-ice-lip); }
+    .topbar-icon-btn.active-profile {
+      border-color: var(--accent-royal);
+      box-shadow: 0 4px 0 var(--btn-3d-lip), 0 8px 18px rgba(37, 99, 235, 0.34);
+    }
 
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; width: 100%; background: var(--nav-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
       border-top: 1.5px solid var(--nav-border); display: flex; justify-content: space-around; align-items: center;
-      padding: 8px 4px 13px 4px; border-top-left-radius: 28px; border-top-right-radius: 28px;
+      padding: 8px 8px 13px 8px; border-top-left-radius: 28px; border-top-right-radius: 28px;
       box-shadow: 0 -10px 28px rgba(74, 118, 206, 0.14); z-index: 1040;
     }
     .bottom-nav .nav-item {
       border: none; background: transparent; color: var(--nav-inactive);
       display: flex; flex-direction: column; align-items: center; gap: 3px;
-      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-size: 0.68rem; font-weight: 700;
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-size: 0.72rem; font-weight: 700;
       cursor: pointer; flex: 1; transition: all 0.22s ease; padding: 2px 0;
     }
     .bottom-nav .nav-item .ic3d-svg { opacity: 0.80; }
@@ -1309,7 +1130,8 @@
     }
   </style>
 </head>
-<body>
+<!-- ==================== BATAS PART 1 ==================== -->
+  <body>
   <!-- DEFINISI GRADIEN GLOBAL IKON 3D GLOSSY ROYAL BLUE & SILVER METALIK -->
   <svg id="ic3dDefs" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;" aria-hidden="true">
     <defs>
@@ -1364,7 +1186,7 @@
     <img id="lightboxImg" src="" alt="Zoom" onclick="event.stopPropagation()">
   </div>
 
-  <!-- MODAL PENAMPIL IN-APP FULLSCREEN (PDF ZOOM 2 JARI + GOOGLE FORM / WEB) -->
+  <!-- MODAL PENAMPIL IN-APP FULLSCREEN (PDF ZOOM 2 JARI + GESER PENUH + NOTE LAYAR LUAR) -->
   <div id="inAppViewerOverlay" class="inapp-viewer-overlay" role="dialog" aria-modal="true">
     <div class="inapp-viewer-bar">
       <button type="button" class="viewer-back-btn" onclick="closeInAppViewer()">
@@ -1378,8 +1200,8 @@
         <button type="button" class="viewer-tool-btn d-none" id="btnViewerReload" onclick="reloadInAppFrame()" title="Muat Ulang">
           <i class="bi bi-arrow-clockwise"></i>
         </button>
-        <button type="button" class="viewer-tool-btn" id="btnViewerExternal" onclick="openCurrentViewerExternally()" title="Buka di Browser Luar">
-          <i class="bi bi-box-arrow-up-right"></i><span class="d-none d-sm-inline">Luar</span>
+        <button type="button" class="viewer-tool-btn" id="btnViewerExternal" onclick="openCurrentViewerExternally()" title="Buka di Layar Luar">
+          <i class="bi bi-box-arrow-up-right"></i><span class="d-none d-sm-inline">Layar Luar</span>
         </button>
       </div>
     </div>
@@ -1401,15 +1223,23 @@
         <div class="text-muted" style="font-size:0.72rem;">Mendukung zoom 2 jari &amp; geser bebas</div>
       </div>
 
-      <div class="pdf-stage" id="pdfViewerStage">
-        <div class="pdf-zoom-layer" id="pdfZoomLayer"></div>
+      <!-- PDF & Image Zoomable Stage + Note Layar Luar -->
+      <div class="pdf-stage-wrap" id="pdfStageWrap">
+        <div class="pdf-stage" id="pdfViewerStage">
+          <div class="pdf-zoom-layer" id="pdfZoomLayer"></div>
+        </div>
+        <div class="pdf-hint-bar">
+          <span><i class="bi bi-info-circle-fill text-accent me-1"></i><b>Catatan:</b> Untuk PDF besar atau tulisan kurang tajam saat di-zoom, silakan buka di layar luar.</span>
+          <button type="button" class="btn btn-primary-3d btn-sm py-1 px-2 flex-shrink-0" style="font-size:0.7rem;border-radius:10px;" onclick="openCurrentViewerExternally()">Buka di Layar Luar</button>
+        </div>
       </div>
 
+      <!-- Iframe Stage untuk Google Form / Sheets / Web -->
       <div class="iframe-stage" id="iframeViewerStage">
         <iframe id="inAppViewerFrame" src="about:blank" allow="camera; microphone; geolocation; fullscreen; clipboard-read; clipboard-write"></iframe>
         <div class="iframe-hint-bar">
           <span>Jika halaman meminta login Google / upload file tidak muncul, ketuk tombol kanan.</span>
-          <button type="button" class="btn btn-soft-3d btn-sm py-1 px-2 flex-shrink-0" style="font-size:0.7rem;border-radius:10px;" onclick="openCurrentViewerExternally()">Buka di Tab Luar</button>
+          <button type="button" class="btn btn-soft-3d btn-sm py-1 px-2 flex-shrink-0" style="font-size:0.7rem;border-radius:10px;" onclick="openCurrentViewerExternally()">Buka di Layar Luar</button>
         </div>
       </div>
     </div>
@@ -1532,7 +1362,7 @@
       </aside>
 
       <main class="portal-main">
-        <!-- Topbar Bersih Tanpa Type Rules -->
+        <!-- Topbar Ringkas: Hanya Judul + 2 Tombol (Tema & Profil) -->
         <header class="portal-topbar d-flex align-items-center justify-content-between gap-2">
           <div class="d-flex align-items-center gap-2 min-w-0">
             <div class="mobile-only-brand logo-squircle-sm" style="width:38px;height:38px;min-width:38px;border-radius:12px;"><img src="https://fabrication01.github.io/SakuFabrikasi/logo.jpeg" alt="SAKU" onerror="this.onerror=null;this.src='logo.jpeg'"></div>
@@ -1541,12 +1371,6 @@
             </div>
           </div>
           <div class="d-flex align-items-center gap-2 flex-shrink-0">
-            <button type="button" class="topbar-icon-btn d-none" id="topbarAdminBtn" onclick="switchTab('admin')" title="Panel Administrator">
-              <span class="ic3d-slot" data-ic3d="settings" data-size="24"></span>
-            </button>
-            <button type="button" class="topbar-icon-btn" onclick="refreshPortalData(true)" title="Muat Ulang Data">
-              <span class="ic3d-slot" data-ic3d="sync" data-size="24"></span>
-            </button>
             <button type="button" class="topbar-icon-btn" onclick="toggleTheme()" title="Ganti Tema Terang / Gelap">
               <span class="ic3d-slot theme-icon-sync" data-ic3d-theme="24"></span>
             </button>
@@ -1558,12 +1382,11 @@
 
         <div class="container-fluid px-3 px-md-4 py-3" style="max-width: 1120px;">
 
-          <!-- TAB 1: HOME -->
+          <!-- TAB 1: HOME (Tanpa Logo Kecil di Samping Welcome Back) -->
           <section id="tab-home" class="portal-tab fade-in" style="display:none;">
             <div class="home-sheet">
               <div class="home-brand-row">
                 <div class="home-brand-left">
-                  <div class="logo-squircle-sm" style="width:36px;height:36px;min-width:36px;border-radius:11px;"><img src="https://fabrication01.github.io/SakuFabrikasi/logo.jpeg" alt="SAKU" onerror="this.onerror=null;this.src='logo.jpeg'"></div>
                   <div class="home-brand-name">
                     <span id="homeBrandText">Welcome back,</span>
                     <span class="home-greet-user" id="homeUserNameText"></span>
@@ -1590,7 +1413,6 @@
                   <span class="sub-accent" id="homeSub3">work as one.</span>
                 </div>
                 <div class="iso-scene-wrap">
-                  <!-- ViewBox dirapatkan agar puzzle & lampu tampil jauh lebih besar dan penuh di layar HP -->
                   <svg class="iso-scene-svg" viewBox="36 6 588 378" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <defs>
                       <linearGradient id="isoTopGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="var(--iso-top-a)"/><stop offset="58%" stop-color="var(--iso-top-b)"/><stop offset="100%" stop-color="var(--iso-top-c)"/></linearGradient>
@@ -1656,7 +1478,7 @@
                       </g>
                     </g>
 
-                    <!-- BOHLAM TENGAH (DIPERBESAR & LEBIH MENONJOL) -->
+                    <!-- BOHLAM TENGAH -->
                     <g transform="translate(330, 160) scale(1.07) translate(-330, -160)">
                       <ellipse cx="330" cy="244" rx="86" ry="43" fill="var(--iso-shadow)" filter="url(#isoSoftBlur)"/>
                       <path d="M 254 216 V 236 C 254 255 288 270 330 270 C 372 270 406 255 406 236 V 216 Z" fill="url(#isoPodSide)"/>
@@ -1739,73 +1561,51 @@
             </div>
           </section>
 
-          <!-- TAB 2: ADMINISTRASI -->
+          <!-- TAB 2: ADMINISTRASI (Pembatas Kategori Menonjol + Gaya Bar Dinamis) -->
           <section id="tab-administrasi" class="portal-tab fade-in" style="display:none;">
             <div class="hero-banner-box mb-3" id="adminBannerBox" style="display:none;"></div>
             <div id="adminRegulasiWrap">
-              <div class="cat-pill-divider"><span class="cat-pill-badge"><span class="ic3d-slot" data-ic3d="book" data-size="20"></span>Dokumen Regulasi</span><span class="cat-pill-line"></span></div>
+              <div class="cat-pill-divider"><span class="cat-pill-badge"><span class="cat-pill-ic-wrap"><span class="ic3d-slot" data-ic3d="book" data-size="20"></span></span>Dokumen Regulasi</span><span class="cat-pill-line"></span></div>
               <div id="adminRegulasiList"></div>
             </div>
             <div id="adminPengajuanWrap">
-              <div class="cat-pill-divider"><span class="cat-pill-badge"><span class="ic3d-slot" data-ic3d="doc" data-size="20"></span>Form Pengajuan</span><span class="cat-pill-line"></span></div>
-              <div class="row g-3 g-md-4 mb-2" id="adminPengajuanList"></div>
+              <div class="cat-pill-divider"><span class="cat-pill-badge"><span class="cat-pill-ic-wrap"><span class="ic3d-slot" data-ic3d="doc" data-size="20"></span></span>Form Pengajuan</span><span class="cat-pill-line"></span></div>
+              <div id="adminPengajuanList"></div>
             </div>
             <div id="adminLayananWrap">
-              <div class="cat-pill-divider"><span class="cat-pill-badge"><span class="ic3d-slot" data-ic3d="tablet" data-size="20"></span>Layanan &amp; Unduhan</span><span class="cat-pill-line"></span></div>
-              <div class="row g-3 g-md-4 mb-2" id="adminLayananList"></div>
+              <div class="cat-pill-divider"><span class="cat-pill-badge"><span class="cat-pill-ic-wrap"><span class="ic3d-slot" data-ic3d="tablet" data-size="20"></span></span>Layanan &amp; Unduhan</span><span class="cat-pill-line"></span></div>
+              <div id="adminLayananList"></div>
             </div>
             <div id="adminPengambilanWrap">
-              <div class="cat-pill-divider"><span class="cat-pill-badge"><span class="ic3d-slot" data-ic3d="box" data-size="20"></span>Form Pengambilan</span><span class="cat-pill-line"></span></div>
-              <div class="row g-3 g-md-4 mb-3" id="adminPengambilanList"></div>
+              <div class="cat-pill-divider"><span class="cat-pill-badge"><span class="cat-pill-ic-wrap"><span class="ic3d-slot" data-ic3d="box" data-size="20"></span></span>Form Pengambilan</span><span class="cat-pill-line"></span></div>
+              <div id="adminPengambilanList"></div>
             </div>
             <div id="adminPosterBox"></div>
           </section>
 
-          <!-- TAB 3: SAFETY -->
+          <!-- TAB 3: SAFETY (Pembatas Kategori Menonjol + Gaya Bar Dinamis) -->
           <section id="tab-safety" class="portal-tab fade-in" style="display:none;">
             <div class="hero-banner-box mb-3" id="safetyBannerBox" style="display:none;"></div>
             <div id="safetyAturanWrap">
-              <div class="cat-pill-divider"><span class="cat-pill-badge"><span class="ic3d-slot" data-ic3d="shield" data-size="20"></span>Aturan K3</span><span class="cat-pill-line"></span></div>
-              <div class="row g-3 g-md-4 mb-2" id="safetyAturanList"></div>
+              <div class="cat-pill-divider"><span class="cat-pill-badge"><span class="cat-pill-ic-wrap"><span class="ic3d-slot" data-ic3d="shield" data-size="20"></span></span>Aturan K3</span><span class="cat-pill-line"></span></div>
+              <div id="safetyAturanList"></div>
             </div>
             <div id="safetyIkkWrap">
-              <div class="cat-pill-divider"><span class="cat-pill-badge"><span class="ic3d-slot" data-ic3d="bolt" data-size="20"></span>IKK Fabrikasi</span><span class="cat-pill-line"></span></div>
-              <div class="row g-3 g-md-4 mb-2" id="safetyIkkList"></div>
+              <div class="cat-pill-divider"><span class="cat-pill-badge"><span class="cat-pill-ic-wrap"><span class="ic3d-slot" data-ic3d="bolt" data-size="20"></span></span>IKK Fabrikasi</span><span class="cat-pill-line"></span></div>
+              <div id="safetyIkkList"></div>
             </div>
             <div id="safetyDokumenWrap">
-              <div class="cat-pill-divider"><span class="cat-pill-badge"><span class="ic3d-slot" data-ic3d="doc" data-size="20"></span>Dokumen K3</span><span class="cat-pill-line"></span></div>
-              <div class="row g-3 g-md-4 mb-3" id="safetyDokumenList"></div>
+              <div class="cat-pill-divider"><span class="cat-pill-badge"><span class="cat-pill-ic-wrap"><span class="ic3d-slot" data-ic3d="doc" data-size="20"></span></span>Dokumen K3</span><span class="cat-pill-line"></span></div>
+              <div id="safetyDokumenList"></div>
             </div>
             <div id="safetyPosterBox"></div>
           </section>
 
-          <!-- TAB 4: EQUIPMENT -->
+          <!-- TAB 4: EQUIPMENT (Hub & Daftar Unit Gaya Bar Dinamis) -->
           <section id="tab-equipment" class="portal-tab fade-in" style="display:none;">
             <div id="equip-hub">
               <div class="hero-banner-box mb-3" id="equipBannerBox" style="display:none;"></div>
-              <div class="row g-3 g-md-4">
-                <div class="col-12 col-md-6">
-                  <button type="button" class="slab-menu-card slab-sky" onclick="openEquipModule('populasi')">
-                    <div class="slab-icon-stage"><span class="ic3d-slot" data-ic3d="doc" data-size="44"></span><span class="slab-mini-dot"><i class="bi bi-search"></i></span></div>
-                    <div class="slab-content"><div class="slab-dots-accent"><span></span><span></span><span></span></div><h5 class="slab-title">POPULASI &amp; STATUS UNIT</h5><div class="slab-sub">A2B &amp; A2S • Cek PN &amp; Status</div></div>
-                    <div class="slab-arrow"><i class="bi bi-chevron-right"></i></div>
-                  </button>
-                </div>
-                <div class="col-12 col-md-6">
-                  <button type="button" class="slab-menu-card slab-royal" onclick="openEquipModule('hm')">
-                    <div class="slab-icon-stage"><span class="ic3d-slot" data-ic3d="battery" data-size="44"></span><span class="slab-mini-dot"><i class="bi bi-clock"></i></span></div>
-                    <div class="slab-content"><div class="slab-dots-accent"><span></span><span></span><span></span></div><h5 class="slab-title">HM UNIT</h5><div class="slab-sub">A2B &amp; A2S • Cek Hour Meter</div></div>
-                    <div class="slab-arrow"><i class="bi bi-chevron-right"></i></div>
-                  </button>
-                </div>
-                <div class="col-12 col-md-6">
-                  <button type="button" class="slab-menu-card slab-indigo" onclick="openEquipModule('pi')">
-                    <div class="slab-icon-stage"><span class="ic3d-slot" data-ic3d="globe" data-size="44"></span><span class="slab-mini-dot"><i class="bi bi-check2"></i></span></div>
-                    <div class="slab-content"><div class="slab-dots-accent"><span></span><span></span><span></span></div><h5 class="slab-title">HISTORY PERIODIC INSPECTION</h5><div class="slab-sub">A2B &amp; A2S • Cek Riwayat &amp; Foto PI</div></div>
-                    <div class="slab-arrow"><i class="bi bi-chevron-right"></i></div>
-                  </button>
-                </div>
-              </div>
+              <div id="equipHubList"></div>
             </div>
             <div id="equip-populasi" style="display:none;">
               <div class="d-flex align-items-center justify-content-between mb-3">
@@ -1822,7 +1622,7 @@
                 <div class="col-6 col-md-3"><select class="form-select" id="filterPopSection" onchange="filterPopulasi()"><option value="">Semua Section</option></select></div>
                 <div class="col-6 col-md-3"><select class="form-select" id="filterPopType" onchange="filterPopulasi()"><option value="">Semua Type</option></select></div>
               </div>
-              <div class="row g-3 g-md-4" id="populasiGrid"></div>
+              <div id="populasiGrid"></div>
               <div class="text-center mt-4" id="populasiLoadMoreWrap" style="display:none;"><button type="button" class="btn btn-soft-3d px-4" onclick="loadMorePopulasi()">Tampilkan Lebih Banyak</button></div>
             </div>
             <div id="equip-populasi-detail" style="display:none;"></div>
@@ -1841,7 +1641,7 @@
                 <div class="col-6 col-md-3"><select class="form-select" id="filterHMDept" onchange="filterHM()"><option value="">Semua Dept</option></select></div>
                 <div class="col-6 col-md-3"><select class="form-select" id="filterHMShift" onchange="filterHM()"><option value="">Semua Shift</option></select></div>
               </div>
-              <div class="row g-3 g-md-4" id="hmGrid"></div>
+              <div id="hmGrid"></div>
               <div class="text-center mt-4" id="hmLoadMoreWrap" style="display:none;"><button type="button" class="btn btn-soft-3d px-4" onclick="loadMoreHM()">Tampilkan Lebih Banyak</button></div>
             </div>
             <div id="equip-hm-detail" style="display:none;"></div>
@@ -1860,20 +1660,20 @@
                 <div class="col-6 col-md-3"><select class="form-select" id="filterPISection" onchange="filterPI()"><option value="">Semua Section</option></select></div>
                 <div class="col-6 col-md-3"><select class="form-select" id="filterPIStatus" onchange="filterPI()"><option value="">Semua Status</option></select></div>
               </div>
-              <div class="row g-3 g-md-4" id="piGrid"></div>
+              <div id="piGrid"></div>
               <div class="text-center mt-4" id="piLoadMoreWrap" style="display:none;"><button type="button" class="btn btn-soft-3d px-4" onclick="loadMorePI()">Tampilkan Lebih Banyak</button></div>
             </div>
             <div id="equip-pi-detail" style="display:none;"></div>
           </section>
 
-          <!-- TAB 5: PROFIL SAYA -->
+          <!-- TAB 5: PROFIL SAYA (Pas 100% Layar HP + Wrap Rapi) -->
           <section id="tab-profil" class="portal-tab fade-in" style="display:none;">
             <div class="profile-shell">
               <div id="profil-overview">
                 <div class="d-flex align-items-center justify-content-between mb-3">
                   <div style="width:42px;"></div>
                   <h4 class="font-display mb-0" style="font-weight:800;">Profil Saya</h4>
-                  <button type="button" class="topbar-icon-btn" onclick="onProfileGearClick()" title="Pengaturan / Admin">
+                  <button type="button" class="topbar-icon-btn" onclick="onProfileGearClick()" title="Pengaturan / Panel Admin">
                     <span class="ic3d-slot" data-ic3d="settings" data-size="24"></span>
                   </button>
                 </div>
@@ -1892,59 +1692,59 @@
                 </div>
                 <div class="profile-stats-card mb-3">
                   <div class="profile-stat-col">
-                    <span class="ic3d-slot" data-ic3d="shield" data-size="36"></span>
-                    <div><div class="profile-stat-val" id="profilPctVal">...</div><div class="profile-stat-lbl" id="profilPctStatus">Kelengkapan</div></div>
+                    <span class="ic3d-slot" data-ic3d="shield" data-size="34"></span>
+                    <div class="min-w-0"><div class="profile-stat-val" id="profilPctVal">...</div><div class="profile-stat-lbl" id="profilPctStatus">Kelengkapan</div></div>
                   </div>
                   <div class="profile-stat-col">
-                    <span class="ic3d-slot" data-ic3d="calendar" data-size="36"></span>
-                    <div><div class="profile-stat-val" id="profilPermitVal">...</div><div class="profile-stat-lbl" id="profilPermitStatus">Permit BIB</div></div>
+                    <span class="ic3d-slot" data-ic3d="calendar" data-size="34"></span>
+                    <div class="min-w-0"><div class="profile-stat-val" id="profilPermitVal">...</div><div class="profile-stat-lbl" id="profilPermitStatus">Permit BIB</div></div>
                   </div>
                 </div>
                 <div id="profilPermitBarWrap"></div>
                 <div id="profilIncompleteBanner" class="neo-card p-3 mb-3 d-none" style="border-left: 5px solid var(--accent-royal); cursor:pointer;" onclick="openProfilSubview('edit')">
                   <div class="d-flex align-items-center justify-content-between gap-2">
-                    <div class="small"><b class="text-accent"><i class="bi bi-exclamation-circle-fill me-1"></i>Data Profil Belum Lengkap</b><div class="text-muted" style="font-size:0.75rem;" id="profilMissingHint">Ketuk di sini untuk melengkapi data Anda.</div></div>
-                    <span class="btn btn-primary-3d btn-sm py-1 px-3">Lengkapi</span>
+                    <div class="small min-w-0"><b class="text-accent"><i class="bi bi-exclamation-circle-fill me-1"></i>Data Profil Belum Lengkap</b><div class="text-muted" style="font-size:0.75rem;" id="profilMissingHint">Ketuk di sini untuk melengkapi data Anda.</div></div>
+                    <span class="btn btn-primary-3d btn-sm py-1 px-3 flex-shrink-0">Lengkapi</span>
                   </div>
                 </div>
                 <div class="font-display fw-bold mb-2 px-1" style="font-size:0.95rem;">Kelola Akun &amp; Berkas</div>
-                <div class="d-grid gap-3">
+                <div class="profile-menu-list">
                   <button type="button" class="profile-menu-bar" onclick="openUpdatePermitView('bib')">
-                    <div class="profile-bar-icon"><span class="ic3d-slot" data-ic3d="sync" data-size="34"></span></div>
-                    <div class="min-w-0 flex-grow-1"><div class="font-display fw-bold" style="font-size:0.96rem;">Update Permit &amp; Data Baru</div><div class="small text-muted text-truncate">Perbarui tanggal &amp; foto Permit BIB, Dangertag, TIA, KTP &amp; Biodata</div></div>
-                    <i class="bi bi-chevron-right text-muted"></i>
+                    <div class="profile-bar-icon"><span class="ic3d-slot" data-ic3d="sync" data-size="30"></span></div>
+                    <div class="profile-bar-text"><div class="profile-bar-title">Update Permit &amp; Data Baru</div><div class="profile-bar-sub">Perbarui tanggal &amp; foto Permit BIB, Dangertag, TIA, KTP &amp; Biodata</div></div>
+                    <i class="bi bi-chevron-right profile-bar-chevron"></i>
                   </button>
                   <button type="button" class="profile-menu-bar" onclick="openProfilSubview('biodata')">
-                    <div class="profile-bar-icon"><span class="ic3d-slot" data-ic3d="user" data-size="34"></span></div>
-                    <div class="min-w-0 flex-grow-1"><div class="font-display fw-bold" style="font-size:0.96rem;">Data Pribadi &amp; Kontak</div><div class="small text-muted text-truncate" id="profilSubBiodata">NIK BIB, Perusahaan, No. WA, Email &amp; Masa Aktif</div></div>
-                    <i class="bi bi-chevron-right text-muted"></i>
+                    <div class="profile-bar-icon"><span class="ic3d-slot" data-ic3d="user" data-size="30"></span></div>
+                    <div class="profile-bar-text"><div class="profile-bar-title">Data Pribadi &amp; Kontak</div><div class="profile-bar-sub" id="profilSubBiodata">NIK BIB, Perusahaan, No. WA, Email &amp; Masa Aktif</div></div>
+                    <i class="bi bi-chevron-right profile-bar-chevron"></i>
                   </button>
                   <button type="button" class="profile-menu-bar" onclick="openProfilSubview('dokumen')">
-                    <div class="profile-bar-icon"><span class="ic3d-slot" data-ic3d="folder" data-size="34"></span></div>
-                    <div class="min-w-0 flex-grow-1"><div class="font-display fw-bold" style="font-size:0.96rem;">Dokumen &amp; Foto Saya</div><div class="small text-muted text-truncate" id="profilSubDokumen">TTD, KTP, Permit BIB, Dangertag &amp; Folder Drive</div></div>
-                    <i class="bi bi-chevron-right text-muted"></i>
+                    <div class="profile-bar-icon"><span class="ic3d-slot" data-ic3d="folder" data-size="30"></span></div>
+                    <div class="profile-bar-text"><div class="profile-bar-title">Dokumen &amp; Foto Saya</div><div class="profile-bar-sub" id="profilSubDokumen">TTD, KTP, Permit BIB, Dangertag &amp; Folder Drive</div></div>
+                    <i class="bi bi-chevron-right profile-bar-chevron"></i>
                   </button>
                   <button type="button" class="profile-menu-bar" onclick="openChangePasswordModal()">
-                    <div class="profile-bar-icon"><span class="ic3d-slot" data-ic3d="lock" data-size="34"></span></div>
-                    <div class="min-w-0 flex-grow-1"><div class="font-display fw-bold" style="font-size:0.96rem;">Ubah Kata Sandi</div><div class="small text-muted text-truncate">Tampil sandi lama otomatis &amp; sinkron ke semua aplikasi</div></div>
-                    <i class="bi bi-chevron-right text-muted"></i>
+                    <div class="profile-bar-icon"><span class="ic3d-slot" data-ic3d="lock" data-size="30"></span></div>
+                    <div class="profile-bar-text"><div class="profile-bar-title">Ubah Kata Sandi</div><div class="profile-bar-sub">Tampil sandi lama otomatis &amp; sinkron ke semua aplikasi</div></div>
+                    <i class="bi bi-chevron-right profile-bar-chevron"></i>
                   </button>
                   <button type="button" class="profile-menu-bar" onclick="confirmLogout()">
-                    <div class="profile-bar-icon"><span class="ic3d-slot" data-ic3d="logout" data-size="34"></span></div>
-                    <div class="min-w-0 flex-grow-1"><div class="font-display fw-bold" style="font-size:0.96rem;">Keluar Akun (Logout)</div><div class="small text-muted text-truncate">Akhiri sesi login SAKU FABRIKASI</div></div>
-                    <i class="bi bi-chevron-right text-muted"></i>
+                    <div class="profile-bar-icon"><span class="ic3d-slot" data-ic3d="logout" data-size="30"></span></div>
+                    <div class="profile-bar-text"><div class="profile-bar-title">Keluar Akun (Logout)</div><div class="profile-bar-sub">Akhiri sesi login SAKU FABRIKASI</div></div>
+                    <i class="bi bi-chevron-right profile-bar-chevron"></i>
                   </button>
                 </div>
               </div>
 
               <div id="profil-biodata" style="display:none;">
                 <div class="d-flex align-items-center justify-content-between mb-3"><button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openProfilSubview('overview')"><i class="bi bi-arrow-left me-1"></i>Profil</button><button type="button" class="btn btn-primary-3d btn-sm py-1 px-3" onclick="openUpdatePermitView('lain')"><i class="bi bi-pencil me-1"></i>Edit Data</button></div>
-                <div class="neo-card p-4" id="profilBiodataContent"></div>
+                <div class="neo-card p-3 p-sm-4" id="profilBiodataContent"></div>
               </div>
 
               <div id="profil-dokumen" style="display:none;">
                 <div class="d-flex align-items-center justify-content-between mb-3"><button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openProfilSubview('overview')"><i class="bi bi-arrow-left me-1"></i>Profil</button><button type="button" class="btn btn-primary-3d btn-sm py-1 px-3" onclick="openUpdatePermitView('bib')"><i class="bi bi-upload me-1"></i>Perbarui Foto</button></div>
-                <div class="neo-card p-4" id="profilDokumenContent"></div>
+                <div class="neo-card p-3 p-sm-4" id="profilDokumenContent"></div>
               </div>
 
               <div id="profil-update-permit" style="display:none;">
@@ -1955,7 +1755,7 @@
                   <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2 d-inline-flex align-items-center gap-1" id="upTabBtnTia" onclick="switchUpdatePermitTab('tia')"><span class="ic3d-slot" data-ic3d="calendar" data-size="18"></span>Permit TIA</button>
                   <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2 d-inline-flex align-items-center gap-1" id="upTabBtnLain" onclick="switchUpdatePermitTab('lain')"><span class="ic3d-slot" data-ic3d="user" data-size="18"></span>KTP &amp; Biodata</button>
                 </div>
-                <form id="upPaneBib" class="neo-card p-4" onsubmit="submitUpdatePermit('bib', event)">
+                <form id="upPaneBib" class="neo-card p-3 p-sm-4" onsubmit="submitUpdatePermit('bib', event)">
                   <h6 class="font-display fw-bold text-accent mb-1 d-flex align-items-center gap-2"><span class="ic3d-slot" data-ic3d="doc" data-size="22"></span>Perbarui Permit BIB</h6>
                   <p class="small text-muted mb-3">Jika Permit BIB baru sudah rilis &amp; diterima, perbarui tanggal masa aktif dan unggah foto permit terbarunya di sini.</p>
                   <div class="row g-3 mb-4">
@@ -1965,7 +1765,7 @@
                   </div>
                   <button type="submit" class="btn btn-primary-3d w-100 py-2"><i class="bi bi-cloud-arrow-up-fill me-2"></i>Simpan Pembaruan Permit BIB</button>
                 </form>
-                <form id="upPaneDt" class="neo-card p-4" style="display:none;" onsubmit="submitUpdatePermit('dt', event)">
+                <form id="upPaneDt" class="neo-card p-3 p-sm-4" style="display:none;" onsubmit="submitUpdatePermit('dt', event)">
                   <h6 class="font-display fw-bold text-accent mb-1 d-flex align-items-center gap-2"><span class="ic3d-slot" data-ic3d="link" data-size="22"></span>Perbarui Dangertag</h6>
                   <p class="small text-muted mb-3">Perbarui status, tanggal masa aktif, dan foto Dangertag terbaru Anda.</p>
                   <div class="row g-3 mb-4">
@@ -1975,7 +1775,7 @@
                   </div>
                   <button type="submit" class="btn btn-primary-3d w-100 py-2"><i class="bi bi-cloud-arrow-up-fill me-2"></i>Simpan Pembaruan Dangertag</button>
                 </form>
-                <form id="upPaneTia" class="neo-card p-4" style="display:none;" onsubmit="submitUpdatePermit('tia', event)">
+                <form id="upPaneTia" class="neo-card p-3 p-sm-4" style="display:none;" onsubmit="submitUpdatePermit('tia', event)">
                   <h6 class="font-display fw-bold text-accent mb-1 d-flex align-items-center gap-2"><span class="ic3d-slot" data-ic3d="calendar" data-size="22"></span>Perbarui Permit TIA</h6>
                   <p class="small text-muted mb-3">Khusus karyawan yang memiliki atau baru menerima Permit TIA terbaru.</p>
                   <div class="row g-3 mb-4">
@@ -1986,7 +1786,7 @@
                   </div>
                   <button type="submit" class="btn btn-primary-3d w-100 py-2"><i class="bi bi-cloud-arrow-up-fill me-2"></i>Simpan Pembaruan Permit TIA</button>
                 </form>
-                <form id="upPaneLain" class="neo-card p-4" style="display:none;" onsubmit="submitUpdatePermit('lain', event)">
+                <form id="upPaneLain" class="neo-card p-3 p-sm-4" style="display:none;" onsubmit="submitUpdatePermit('lain', event)">
                   <h6 class="font-display fw-bold text-accent mb-1 d-flex align-items-center gap-2"><span class="ic3d-slot" data-ic3d="user" data-size="22"></span>Perbarui KTP &amp; Biodata</h6>
                   <p class="small text-muted mb-3">Perbarui data pribadi, nomor WA, email, atau unggah foto KTP terbaru Anda.</p>
                   <div class="row g-3 mb-4">
@@ -2007,7 +1807,7 @@
 
               <div id="profil-edit" style="display:none;">
                 <div class="d-flex align-items-center justify-content-between mb-3"><button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openProfilSubview('overview')"><i class="bi bi-arrow-left me-1"></i>Batal</button><span class="font-display fw-bold text-accent">Lengkapi Data Profil</span></div>
-                <form id="profilEditForm" class="neo-card p-4" onsubmit="handleSaveProfile(event)">
+                <form id="profilEditForm" class="neo-card p-3 p-sm-4" onsubmit="handleSaveProfile(event)">
                   <h6 class="font-display fw-bold text-accent mb-3 d-flex align-items-center gap-2"><span class="ic3d-slot" data-ic3d="user" data-size="22"></span>Identitas &amp; Kontak</h6>
                   <div class="row g-3 mb-4">
                     <div class="col-6"><label class="form-label">NIK</label><input type="text" class="form-control" id="pfNik" readonly></div>
@@ -2061,14 +1861,14 @@
                 <h4 class="font-display mb-0 d-flex align-items-center gap-2" style="font-weight:800;">
                   <span class="ic3d-slot" data-ic3d="settings" data-size="28"></span>Panel Administrator
                 </h4>
-                <small class="text-muted">Kelola link dinamis, akun karyawan, monitoring profil &amp; dokumen, dan teks/gambar portal.</small>
+                <small class="text-muted">Kelola link dinamis, akun karyawan, monitoring profil &amp; dokumen, gaya bar, dan teks/gambar portal.</small>
               </div>
             </div>
             <div class="d-flex gap-2 mb-3 flex-wrap">
               <button type="button" class="btn btn-primary-3d btn-sm px-3 py-2 d-inline-flex align-items-center gap-1" id="admTabBtnMenu" onclick="switchAdminSubTab('menu')"><span class="ic3d-slot" data-ic3d="link" data-size="18"></span>Menu &amp; Link</button>
               <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2 d-inline-flex align-items-center gap-1" id="admTabBtnUser" onclick="switchAdminSubTab('users')"><span class="ic3d-slot" data-ic3d="user" data-size="18"></span>Akun (MP)</button>
               <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2 d-inline-flex align-items-center gap-1" id="admTabBtnProfil" onclick="switchAdminSubTab('profiles')"><span class="ic3d-slot" data-ic3d="folder" data-size="18"></span>Data Profil</button>
-              <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2 d-inline-flex align-items-center gap-1" id="admTabBtnSet" onclick="switchAdminSubTab('settings')"><span class="ic3d-slot" data-ic3d="camera" data-size="18"></span>Pengaturan &amp; Teks</button>
+              <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2 d-inline-flex align-items-center gap-1" id="admTabBtnSet" onclick="switchAdminSubTab('settings')"><span class="ic3d-slot" data-ic3d="camera" data-size="18"></span>Tampilan &amp; Pengaturan</button>
             </div>
             <div id="adm-sub-menu" class="neo-card p-3 p-md-4">
               <div class="row g-2 align-items-center mb-3">
@@ -2096,14 +1896,33 @@
               <div class="table-responsive" style="max-height:60vh;"><table class="table table-hover small"><thead><tr><th>NIK &amp; Nama</th><th>Kontak &amp; Permit</th><th>Status</th><th class="text-end">Aksi</th></tr></thead><tbody id="admProfilesTableBody"></tbody></table></div>
             </div>
             <div id="adm-sub-settings" class="neo-card p-3 p-md-4" style="display:none;">
-              <p class="small text-muted mb-3">Ubah teks halaman Home, sapaan user, nomor WhatsApp Admin, link aplikasi, atau URL gambar Google Drive (akses <b>Anyone with the link</b>). Semua perubahan langsung tersimpan ke tab <code>PENGATURAN</code>.</p>
-              <form id="admSettingsForm" onsubmit="saveAdminSettings(event)"><div class="row g-3" id="admSettingsFields"></div><div class="mt-4 text-end"><button type="submit" class="btn btn-primary-3d px-4"><i class="bi bi-save me-2"></i>Simpan Pengaturan</button></div></form>
+              <form id="admSettingsForm" onsubmit="saveAdminSettings(event)">
+                <!-- SEKSI KHUSUS: PENGATURAN GAYA BAR TANPA EDIT SCRIPT -->
+                <div class="sub-card p-3 mb-4">
+                  <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+                    <h6 class="font-display fw-bold text-accent mb-0 d-flex align-items-center gap-2">
+                      <span class="ic3d-slot" data-ic3d="tablet" data-size="22"></span>Pengaturan Gaya Tampilan Bar
+                    </h6>
+                    <span class="badge badge-soft-blue">Berlaku untuk Semua User</span>
+                  </div>
+                  <p class="small text-muted mb-3">Ubah bentuk tampilan bar di tab <b>Administrasi</b>, <b>Safety</b>, dan <b>Equipment</b> kapan saja tanpa mengubah skrip.</p>
+                  <div class="row g-3" id="admBarStyleFields"></div>
+                </div>
+
+                <h6 class="font-display fw-bold text-accent mb-1 d-flex align-items-center gap-2">
+                  <span class="ic3d-slot" data-ic3d="edit" data-size="20"></span>Pengaturan Teks, WA Admin &amp; Gambar
+                </h6>
+                <p class="small text-muted mb-3">Ubah teks halaman Home, nomor WhatsApp Admin, link aplikasi, atau URL gambar Google Drive (akses <b>Anyone with the link</b>).</p>
+                <div class="row g-3" id="admSettingsFields"></div>
+                <div class="mt-4 text-end"><button type="submit" class="btn btn-primary-3d px-4"><i class="bi bi-save me-2"></i>Simpan Semua Pengaturan</button></div>
+              </form>
             </div>
           </section>
 
         </div>
       </main>
 
+      <!-- Navigasi Bawah HP: 4 Menu Lega (Home, Admin, Safety, Equipment) -->
       <nav class="bottom-nav" id="mobileBottomNav">
         <button type="button" class="nav-item active" data-tab="home" onclick="switchTab('home')">
           <span class="ic3d-slot" data-ic3d="home" data-size="26"></span><span>Home</span>
@@ -2115,17 +1934,14 @@
           <span class="ic3d-slot" data-ic3d="shield" data-size="26"></span><span>Safety</span>
         </button>
         <button type="button" class="nav-item" data-tab="equipment" onclick="switchTab('equipment')">
-          <span class="ic3d-slot" data-ic3d="truck" data-size="26"></span><span>Unit</span>
-        </button>
-        <button type="button" class="nav-item" data-tab="profil" onclick="switchTab('profil')">
-          <span class="ic3d-slot" data-ic3d="user" data-size="26"></span><span>Profil</span>
+          <span class="ic3d-slot" data-ic3d="truck" data-size="26"></span><span>Equipment</span>
         </button>
       </nav>
     </div>
 
   </div>
-<!-- ==================== BATAS BAGIAN 1 ==================== -->
-  <script>
+<!-- ==================== BATAS PART 2 ==================== -->
+    <script>
     // =====================================================================
     // PUSTAKA IKON 3D GLOSSY ROYAL BLUE & SILVER METALIK (SAKU FABRIKASI)
     // =====================================================================
@@ -2363,7 +2179,7 @@
     }
 
     // =====================================================================
-    // KONFIGURASI & STATE UTAMA SAKU FABRIKASI
+    // KONFIGURASI, PENGATURAN GAYA BAR DINAMIS & STATE UTAMA
     // =====================================================================
     const API_URL = "https://script.google.com/macros/s/AKfycbxhVrorNrv9sOVfUd4qXKjpspotYwHVE1SkndhL8aBnKcYwKHfV5pFZ7TK8OtoW6Uw/exec";
     const DEFAULT_WA_ADMIN = "6281264485527";
@@ -2378,6 +2194,24 @@
 
     const FALLBACK_UNIT_SVG = renderIc3d("truck", 48);
     const SLAB_VARIANTS = ["slab-sky", "slab-royal", "slab-indigo", "slab-ice"];
+
+    // 5 Pilihan Gaya Tampilan Bar yang bisa diubah langsung dari Panel Admin
+    const BAR_STYLE_OPTIONS = [
+      { value: "SLAB_3D",  label: "Balok 3D Penuh (Warna-warni Gradien)" },
+      { value: "INFO_4",   label: "Infografik 4 Kuadran (2×2 Lingkaran Tengah)" },
+      { value: "GRID_2",   label: "Grid Kotak 3D (2 Kolom HP / 4 Kolom PC)" },
+      { value: "THIN_BAR", label: "Bar Tipis Minimalis (Ramping)" },
+      { value: "SLAB_ICE", label: "Balok 3D Ice Seragam (Putih-Biru Bersih)" }
+    ];
+
+    const BAR_STYLE_FIELDS = [
+      { key: "STYLE_BAR_REGULASI",  label: "Administrasi — Dokumen Regulasi (4 Poin)", desc: "Mengatur tampilan 4 Dokumen Regulasi (PT. PPA, SPDK, Struktur, PHK).", def: "INFO_4" },
+      { key: "STYLE_BAR_ADMIN",     label: "Administrasi — Menu Lainnya",              desc: "Mengatur Form Pengajuan, Layanan & Unduhan, dan Form Pengambilan.",     def: "SLAB_3D" },
+      { key: "STYLE_BAR_SAFETY",    label: "Safety (Aturan K3, IKK & Dokumen)",        desc: "Mengatur seluruh daftar kartu pada tab Safety & K3.",                  def: "SLAB_3D" },
+      { key: "STYLE_BAR_EQUIPMENT", label: "Equipment / Unit (Hub & Daftar Unit)",     desc: "Mengatur menu Hub Equipment serta daftar Populasi, HM & Historical PI.", def: "SLAB_3D" }
+    ];
+
+    const BAR_STYLE_KEY_SET = new Set(BAR_STYLE_FIELDS.map(f => f.key));
 
     const HOME_TEXT_FIELDS = [
       { key: "HOME_BRAND",     el: "homeBrandText", label: "Sapaan User Kiri Atas (sebelum nama)", def: "Welcome back," },
@@ -2447,9 +2281,7 @@
         const raw = sessionStorage.getItem(STORAGE_NAV_KEY);
         if (!raw) return null;
         return JSON.parse(raw);
-      } catch (e) {
-        return null;
-      }
+      } catch (e) { return null; }
     }
 
     function clearNavState() {
@@ -2479,9 +2311,7 @@
     }
 
     function toTitleCase(str) {
-      return String(str || "")
-        .toLowerCase()
-        .replace(/\b\w/g, ch => ch.toUpperCase());
+      return String(str || "").toLowerCase().replace(/\b\w/g, ch => ch.toUpperCase());
     }
 
     function formatImgUrl(url, width = 1200) {
@@ -2523,6 +2353,12 @@
       if (!parts.length) return "SF";
       if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
       return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+
+    function getBarStyle(key, fallback = "SLAB_3D") {
+      const raw = String(portalSettings[key] || "").toUpperCase().trim();
+      const valid = BAR_STYLE_OPTIONS.some(opt => opt.value === raw);
+      return valid ? raw : fallback;
     }
 
     function compressImageFile(file, maxDim = 1100, quality = 0.74) {
@@ -2781,15 +2617,16 @@
       const isAdmin = currentUser && currentUser.rules === "ADMINISTRATOR";
       syncUserHeaderLabels();
 
-      document.getElementById("topbarAdminBtn").classList.toggle("d-none", !isAdmin);
-      document.getElementById("homeAdminEditBtn").classList.toggle("d-none", !isAdmin);
-      document.getElementById("sidebarAdminBtn").style.display = isAdmin ? "flex" : "none";
-      document.getElementById("sidebarAdminDivider").style.display = isAdmin ? "block" : "none";
+      const homeEditBtn = document.getElementById("homeAdminEditBtn");
+      if (homeEditBtn) homeEditBtn.classList.toggle("d-none", !isAdmin);
+      const sideAdmBtn = document.getElementById("sidebarAdminBtn");
+      if (sideAdmBtn) sideAdmBtn.style.display = isAdmin ? "flex" : "none";
+      const sideAdmDiv = document.getElementById("sidebarAdminDivider");
+      if (sideAdmDiv) sideAdmDiv.style.display = isAdmin ? "block" : "none";
 
       renderAllPortalViews();
       hydrateEquipCache();
 
-      // Pulihkan posisi halaman & sub-tab terakhir jika sedang refresh
       const savedNav = readNavState();
       const allowedTabs = isAdmin
         ? ["home", "administrasi", "safety", "equipment", "profil", "admin"]
@@ -2831,6 +2668,9 @@
         btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
       });
 
+      const accBtn = document.getElementById("topbarAccountBtn");
+      if (accBtn) accBtn.classList.toggle("active-profile", tabName === "profil");
+
       const titles = {
         home: "SAKU FABRIKASI",
         administrasi: "ADMINISTRASI",
@@ -2862,7 +2702,130 @@
     }
 
     // =========================================================================
-    // MUAT & RENDER PORTAL (HOME + INFOGRAFIK 4 POIN REGULASI + SAFETY)
+    // MESIN RENDER 5 GAYA TAMPILAN BAR DINAMIS (SLAB_3D, INFO_4, GRID_2, THIN_BAR, SLAB_ICE)
+    // =========================================================================
+    function buildCenterHubSvgHtml(titleHtml, subText) {
+      return `
+        <div class="reg-center-hub" aria-hidden="true">
+          <svg class="reg-center-svg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="regArc1" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#2563EB"/></linearGradient>
+              <linearGradient id="regArc2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4B8BFF"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+              <linearGradient id="regArc3" x1="100%" y1="100%" x2="0%" y2="0%"><stop offset="0%" stop-color="#22D3EE"/><stop offset="100%" stop-color="#1E40AF"/></linearGradient>
+              <linearGradient id="regArc4" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#7C83FF"/><stop offset="100%" stop-color="#3730A3"/></linearGradient>
+            </defs>
+            <path d="M 29.2 95.7 A 94 94 0 0 1 95.7 29.2" stroke="url(#regArc1)" stroke-width="26" stroke-linecap="round"/>
+            <path d="M 144.3 29.2 A 94 94 0 0 1 210.8 95.7" stroke="url(#regArc2)" stroke-width="26" stroke-linecap="round"/>
+            <path d="M 95.7 210.8 A 94 94 0 0 1 29.2 144.3" stroke="url(#regArc3)" stroke-width="26" stroke-linecap="round"/>
+            <path d="M 210.8 144.3 A 94 94 0 0 1 144.3 210.8" stroke="url(#regArc4)" stroke-width="26" stroke-linecap="round"/>
+          </svg>
+          <div class="reg-center-disc">
+            <div class="reg-center-title">${titleHtml}</div>
+            <div class="reg-center-sub">${esc(subText)}</div>
+          </div>
+        </div>`;
+    }
+
+    function buildVisualHtml(item, size) {
+      if (item.imgSrc) {
+        return `<img src="${esc(item.imgSrc)}" alt="${esc(item.title)}" loading="lazy" onerror="this.outerHTML=FALLBACK_UNIT_SVG">`;
+      }
+      return renderIc3d(item.iconKey || "doc", size);
+    }
+
+    function renderStyledCollection(items, styleMode, opts = {}) {
+      if (!items || !items.length) return "";
+      const offset = opts.variantOffset || 0;
+      const centerTitle = opts.centerTitle || "Saku<br>Fabrikasi";
+      const centerSub = opts.centerSub || "PT. PPA";
+
+      const renderSlabs = (arr, forceIce) => `
+        <div class="row g-3 g-md-4 mb-2">
+          ${arr.map((it, idx) => {
+            const variant = forceIce ? "slab-ice" : SLAB_VARIANTS[(idx + offset) % SLAB_VARIANTS.length];
+            const stageHtml = it.imgSrc
+              ? `<div class="slab-unit-stage">${buildVisualHtml(it, 44)}</div>`
+              : `<div class="slab-icon-stage">${buildVisualHtml(it, 44)}${it.miniIcon ? `<span class="slab-mini-dot"><i class="bi ${it.miniIcon}"></i></span>` : ""}</div>`;
+            const topAccent = it.badge
+              ? `<span class="slab-unit-badge">${esc(it.badge)}</span>`
+              : `<div class="slab-dots-accent"><span></span><span></span><span></span></div>`;
+            return `
+              <div class="col-12 col-md-6">
+                <button type="button" class="slab-menu-card ${variant}" data-menu-judul="${esc(String(it.title || '').toUpperCase())}" onclick="${it.onclick}">
+                  ${stageHtml}
+                  <div class="slab-content">
+                    ${topAccent}
+                    <h5 class="slab-title${it.imgSrc ? ' text-truncate' : ''}">${esc(it.title)}</h5>
+                    <div class="slab-sub text-truncate">${esc(it.sub || "")}</div>
+                  </div>
+                  <div class="slab-arrow"><i class="bi bi-chevron-right"></i></div>
+                </button>
+              </div>`;
+          }).join("")}
+        </div>`;
+
+      const renderGrid2 = arr => `
+        <div class="grid2-wrap mb-2">
+          ${arr.map(it => `
+            <button type="button" class="grid2-card" data-menu-judul="${esc(String(it.title || '').toUpperCase())}" onclick="${it.onclick}">
+              <div class="grid2-icon-box">${buildVisualHtml(it, 36)}</div>
+              ${it.badge ? `<span class="grid2-badge">${esc(it.badge)}</span>` : ""}
+              <h5 class="grid2-title">${esc(it.title)}</h5>
+              ${it.sub ? `<p class="grid2-sub">${esc(it.sub)}</p>` : ""}
+            </button>`).join("")}
+        </div>`;
+
+      const renderThinBar = arr => `
+        <div class="thin-bar-wrap mb-2">
+          ${arr.map(it => `
+            <button type="button" class="thin-bar-card" data-menu-judul="${esc(String(it.title || '').toUpperCase())}" onclick="${it.onclick}">
+              <div class="thin-bar-icon">${buildVisualHtml(it, 28)}</div>
+              <div class="thin-bar-body">
+                ${it.badge ? `<span class="grid2-badge mb-1">${esc(it.badge)}</span>` : ""}
+                <div class="thin-bar-title">${esc(it.title)}</div>
+                ${it.sub ? `<div class="thin-bar-sub">${esc(it.sub)}</div>` : ""}
+              </div>
+              <i class="bi bi-chevron-right text-muted flex-shrink-0"></i>
+            </button>`).join("")}
+        </div>`;
+
+      if (styleMode === "SLAB_ICE") return renderSlabs(items, true);
+      if (styleMode === "GRID_2") return renderGrid2(items);
+      if (styleMode === "THIN_BAR") return renderThinBar(items);
+
+      if (styleMode === "INFO_4") {
+        const topFour = items.slice(0, 4);
+        const extras = items.slice(4);
+        const cardsHtml = topFour.map((it, idx) => {
+          const num = String(idx + 1).padStart(2, "0");
+          const isBottom = idx >= 2;
+          const iconBlock = `<div class="reg-icon-wrap"><span class="reg-icon-pill">${buildVisualHtml(it, 36)}</span></div>`;
+          const textBlock = `
+            <div class="reg-text-wrap">
+              <h5 class="reg-title">${esc(it.title)}</h5>
+              <p class="reg-desc">${esc(it.desc || it.sub || "")}</p>
+            </div>`;
+          return `
+            <button type="button" class="reg-quad-card reg-q${idx + 1}" data-menu-judul="${esc(String(it.title || '').toUpperCase())}" onclick="${it.onclick}">
+              <span class="reg-num-tab">${num}</span>
+              <div class="reg-quad-inner">
+                ${isBottom ? iconBlock + textBlock : textBlock + iconBlock}
+              </div>
+            </button>`;
+        }).join("");
+
+        const extrasHtml = extras.length
+          ? `<div class="mt-2">${opts.extraStyle === "GRID_2" ? renderGrid2(extras) : renderSlabs(extras, false)}</div>`
+          : "";
+
+        return `<div class="reg-infographic">${cardsHtml}${buildCenterHubSvgHtml(centerTitle, centerSub)}</div>${extrasHtml}`;
+      }
+
+      return renderSlabs(items, false);
+    }
+
+    // =========================================================================
+    // MUAT & RENDER PORTAL (HOME + ADMINISTRASI + SAFETY + EQUIPMENT HUB)
     // =========================================================================
     async function refreshPortalData(showToast) {
       try {
@@ -2873,6 +2836,10 @@
         portalSettingsList = data.settingsList || [];
         localStorage.setItem("saku_init_cache", JSON.stringify(data));
         renderAllPortalViews();
+        if (populasiData.length && currentTab === "equipment" && currentEquipSub === "populasi") renderPopulasiGrid();
+        if (hmData.length && currentTab === "equipment" && currentEquipSub === "hm") renderHMGrid();
+        if (piData.length && currentTab === "equipment" && currentEquipSub === "pi") renderPIGrid();
+
         if (currentTab === "admin") {
           renderAdminMenuTable();
           if (document.getElementById("adm-sub-settings").style.display === "block") renderAdminSettingsForm();
@@ -2925,39 +2892,6 @@
       return katMap[String(m.KATEGORI || "").toUpperCase()] || "Buka Tautan";
     }
 
-    function buildSlabCardHtml(m, idx, offset = 0) {
-      const variant = SLAB_VARIANTS[(idx + offset) % SLAB_VARIANTS.length];
-      const sub = getDefaultSubtitle(m);
-      const tipe = String(m.TIPE || "EXTERNAL").toUpperCase();
-      const miniIcon = tipe === "INTERNAL" ? "bi-lightning-fill" : (tipe === "SSO_APP" ? "bi-stars" : "bi-arrow-up-right");
-      const ic3dKey = mapBiToIc3d(m.IKON, m.JUDUL);
-
-      return `
-        <div class="col-12 col-md-6">
-          <button type="button" class="slab-menu-card ${variant}" data-menu-judul="${esc(String(m.JUDUL || '').toUpperCase())}" onclick="openMenuTarget('${esc(m.ID)}')">
-            <div class="slab-icon-stage">
-              ${renderIc3d(ic3dKey, 44)}
-              <span class="slab-mini-dot"><i class="bi ${miniIcon}"></i></span>
-            </div>
-            <div class="slab-content">
-              <div class="slab-dots-accent"><span></span><span></span><span></span></div>
-              <h5 class="slab-title">${esc(m.JUDUL)}</h5>
-              <div class="slab-sub text-truncate">${esc(sub)}</div>
-            </div>
-            <div class="slab-arrow"><i class="bi bi-chevron-right"></i></div>
-          </button>
-        </div>`;
-    }
-
-    function renderSlabGroup(wrapId, listId, list, variantOffset = 0) {
-      const wrap = document.getElementById(wrapId);
-      const el = document.getElementById(listId);
-      if (!el) return;
-      if (!list.length) { if (wrap) wrap.style.display = "none"; el.innerHTML = ""; return; }
-      if (wrap) wrap.style.display = "block";
-      el.innerHTML = list.map((m, i) => buildSlabCardHtml(m, i, variantOffset)).join("");
-    }
-
     function getRegulasiMeta(m) {
       const t = String(m.JUDUL || "").toUpperCase();
       let rank = 99, iconKey = mapBiToIc3d(m.IKON, m.JUDUL), defDesc = "Dokumen regulasi resmi Section Fabrikasi.";
@@ -2976,62 +2910,54 @@
       return { rank, iconKey, desc };
     }
 
-    function renderRegulasiInfographic(list) {
-      const wrap = document.getElementById("adminRegulasiWrap");
-      const el = document.getElementById("adminRegulasiList");
-      if (!el) return;
-      if (!list.length) { if (wrap) wrap.style.display = "none"; el.innerHTML = ""; return; }
-      if (wrap) wrap.style.display = "block";
-
-      const sorted = [...list].sort((a, b) => getRegulasiMeta(a).rank - getRegulasiMeta(b).rank);
-      const topFour = sorted.slice(0, 4);
-      const extras = sorted.slice(4);
-
-      const cardsHtml = topFour.map((m, idx) => {
+    function mapMenuToRenderItem(m, useRegMeta = false) {
+      const tipe = String(m.TIPE || "EXTERNAL").toUpperCase();
+      const miniIcon = tipe === "INTERNAL" ? "bi-lightning-fill" : (tipe === "SSO_APP" ? "bi-stars" : "bi-arrow-up-right");
+      if (useRegMeta) {
         const meta = getRegulasiMeta(m);
-        const num = String(idx + 1).padStart(2, "0");
-        const isBottom = idx >= 2;
-        const iconBlock = `<div class="reg-icon-wrap"><span class="reg-icon-pill">${renderIc3d(meta.iconKey, 36)}</span></div>`;
-        const textBlock = `
-          <div class="reg-text-wrap">
-            <h5 class="reg-title">${esc(m.JUDUL)}</h5>
-            <p class="reg-desc">${esc(meta.desc)}</p>
-          </div>`;
+        return {
+          title: m.JUDUL,
+          sub: meta.desc,
+          desc: meta.desc,
+          iconKey: meta.iconKey,
+          miniIcon,
+          onclick: `openMenuTarget('${esc(m.ID)}')`
+        };
+      }
+      return {
+        title: m.JUDUL,
+        sub: getDefaultSubtitle(m),
+        desc: getDefaultSubtitle(m),
+        iconKey: mapBiToIc3d(m.IKON, m.JUDUL),
+        miniIcon,
+        onclick: `openMenuTarget('${esc(m.ID)}')`
+      };
+    }
 
-        return `
-          <button type="button" class="reg-quad-card reg-q${idx + 1}" data-menu-judul="${esc(String(m.JUDUL || '').toUpperCase())}" onclick="openMenuTarget('${esc(m.ID)}')">
-            <span class="reg-num-tab">${num}</span>
-            <div class="reg-quad-inner">
-              ${isBottom ? iconBlock + textBlock : textBlock + iconBlock}
-            </div>
-          </button>`;
-      }).join("");
+    function renderMenuGroupDynamic(wrapId, listId, menuList, styleMode, opts = {}) {
+      const wrap = document.getElementById(wrapId);
+      const el = document.getElementById(listId);
+      if (!el) return;
+      if (!menuList.length) { if (wrap) wrap.style.display = "none"; el.innerHTML = ""; return; }
+      if (wrap) wrap.style.display = "block";
+      const items = menuList.map(m => mapMenuToRenderItem(m, Boolean(opts.useRegMeta)));
+      el.innerHTML = renderStyledCollection(items, styleMode, opts);
+    }
 
-      const centerHubHtml = `
-        <div class="reg-center-hub" aria-hidden="true">
-          <svg class="reg-center-svg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="regArc1" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#2563EB"/></linearGradient>
-              <linearGradient id="regArc2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4B8BFF"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
-              <linearGradient id="regArc3" x1="100%" y1="100%" x2="0%" y2="0%"><stop offset="0%" stop-color="#22D3EE"/><stop offset="100%" stop-color="#1E40AF"/></linearGradient>
-              <linearGradient id="regArc4" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#7C83FF"/><stop offset="100%" stop-color="#3730A3"/></linearGradient>
-            </defs>
-            <path d="M 29.2 95.7 A 94 94 0 0 1 95.7 29.2" stroke="url(#regArc1)" stroke-width="26" stroke-linecap="round"/>
-            <path d="M 144.3 29.2 A 94 94 0 0 1 210.8 95.7" stroke="url(#regArc2)" stroke-width="26" stroke-linecap="round"/>
-            <path d="M 95.7 210.8 A 94 94 0 0 1 29.2 144.3" stroke="url(#regArc3)" stroke-width="26" stroke-linecap="round"/>
-            <path d="M 210.8 144.3 A 94 94 0 0 1 144.3 210.8" stroke="url(#regArc4)" stroke-width="26" stroke-linecap="round"/>
-          </svg>
-          <div class="reg-center-disc">
-            <div class="reg-center-title">Dokumen<br>Regulasi</div>
-            <div class="reg-center-sub">PT. PPA</div>
-          </div>
-        </div>`;
-
-      const extrasHtml = extras.length
-        ? `<div class="row g-3 g-md-4 mt-1">${extras.map((m, i) => buildSlabCardHtml(m, i, 0)).join("")}</div>`
-        : "";
-
-      el.innerHTML = `<div class="reg-infographic">${cardsHtml}${centerHubHtml}</div>${extrasHtml}`;
+    function renderEquipHubDynamic() {
+      const el = document.getElementById("equipHubList");
+      if (!el) return;
+      const eqStyle = getBarStyle("STYLE_BAR_EQUIPMENT", "SLAB_3D");
+      const hubItems = [
+        { title: "POPULASI & STATUS UNIT", sub: "A2B & A2S • Cek PN & Status", desc: "Daftar unit aktif, serial number, garansi & status operasional.", iconKey: "doc", miniIcon: "bi-search", onclick: "openEquipModule('populasi')" },
+        { title: "HM UNIT", sub: "A2B & A2S • Cek Hour Meter", desc: "Pencatatan Hour Meter harian, shift, aktivitas & posisi parkir unit.", iconKey: "battery", miniIcon: "bi-clock", onclick: "openEquipModule('hm')" },
+        { title: "HISTORY PERIODIC INSPECTION", sub: "A2B & A2S • Cek Riwayat & Foto PI", desc: "Riwayat inspeksi periodik, temuan terakhir & bukti dokumentasi foto.", iconKey: "globe", miniIcon: "bi-check2", onclick: "openEquipModule('pi')" }
+      ];
+      el.innerHTML = renderStyledCollection(hubItems, eqStyle, {
+        variantOffset: 0,
+        centerTitle: "Equipment<br>&amp; Unit",
+        centerSub: "FABRIKASI"
+      });
     }
 
     function renderHomeCopy() {
@@ -3040,10 +2966,7 @@
         if (!el) return;
         const raw = portalSettings[f.key];
         let val = (raw !== undefined && String(raw).trim() !== "") ? String(raw).trim() : f.def;
-
-        if (f.key === "HOME_BRAND" && /^saku\s*fabrikasi$/i.test(val)) {
-          val = f.def;
-        }
+        if (f.key === "HOME_BRAND" && /^saku\s*fabrikasi$/i.test(val)) val = f.def;
         el.textContent = val;
       });
 
@@ -3082,12 +3005,8 @@
           document.querySelectorAll(".home-copy-inp").forEach(inp => {
             obj[inp.getAttribute("data-key")] = inp.value.trim();
           });
-          try {
-            return await callApi("saveSettings", { adminNik: currentUser.nik, settings: obj });
-          } catch (err) {
-            Swal.showValidationMessage(err.message);
-            return false;
-          }
+          try { return await callApi("saveSettings", { adminNik: currentUser.nik, settings: obj }); }
+          catch (err) { Swal.showValidationMessage(err.message); return false; }
         }
       }).then(async r => {
         if (r.isConfirmed) {
@@ -3113,7 +3032,7 @@
       document.getElementById("adminPosterBox").innerHTML = renderPosterHtml(portalSettings.POSTER_ADMIN, "Poster 5R");
       document.getElementById("safetyPosterBox").innerHTML = renderPosterHtml(portalSettings.POSTER_SAFETY, "Poster SOP Safety");
 
-      // Akses Cepat Home (Ukuran Ikon Lebih Ringkas: 30px)
+      // Akses Cepat Home Ringkas
       const homeQuick = activeMenus.filter(m => m.TAB === "HOME");
       document.getElementById("homeQuickAccessGrid").innerHTML = homeQuick.map(m => `
         <button type="button" class="ref-quick-item" onclick="openMenuTarget('${esc(m.ID)}')">
@@ -3121,21 +3040,46 @@
           <span class="ref-quick-label">${esc(m.JUDUL)}</span>
         </button>`).join("") || `<div class="text-center text-muted small py-2" style="grid-column:1/-1;">Memuat akses cepat...</div>`;
 
+      // Gaya Bar Dinamis dari PENGATURAN
+      const styleReg    = getBarStyle("STYLE_BAR_REGULASI", "INFO_4");
+      const styleAdmin  = getBarStyle("STYLE_BAR_ADMIN", "SLAB_3D");
+      const styleSafety = getBarStyle("STYLE_BAR_SAFETY", "SLAB_3D");
+
+      // Tab Administrasi
       const admMenus = activeMenus.filter(m => m.TAB === "ADMINISTRASI");
       const isRegulasiItem = m => {
         const kat = String(m.KATEGORI || "").toUpperCase();
         const jdl = String(m.JUDUL || "").toUpperCase();
         return kat === "REGULASI" || jdl.includes("PHK MENDESAK");
       };
-      renderRegulasiInfographic(admMenus.filter(isRegulasiItem));
-      renderSlabGroup("adminPengajuanWrap", "adminPengajuanList", admMenus.filter(m => m.KATEGORI === "FORM_PENGAJUAN" && !isRegulasiItem(m)), 1);
-      renderSlabGroup("adminLayananWrap", "adminLayananList", admMenus.filter(m => m.KATEGORI === "LAYANAN"), 2);
-      renderSlabGroup("adminPengambilanWrap", "adminPengambilanList", admMenus.filter(m => m.KATEGORI === "FORM_PENGAMBILAN"), 0);
+      const regMenus = admMenus.filter(isRegulasiItem).sort((a, b) => getRegulasiMeta(a).rank - getRegulasiMeta(b).rank);
+      renderMenuGroupDynamic("adminRegulasiWrap", "adminRegulasiList", regMenus, styleReg, {
+        useRegMeta: true, variantOffset: 0, centerTitle: "Dokumen<br>Regulasi", centerSub: "PT. PPA"
+      });
+      renderMenuGroupDynamic("adminPengajuanWrap", "adminPengajuanList", admMenus.filter(m => m.KATEGORI === "FORM_PENGAJUAN" && !isRegulasiItem(m)), styleAdmin, {
+        variantOffset: 1, centerTitle: "Form<br>Pengajuan", centerSub: "ADMIN"
+      });
+      renderMenuGroupDynamic("adminLayananWrap", "adminLayananList", admMenus.filter(m => m.KATEGORI === "LAYANAN"), styleAdmin, {
+        variantOffset: 2, centerTitle: "Layanan &amp;<br>Unduhan", centerSub: "PORTAL"
+      });
+      renderMenuGroupDynamic("adminPengambilanWrap", "adminPengambilanList", admMenus.filter(m => m.KATEGORI === "FORM_PENGAMBILAN"), styleAdmin, {
+        variantOffset: 0, centerTitle: "Form<br>Pengambilan", centerSub: "FABRIKASI"
+      });
 
+      // Tab Safety
       const safMenus = activeMenus.filter(m => m.TAB === "SAFETY");
-      renderSlabGroup("safetyAturanWrap", "safetyAturanList", safMenus.filter(m => m.KATEGORI === "ATURAN_K3"), 0);
-      renderSlabGroup("safetyIkkWrap", "safetyIkkList", safMenus.filter(m => m.KATEGORI === "IKK_FABRIKASI"), 1);
-      renderSlabGroup("safetyDokumenWrap", "safetyDokumenList", safMenus.filter(m => m.KATEGORI === "DOKUMEN_K3"), 2);
+      renderMenuGroupDynamic("safetyAturanWrap", "safetyAturanList", safMenus.filter(m => m.KATEGORI === "ATURAN_K3"), styleSafety, {
+        variantOffset: 0, centerTitle: "Aturan<br>K3", centerSub: "SAFETY"
+      });
+      renderMenuGroupDynamic("safetyIkkWrap", "safetyIkkList", safMenus.filter(m => m.KATEGORI === "IKK_FABRIKASI"), styleSafety, {
+        variantOffset: 1, centerTitle: "IKK<br>Fabrikasi", centerSub: "PERMIT"
+      });
+      renderMenuGroupDynamic("safetyDokumenWrap", "safetyDokumenList", safMenus.filter(m => m.KATEGORI === "DOKUMEN_K3"), styleSafety, {
+        variantOffset: 2, centerTitle: "Dokumen<br>K3", centerSub: "STANDAR"
+      });
+
+      // Tab Equipment Hub
+      renderEquipHubDynamic();
     }
 
     function openMenuTarget(menuId) {
@@ -3168,24 +3112,21 @@
         return;
       }
 
-      // Aplikasi SSO sendiri tetap pindah di tab yang sama
       if (tipe === "SSO_APP" || finalTarget.indexOf("fabrication01.github.io/") !== -1) {
         window.location.href = finalTarget;
         return;
       }
 
-      // Tautan WhatsApp / telepon / email tetap buka aplikasi bawaan
       if (/^(mailto:|tel:|https?:\/\/(wa\.me|api\.whatsapp\.com))/i.test(finalTarget)) {
         window.open(finalTarget, "_blank", "noopener");
         return;
       }
 
-      // Semua PDF Google Drive, Google Form, Folder Drive & web dibuka langsung di dalam aplikasi
       openInAppViewer(finalTarget, m.JUDUL || "Dokumen");
     }
 
     // =========================================================================
-    // PENAMPIL IN-APP FULLSCREEN (PDF.JS PINCH-TO-ZOOM 2 JARI + GOOGLE FORM)
+    // PENAMPIL IN-APP FULLSCREEN (PDF.JS PINCH-TO-ZOOM 2 JARI + GESER KIRI FULL)
     // =========================================================================
     const inAppDriveCache = {};
     let viewerState = {
@@ -3207,7 +3148,6 @@
       const stage = document.getElementById("pdfViewerStage");
       if (!stage) return;
 
-      // Pinch-to-zoom 2 jari + double tap untuk HP/tablet
       let pinchStartDist = 0;
       let pinchStartZoom = 1;
       let pinchMidX = 0;
@@ -3263,7 +3203,6 @@
         if (e.touches.length < 2) pinchStartDist = 0;
       });
 
-      // Drag-to-pan dengan mouse di PC saat diperbesar
       let mouseDown = false, startX = 0, startY = 0, startSL = 0, startST = 0;
       stage.addEventListener("mousedown", e => {
         if (viewerState.zoom <= 1.02) return;
@@ -3283,7 +3222,6 @@
         stage.classList.remove("is-dragging");
       });
 
-      // Ctrl + Scroll untuk zoom di PC
       stage.addEventListener("wheel", e => {
         if (!e.ctrlKey) return;
         e.preventDefault();
@@ -3291,7 +3229,6 @@
         stepPdfZoom(e.deltaY < 0 ? 0.2 : -0.2, e.clientX - rect.left, e.clientY - rect.top);
       }, { passive: false });
 
-      // Update indikator halaman aktif saat scroll PDF
       stage.addEventListener("scroll", () => {
         if (viewerState.mode !== "pdf" || viewerState.totalPages <= 1) return;
         const midY = stage.scrollTop + stage.clientHeight * 0.35;
@@ -3303,7 +3240,6 @@
         document.getElementById("pdfPageStatus").innerText = `Halaman ${activePage} / ${viewerState.totalPages}`;
       });
 
-      // Tombol Back HP / Escape menutup viewer tanpa keluar dari aplikasi
       window.addEventListener("popstate", () => {
         if (viewerState.isOpen) {
           viewerState.pushedHistory = false;
@@ -3369,7 +3305,7 @@
       const overlay = document.getElementById("inAppViewerOverlay");
       const loadingEl = document.getElementById("inAppViewerLoading");
       const loadingTxt = document.getElementById("inAppViewerLoadingText");
-      const pdfStage = document.getElementById("pdfViewerStage");
+      const pdfWrap = document.getElementById("pdfStageWrap");
       const pdfLayer = document.getElementById("pdfZoomLayer");
       const iframeStage = document.getElementById("iframeViewerStage");
       const frame = document.getElementById("inAppViewerFrame");
@@ -3390,7 +3326,7 @@
       document.getElementById("inAppViewerSub").innerText = "Membuka di dalam aplikasi...";
       loadingTxt.innerText = "Menyiapkan dokumen...";
       loadingEl.style.display = "flex";
-      pdfStage.classList.remove("active");
+      pdfWrap.classList.remove("active");
       pdfLayer.innerHTML = "";
       iframeStage.classList.remove("active");
       frame.src = "about:blank";
@@ -3406,7 +3342,6 @@
       try {
         let targetUrl = String(rawUrl || "").trim();
 
-        // 1. Jika shortlink (forms.gle / tinyurl / bit.ly), deteksi URL tujuan akhir di server
         if (isShortenerUrl(targetUrl)) {
           loadingTxt.innerText = "Mendeteksi tautan tujuan...";
           try {
@@ -3418,28 +3353,24 @@
 
         viewerState.rawUrl = targetUrl;
 
-        // 2. Google Form -> buka langsung dalam mode embedded
         if (/docs\.google\.com\/forms\//i.test(targetUrl) || /forms\.gle\//i.test(targetUrl)) {
           const formEmbed = /docs\.google\.com\/forms\//i.test(targetUrl) ? normalizeGoogleFormEmbed(targetUrl) : targetUrl;
           showInAppIframe(formEmbed, "Formulir Pengisian • Dalam Aplikasi");
           return;
         }
 
-        // 3. Folder Google Drive -> embeddedfolderview
         const folderMatch = targetUrl.match(/drive\.google\.com\/drive\/(?:u\/\d+\/)?folders\/([a-zA-Z0-9_-]+)/i);
         if (folderMatch && folderMatch[1]) {
           showInAppIframe(`https://drive.google.com/embeddedfolderview?id=${folderMatch[1]}#list`, "Folder Google Drive • Dalam Aplikasi");
           return;
         }
 
-        // 4. Google Sheets -> mode preview
         const sheetMatch = targetUrl.match(/docs\.google\.com\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/i);
         if (sheetMatch && sheetMatch[1]) {
           showInAppIframe(`https://docs.google.com/spreadsheets/d/${sheetMatch[1]}/preview`, "Spreadsheet • Dalam Aplikasi");
           return;
         }
 
-        // 5. File Google Drive / Docs / Slides -> Tarik via Code.gs & render PDF.js (Zoom 2 Jari + Geser)
         const isDriveFile = /(drive\.google\.com\/(?:file\/d|open|uc)|docs\.google\.com\/(?:document|presentation)\/d\/)/i.test(targetUrl);
         if (isDriveFile) {
           const fileId = extractDriveIdClient(targetUrl);
@@ -3467,7 +3398,6 @@
           }
         }
 
-        // 6. URL web lainnya -> buka di iframe dalam aplikasi
         showInAppIframe(targetUrl, "Tampilan Web • Dalam Aplikasi");
       } catch (err) {
         if (token !== viewerState.reqToken) return;
@@ -3480,6 +3410,7 @@
     async function renderPdfBase64InApp(base64Str, fileName, token) {
       const loadingEl = document.getElementById("inAppViewerLoading");
       const loadingTxt = document.getElementById("inAppViewerLoadingText");
+      const pdfWrap = document.getElementById("pdfStageWrap");
       const pdfStage = document.getElementById("pdfViewerStage");
       const pdfLayer = document.getElementById("pdfZoomLayer");
       const subbar = document.getElementById("pdfZoomSubbar");
@@ -3498,13 +3429,13 @@
       viewerState.zoom = 1;
 
       pdfLayer.innerHTML = "";
-      pdfStage.classList.add("active");
+      pdfWrap.classList.add("active");
       subbar.classList.add("show");
       document.getElementById("inAppViewerSub").innerText = `${fileName} • Zoom 2 jari & geser aktif`;
       document.getElementById("pdfPageStatus").innerText = `Halaman 1 / ${pdfDoc.numPages}`;
       document.getElementById("pdfZoomLabel").innerText = "100%";
 
-      const availW = Math.min(Math.max(pdfStage.clientWidth - 24, 280), 920);
+      const availW = Math.min(Math.max(pdfStage.clientWidth - 26, 280), 920);
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       for (let pageNum = 1; pageNum <= pdfDoc.numPages; pageNum++) {
@@ -3512,7 +3443,7 @@
         const page = await pdfDoc.getPage(pageNum);
         const unscaled = page.getViewport({ scale: 1 });
         const fitScale = availW / unscaled.width;
-        const renderScale = Math.min(fitScale * dpr * 1.45, 3.2);
+        const renderScale = Math.min(fitScale * dpr * 1.5, 3.2);
         const viewport = page.getViewport({ scale: renderScale });
 
         const card = document.createElement("div");
@@ -3538,7 +3469,6 @@
         const ctx = canvas.getContext("2d", { alpha: false });
         await page.render({ canvasContext: ctx, viewport }).promise;
 
-        // Sembunyikan spinner segera setelah halaman 1 selesai agar terasa instan
         if (pageNum === 1) {
           loadingEl.style.display = "none";
           pdfStage.scrollTop = 0;
@@ -3550,6 +3480,7 @@
 
     function renderImageZoomInApp(dataUrl, fileName) {
       const loadingEl = document.getElementById("inAppViewerLoading");
+      const pdfWrap = document.getElementById("pdfStageWrap");
       const pdfStage = document.getElementById("pdfViewerStage");
       const pdfLayer = document.getElementById("pdfZoomLayer");
       const subbar = document.getElementById("pdfZoomSubbar");
@@ -3558,7 +3489,8 @@
       viewerState.totalPages = 1;
       viewerState.zoom = 1;
 
-      const availW = Math.min(Math.max(pdfStage.clientWidth - 24, 280), 920);
+      pdfWrap.classList.add("active");
+      const availW = Math.min(Math.max(pdfStage.clientWidth - 26, 280), 920);
       const card = document.createElement("div");
       card.className = "pdf-page-card";
       card.style.width = Math.round(availW) + "px";
@@ -3573,7 +3505,6 @@
       pdfLayer.appendChild(card);
       viewerState.pageCards = [{ el: card, baseWidth: availW }];
 
-      pdfStage.classList.add("active");
       subbar.classList.add("show");
       document.getElementById("inAppViewerSub").innerText = `${fileName} • Zoom 2 jari & geser aktif`;
       document.getElementById("pdfPageStatus").innerText = "Gambar 1 / 1";
@@ -3621,9 +3552,13 @@
       viewerState.reqToken++;
 
       const overlay = document.getElementById("inAppViewerOverlay");
+      const pdfWrap = document.getElementById("pdfStageWrap");
+      const iframeStage = document.getElementById("iframeViewerStage");
       const frame = document.getElementById("inAppViewerFrame");
       const pdfLayer = document.getElementById("pdfZoomLayer");
       overlay.classList.remove("open");
+      if (pdfWrap) pdfWrap.classList.remove("active");
+      if (iframeStage) iframeStage.classList.remove("active");
       document.body.style.overflow = "";
       if (frame) frame.src = "about:blank";
       if (pdfLayer) pdfLayer.innerHTML = "";
@@ -3656,7 +3591,7 @@
     }
 
     // =========================================================================
-    // MODUL 4: EQUIPMENT (BALOK 3D + UNIT.PNG + BACKGROUND PRELOAD)
+    // MODUL 4: EQUIPMENT (GAYA BAR DINAMIS + UNIT.PNG + BACKGROUND PRELOAD)
     // =========================================================================
     function hydrateEquipCache() {
       try { const p = localStorage.getItem("saku_eq_populasi"); if (p && !populasiData.length) populasiData = JSON.parse(p); } catch (e) {}
@@ -3712,6 +3647,7 @@
       saveNavState();
       window.scrollTo({ top: 0, behavior: "smooth" });
 
+      if (sub === "hub") renderEquipHubDynamic();
       if (sub === "populasi") loadPopulasi(false);
       if (sub === "hm") loadHM(false);
       if (sub === "pi") loadPI(false);
@@ -3722,38 +3658,19 @@
       return customUrl || "unit.png";
     }
 
-    function buildUnitSlabCard(idx, variantOffset, badgeText, titleText, subText, clickFn) {
-      const variant = SLAB_VARIANTS[(idx + variantOffset) % SLAB_VARIANTS.length];
-      const imgSrc = getUnitImgSrc(false);
-      return `
-        <div class="col-12 col-md-6">
-          <button type="button" class="slab-menu-card ${variant}" onclick="${clickFn}(${idx})">
-            <div class="slab-unit-stage">
-              <img src="${esc(imgSrc)}" alt="Unit" loading="lazy" onerror="this.outerHTML=FALLBACK_UNIT_SVG">
-            </div>
-            <div class="slab-content">
-              <span class="slab-unit-badge">${esc(badgeText)}</span>
-              <h5 class="slab-title text-truncate">${esc(titleText)}</h5>
-              <div class="slab-sub text-truncate">${esc(subText)}</div>
-            </div>
-            <div class="slab-arrow"><i class="bi bi-chevron-right"></i></div>
-          </button>
-        </div>`;
-    }
-
     // --- 4.1 POPULASI UNIT ---
     async function loadPopulasi(force) {
       const grid = document.getElementById("populasiGrid");
       if (!force && populasiData.length > 0) { populatePopulasiFilters(); filterPopulasi(); return; }
 
-      grid.innerHTML = `<div class="col-12 text-center py-5"><div class="spinner-border text-primary"></div><div class="small text-muted mt-2">${force ? "Menyinkronkan" : "Memuat"} data Populasi Unit...</div></div>`;
+      grid.innerHTML = `<div class="text-center py-5"><div class="spinner-border text-primary"></div><div class="small text-muted mt-2">${force ? "Menyinkronkan" : "Memuat"} data Populasi Unit...</div></div>`;
       try {
         await fetchEquipDataset("populasi", force);
         populatePopulasiFilters(); filterPopulasi();
         if (force) Swal.fire({ toast: true, position: "top-end", icon: "success", title: "Populasi Unit diperbarui", showConfirmButton: false, timer: 1500 });
       } catch (err) {
         if (populasiData.length > 0) { populatePopulasiFilters(); filterPopulasi(); }
-        else grid.innerHTML = `<div class="col-12"><div class="neo-card p-3 small text-accent">${esc(err.message)}</div></div>`;
+        else grid.innerHTML = `<div class="neo-card p-3 small text-accent">${esc(err.message)}</div>`;
       }
     }
 
@@ -3787,16 +3704,22 @@
     function renderPopulasiGrid() {
       const grid = document.getElementById("populasiGrid"), wrap = document.getElementById("populasiLoadMoreWrap");
       if (!populasiFiltered.length) {
-        grid.innerHTML = `<div class="col-12"><div class="neo-card p-4 text-center text-muted small">Data unit tidak ditemukan.</div></div>`;
+        grid.innerHTML = `<div class="neo-card p-4 text-center text-muted small">Data unit tidak ditemukan.</div>`;
         wrap.style.display = "none"; return;
       }
-      grid.innerHTML = populasiFiltered.slice(0, populasiLimit).map((r, i) => {
+      const imgSrc = getUnitImgSrc(false);
+      const eqStyle = getBarStyle("STYLE_BAR_EQUIPMENT", "SLAB_3D");
+      const items = populasiFiltered.slice(0, populasiLimit).map((r, i) => {
         const code = getField(r, ["CODE UNIT", "CODE_UNIT", "UNIT_CODE", "Unit Code", "UNIT"]);
         const sec = getField(r, ["SECTION", "Section"]);
         const type = getField(r, ["TYPE UNIT", "TYPE_UNIT", "TYPE", "Type"]);
         const model = getField(r, ["MODEL UNIT", "MODEL_UNIT", "MODEL"], "");
-        return buildUnitSlabCard(i, 0, sec, code, model ? `${type} • ${model}` : type, "openPopulasiDetail");
-      }).join("");
+        const sub = model ? `${type} • ${model}` : type;
+        return { title: code, badge: sec, sub, desc: `${sec} • ${sub}`, imgSrc, onclick: `openPopulasiDetail(${i})` };
+      });
+      grid.innerHTML = renderStyledCollection(items, eqStyle, {
+        variantOffset: 0, centerTitle: "Populasi<br>Unit", centerSub: "PT. PPA", extraStyle: "GRID_2"
+      });
       wrap.style.display = populasiFiltered.length > populasiLimit ? "block" : "none";
     }
 
@@ -3875,14 +3798,14 @@
       const grid = document.getElementById("hmGrid");
       if (!force && hmData.length > 0) { populateHMFilters(); filterHM(); return; }
 
-      grid.innerHTML = `<div class="col-12 text-center py-5"><div class="spinner-border text-primary"></div><div class="small text-muted mt-2">${force ? "Menyinkronkan" : "Memuat"} data HM Unit...</div></div>`;
+      grid.innerHTML = `<div class="text-center py-5"><div class="spinner-border text-primary"></div><div class="small text-muted mt-2">${force ? "Menyinkronkan" : "Memuat"} data HM Unit...</div></div>`;
       try {
         await fetchEquipDataset("hm", force);
         populateHMFilters(); filterHM();
         if (force) Swal.fire({ toast: true, position: "top-end", icon: "success", title: "HM Unit diperbarui", showConfirmButton: false, timer: 1500 });
       } catch (err) {
         if (hmData.length > 0) { populateHMFilters(); filterHM(); }
-        else grid.innerHTML = `<div class="col-12"><div class="neo-card p-3 small text-accent">${esc(err.message)}</div></div>`;
+        else grid.innerHTML = `<div class="neo-card p-3 small text-accent">${esc(err.message)}</div>`;
       }
     }
 
@@ -3916,16 +3839,22 @@
     function renderHMGrid() {
       const grid = document.getElementById("hmGrid"), wrap = document.getElementById("hmLoadMoreWrap");
       if (!hmFiltered.length) {
-        grid.innerHTML = `<div class="col-12"><div class="neo-card p-4 text-center text-muted small">Data HM Unit tidak ditemukan.</div></div>`;
+        grid.innerHTML = `<div class="neo-card p-4 text-center text-muted small">Data HM Unit tidak ditemukan.</div>`;
         wrap.style.display = "none"; return;
       }
-      grid.innerHTML = hmFiltered.slice(0, hmLimit).map((r, i) => {
+      const imgSrc = getUnitImgSrc(false);
+      const eqStyle = getBarStyle("STYLE_BAR_EQUIPMENT", "SLAB_3D");
+      const items = hmFiltered.slice(0, hmLimit).map((r, i) => {
         const unit = getField(r, ["UNIT", "Unit", "UNIT_CODE", "CODE_UNIT"]);
         const dept = getField(r, ["DEPT", "DEPARTMENT", "Department"]);
         const shift = getField(r, ["SHIFT", "Shift"]);
         const date = getField(r, ["TANGGAL", "DATE", "Date"], "");
-        return buildUnitSlabCard(i, 1, dept, unit, `Shift ${shift}${date ? " • " + date : ""}`, "openHMDetail");
-      }).join("");
+        const sub = `Shift ${shift}${date ? " • " + date : ""}`;
+        return { title: unit, badge: dept, sub, desc: `${dept} • ${sub}`, imgSrc, onclick: `openHMDetail(${i})` };
+      });
+      grid.innerHTML = renderStyledCollection(items, eqStyle, {
+        variantOffset: 1, centerTitle: "HM<br>Unit", centerSub: "RECORD", extraStyle: "GRID_2"
+      });
       wrap.style.display = hmFiltered.length > hmLimit ? "block" : "none";
     }
 
@@ -4002,14 +3931,14 @@
       const grid = document.getElementById("piGrid");
       if (!force && piData.length > 0) { populatePIFilters(); filterPI(); return; }
 
-      grid.innerHTML = `<div class="col-12 text-center py-5"><div class="spinner-border text-primary"></div><div class="small text-muted mt-2">${force ? "Menyinkronkan" : "Memuat"} data Historical PI...</div></div>`;
+      grid.innerHTML = `<div class="text-center py-5"><div class="spinner-border text-primary"></div><div class="small text-muted mt-2">${force ? "Menyinkronkan" : "Memuat"} data Historical PI...</div></div>`;
       try {
         await fetchEquipDataset("pi", force);
         populatePIFilters(); filterPI();
         if (force) Swal.fire({ toast: true, position: "top-end", icon: "success", title: "Historical PI diperbarui", showConfirmButton: false, timer: 1500 });
       } catch (err) {
         if (piData.length > 0) { populatePIFilters(); filterPI(); }
-        else grid.innerHTML = `<div class="col-12"><div class="neo-card p-3 small text-accent">${esc(err.message)}</div></div>`;
+        else grid.innerHTML = `<div class="neo-card p-3 small text-accent">${esc(err.message)}</div>`;
       }
     }
 
@@ -4043,15 +3972,20 @@
     function renderPIGrid() {
       const grid = document.getElementById("piGrid"), wrap = document.getElementById("piLoadMoreWrap");
       if (!piFiltered.length) {
-        grid.innerHTML = `<div class="col-12"><div class="neo-card p-4 text-center text-muted small">Data Historical PI tidak ditemukan.</div></div>`;
+        grid.innerHTML = `<div class="neo-card p-4 text-center text-muted small">Data Historical PI tidak ditemukan.</div>`;
         wrap.style.display = "none"; return;
       }
-      grid.innerHTML = piFiltered.slice(0, piLimit).map((r, i) => {
+      const imgSrc = getUnitImgSrc(false);
+      const eqStyle = getBarStyle("STYLE_BAR_EQUIPMENT", "SLAB_3D");
+      const items = piFiltered.slice(0, piLimit).map((r, i) => {
         const code = getField(r, ["CODE UNIT", "CODE_UNIT", "UNIT_CODE", "Unit Code"]);
         const sec = getField(r, ["SECTION", "Section"]);
         const model = getField(r, ["MODEL UNIT", "MODEL_UNIT", "MODEL"]);
-        return buildUnitSlabCard(i, 2, sec, code, model, "openPIDetail");
-      }).join("");
+        return { title: code, badge: sec, sub: model, desc: `${sec} • ${model}`, imgSrc, onclick: `openPIDetail(${i})` };
+      });
+      grid.innerHTML = renderStyledCollection(items, eqStyle, {
+        variantOffset: 2, centerTitle: "Historical<br>PI Unit", centerSub: "INSPEKSI", extraStyle: "GRID_2"
+      });
       wrap.style.display = piFiltered.length > piLimit ? "block" : "none";
     }
 
@@ -4170,11 +4104,8 @@
 
     function runProfileNotifications(prof) {
       if (!prof) return;
-      if (!prof.isComplete) {
-        showIncompleteProfilePrompt(prof);
-      } else {
-        checkAndPromptPermitWarning(prof);
-      }
+      if (!prof.isComplete) showIncompleteProfilePrompt(prof);
+      else checkAndPromptPermitWarning(prof);
     }
 
     function renderProfileSkeleton() {
@@ -4350,11 +4281,8 @@
         confirmButtonText: '<i class="bi bi-pencil-fill me-1"></i>Lengkapi Sekarang',
         cancelButtonText: "Lewati Sementara"
       }).then(res => {
-        if (res.isConfirmed) {
-          openProfilSubview("edit");
-        } else {
-          checkAndPromptPermitWarning(prof);
-        }
+        if (res.isConfirmed) openProfilSubview("edit");
+        else checkAndPromptPermitWarning(prof);
       });
     }
 
@@ -4396,7 +4324,7 @@
     function goToPerpanjanganPermitAdmin() {
       switchTab("administrasi");
       setTimeout(() => {
-        const cards = Array.from(document.querySelectorAll("#tab-administrasi .slab-menu-card"));
+        const cards = Array.from(document.querySelectorAll("#tab-administrasi [data-menu-judul]"));
         const targetCard = cards.find(el => {
           const j = el.getAttribute("data-menu-judul") || "";
           return j.includes("PERPANJANG") || j.includes("PERMIT");
@@ -4883,13 +4811,8 @@
           if (!newPassword || newPassword.length < 4) { Swal.showValidationMessage("Sandi baru minimal 4 karakter."); return false; }
           if (newPassword.toUpperCase() === String(currentUser.nik).toUpperCase()) { Swal.showValidationMessage("Sandi baru tidak boleh sama dengan NIK."); return false; }
           if (newPassword !== conf) { Swal.showValidationMessage("Konfirmasi sandi baru tidak cocok."); return false; }
-          try {
-            const res = await callApi("changePassword", { nik: currentUser.nik, oldPassword, newPassword, isFirstLogin: false });
-            return res;
-          } catch (err) {
-            Swal.showValidationMessage(err.message);
-            return false;
-          }
+          try { return await callApi("changePassword", { nik: currentUser.nik, oldPassword, newPassword, isFirstLogin: false }); }
+          catch (err) { Swal.showValidationMessage(err.message); return false; }
         }
       }).then(r => {
         if (r.isConfirmed) {
@@ -4930,7 +4853,7 @@
     }
 
     // =========================================================================
-    // PANEL ADMINISTRATOR (4 SUB-TAB)
+    // PANEL ADMINISTRATOR (4 SUB-TAB + PENGATURAN GAYA BAR DINAMIS)
     // =========================================================================
     async function loadAdminPanel(defaultSub = "menu") {
       await refreshPortalData(false);
@@ -5384,13 +5307,32 @@
       });
     }
 
+    // --- ADMIN 4: PENGATURAN GAYA BAR + TEKS HOME & GAMBAR ---
     function renderAdminSettingsForm() {
+      // 1. Dropdown Gaya Tampilan Bar (4 Area)
+      const barContainer = document.getElementById("admBarStyleFields");
+      if (barContainer) {
+        barContainer.innerHTML = BAR_STYLE_FIELDS.map(f => {
+          const currentVal = getBarStyle(f.key, f.def);
+          const optionsHtml = BAR_STYLE_OPTIONS.map(opt =>
+            `<option value="${opt.value}" ${currentVal === opt.value ? "selected" : ""}>${esc(opt.label)}</option>`
+          ).join("");
+          return `
+            <div class="col-12 col-md-6">
+              <label class="form-label">${esc(f.label)}</label>
+              <select class="form-select form-select-sm adm-set-input" data-key="${esc(f.key)}">${optionsHtml}</select>
+              <div class="text-muted mt-1" style="font-size:0.7rem;">${esc(f.desc)}</div>
+            </div>`;
+        }).join("");
+      }
+
+      // 2. Pengaturan Teks, WA, Link & Gambar (tanpa duplikasi kunci STYLE_BAR_*)
       const existingMap = {};
       const merged = [];
 
       portalSettingsList.forEach(row => {
         const k = String(row.KUNCI || "").trim();
-        if (!k) return;
+        if (!k || BAR_STYLE_KEY_SET.has(k)) return;
         existingMap[k] = true;
         merged.push({ KUNCI: k, NILAI: row.NILAI || "", KETERANGAN: row.KETERANGAN || "" });
       });
@@ -5414,13 +5356,17 @@
     async function saveAdminSettings(e) {
       e.preventDefault();
       const obj = {};
-      document.querySelectorAll(".adm-set-input").forEach(inp => { obj[inp.getAttribute("data-key")] = inp.value.trim(); });
+      document.querySelectorAll(".adm-set-input").forEach(inp => {
+        obj[inp.getAttribute("data-key")] = String(inp.value || "").trim();
+      });
       Swal.fire({ title: "Menyimpan Pengaturan...", allowOutsideClick: false, didOpen: () => Swal.showLoading() });
       try {
         const res = await callApi("saveSettings", { adminNik: currentUser.nik, settings: obj });
         await refreshPortalData(false);
-        Swal.fire({ icon: "success", title: "Tersimpan!", text: res.message, timer: 1500, showConfirmButton: false });
-      } catch (err) { Swal.fire({ icon: "error", title: "Gagal", text: err.message }); }
+        Swal.fire({ icon: "success", title: "Tersimpan!", text: res.message, timer: 1600, showConfirmButton: false });
+      } catch (err) {
+        Swal.fire({ icon: "error", title: "Gagal", text: err.message, confirmButtonColor: "#2563EB" });
+      }
     }
   </script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
