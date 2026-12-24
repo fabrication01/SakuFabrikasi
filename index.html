@@ -8,7 +8,7 @@
   <link rel="shortcut icon" type="image/jpeg" href="https://fabrication01.github.io/SakuFabrikasi/logo.jpeg">
   <link rel="apple-touch-icon" href="https://fabrication01.github.io/SakuFabrikasi/logo.jpeg">
 
-  <!-- Bootstrap 5 & Bootstrap Icons -->
+  <!-- Bootstrap 5 & Bootstrap Icons (fallback untuk input/modal) -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
   <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
@@ -18,7 +18,7 @@
 
   <style>
     /* =====================================================================
-       TEMA GLOBAL: 3D ICE-BLUE GLASS & EXTRUDED 3D SLAB (LIGHT & DARK MODE)
+       TEMA GLOBAL: 3D ICE-BLUE GLASS & 3D GLOSSY BLUE-SILVER CLAY ICONS
        ===================================================================== */
     :root, [data-theme="light"] {
       --bg-page: linear-gradient(155deg, #F6F9FF 0%, #ECF3FF 48%, #E1ECFE 100%);
@@ -48,7 +48,6 @@
       --iso-stroke: rgba(255, 255, 255, 0.96);
       --iso-shadow: rgba(37, 99, 235, 0.18);
       --iso-text: #0E1738;
-      --iso-icon: #2563EB;
       --iso-arrow: #3B82F6;
 
       --shadow-3d-card:
@@ -69,9 +68,6 @@
         0 4px 12px rgba(40, 78, 158, 0.12),
         inset 0 2px 4px rgba(255, 255, 255, 0.96),
         inset 0 -2px 5px rgba(132, 166, 226, 0.20);
-      --shadow-3d-pressed:
-        inset 3px 3px 8px rgba(72, 108, 180, 0.28),
-        inset -3px -3px 8px rgba(255, 255, 255, 0.9);
 
       --text-primary: #0D122B;
       --text-secondary: #3E4C6B;
@@ -96,7 +92,7 @@
 
       --nav-bg: rgba(246, 250, 255, 0.92);
       --nav-border: rgba(192, 212, 246, 0.95);
-      --nav-inactive: #667899;
+      --nav-inactive: #596B8C;
 
       --swal-bg: #F8FBFF;
       --swal-text: #0A1334;
@@ -131,7 +127,6 @@
       --iso-stroke: rgba(147, 197, 253, 0.34);
       --iso-shadow: rgba(0, 0, 0, 0.55);
       --iso-text: #F8FAFF;
-      --iso-icon: #60A5FA;
       --iso-arrow: #60A5FA;
 
       --shadow-3d-card:
@@ -149,9 +144,6 @@
       --shadow-3d-input:
         inset 0 2px 6px rgba(0, 0, 0, 0.48),
         0 4px 12px rgba(0, 0, 0, 0.26);
-      --shadow-3d-pressed:
-        inset 4px 4px 10px rgba(0, 0, 0, 0.55),
-        inset -3px -3px 8px rgba(59, 130, 246, 0.14);
 
       --text-primary: #F8FAFF;
       --text-secondary: #C5D4F0;
@@ -176,7 +168,7 @@
 
       --nav-bg: rgba(13, 22, 44, 0.94);
       --nav-border: rgba(125, 162, 230, 0.18);
-      --nav-inactive: #8FA4CA;
+      --nav-inactive: #9BB0D4;
 
       --swal-bg: #15213B;
       --swal-text: #F8FAFF;
@@ -191,6 +183,22 @@
       color: var(--text-primary); -webkit-font-smoothing: antialiased; overflow-x: hidden;
     }
     h1, h2, h3, h4, h5, h6, .font-display { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; }
+
+    /* =====================================================================
+       GAYA IKON 3D GLOSSY BLUE & SILVER (SESUAI REFERENSI)
+       ===================================================================== */
+    .ic3d-slot {
+      display: inline-flex; align-items: center; justify-content: center;
+      line-height: 0; flex-shrink: 0; vertical-align: middle;
+    }
+    .ic3d-svg {
+      display: block; flex-shrink: 0; overflow: visible;
+      filter: drop-shadow(0 4px 6px rgba(17, 52, 138, 0.28));
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.22s ease;
+    }
+    [data-theme="dark"] .ic3d-svg {
+      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.62)) drop-shadow(0 0 6px rgba(96, 165, 250, 0.32));
+    }
 
     /* DEKORASI BOLA KACA 3D */
     .bg-orb { position: fixed; border-radius: 50%; pointer-events: none; z-index: 0; opacity: var(--orb-opacity); transition: opacity 0.35s ease; }
@@ -239,7 +247,7 @@
     }
     .logo-squircle-sm img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.16); display: block; }
 
-    /* HALAMAN HOME — PERSIS REFERENSI (PALET ICE-BLUE & SAPAAN USER) */
+    /* HALAMAN HOME */
     .home-sheet { max-width: 720px; margin: 0 auto; padding: 6px 4px 10px 4px; }
     .home-brand-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
     .home-brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
@@ -289,7 +297,7 @@
     }
 
     .btn-edit-home-admin {
-      display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
       background: var(--surface-soft-3d); border: 1.5px solid var(--border-white-3d);
       color: var(--accent-primary); font-family: 'Outfit', sans-serif; font-size: 0.72rem; font-weight: 800; cursor: pointer;
       box-shadow: 0 3px 0 var(--slab-ice-lip), 0 6px 12px var(--slab-ice-glow-soft); transition: transform 0.16s ease;
@@ -329,7 +337,7 @@
     @keyframes isoBulbPulse { 0%, 100% { opacity: 0.78; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
 
     .ref-quick-dock {
-      background: var(--surface-solid); border: 1.5px solid var(--border-white-3d); border-radius: 22px; padding: 16px 8px;
+      background: var(--surface-solid); border: 1.5px solid var(--border-white-3d); border-radius: 22px; padding: 14px 8px;
       box-shadow: 0 6px 0 var(--slab-ice-lip), 0 18px 34px rgba(34, 72, 156, 0.14), inset 0 2px 3px rgba(255, 255, 255, 0.96);
       margin-bottom: 16px;
     }
@@ -338,7 +346,7 @@
       box-shadow: 0 6px 0 var(--slab-ice-lip), 0 18px 32px rgba(0, 0, 0, 0.50), inset 0 1.5px 2px rgba(147, 197, 253, 0.20);
     }
     .ref-quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 0; }
-    @media (min-width: 640px) { .ref-quick-grid { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); } }
+    @media (min-width: 640px) { .ref-quick-grid { grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); } }
     .ref-quick-item {
       position: relative; border: none; background: transparent; padding: 10px 8px;
       display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px;
@@ -348,16 +356,7 @@
     .ref-quick-item:not(:last-child)::after { content: ""; position: absolute; right: 0; top: 16%; bottom: 16%; width: 1px; background: var(--border-subtle); }
     @media (max-width: 639.98px) { .ref-quick-item:nth-child(3n)::after { display: none; } }
     .ref-quick-item:hover { background: var(--accent-soft-bg); transform: translateY(-2px); }
-    .ref-quick-icon {
-      font-size: 1.95rem; line-height: 1;
-      background: linear-gradient(135deg, #2DA3FF 0%, #2563EB 58%, #4C3DF7 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 4px 8px rgba(37, 99, 235, 0.22));
-    }
-    [data-theme="dark"] .ref-quick-icon {
-      background: linear-gradient(135deg, #38BDF8 0%, #60A5FA 58%, #818CF8 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
+    .ref-quick-item:hover .ic3d-svg { transform: translateY(-3px) scale(1.08); }
     .ref-quick-label { font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif; font-size: 0.78rem; font-weight: 700; line-height: 1.25; color: var(--text-primary); word-break: break-word; }
 
     .home-cta-bar-3d {
@@ -396,9 +395,9 @@
       font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 2.4rem; color: #FFFFFF; letter-spacing: 1px; position: relative;
     }
     .profile-avatar-badge {
-      position: absolute; bottom: 2px; right: 2px; width: 32px; height: 32px; border-radius: 50%;
-      background: var(--surface-solid); border: 2px solid var(--border-white-3d); color: var(--accent-royal);
-      display: flex; align-items: center; justify-content: center; font-size: 0.9rem; box-shadow: 0 4px 10px rgba(20, 48, 122, 0.24);
+      position: absolute; bottom: 0; right: 0; width: 34px; height: 34px; border-radius: 50%;
+      background: #FFFFFF; border: 2px solid var(--border-white-3d);
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(20, 48, 122, 0.24);
     }
     .profile-edit-pill {
       display: inline-flex; align-items: center; justify-content: center; gap: 10px;
@@ -422,7 +421,6 @@
     }
     .profile-stat-col { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 4px 10px; }
     .profile-stat-col:first-child { border-right: 1.5px solid var(--border-subtle); }
-    .profile-stat-icon { font-size: 1.65rem; color: var(--accent-primary); }
     .profile-stat-val { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.2rem; line-height: 1.1; color: var(--text-primary); }
     .profile-stat-lbl { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); margin-top: 2px; }
 
@@ -437,28 +435,16 @@
     .permit-bar-fill { height: 100%; border-radius: 999px; background: #FFFFFF; transition: width 0.5s ease; }
     .permit-bar-sub { font-size: 0.78rem; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
-    .permit-bar-green {
-      background: linear-gradient(135deg, #10B981 0%, #059669 100%); color: #FFFFFF; border-color: #6EE7B7;
-      box-shadow: 0 6px 0 #047857, 0 14px 26px rgba(16, 185, 129, 0.36);
-    }
-    .permit-bar-yellow {
-      background: linear-gradient(135deg, #FACC15 0%, #EAB308 100%); color: #1E1B08; border-color: #FEF08A;
-      box-shadow: 0 6px 0 #CA8A04, 0 14px 26px rgba(234, 179, 8, 0.38);
-    }
+    .permit-bar-green { background: linear-gradient(135deg, #10B981 0%, #059669 100%); color: #FFFFFF; border-color: #6EE7B7; box-shadow: 0 6px 0 #047857, 0 14px 26px rgba(16, 185, 129, 0.36); }
+    .permit-bar-yellow { background: linear-gradient(135deg, #FACC15 0%, #EAB308 100%); color: #1E1B08; border-color: #FEF08A; box-shadow: 0 6px 0 #CA8A04, 0 14px 26px rgba(234, 179, 8, 0.38); }
     .permit-bar-yellow .permit-bar-track { background: rgba(30, 27, 8, 0.16); }
     .permit-bar-yellow .permit-bar-fill { background: #1E1B08; }
-    .permit-bar-red {
-      background: linear-gradient(135deg, #FF2A4B 0%, #DC2626 100%); color: #FFFFFF; border-color: #FCA5A5;
-      box-shadow: 0 6px 0 #991B1B, 0 14px 28px rgba(220, 38, 38, 0.50);
-      animation: permitBlinkRed 0.9s ease-in-out infinite;
-    }
+    .permit-bar-red { background: linear-gradient(135deg, #FF2A4B 0%, #DC2626 100%); color: #FFFFFF; border-color: #FCA5A5; box-shadow: 0 6px 0 #991B1B, 0 14px 28px rgba(220, 38, 38, 0.50); animation: permitBlinkRed 0.9s ease-in-out infinite; }
     @keyframes permitBlinkRed {
       0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 6px 0 #991B1B, 0 14px 28px rgba(220, 38, 38, 0.55); }
       50% { opacity: 0.62; transform: scale(0.99); box-shadow: 0 6px 0 #991B1B, 0 0 34px rgba(255, 42, 75, 0.92); }
     }
-    .permit-bar-empty {
-      background: var(--surface-card); color: var(--text-secondary); border-color: var(--border-white-3d); box-shadow: var(--shadow-3d-soft);
-    }
+    .permit-bar-empty { background: var(--surface-card); color: var(--text-secondary); border-color: var(--border-white-3d); box-shadow: var(--shadow-3d-soft); }
     .permit-bar-empty .permit-bar-track { background: var(--border-subtle); }
     .permit-bar-empty .permit-bar-fill { background: var(--accent-primary); }
 
@@ -492,11 +478,20 @@
       box-shadow: 0 6px 0 var(--slab-ice-lip), 0 14px 26px rgba(0, 0, 0, 0.48), inset 0 1.5px 2px rgba(147, 197, 253, 0.20);
     }
     .profile-menu-bar:hover { transform: translateY(-2px); border-color: var(--accent-sky); box-shadow: 0 8px 0 var(--slab-ice-lip), 0 20px 30px var(--slab-ice-glow); }
+    .profile-menu-bar:hover .ic3d-svg { transform: scale(1.08) rotate(-4deg); }
     .profile-menu-bar:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--slab-ice-lip); }
+    /* Panggung Pearl-White agar ikon 3D biru-silver kontras persis referensi */
     .profile-bar-icon {
-      width: 50px; height: 50px; min-width: 50px; border-radius: 16px;
-      display: flex; align-items: center; justify-content: center; font-size: 1.35rem; color: #FFFFFF;
-      box-shadow: 0 4px 0 rgba(16, 42, 118, 0.28), 0 8px 16px rgba(37, 99, 235, 0.28), inset 0 2px 2px rgba(255, 255, 255, 0.45);
+      width: 52px; height: 52px; min-width: 52px; border-radius: 17px;
+      background: linear-gradient(145deg, #FFFFFF 0%, #E7F0FF 100%);
+      border: 1.5px solid #C8DCFA;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 0 #A5BFE9, 0 8px 16px rgba(37, 99, 235, 0.18), inset 0 2px 3px #FFFFFF;
+    }
+    [data-theme="dark"] .profile-bar-icon {
+      background: linear-gradient(145deg, #253A66 0%, #172748 100%);
+      border-color: rgba(147, 197, 253, 0.34);
+      box-shadow: 0 4px 0 #0A1328, 0 8px 16px rgba(0, 0, 0, 0.45);
     }
 
     .ttd-canvas-wrap { background: #FFFFFF; border: 2px dashed var(--border-white-3d); border-radius: 20px; overflow: hidden; touch-action: none; position: relative; }
@@ -551,21 +546,24 @@
     .slab-ice:hover { transform: translateY(-3px); border-color: var(--accent-sky); box-shadow: 0 11px 0 var(--slab-ice-lip), 0 26px 38px rgba(34, 72, 156, 0.32), inset 0 3px 4px #FFFFFF; }
     .slab-ice:active { transform: translateY(5px); box-shadow: 0 3px 0 var(--slab-ice-lip), 0 8px 14px var(--slab-ice-glow); }
 
+    /* Panggung Pearl-White 3D seragam agar ikon biru-silver 3D selalu menonjol */
     .slab-icon-stage {
       position: relative; width: 68px; height: 68px; min-width: 68px; border-radius: 20px;
       background: linear-gradient(145deg, #FFFFFF 0%, #E7F0FF 100%);
-      display: flex; align-items: center; justify-content: center; font-size: 1.9rem; transform: rotate(-5deg);
-      box-shadow: 0 6px 0 rgba(15, 38, 100, 0.24), 0 12px 20px rgba(10, 25, 70, 0.24), inset 0 2px 3px #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      display: flex; align-items: center; justify-content: center; transform: rotate(-4deg);
+      box-shadow: 0 6px 0 rgba(15, 38, 100, 0.24), 0 12px 20px rgba(10, 25, 70, 0.22), inset 0 2px 3px #FFFFFF;
       z-index: 2; transition: transform 0.22s ease;
     }
-    .slab-menu-card:hover .slab-icon-stage { transform: rotate(0deg) scale(1.06); }
-    .slab-sky .slab-icon-stage { color: #0284C7; }
-    .slab-royal .slab-icon-stage { color: #1D4ED8; }
-    .slab-indigo .slab-icon-stage { color: #4F46E5; }
     .slab-ice .slab-icon-stage {
-      background: var(--btn-3d-grad); color: #FFFFFF;
-      box-shadow: 0 6px 0 #163AA3, 0 12px 18px rgba(37, 99, 235, 0.32), inset 0 2px 3px rgba(255, 255, 255, 0.45);
+      border-color: var(--border-white-3d);
+      box-shadow: 0 5px 0 var(--slab-ice-lip), 0 10px 18px var(--slab-ice-glow-soft), inset 0 2px 3px #FFFFFF;
     }
+    [data-theme="dark"] .slab-ice .slab-icon-stage {
+      background: linear-gradient(145deg, #273D6A 0%, #18284B 100%);
+      border-color: rgba(147, 197, 253, 0.34);
+    }
+    .slab-menu-card:hover .slab-icon-stage { transform: rotate(0deg) scale(1.06); }
 
     .slab-unit-stage {
       position: relative; width: 74px; height: 74px; min-width: 74px; border-radius: 20px;
@@ -618,7 +616,7 @@
     .cat-pill-divider { display: flex; align-items: center; gap: 10px; margin: 22px 0 12px 0; }
     .cat-pill-divider:first-child { margin-top: 4px; }
     .cat-pill-badge {
-      display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 10px; border-radius: 999px;
       background: var(--surface-soft-3d); border: 1.5px solid var(--border-white-3d);
       box-shadow: 0 4px 0 var(--slab-ice-lip), 0 8px 14px var(--slab-ice-glow-soft);
       font-family: 'Outfit', sans-serif; font-size: 0.72rem; font-weight: 800; letter-spacing: 1.4px;
@@ -642,7 +640,7 @@
     .form-select option { background-color: var(--surface-solid); color: var(--text-primary); }
 
     .input-icon-group { position: relative; }
-    .input-icon-left { position: absolute; top: 50%; left: 15px; transform: translateY(-50%); color: var(--text-secondary); font-size: 1.1rem; pointer-events: none; z-index: 3; }
+    .input-icon-left { position: absolute; top: 50%; left: 13px; transform: translateY(-50%); display: inline-flex; align-items: center; pointer-events: none; z-index: 3; }
     .input-with-icon { padding-left: 44px !important; }
     .password-toggle { position: absolute; top: 50%; right: 15px; transform: translateY(-50%); color: var(--text-secondary); cursor: pointer; font-size: 1.12rem; z-index: 4; }
     .password-toggle:hover { color: var(--accent-primary); }
@@ -677,22 +675,19 @@
     .quick-access-row { display: flex; align-items: stretch; justify-content: center; gap: 12px; flex-wrap: nowrap; }
     .quick-3d-chip {
       background: var(--surface-soft-3d); border: 1.5px solid var(--border-white-3d); border-radius: 20px;
-      padding: 10px 13px; min-width: 82px; text-align: center; cursor: pointer; box-shadow: var(--shadow-3d-tile);
+      padding: 10px 13px; min-width: 86px; text-align: center; cursor: pointer; box-shadow: var(--shadow-3d-tile);
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
       display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--text-primary); flex: 0 1 auto;
     }
     .quick-3d-chip:hover { transform: translateY(-3px); border-color: var(--accent-sky); box-shadow: 0 8px 0 var(--slab-ice-lip), 0 18px 28px var(--slab-ice-glow), inset 0 2px 3px #FFFFFF; }
+    .quick-3d-chip:hover .ic3d-svg { transform: scale(1.1) translateY(-2px); }
     .quick-3d-chip:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--slab-ice-lip); }
-    .quick-3d-orb {
-      width: 36px; height: 36px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 1.08rem; color: #FFFFFF;
-      box-shadow: 0 5px 0 rgba(15, 38, 100, 0.24), 0 9px 14px rgba(37, 99, 235, 0.28), inset 0 2px 2px rgba(255, 255, 255, 0.45);
-    }
     .quick-3d-label { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-size: 0.72rem; font-weight: 800; line-height: 1.1; white-space: nowrap; }
 
     .theme-fab-login {
       position: fixed; top: 16px; right: 16px; width: 46px; height: 46px; border-radius: 16px;
       border: 1.5px solid var(--border-white-3d); background: var(--surface-soft-3d); color: var(--text-primary);
-      display: flex; align-items: center; justify-content: center; font-size: 1.15rem; box-shadow: var(--shadow-3d-soft);
+      display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-3d-soft);
       cursor: pointer; z-index: 1060; transition: transform 0.2s ease;
     }
     .theme-fab-login:hover { transform: translateY(-2px) scale(1.04); }
@@ -709,14 +704,26 @@
       box-shadow: 8px 0 30px rgba(74, 118, 206, 0.10);
     }
     .sidebar-nav-btn {
-      display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 16px; border-radius: 18px;
+      display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 14px; border-radius: 18px;
       border: 1.5px solid transparent; background: transparent; color: var(--nav-inactive);
       font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.94rem; text-align: left;
       transition: all 0.22s ease; cursor: pointer; margin-bottom: 10px;
     }
-    .sidebar-nav-btn i { font-size: 1.2rem; }
+    .sidebar-ic-pill {
+      width: 34px; height: 34px; min-width: 34px; border-radius: 12px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(194, 214, 247, 0.55);
+      transition: all 0.2s ease;
+    }
+    [data-theme="dark"] .sidebar-ic-pill {
+      background: rgba(34, 52, 92, 0.65); border-color: rgba(130, 170, 240, 0.24);
+    }
     .sidebar-nav-btn:hover { background: var(--surface-soft-3d); border-color: var(--border-white-3d); color: var(--accent-primary); box-shadow: var(--shadow-3d-soft); }
     .sidebar-nav-btn.active { background: var(--btn-3d-grad); color: #FFFFFF !important; border-color: rgba(255, 255, 255, 0.28); box-shadow: var(--btn-3d-shadow); }
+    .sidebar-nav-btn.active .sidebar-ic-pill {
+      background: linear-gradient(145deg, #FFFFFF 0%, #E7F0FF 100%);
+      border-color: #FFFFFF; box-shadow: 0 3px 8px rgba(12, 34, 96, 0.28);
+    }
 
     .portal-main { width: 100%; padding-bottom: 94px; }
     .portal-topbar {
@@ -725,18 +732,18 @@
       padding: 12px 16px; box-shadow: 0 8px 24px rgba(74, 118, 206, 0.10);
     }
     .topbar-icon-btn {
-      width: 40px; height: 40px; border-radius: 14px; border: 1.5px solid var(--border-white-3d);
+      width: 42px; height: 42px; border-radius: 14px; border: 1.5px solid var(--border-white-3d);
       background: var(--surface-soft-3d); color: var(--text-primary);
       box-shadow: 0 4px 0 var(--slab-ice-lip), 0 8px 14px var(--slab-ice-glow-soft);
       display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.18s ease;
     }
-    .topbar-icon-btn:hover { border-color: var(--accent-sky); color: var(--accent-primary); transform: translateY(-2px); }
+    .topbar-icon-btn:hover { border-color: var(--accent-sky); transform: translateY(-2px); }
     .topbar-icon-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--slab-ice-lip); }
 
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; width: 100%; background: var(--nav-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
       border-top: 1.5px solid var(--nav-border); display: flex; justify-content: space-around; align-items: center;
-      padding: 10px 4px 15px 4px; border-top-left-radius: 28px; border-top-right-radius: 28px;
+      padding: 8px 4px 13px 4px; border-top-left-radius: 28px; border-top-right-radius: 28px;
       box-shadow: 0 -10px 28px rgba(74, 118, 206, 0.14); z-index: 1040;
     }
     .bottom-nav .nav-item {
@@ -745,9 +752,9 @@
       font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-size: 0.68rem; font-weight: 700;
       cursor: pointer; flex: 1; transition: all 0.22s ease; padding: 2px 0;
     }
-    .bottom-nav .nav-item i { font-size: 1.32rem; transition: transform 0.22s ease; }
+    .bottom-nav .nav-item .ic3d-svg { opacity: 0.80; }
     .bottom-nav .nav-item.active { color: var(--accent-royal); }
-    .bottom-nav .nav-item.active i { transform: translateY(-4px) scale(1.12); filter: drop-shadow(0 6px 10px rgba(37, 99, 235, 0.35)); }
+    .bottom-nav .nav-item.active .ic3d-svg { opacity: 1; transform: translateY(-4px) scale(1.16); filter: drop-shadow(0 6px 10px rgba(37, 99, 235, 0.42)); }
 
     @media (min-width: 992px) {
       .desktop-sidebar { display: flex; }
@@ -758,7 +765,7 @@
     }
     @media (max-width: 575.98px) {
       .slab-menu-card { min-height: 92px; padding: 13px 14px; gap: 13px; border-radius: 22px; }
-      .slab-icon-stage, .slab-unit-stage { width: 60px; height: 60px; min-width: 60px; font-size: 1.55rem; border-radius: 17px; }
+      .slab-icon-stage, .slab-unit-stage { width: 60px; height: 60px; min-width: 60px; border-radius: 17px; }
       .slab-title { font-size: 0.96rem; }
       .slab-sub { font-size: 0.74rem; }
     }
@@ -805,7 +812,7 @@
     .table th, .table td { background: transparent !important; color: var(--text-primary) !important; border-bottom: 1px solid var(--border-subtle) !important; vertical-align: middle; }
     .table thead th { background: var(--surface-subtle) !important; color: var(--accent-soft-text) !important; font-size: 0.74rem; text-transform: uppercase; font-weight: 800; }
 
-    /* POPUP SWEETALERT2 PRESISI DI TENGAH (TOAST TETAP DI POJOK) */
+    /* POPUP SWEETALERT2 PRESISI DI TENGAH */
     .swal2-container.swal2-center { display: flex !important; align-items: center !important; justify-content: center !important; padding: 16px !important; }
     @media (min-width: 992px) { body.portal-active .swal2-container.swal2-center { padding-left: 278px !important; } }
     .swal2-popup { background: var(--swal-bg) !important; color: var(--swal-text) !important; border-radius: 28px !important; border: 1.5px solid var(--border-white-3d) !important; box-shadow: var(--shadow-3d-card) !important; }
@@ -827,6 +834,49 @@
   </style>
 </head>
 <body>
+  <!-- DEFINISI GRADIEN GLOBAL IKON 3D GLOSSY ROYAL BLUE & SILVER METALIK -->
+  <svg id="ic3dDefs" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <linearGradient id="ic3dBlueTop" x1="12%" y1="6%" x2="88%" y2="94%">
+        <stop offset="0%" stop-color="#60B3FF"/>
+        <stop offset="48%" stop-color="#2563EB"/>
+        <stop offset="100%" stop-color="#133EC7"/>
+      </linearGradient>
+      <linearGradient id="ic3dBlueBody" x1="10%" y1="0%" x2="90%" y2="100%">
+        <stop offset="0%" stop-color="#3D8BFF"/>
+        <stop offset="55%" stop-color="#1D56E8"/>
+        <stop offset="100%" stop-color="#0E2E9C"/>
+      </linearGradient>
+      <linearGradient id="ic3dBlueDeep" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#1E4ED8"/>
+        <stop offset="100%" stop-color="#0B2273"/>
+      </linearGradient>
+      <linearGradient id="ic3dSilver" x1="10%" y1="5%" x2="90%" y2="95%">
+        <stop offset="0%" stop-color="#FFFFFF"/>
+        <stop offset="52%" stop-color="#E4ECF9"/>
+        <stop offset="100%" stop-color="#A8BBD8"/>
+      </linearGradient>
+      <linearGradient id="ic3dSilverDark" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#D7E2F4"/>
+        <stop offset="100%" stop-color="#8FA4C6"/>
+      </linearGradient>
+      <linearGradient id="ic3dGloss" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="ic3dGlobeSea" cx="34%" cy="28%" r="70%">
+        <stop offset="0%" stop-color="#67B7FF"/>
+        <stop offset="55%" stop-color="#2563EB"/>
+        <stop offset="100%" stop-color="#0F2D94"/>
+      </radialGradient>
+      <radialGradient id="ic3dHeadSilver" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#FFFFFF"/>
+        <stop offset="60%" stop-color="#DCE6F7"/>
+        <stop offset="100%" stop-color="#9BB0D2"/>
+      </radialGradient>
+    </defs>
+  </svg>
+
   <div class="bg-orb bg-orb-1"></div>
   <div class="bg-orb bg-orb-2"></div>
   <div class="bg-orb bg-orb-3"></div>
@@ -841,7 +891,9 @@
 
     <!-- MODUL 0: LOGIN SSO -->
     <div id="loginView" style="display:none; min-height: 100vh; padding: 18px 14px; align-items: center; justify-content: center;">
-      <button type="button" class="theme-fab-login" onclick="toggleTheme()" title="Ganti Light / Dark Mode"><i class="bi bi-moon-fill theme-icon-sync"></i></button>
+      <button type="button" class="theme-fab-login" onclick="toggleTheme()" title="Ganti Light / Dark Mode">
+        <span class="ic3d-slot theme-icon-sync" data-ic3d-theme="24"></span>
+      </button>
       <div class="col-12 col-sm-10 col-md-6 col-lg-5 col-xl-4 mx-auto fade-in" style="max-width: 430px;">
         <div class="neo-card p-4">
           <div class="text-center mb-3">
@@ -850,21 +902,46 @@
             <p class="mb-0" style="color: var(--text-secondary); letter-spacing: 2.8px; font-weight: 600; font-size: 0.74rem; text-transform: uppercase;">PT. PUTRA PERKASA ABADI</p>
           </div>
           <form id="loginForm" onsubmit="handleLogin(event)">
-            <div class="mb-2"><div class="input-icon-group"><i class="bi bi-person input-icon-left"></i><input type="text" class="form-control input-with-icon" id="loginNik" required placeholder="Nomor Induk Karyawan (NIK)" autocomplete="username"></div></div>
-            <div class="mb-3"><div class="input-icon-group"><i class="bi bi-lock input-icon-left"></i><input type="password" class="form-control input-with-icon" id="loginPass" required placeholder="Kata Sandi" style="padding-right: 44px;" autocomplete="current-password"><i class="bi bi-eye-slash password-toggle" id="toggleLoginPassIcon" onclick="toggleInputPass('loginPass', 'toggleLoginPassIcon')"></i></div></div>
+            <div class="mb-2">
+              <div class="input-icon-group">
+                <span class="input-icon-left ic3d-slot" data-ic3d="user" data-size="22"></span>
+                <input type="text" class="form-control input-with-icon" id="loginNik" required placeholder="Nomor Induk Karyawan (NIK)" autocomplete="username">
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="input-icon-group">
+                <span class="input-icon-left ic3d-slot" data-ic3d="lock" data-size="22"></span>
+                <input type="password" class="form-control input-with-icon" id="loginPass" required placeholder="Kata Sandi" style="padding-right: 44px;" autocomplete="current-password">
+                <i class="bi bi-eye-slash password-toggle" id="toggleLoginPassIcon" onclick="toggleInputPass('loginPass', 'toggleLoginPassIcon')"></i>
+              </div>
+            </div>
             <div class="d-flex justify-content-between align-items-center mb-3 px-1">
               <div class="form-check m-0 d-flex align-items-center gap-2"><input class="form-check-input m-0" type="checkbox" id="rememberMeCheck" checked style="width:1.18em;height:1.18em;cursor:pointer;"><label class="form-check-label small fw-semibold" for="rememberMeCheck" style="cursor:pointer;color:var(--text-primary);">Ingat Saya</label></div>
               <a href="#" class="text-decoration-none small fw-bold" style="color: var(--accent-royal);" onclick="hubungiAdminWA('lupa_sandi'); return false;">Lupa Kata Sandi?</a>
             </div>
             <button type="submit" class="btn btn-primary-3d btn-login-pill w-100"><span>Masuk Portal</span><span class="btn-login-arrow"><i class="bi bi-arrow-right"></i></span></button>
           </form>
-          <div class="mt-3"><button type="button" class="btn btn-soft-3d w-100 btn-sm py-2 d-flex align-items-center justify-content-center gap-2" style="border-radius: 999px; font-size: 0.8rem;" onclick="hubungiAdminWA('daftar_nik')"><i class="bi bi-whatsapp text-accent fs-6"></i><span>Belum Punya NIK? Hubungi Admin</span></button></div>
+          <div class="mt-3">
+            <button type="button" class="btn btn-soft-3d w-100 btn-sm py-2 d-flex align-items-center justify-content-center gap-2" style="border-radius: 999px; font-size: 0.8rem;" onclick="hubungiAdminWA('daftar_nik')">
+              <span class="ic3d-slot" data-ic3d="phone" data-size="22"></span>
+              <span>Belum Punya NIK? Hubungi Admin</span>
+            </button>
+          </div>
           <div class="mt-3 pt-2">
             <div class="divider-text mb-3">AKSES CEPAT</div>
             <div class="quick-access-row">
-              <button type="button" class="quick-3d-chip" onclick="quickLoginAction('weldcare')"><div class="quick-3d-orb" style="background: linear-gradient(135deg, #38BDF8 0%, #2563EB 100%);"><i class="bi bi-ui-checks-grid"></i></div><span class="quick-3d-label">P2H</span></button>
-              <button type="button" class="quick-3d-chip" onclick="quickLoginAction('apd')"><div class="quick-3d-orb" style="background: linear-gradient(135deg, #60A5FA 0%, #4F46E5 100%);"><i class="bi bi-tools"></i></div><span class="quick-3d-label">APD &amp; Tools</span></button>
-              <button type="button" class="quick-3d-chip" onclick="quickLoginAction('ikk')"><div class="quick-3d-orb" style="background: linear-gradient(135deg, #2DD4BF 0%, #0284C7 100%);"><i class="bi bi-shield-check"></i></div><span class="quick-3d-label">IKK &amp; SOP</span></button>
+              <button type="button" class="quick-3d-chip" onclick="quickLoginAction('weldcare')">
+                <span class="ic3d-slot" data-ic3d="doc" data-size="38"></span>
+                <span class="quick-3d-label">P2H</span>
+              </button>
+              <button type="button" class="quick-3d-chip" onclick="quickLoginAction('apd')">
+                <span class="ic3d-slot" data-ic3d="box" data-size="38"></span>
+                <span class="quick-3d-label">APD &amp; Tools</span>
+              </button>
+              <button type="button" class="quick-3d-chip" onclick="quickLoginAction('ikk')">
+                <span class="ic3d-slot" data-ic3d="shield" data-size="38"></span>
+                <span class="quick-3d-label">IKK &amp; SOP</span>
+              </button>
             </div>
           </div>
           <div class="text-center mt-3 pt-2">
@@ -886,20 +963,42 @@
           </div>
         </div>
         <div id="sidebarNavMenu" class="flex-grow-1">
-          <button type="button" class="sidebar-nav-btn active" data-tab="home" onclick="switchTab('home')"><i class="bi bi-house-door-fill"></i><span>Home</span></button>
-          <button type="button" class="sidebar-nav-btn" data-tab="administrasi" onclick="switchTab('administrasi')"><i class="bi bi-briefcase-fill"></i><span>Administrasi</span></button>
-          <button type="button" class="sidebar-nav-btn" data-tab="safety" onclick="switchTab('safety')"><i class="bi bi-shield-check"></i><span>Safety</span></button>
-          <button type="button" class="sidebar-nav-btn" data-tab="equipment" onclick="switchTab('equipment')"><i class="bi bi-truck-front-fill"></i><span>Equipment</span></button>
-          <button type="button" class="sidebar-nav-btn" data-tab="profil" onclick="switchTab('profil')"><i class="bi bi-person-badge-fill"></i><span>Profil Saya</span></button>
+          <button type="button" class="sidebar-nav-btn active" data-tab="home" onclick="switchTab('home')">
+            <span class="sidebar-ic-pill"><span class="ic3d-slot" data-ic3d="home" data-size="24"></span></span>
+            <span>Home</span>
+          </button>
+          <button type="button" class="sidebar-nav-btn" data-tab="administrasi" onclick="switchTab('administrasi')">
+            <span class="sidebar-ic-pill"><span class="ic3d-slot" data-ic3d="folder" data-size="24"></span></span>
+            <span>Administrasi</span>
+          </button>
+          <button type="button" class="sidebar-nav-btn" data-tab="safety" onclick="switchTab('safety')">
+            <span class="sidebar-ic-pill"><span class="ic3d-slot" data-ic3d="shield" data-size="24"></span></span>
+            <span>Safety</span>
+          </button>
+          <button type="button" class="sidebar-nav-btn" data-tab="equipment" onclick="switchTab('equipment')">
+            <span class="sidebar-ic-pill"><span class="ic3d-slot" data-ic3d="truck" data-size="24"></span></span>
+            <span>Equipment</span>
+          </button>
+          <button type="button" class="sidebar-nav-btn" data-tab="profil" onclick="switchTab('profil')">
+            <span class="sidebar-ic-pill"><span class="ic3d-slot" data-ic3d="user" data-size="24"></span></span>
+            <span>Profil Saya</span>
+          </button>
           <hr class="divider-soft my-3" id="sidebarAdminDivider" style="display:none;">
-          <button type="button" class="sidebar-nav-btn" id="sidebarAdminBtn" data-tab="admin" style="display:none;" onclick="switchTab('admin')"><i class="bi bi-sliders"></i><span>Panel Admin</span></button>
+          <button type="button" class="sidebar-nav-btn" id="sidebarAdminBtn" data-tab="admin" style="display:none;" onclick="switchTab('admin')">
+            <span class="sidebar-ic-pill"><span class="ic3d-slot" data-ic3d="settings" data-size="24"></span></span>
+            <span>Panel Admin</span>
+          </button>
         </div>
         <div class="sub-card p-3 mt-auto" id="sidebarUserBox">
           <div class="fw-bold small text-truncate" id="sidebarUserName">Karyawan</div>
           <div class="text-muted" style="font-size:0.72rem;" id="sidebarUserRole">USER</div>
           <div class="d-flex gap-2 mt-2" id="sidebarUserActions">
-            <button type="button" class="btn btn-soft-3d btn-sm flex-fill py-1" style="font-size:0.74rem;border-radius:14px;" onclick="switchTab('profil')"><i class="bi bi-person-gear me-1"></i>Profil</button>
-            <button type="button" class="btn btn-soft-3d btn-sm py-1 px-2" style="border-radius:14px;font-size:0.74rem;" onclick="confirmLogout()" title="Keluar"><i class="bi bi-box-arrow-right"></i></button>
+            <button type="button" class="btn btn-soft-3d btn-sm flex-fill py-1 d-inline-flex align-items-center justify-content-center gap-1" style="font-size:0.74rem;border-radius:14px;" onclick="switchTab('profil')">
+              <span class="ic3d-slot" data-ic3d="user" data-size="18"></span><span>Profil</span>
+            </button>
+            <button type="button" class="btn btn-soft-3d btn-sm py-1 px-2 d-inline-flex align-items-center justify-content-center" style="border-radius:14px;" onclick="confirmLogout()" title="Keluar">
+              <span class="ic3d-slot" data-ic3d="logout" data-size="18"></span>
+            </button>
           </div>
         </div>
       </aside>
@@ -917,10 +1016,18 @@
             </div>
           </div>
           <div class="d-flex align-items-center gap-2 flex-shrink-0">
-            <button type="button" class="topbar-icon-btn d-none" id="topbarAdminBtn" onclick="switchTab('admin')" title="Panel Administrator"><i class="bi bi-sliders"></i></button>
-            <button type="button" class="topbar-icon-btn" onclick="refreshPortalData(true)" title="Muat Ulang Data"><i class="bi bi-arrow-clockwise"></i></button>
-            <button type="button" class="topbar-icon-btn" onclick="toggleTheme()" title="Ganti Tema Terang / Gelap"><i class="bi bi-moon-fill theme-icon-sync"></i></button>
-            <button type="button" class="topbar-icon-btn" id="topbarAccountBtn" onclick="switchTab('profil')" title="Profil Saya"><i class="bi bi-person-circle"></i></button>
+            <button type="button" class="topbar-icon-btn d-none" id="topbarAdminBtn" onclick="switchTab('admin')" title="Panel Administrator">
+              <span class="ic3d-slot" data-ic3d="settings" data-size="24"></span>
+            </button>
+            <button type="button" class="topbar-icon-btn" onclick="refreshPortalData(true)" title="Muat Ulang Data">
+              <span class="ic3d-slot" data-ic3d="sync" data-size="24"></span>
+            </button>
+            <button type="button" class="topbar-icon-btn" onclick="toggleTheme()" title="Ganti Tema Terang / Gelap">
+              <span class="ic3d-slot theme-icon-sync" data-ic3d-theme="24"></span>
+            </button>
+            <button type="button" class="topbar-icon-btn" id="topbarAccountBtn" onclick="switchTab('profil')" title="Profil Saya">
+              <span class="ic3d-slot" data-ic3d="user" data-size="24"></span>
+            </button>
           </div>
         </header>
 
@@ -939,7 +1046,10 @@
                 </div>
                 <div class="home-brand-right">
                   <div id="homeBannerContainer"></div>
-                  <button type="button" class="btn-edit-home-admin d-none" id="homeAdminEditBtn" onclick="openEditHomeTextModal()" title="Edit teks halaman Home"><i class="bi bi-pencil-fill"></i><span class="d-none d-sm-inline">Edit Teks</span></button>
+                  <button type="button" class="btn-edit-home-admin d-none" id="homeAdminEditBtn" onclick="openEditHomeTextModal()" title="Edit teks halaman Home">
+                    <span class="ic3d-slot" data-ic3d="edit" data-size="16"></span>
+                    <span class="d-none d-sm-inline">Edit Teks</span>
+                  </button>
                 </div>
               </div>
               <h1 class="home-hero-headline">
@@ -959,7 +1069,6 @@
                     <defs>
                       <linearGradient id="isoTopGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="var(--iso-top-a)"/><stop offset="58%" stop-color="var(--iso-top-b)"/><stop offset="100%" stop-color="var(--iso-top-c)"/></linearGradient>
                       <linearGradient id="isoWallGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="var(--iso-wall-a)"/><stop offset="55%" stop-color="var(--iso-wall-b)"/><stop offset="100%" stop-color="var(--iso-wall-c)"/></linearGradient>
-                      <linearGradient id="isoIconGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38BDF8"/><stop offset="52%" stop-color="#2563EB"/><stop offset="100%" stop-color="#4F46E5"/></linearGradient>
                       <radialGradient id="isoBulbGlass" cx="38%" cy="30%" r="68%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="28%" stop-color="#E0F2FE"/><stop offset="64%" stop-color="#60A5FA"/><stop offset="100%" stop-color="#3B49DF"/></radialGradient>
                       <radialGradient id="isoBulbAura" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45"/><stop offset="55%" stop-color="#3B82F6" stop-opacity="0.16"/><stop offset="100%" stop-color="#4F46E5" stop-opacity="0"/></radialGradient>
                       <linearGradient id="isoPodTop" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="var(--iso-top-a)"/><stop offset="100%" stop-color="var(--iso-top-c)"/></linearGradient>
@@ -975,6 +1084,8 @@
                     <path d="M 556 228 Q 584 258 560 288" stroke="var(--iso-arrow)" stroke-width="2.2" stroke-dasharray="5 6" stroke-linecap="round" marker-end="url(#isoArrowHead)"/>
                     <path d="M 392 362 Q 330 384 268 362" stroke="var(--iso-arrow)" stroke-width="2.2" stroke-dasharray="5 6" stroke-linecap="round" marker-end="url(#isoArrowHead)"/>
                     <path d="M 104 288 Q 76 258 100 228" stroke="var(--iso-arrow)" stroke-width="2.2" stroke-dasharray="5 6" stroke-linecap="round" marker-end="url(#isoArrowHead)"/>
+
+                    <!-- PUZZLE 1: ADMINISTRASI (3D FOLDER BIRU-SILVER) -->
                     <g class="iso-puzzle-btn" onclick="switchTab('administrasi')">
                       <g transform="translate(148, 174)">
                         <use href="#puzzleShapeA" y="25" fill="var(--iso-shadow)" filter="url(#isoSoftBlur)"/>
@@ -985,10 +1096,19 @@
                         <use href="#puzzleShapeA" y="6" fill="url(#isoWallGrad)"/>
                         <use href="#puzzleShapeA" y="3" fill="url(#isoWallGrad)"/>
                         <use href="#puzzleShapeA" y="0" fill="url(#isoTopGrad)" stroke="var(--iso-stroke)" stroke-width="1.8"/>
-                        <g transform="translate(-26, -34)"><rect x="6" y="12" width="38" height="26" rx="7" fill="url(#isoIconGrad)"/><path d="M17 12 V8 C17 5.8 18.8 4 21 4 H29 C31.2 4 33 5.8 33 8 V12" stroke="url(#isoIconGrad)" stroke-width="3.6" fill="none"/><rect x="20" y="22" width="10" height="4.5" rx="2.2" fill="#FFFFFF"/></g>
+                        <g transform="translate(-25, -40) scale(0.78)">
+                          <path d="M8 18C8 13.6 11.6 10 16 10H26L31 15H50C54.4 15 58 18.6 58 23V48C58 52.4 54.4 56 50 56H16C11.6 56 8 52.4 8 48V18Z" fill="url(#ic3dBlueDeep)"/>
+                          <rect x="17" y="12" width="32" height="24" rx="5" fill="url(#ic3dSilver)" stroke="#FFFFFF" stroke-width="1.4"/>
+                          <rect x="23" y="18" width="16" height="3.2" rx="1.6" fill="#3B82F6"/>
+                          <rect x="23" y="24" width="21" height="3.2" rx="1.6" fill="#60A5FA"/>
+                          <path d="M6 25C6 21.7 8.7 19 12 19H52C55.3 19 58 21.7 58 25L55 50C54.5 53.5 51.5 56 48 56H14C10.5 56 7.5 53.5 7 50L6 25Z" fill="url(#ic3dBlueTop)" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"/>
+                          <path d="M12 22H50" stroke="rgba(255,255,255,0.55)" stroke-width="2" stroke-linecap="round"/>
+                        </g>
                         <text id="isoLabel1" x="-2" y="21" text-anchor="middle" fill="var(--iso-text)" font-family="Outfit, sans-serif" font-weight="800" font-size="12.5" letter-spacing="0.6">ADMINISTRASI</text>
                       </g>
                     </g>
+
+                    <!-- PUZZLE 2: SAFETY (3D LENCANA VERIFIED CENTANG BIRU-SILVER) -->
                     <g class="iso-puzzle-btn" onclick="switchTab('safety')">
                       <g transform="translate(512, 174)">
                         <use href="#puzzleShapeB" y="25" fill="var(--iso-shadow)" filter="url(#isoSoftBlur)"/>
@@ -999,10 +1119,18 @@
                         <use href="#puzzleShapeB" y="6" fill="url(#isoWallGrad)"/>
                         <use href="#puzzleShapeB" y="3" fill="url(#isoWallGrad)"/>
                         <use href="#puzzleShapeB" y="0" fill="url(#isoTopGrad)" stroke="var(--iso-stroke)" stroke-width="1.8"/>
-                        <g transform="translate(-22, -36)"><path d="M22 3 L38 9 V21 C38 31 31 38 22 41 C13 38 6 31 6 21 V9 Z" fill="url(#isoIconGrad)"/><path d="M15 21 L20 26 L30 16" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+                        <g transform="translate(-23, -41) scale(0.78)">
+                          <path d="M32 4L39.5 8.5L48.3 8.2L52.4 16L60 20.6L59.7 29.4L64 37L59.5 44.5L59.8 53.3L52 57.4L47.4 65L38.6 64.7L32 69L25.4 64.7L16.6 65L12 57.4L4.2 53.3L4.5 44.5L0 37L4.3 29.4L4 20.6L11.6 16L15.7 8.2L24.5 8.5Z" transform="translate(3,2) scale(0.9)" fill="url(#ic3dBlueDeep)"/>
+                          <path d="M32 4L39.5 8.5L48.3 8.2L52.4 16L60 20.6L59.7 29.4L64 37L59.5 44.5L59.8 53.3L52 57.4L47.4 65L38.6 64.7L32 69L25.4 64.7L16.6 65L12 57.4L4.2 53.3L4.5 44.5L0 37L4.3 29.4L4 20.6L11.6 16L15.7 8.2L24.5 8.5Z" transform="translate(2,0) scale(0.9)" fill="url(#ic3dBlueTop)" stroke="rgba(255,255,255,0.45)" stroke-width="1.4"/>
+                          <circle cx="31" cy="33" r="17" fill="url(#ic3dSilver)"/>
+                          <circle cx="31" cy="33" r="12.5" fill="url(#ic3dBlueBody)"/>
+                          <path d="M24.5 33.2L29.2 37.8L38 28.4" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                        </g>
                         <text id="isoLabel2" x="2" y="21" text-anchor="middle" fill="var(--iso-text)" font-family="Outfit, sans-serif" font-weight="800" font-size="12.5" letter-spacing="0.6">SAFETY</text>
                       </g>
                     </g>
+
+                    <!-- BOHLAM TENGAH -->
                     <g>
                       <ellipse cx="330" cy="244" rx="84" ry="42" fill="var(--iso-shadow)" filter="url(#isoSoftBlur)"/>
                       <path d="M 256 216 V 236 C 256 255 289 270 330 270 C 371 270 404 255 404 236 V 216 Z" fill="url(#isoPodSide)"/>
@@ -1022,6 +1150,8 @@
                       <path d="M 366 138 Q 376 122 374 102" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.42"/>
                       <path d="M 317 177 L 309 124 C 307 112 318 106 325 115 L 330 120 L 335 115 C 342 106 353 112 351 124 L 343 177" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
                     </g>
+
+                    <!-- PUZZLE 3: EQUIPMENT (3D TRUK BIRU-SILVER) -->
                     <g class="iso-puzzle-btn" onclick="switchTab('equipment')">
                       <g transform="translate(184, 304)">
                         <use href="#puzzleShapeA" y="25" fill="var(--iso-shadow)" filter="url(#isoSoftBlur)"/>
@@ -1032,10 +1162,21 @@
                         <use href="#puzzleShapeA" y="6" fill="url(#isoWallGrad)"/>
                         <use href="#puzzleShapeA" y="3" fill="url(#isoWallGrad)"/>
                         <use href="#puzzleShapeA" y="0" fill="url(#isoTopGrad)" stroke="var(--iso-stroke)" stroke-width="1.8"/>
-                        <g transform="translate(-28, -36)"><rect x="4" y="14" width="28" height="17" rx="4" fill="url(#isoIconGrad)"/><path d="M33 17 H45 L51 25 V31 H33 Z" fill="url(#isoIconGrad)"/><rect x="36" y="20" width="9" height="5" rx="1.5" fill="#FFFFFF"/><circle cx="14" cy="34" r="5.5" fill="#1D4ED8"/><circle cx="14" cy="34" r="2.2" fill="#FFFFFF"/><circle cx="42" cy="34" r="5.5" fill="#1D4ED8"/><circle cx="42" cy="34" r="2.2" fill="#FFFFFF"/></g>
+                        <g transform="translate(-28, -40) scale(0.8)">
+                          <rect x="6" y="17" width="35" height="26" rx="7" fill="url(#ic3dBlueTop)" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"/>
+                          <rect x="4" y="13" width="39" height="7" rx="3.5" fill="url(#ic3dSilver)"/>
+                          <path d="M40 21H52L60 32V43H40V21Z" fill="url(#ic3dBlueDeep)" stroke="rgba(255,255,255,0.35)" stroke-width="1.2"/>
+                          <path d="M44 25H51L56 32H44V25Z" fill="url(#ic3dSilver)"/>
+                          <circle cx="19" cy="45" r="8" fill="#102566" stroke="url(#ic3dSilver)" stroke-width="2"/>
+                          <circle cx="19" cy="45" r="3" fill="url(#ic3dSilver)"/>
+                          <circle cx="50" cy="45" r="8" fill="#102566" stroke="url(#ic3dSilver)" stroke-width="2"/>
+                          <circle cx="50" cy="45" r="3" fill="url(#ic3dSilver)"/>
+                        </g>
                         <text id="isoLabel3" x="-2" y="21" text-anchor="middle" fill="var(--iso-text)" font-family="Outfit, sans-serif" font-weight="800" font-size="12.5" letter-spacing="0.6">EQUIPMENT</text>
                       </g>
                     </g>
+
+                    <!-- PUZZLE 4: PROFIL (3D USER BUST BIRU-SILVER) -->
                     <g class="iso-puzzle-btn" onclick="switchTab('profil')">
                       <g transform="translate(476, 304)">
                         <use href="#puzzleShapeB" y="25" fill="var(--iso-shadow)" filter="url(#isoSoftBlur)"/>
@@ -1046,7 +1187,11 @@
                         <use href="#puzzleShapeB" y="6" fill="url(#isoWallGrad)"/>
                         <use href="#puzzleShapeB" y="3" fill="url(#isoWallGrad)"/>
                         <use href="#puzzleShapeB" y="0" fill="url(#isoTopGrad)" stroke="var(--iso-stroke)" stroke-width="1.8"/>
-                        <g transform="translate(-22, -37)"><circle cx="22" cy="14" r="8.5" fill="url(#isoIconGrad)"/><path d="M6 37 C6 28.5 13 24.5 22 24.5 C31 24.5 38 28.5 38 37 Z" fill="url(#isoIconGrad)"/></g>
+                        <g transform="translate(-23, -41) scale(0.78)">
+                          <path d="M10 53C10 41.5 19.8 35 32 35C44.2 35 54 41.5 54 53C54 56 51.5 58 48.5 58H15.5C12.5 58 10 56 10 53Z" fill="url(#ic3dBlueTop)" stroke="rgba(255,255,255,0.45)" stroke-width="1.4"/>
+                          <circle cx="32" cy="21" r="12.5" fill="url(#ic3dHeadSilver)" stroke="#FFFFFF" stroke-width="1.4"/>
+                          <path d="M20 19C20 11 25.5 7 32 7C39 7 44.5 11.5 44.5 19C41 14.5 36.5 13 31.5 13.5C26 14 23 16 20 19Z" fill="url(#ic3dBlueBody)"/>
+                        </g>
                         <text id="isoLabel4" x="2" y="21" text-anchor="middle" fill="var(--iso-text)" font-family="Outfit, sans-serif" font-weight="800" font-size="12.5" letter-spacing="0.6">PROFIL</text>
                       </g>
                     </g>
@@ -1071,19 +1216,40 @@
           <!-- TAB 2: ADMINISTRASI -->
           <section id="tab-administrasi" class="portal-tab fade-in" style="display:none;">
             <div class="hero-banner-box mb-3" id="adminBannerBox" style="display:none;"></div>
-            <div id="adminRegulasiWrap"><div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-journal-bookmark"></i>Regulasi</span><span class="cat-pill-line"></span></div><div class="row g-3 g-md-4 mb-2" id="adminRegulasiList"></div></div>
-            <div id="adminPengajuanWrap"><div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-file-earmark-text"></i>Form Pengajuan</span><span class="cat-pill-line"></span></div><div class="row g-3 g-md-4 mb-2" id="adminPengajuanList"></div></div>
-            <div id="adminLayananWrap"><div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-laptop"></i>Layanan &amp; Unduhan</span><span class="cat-pill-line"></span></div><div class="row g-3 g-md-4 mb-2" id="adminLayananList"></div></div>
-            <div id="adminPengambilanWrap"><div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-box-seam"></i>Form Pengambilan</span><span class="cat-pill-line"></span></div><div class="row g-3 g-md-4 mb-3" id="adminPengambilanList"></div></div>
+            <div id="adminRegulasiWrap">
+              <div class="cat-pill-divider"><span class="cat-pill-badge"><span class="ic3d-slot" data-ic3d="book" data-size="20"></span>Regulasi</span><span class="cat-pill-line"></span></div>
+              <div class="row g-3 g-md-4 mb-2" id="adminRegulasiList"></div>
+            </div>
+            <div id="adminPengajuanWrap">
+              <div class="cat-pill-divider"><span class="cat-pill-badge"><span class="ic3d-slot" data-ic3d="doc" data-size="20"></span>Form Pengajuan</span><span class="cat-pill-line"></span></div>
+              <div class="row g-3 g-md-4 mb-2" id="adminPengajuanList"></div>
+            </div>
+            <div id="adminLayananWrap">
+              <div class="cat-pill-divider"><span class="cat-pill-badge"><span class="ic3d-slot" data-ic3d="tablet" data-size="20"></span>Layanan &amp; Unduhan</span><span class="cat-pill-line"></span></div>
+              <div class="row g-3 g-md-4 mb-2" id="adminLayananList"></div>
+            </div>
+            <div id="adminPengambilanWrap">
+              <div class="cat-pill-divider"><span class="cat-pill-badge"><span class="ic3d-slot" data-ic3d="box" data-size="20"></span>Form Pengambilan</span><span class="cat-pill-line"></span></div>
+              <div class="row g-3 g-md-4 mb-3" id="adminPengambilanList"></div>
+            </div>
             <div id="adminPosterBox"></div>
           </section>
 
           <!-- TAB 3: SAFETY -->
           <section id="tab-safety" class="portal-tab fade-in" style="display:none;">
             <div class="hero-banner-box mb-3" id="safetyBannerBox" style="display:none;"></div>
-            <div id="safetyAturanWrap"><div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-shield-check"></i>Aturan K3</span><span class="cat-pill-line"></span></div><div class="row g-3 g-md-4 mb-2" id="safetyAturanList"></div></div>
-            <div id="safetyIkkWrap"><div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-fire"></i>IKK Fabrikasi</span><span class="cat-pill-line"></span></div><div class="row g-3 g-md-4 mb-2" id="safetyIkkList"></div></div>
-            <div id="safetyDokumenWrap"><div class="cat-pill-divider"><span class="cat-pill-badge"><i class="bi bi-clipboard2-check"></i>Dokumen K3</span><span class="cat-pill-line"></span></div><div class="row g-3 g-md-4 mb-3" id="safetyDokumenList"></div></div>
+            <div id="safetyAturanWrap">
+              <div class="cat-pill-divider"><span class="cat-pill-badge"><span class="ic3d-slot" data-ic3d="shield" data-size="20"></span>Aturan K3</span><span class="cat-pill-line"></span></div>
+              <div class="row g-3 g-md-4 mb-2" id="safetyAturanList"></div>
+            </div>
+            <div id="safetyIkkWrap">
+              <div class="cat-pill-divider"><span class="cat-pill-badge"><span class="ic3d-slot" data-ic3d="bolt" data-size="20"></span>IKK Fabrikasi</span><span class="cat-pill-line"></span></div>
+              <div class="row g-3 g-md-4 mb-2" id="safetyIkkList"></div>
+            </div>
+            <div id="safetyDokumenWrap">
+              <div class="cat-pill-divider"><span class="cat-pill-badge"><span class="ic3d-slot" data-ic3d="doc" data-size="20"></span>Dokumen K3</span><span class="cat-pill-line"></span></div>
+              <div class="row g-3 g-md-4 mb-3" id="safetyDokumenList"></div>
+            </div>
             <div id="safetyPosterBox"></div>
           </section>
 
@@ -1092,17 +1258,41 @@
             <div id="equip-hub">
               <div class="hero-banner-box mb-3" id="equipBannerBox" style="display:none;"></div>
               <div class="row g-3 g-md-4">
-                <div class="col-12 col-md-6"><button type="button" class="slab-menu-card slab-sky" onclick="openEquipModule('populasi')"><div class="slab-icon-stage"><i class="bi bi-clipboard2-data-fill"></i><span class="slab-mini-dot"><i class="bi bi-search"></i></span></div><div class="slab-content"><div class="slab-dots-accent"><span></span><span></span><span></span></div><h5 class="slab-title">POPULASI &amp; STATUS UNIT</h5><div class="slab-sub">A2B &amp; A2S • Cek PN &amp; Status</div></div><div class="slab-arrow"><i class="bi bi-chevron-right"></i></div></button></div>
-                <div class="col-12 col-md-6"><button type="button" class="slab-menu-card slab-royal" onclick="openEquipModule('hm')"><div class="slab-icon-stage"><i class="bi bi-speedometer2"></i><span class="slab-mini-dot"><i class="bi bi-clock"></i></span></div><div class="slab-content"><div class="slab-dots-accent"><span></span><span></span><span></span></div><h5 class="slab-title">HM UNIT</h5><div class="slab-sub">A2B &amp; A2S • Cek Hour Meter</div></div><div class="slab-arrow"><i class="bi bi-chevron-right"></i></div></button></div>
-                <div class="col-12 col-md-6"><button type="button" class="slab-menu-card slab-indigo" onclick="openEquipModule('pi')"><div class="slab-icon-stage"><i class="bi bi-globe-asia-australia"></i><span class="slab-mini-dot"><i class="bi bi-check2"></i></span></div><div class="slab-content"><div class="slab-dots-accent"><span></span><span></span><span></span></div><h5 class="slab-title">HISTORY PERIODIC INSPECTION</h5><div class="slab-sub">A2B &amp; A2S • Cek Riwayat &amp; Foto PI</div></div><div class="slab-arrow"><i class="bi bi-chevron-right"></i></div></button></div>
+                <div class="col-12 col-md-6">
+                  <button type="button" class="slab-menu-card slab-sky" onclick="openEquipModule('populasi')">
+                    <div class="slab-icon-stage"><span class="ic3d-slot" data-ic3d="doc" data-size="44"></span><span class="slab-mini-dot"><i class="bi bi-search"></i></span></div>
+                    <div class="slab-content"><div class="slab-dots-accent"><span></span><span></span><span></span></div><h5 class="slab-title">POPULASI &amp; STATUS UNIT</h5><div class="slab-sub">A2B &amp; A2S • Cek PN &amp; Status</div></div>
+                    <div class="slab-arrow"><i class="bi bi-chevron-right"></i></div>
+                  </button>
+                </div>
+                <div class="col-12 col-md-6">
+                  <button type="button" class="slab-menu-card slab-royal" onclick="openEquipModule('hm')">
+                    <div class="slab-icon-stage"><span class="ic3d-slot" data-ic3d="battery" data-size="44"></span><span class="slab-mini-dot"><i class="bi bi-clock"></i></span></div>
+                    <div class="slab-content"><div class="slab-dots-accent"><span></span><span></span><span></span></div><h5 class="slab-title">HM UNIT</h5><div class="slab-sub">A2B &amp; A2S • Cek Hour Meter</div></div>
+                    <div class="slab-arrow"><i class="bi bi-chevron-right"></i></div>
+                  </button>
+                </div>
+                <div class="col-12 col-md-6">
+                  <button type="button" class="slab-menu-card slab-indigo" onclick="openEquipModule('pi')">
+                    <div class="slab-icon-stage"><span class="ic3d-slot" data-ic3d="globe" data-size="44"></span><span class="slab-mini-dot"><i class="bi bi-check2"></i></span></div>
+                    <div class="slab-content"><div class="slab-dots-accent"><span></span><span></span><span></span></div><h5 class="slab-title">HISTORY PERIODIC INSPECTION</h5><div class="slab-sub">A2B &amp; A2S • Cek Riwayat &amp; Foto PI</div></div>
+                    <div class="slab-arrow"><i class="bi bi-chevron-right"></i></div>
+                  </button>
+                </div>
               </div>
             </div>
             <div id="equip-populasi" style="display:none;">
-              <div class="d-flex align-items-center justify-content-between mb-3"><button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openEquipModule('hub')"><i class="bi bi-arrow-left me-1"></i>Equipment</button><button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="loadPopulasi(true)"><i class="bi bi-arrow-clockwise me-1"></i>Sync</button></div>
-              <div class="row g-3 mb-3"><div class="col-6"><button type="button" class="btn btn-soft-3d w-100 btn-sm py-2" onclick="openEquipModule('hm')"><i class="bi bi-speedometer2 me-1"></i>Cek HM Unit</button></div><div class="col-6"><button type="button" class="btn btn-primary-3d btn-block-3d w-100 btn-sm py-2" onclick="openEquipModule('pi')"><i class="bi bi-graph-up me-1"></i>Historical PI</button></div></div>
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openEquipModule('hub')"><i class="bi bi-arrow-left me-1"></i>Equipment</button>
+                <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3 d-inline-flex align-items-center gap-1" onclick="loadPopulasi(true)"><span class="ic3d-slot" data-ic3d="sync" data-size="16"></span>Sync</button>
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-6"><button type="button" class="btn btn-soft-3d w-100 btn-sm py-2 d-inline-flex align-items-center justify-content-center gap-2" onclick="openEquipModule('hm')"><span class="ic3d-slot" data-ic3d="battery" data-size="18"></span>Cek HM Unit</button></div>
+                <div class="col-6"><button type="button" class="btn btn-primary-3d btn-block-3d w-100 btn-sm py-2 d-inline-flex align-items-center justify-content-center gap-2" onclick="openEquipModule('pi')"><span class="ic3d-slot" data-ic3d="globe" data-size="18"></span>Historical PI</button></div>
+              </div>
               <h4 class="font-display mb-3" style="font-weight:800;">Populasi Unit <span class="badge badge-soft-blue ms-1" id="populasiCountBadge">0</span></h4>
               <div class="row g-2 mb-3">
-                <div class="col-12 col-md-6"><div class="input-icon-group"><i class="bi bi-search input-icon-left"></i><input type="text" class="form-control input-with-icon" id="searchPopulasi" placeholder="Cari Code Unit, Type, Model, Serial Number..." oninput="filterPopulasi()"></div></div>
+                <div class="col-12 col-md-6"><div class="input-icon-group"><i class="bi bi-search input-icon-left text-muted"></i><input type="text" class="form-control input-with-icon" id="searchPopulasi" placeholder="Cari Code Unit, Type, Model, Serial Number..." oninput="filterPopulasi()"></div></div>
                 <div class="col-6 col-md-3"><select class="form-select" id="filterPopSection" onchange="filterPopulasi()"><option value="">Semua Section</option></select></div>
                 <div class="col-6 col-md-3"><select class="form-select" id="filterPopType" onchange="filterPopulasi()"><option value="">Semua Type</option></select></div>
               </div>
@@ -1111,11 +1301,17 @@
             </div>
             <div id="equip-populasi-detail" style="display:none;"></div>
             <div id="equip-hm" style="display:none;">
-              <div class="d-flex align-items-center justify-content-between mb-3"><button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openEquipModule('hub')"><i class="bi bi-arrow-left me-1"></i>Equipment</button><button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="loadHM(true)"><i class="bi bi-arrow-clockwise me-1"></i>Sync</button></div>
-              <div class="row g-3 mb-3"><div class="col-6"><button type="button" class="btn btn-soft-3d w-100 btn-sm py-2" onclick="openEquipModule('populasi')"><i class="bi bi-truck me-1"></i>Populasi Unit</button></div><div class="col-6"><button type="button" class="btn btn-primary-3d btn-block-3d w-100 btn-sm py-2" onclick="openEquipModule('pi')"><i class="bi bi-graph-up me-1"></i>Historical PI</button></div></div>
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openEquipModule('hub')"><i class="bi bi-arrow-left me-1"></i>Equipment</button>
+                <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3 d-inline-flex align-items-center gap-1" onclick="loadHM(true)"><span class="ic3d-slot" data-ic3d="sync" data-size="16"></span>Sync</button>
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-6"><button type="button" class="btn btn-soft-3d w-100 btn-sm py-2 d-inline-flex align-items-center justify-content-center gap-2" onclick="openEquipModule('populasi')"><span class="ic3d-slot" data-ic3d="truck" data-size="18"></span>Populasi Unit</button></div>
+                <div class="col-6"><button type="button" class="btn btn-primary-3d btn-block-3d w-100 btn-sm py-2 d-inline-flex align-items-center justify-content-center gap-2" onclick="openEquipModule('pi')"><span class="ic3d-slot" data-ic3d="globe" data-size="18"></span>Historical PI</button></div>
+              </div>
               <h4 class="font-display mb-3" style="font-weight:800;">HM Unit <span class="badge badge-soft-blue ms-1" id="hmCountBadge">0</span></h4>
               <div class="row g-2 mb-3">
-                <div class="col-12 col-md-6"><div class="input-icon-group"><i class="bi bi-search input-icon-left"></i><input type="text" class="form-control input-with-icon" id="searchHM" placeholder="Cari Kode Unit, Tanggal, Operator, Dept..." oninput="filterHM()"></div></div>
+                <div class="col-12 col-md-6"><div class="input-icon-group"><i class="bi bi-search input-icon-left text-muted"></i><input type="text" class="form-control input-with-icon" id="searchHM" placeholder="Cari Kode Unit, Tanggal, Operator, Dept..." oninput="filterHM()"></div></div>
                 <div class="col-6 col-md-3"><select class="form-select" id="filterHMDept" onchange="filterHM()"><option value="">Semua Dept</option></select></div>
                 <div class="col-6 col-md-3"><select class="form-select" id="filterHMShift" onchange="filterHM()"><option value="">Semua Shift</option></select></div>
               </div>
@@ -1124,11 +1320,17 @@
             </div>
             <div id="equip-hm-detail" style="display:none;"></div>
             <div id="equip-pi" style="display:none;">
-              <div class="d-flex align-items-center justify-content-between mb-3"><button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openEquipModule('hub')"><i class="bi bi-arrow-left me-1"></i>Equipment</button><button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="loadPI(true)"><i class="bi bi-arrow-clockwise me-1"></i>Sync</button></div>
-              <div class="row g-3 mb-3"><div class="col-6"><button type="button" class="btn btn-soft-3d w-100 btn-sm py-2" onclick="openEquipModule('populasi')"><i class="bi bi-truck me-1"></i>Populasi Unit</button></div><div class="col-6"><button type="button" class="btn btn-primary-3d btn-block-3d w-100 btn-sm py-2" onclick="openEquipModule('hm')"><i class="bi bi-speedometer2 me-1"></i>HM Unit</button></div></div>
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openEquipModule('hub')"><i class="bi bi-arrow-left me-1"></i>Equipment</button>
+                <button type="button" class="btn btn-soft-3d btn-sm py-1 px-3 d-inline-flex align-items-center gap-1" onclick="loadPI(true)"><span class="ic3d-slot" data-ic3d="sync" data-size="16"></span>Sync</button>
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-6"><button type="button" class="btn btn-soft-3d w-100 btn-sm py-2 d-inline-flex align-items-center justify-content-center gap-2" onclick="openEquipModule('populasi')"><span class="ic3d-slot" data-ic3d="truck" data-size="18"></span>Populasi Unit</button></div>
+                <div class="col-6"><button type="button" class="btn btn-primary-3d btn-block-3d w-100 btn-sm py-2 d-inline-flex align-items-center justify-content-center gap-2" onclick="openEquipModule('hm')"><span class="ic3d-slot" data-ic3d="battery" data-size="18"></span>HM Unit</button></div>
+              </div>
               <h4 class="font-display mb-3" style="font-weight:800;">Historical PI Unit <span class="badge badge-soft-blue ms-1" id="piCountBadge">0</span></h4>
               <div class="row g-2 mb-3">
-                <div class="col-12 col-md-6"><div class="input-icon-group"><i class="bi bi-search input-icon-left"></i><input type="text" class="form-control input-with-icon" id="searchPI" placeholder="Cari Code Unit, Model, Inspector, Temuan..." oninput="filterPI()"></div></div>
+                <div class="col-12 col-md-6"><div class="input-icon-group"><i class="bi bi-search input-icon-left text-muted"></i><input type="text" class="form-control input-with-icon" id="searchPI" placeholder="Cari Code Unit, Model, Inspector, Temuan..." oninput="filterPI()"></div></div>
                 <div class="col-6 col-md-3"><select class="form-select" id="filterPISection" onchange="filterPI()"><option value="">Semua Section</option></select></div>
                 <div class="col-6 col-md-3"><select class="form-select" id="filterPIStatus" onchange="filterPI()"><option value="">Semua Status</option></select></div>
               </div>
@@ -1143,19 +1345,34 @@
             <div class="profile-shell">
               <div id="profil-overview">
                 <div class="d-flex align-items-center justify-content-between mb-3">
-                  <div style="width:40px;"></div>
+                  <div style="width:42px;"></div>
                   <h4 class="font-display mb-0" style="font-weight:800;">Profil Saya</h4>
-                  <button type="button" class="topbar-icon-btn" onclick="onProfileGearClick()" title="Pengaturan / Admin"><i class="bi bi-gear-fill"></i></button>
+                  <button type="button" class="topbar-icon-btn" onclick="onProfileGearClick()" title="Pengaturan / Admin">
+                    <span class="ic3d-slot" data-ic3d="settings" data-size="24"></span>
+                  </button>
                 </div>
                 <div class="text-center mb-4">
-                  <div class="profile-avatar-3d"><span id="profilAvatarInitials">SF</span><span class="profile-avatar-badge"><i class="bi bi-patch-check-fill"></i></span></div>
+                  <div class="profile-avatar-3d">
+                    <span id="profilAvatarInitials">SF</span>
+                    <span class="profile-avatar-badge"><span class="ic3d-slot" data-ic3d="shield" data-size="22"></span></span>
+                  </div>
                   <h3 class="font-display mb-1" style="font-weight:800;" id="profilFullName">-</h3>
                   <div class="small text-muted fw-semibold mb-3" id="profilSubtitle">-</div>
-                  <button type="button" class="profile-edit-pill" onclick="openProfilSubview('edit')"><i class="bi bi-pencil-fill text-accent"></i><span class="profile-pill-sep"></span><span>Edit &amp; Lengkapi Profil</span></button>
+                  <button type="button" class="profile-edit-pill" onclick="openProfilSubview('edit')">
+                    <span class="ic3d-slot" data-ic3d="edit" data-size="20"></span>
+                    <span class="profile-pill-sep"></span>
+                    <span>Edit &amp; Lengkapi Profil</span>
+                  </button>
                 </div>
                 <div class="profile-stats-card mb-3">
-                  <div class="profile-stat-col"><i class="bi bi-person-check-fill profile-stat-icon"></i><div><div class="profile-stat-val" id="profilPctVal">...</div><div class="profile-stat-lbl" id="profilPctStatus">Kelengkapan</div></div></div>
-                  <div class="profile-stat-col"><i class="bi bi-card-checklist profile-stat-icon"></i><div><div class="profile-stat-val" id="profilPermitVal">...</div><div class="profile-stat-lbl" id="profilPermitStatus">Permit BIB</div></div></div>
+                  <div class="profile-stat-col">
+                    <span class="ic3d-slot" data-ic3d="shield" data-size="36"></span>
+                    <div><div class="profile-stat-val" id="profilPctVal">...</div><div class="profile-stat-lbl" id="profilPctStatus">Kelengkapan</div></div>
+                  </div>
+                  <div class="profile-stat-col">
+                    <span class="ic3d-slot" data-ic3d="calendar" data-size="36"></span>
+                    <div><div class="profile-stat-val" id="profilPermitVal">...</div><div class="profile-stat-lbl" id="profilPermitStatus">Permit BIB</div></div>
+                  </div>
                 </div>
                 <div id="profilPermitBarWrap"></div>
                 <div id="profilIncompleteBanner" class="neo-card p-3 mb-3 d-none" style="border-left: 5px solid var(--accent-royal); cursor:pointer;" onclick="openProfilSubview('edit')">
@@ -1166,11 +1383,31 @@
                 </div>
                 <div class="font-display fw-bold mb-2 px-1" style="font-size:0.95rem;">Kelola Akun &amp; Berkas</div>
                 <div class="d-grid gap-3">
-                  <button type="button" class="profile-menu-bar" onclick="openUpdatePermitView('bib')"><div class="profile-bar-icon" style="background:linear-gradient(135deg,#10B981,#059669);"><i class="bi bi-arrow-repeat"></i></div><div class="min-w-0 flex-grow-1"><div class="font-display fw-bold" style="font-size:0.96rem;">Update Permit &amp; Data Baru</div><div class="small text-muted text-truncate">Perbarui tanggal &amp; foto Permit BIB, Dangertag, TIA, KTP &amp; Biodata</div></div><i class="bi bi-chevron-right text-muted"></i></button>
-                  <button type="button" class="profile-menu-bar" onclick="openProfilSubview('biodata')"><div class="profile-bar-icon" style="background:linear-gradient(135deg,#38BDF8,#2563EB);"><i class="bi bi-person-vcard-fill"></i></div><div class="min-w-0 flex-grow-1"><div class="font-display fw-bold" style="font-size:0.96rem;">Data Pribadi &amp; Kontak</div><div class="small text-muted text-truncate" id="profilSubBiodata">NIK BIB, Perusahaan, No. WA, Email &amp; Masa Aktif</div></div><i class="bi bi-chevron-right text-muted"></i></button>
-                  <button type="button" class="profile-menu-bar" onclick="openProfilSubview('dokumen')"><div class="profile-bar-icon" style="background:linear-gradient(135deg,#2DD4BF,#0284C7);"><i class="bi bi-folder2-open"></i></div><div class="min-w-0 flex-grow-1"><div class="font-display fw-bold" style="font-size:0.96rem;">Dokumen &amp; Foto Saya</div><div class="small text-muted text-truncate" id="profilSubDokumen">TTD, KTP, Permit BIB, Dangertag &amp; Folder Drive</div></div><i class="bi bi-chevron-right text-muted"></i></button>
-                  <button type="button" class="profile-menu-bar" onclick="openChangePasswordModal()"><div class="profile-bar-icon" style="background:linear-gradient(135deg,#60A5FA,#4F46E5);"><i class="bi bi-shield-lock-fill"></i></div><div class="min-w-0 flex-grow-1"><div class="font-display fw-bold" style="font-size:0.96rem;">Ubah Kata Sandi</div><div class="small text-muted text-truncate">Tampil sandi lama otomatis &amp; sinkron ke semua aplikasi</div></div><i class="bi bi-chevron-right text-muted"></i></button>
-                  <button type="button" class="profile-menu-bar" onclick="confirmLogout()"><div class="profile-bar-icon" style="background:linear-gradient(135deg,#64748B,#334155);"><i class="bi bi-box-arrow-right"></i></div><div class="min-w-0 flex-grow-1"><div class="font-display fw-bold" style="font-size:0.96rem;">Keluar Akun (Logout)</div><div class="small text-muted text-truncate">Akhiri sesi login SAKU, Weldcare, APD &amp; IKK</div></div><i class="bi bi-chevron-right text-muted"></i></button>
+                  <button type="button" class="profile-menu-bar" onclick="openUpdatePermitView('bib')">
+                    <div class="profile-bar-icon"><span class="ic3d-slot" data-ic3d="sync" data-size="34"></span></div>
+                    <div class="min-w-0 flex-grow-1"><div class="font-display fw-bold" style="font-size:0.96rem;">Update Permit &amp; Data Baru</div><div class="small text-muted text-truncate">Perbarui tanggal &amp; foto Permit BIB, Dangertag, TIA, KTP &amp; Biodata</div></div>
+                    <i class="bi bi-chevron-right text-muted"></i>
+                  </button>
+                  <button type="button" class="profile-menu-bar" onclick="openProfilSubview('biodata')">
+                    <div class="profile-bar-icon"><span class="ic3d-slot" data-ic3d="user" data-size="34"></span></div>
+                    <div class="min-w-0 flex-grow-1"><div class="font-display fw-bold" style="font-size:0.96rem;">Data Pribadi &amp; Kontak</div><div class="small text-muted text-truncate" id="profilSubBiodata">NIK BIB, Perusahaan, No. WA, Email &amp; Masa Aktif</div></div>
+                    <i class="bi bi-chevron-right text-muted"></i>
+                  </button>
+                  <button type="button" class="profile-menu-bar" onclick="openProfilSubview('dokumen')">
+                    <div class="profile-bar-icon"><span class="ic3d-slot" data-ic3d="folder" data-size="34"></span></div>
+                    <div class="min-w-0 flex-grow-1"><div class="font-display fw-bold" style="font-size:0.96rem;">Dokumen &amp; Foto Saya</div><div class="small text-muted text-truncate" id="profilSubDokumen">TTD, KTP, Permit BIB, Dangertag &amp; Folder Drive</div></div>
+                    <i class="bi bi-chevron-right text-muted"></i>
+                  </button>
+                  <button type="button" class="profile-menu-bar" onclick="openChangePasswordModal()">
+                    <div class="profile-bar-icon"><span class="ic3d-slot" data-ic3d="lock" data-size="34"></span></div>
+                    <div class="min-w-0 flex-grow-1"><div class="font-display fw-bold" style="font-size:0.96rem;">Ubah Kata Sandi</div><div class="small text-muted text-truncate">Tampil sandi lama otomatis &amp; sinkron ke semua aplikasi</div></div>
+                    <i class="bi bi-chevron-right text-muted"></i>
+                  </button>
+                  <button type="button" class="profile-menu-bar" onclick="confirmLogout()">
+                    <div class="profile-bar-icon"><span class="ic3d-slot" data-ic3d="logout" data-size="34"></span></div>
+                    <div class="min-w-0 flex-grow-1"><div class="font-display fw-bold" style="font-size:0.96rem;">Keluar Akun (Logout)</div><div class="small text-muted text-truncate">Akhiri sesi login SAKU FABRIKASI</div></div>
+                    <i class="bi bi-chevron-right text-muted"></i>
+                  </button>
                 </div>
               </div>
 
@@ -1187,13 +1424,13 @@
               <div id="profil-update-permit" style="display:none;">
                 <div class="d-flex align-items-center justify-content-between mb-3"><button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openProfilSubview('overview')"><i class="bi bi-arrow-left me-1"></i>Profil</button><span class="font-display fw-bold text-accent">Update Permit &amp; Data</span></div>
                 <div class="d-flex gap-2 mb-3 flex-wrap">
-                  <button type="button" class="btn btn-primary-3d btn-sm px-3 py-2" id="upTabBtnBib" onclick="switchUpdatePermitTab('bib')"><i class="bi bi-card-heading me-1"></i>Permit BIB</button>
-                  <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2" id="upTabBtnDt" onclick="switchUpdatePermitTab('dt')"><i class="bi bi-tag-fill me-1"></i>Dangertag</button>
-                  <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2" id="upTabBtnTia" onclick="switchUpdatePermitTab('tia')"><i class="bi bi-card-checklist me-1"></i>Permit TIA</button>
-                  <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2" id="upTabBtnLain" onclick="switchUpdatePermitTab('lain')"><i class="bi bi-person-lines-fill me-1"></i>KTP &amp; Biodata</button>
+                  <button type="button" class="btn btn-primary-3d btn-sm px-3 py-2 d-inline-flex align-items-center gap-1" id="upTabBtnBib" onclick="switchUpdatePermitTab('bib')"><span class="ic3d-slot" data-ic3d="doc" data-size="18"></span>Permit BIB</button>
+                  <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2 d-inline-flex align-items-center gap-1" id="upTabBtnDt" onclick="switchUpdatePermitTab('dt')"><span class="ic3d-slot" data-ic3d="link" data-size="18"></span>Dangertag</button>
+                  <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2 d-inline-flex align-items-center gap-1" id="upTabBtnTia" onclick="switchUpdatePermitTab('tia')"><span class="ic3d-slot" data-ic3d="calendar" data-size="18"></span>Permit TIA</button>
+                  <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2 d-inline-flex align-items-center gap-1" id="upTabBtnLain" onclick="switchUpdatePermitTab('lain')"><span class="ic3d-slot" data-ic3d="user" data-size="18"></span>KTP &amp; Biodata</button>
                 </div>
                 <form id="upPaneBib" class="neo-card p-4" onsubmit="submitUpdatePermit('bib', event)">
-                  <h6 class="font-display fw-bold text-accent mb-1"><i class="bi bi-card-heading me-1"></i>Perbarui Permit BIB</h6>
+                  <h6 class="font-display fw-bold text-accent mb-1 d-flex align-items-center gap-2"><span class="ic3d-slot" data-ic3d="doc" data-size="22"></span>Perbarui Permit BIB</h6>
                   <p class="small text-muted mb-3">Jika Permit BIB baru sudah rilis &amp; diterima, perbarui tanggal masa aktif dan unggah foto permit terbarunya di sini.</p>
                   <div class="row g-3 mb-4">
                     <div class="col-12"><label class="form-label">Tanggal Masa Aktif Permit BIB Baru *</label><input type="date" class="form-control" id="upBibDate" required></div>
@@ -1203,7 +1440,7 @@
                   <button type="submit" class="btn btn-primary-3d w-100 py-2"><i class="bi bi-cloud-arrow-up-fill me-2"></i>Simpan Pembaruan Permit BIB</button>
                 </form>
                 <form id="upPaneDt" class="neo-card p-4" style="display:none;" onsubmit="submitUpdatePermit('dt', event)">
-                  <h6 class="font-display fw-bold text-accent mb-1"><i class="bi bi-tag-fill me-1"></i>Perbarui Dangertag</h6>
+                  <h6 class="font-display fw-bold text-accent mb-1 d-flex align-items-center gap-2"><span class="ic3d-slot" data-ic3d="link" data-size="22"></span>Perbarui Dangertag</h6>
                   <p class="small text-muted mb-3">Perbarui status, tanggal masa aktif, dan foto Dangertag terbaru Anda.</p>
                   <div class="row g-3 mb-4">
                     <div class="col-6"><label class="form-label">Status Dangertag *</label><select class="form-select" id="upDtType" onchange="toggleUpDtFields()"><option value="PERMANEN">PERMANEN</option><option value="TEMPORARY">TEMPORARY</option><option value="TIDAK PUNYA">TIDAK PUNYA</option></select></div>
@@ -1213,7 +1450,7 @@
                   <button type="submit" class="btn btn-primary-3d w-100 py-2"><i class="bi bi-cloud-arrow-up-fill me-2"></i>Simpan Pembaruan Dangertag</button>
                 </form>
                 <form id="upPaneTia" class="neo-card p-4" style="display:none;" onsubmit="submitUpdatePermit('tia', event)">
-                  <h6 class="font-display fw-bold text-accent mb-1"><i class="bi bi-card-checklist me-1"></i>Perbarui Permit TIA</h6>
+                  <h6 class="font-display fw-bold text-accent mb-1 d-flex align-items-center gap-2"><span class="ic3d-slot" data-ic3d="calendar" data-size="22"></span>Perbarui Permit TIA</h6>
                   <p class="small text-muted mb-3">Khusus karyawan yang memiliki atau baru menerima Permit TIA terbaru.</p>
                   <div class="row g-3 mb-4">
                     <div class="col-6"><label class="form-label">Status Permit TIA *</label><select class="form-select" id="upTiaStatus" onchange="toggleUpTiaFields()"><option value="TIDAK PUNYA">TIDAK PUNYA</option><option value="PUNYA">PUNYA PERMIT TIA</option></select></div>
@@ -1224,7 +1461,7 @@
                   <button type="submit" class="btn btn-primary-3d w-100 py-2"><i class="bi bi-cloud-arrow-up-fill me-2"></i>Simpan Pembaruan Permit TIA</button>
                 </form>
                 <form id="upPaneLain" class="neo-card p-4" style="display:none;" onsubmit="submitUpdatePermit('lain', event)">
-                  <h6 class="font-display fw-bold text-accent mb-1"><i class="bi bi-person-lines-fill me-1"></i>Perbarui KTP &amp; Biodata</h6>
+                  <h6 class="font-display fw-bold text-accent mb-1 d-flex align-items-center gap-2"><span class="ic3d-slot" data-ic3d="user" data-size="22"></span>Perbarui KTP &amp; Biodata</h6>
                   <p class="small text-muted mb-3">Perbarui data pribadi, nomor WA, email, atau unggah foto KTP terbaru Anda.</p>
                   <div class="row g-3 mb-4">
                     <div class="col-6"><label class="form-label">NIK BIB</label><input type="text" class="form-control text-uppercase" id="upNikBib"></div>
@@ -1245,7 +1482,7 @@
               <div id="profil-edit" style="display:none;">
                 <div class="d-flex align-items-center justify-content-between mb-3"><button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="openProfilSubview('overview')"><i class="bi bi-arrow-left me-1"></i>Batal</button><span class="font-display fw-bold text-accent">Lengkapi Data Profil</span></div>
                 <form id="profilEditForm" class="neo-card p-4" onsubmit="handleSaveProfile(event)">
-                  <h6 class="font-display fw-bold text-accent mb-3"><i class="bi bi-person-lines-fill me-1"></i>Identitas &amp; Kontak</h6>
+                  <h6 class="font-display fw-bold text-accent mb-3 d-flex align-items-center gap-2"><span class="ic3d-slot" data-ic3d="user" data-size="22"></span>Identitas &amp; Kontak</h6>
                   <div class="row g-3 mb-4">
                     <div class="col-6"><label class="form-label">NIK</label><input type="text" class="form-control" id="pfNik" readonly></div>
                     <div class="col-6"><label class="form-label">NIK BIB *</label><input type="text" class="form-control text-uppercase" id="pfNikBib" placeholder="Contoh: C-012345"></div>
@@ -1264,7 +1501,7 @@
                     <div class="col-12 col-md-6"><label class="form-label">Nomor WhatsApp *</label><input type="tel" class="form-control" id="pfPhone" placeholder="Contoh: 0812xxxxxxxx"></div>
                     <div class="col-12 col-md-6"><label class="form-label">Email *</label><input type="email" class="form-control" id="pfEmail" placeholder="nama@gmail.com"></div>
                   </div>
-                  <h6 class="font-display fw-bold text-accent mb-3"><i class="bi bi-calendar-check-fill me-1"></i>Masa Aktif Permit &amp; Dangertag</h6>
+                  <h6 class="font-display fw-bold text-accent mb-3 d-flex align-items-center gap-2"><span class="ic3d-slot" data-ic3d="calendar" data-size="22"></span>Masa Aktif Permit &amp; Dangertag</h6>
                   <div class="row g-3 mb-4">
                     <div class="col-12"><label class="form-label">Masa Aktif Permit BIB *</label><input type="date" class="form-control" id="pfPermitDate"></div>
                     <div class="col-6"><label class="form-label">Status Dangertag *</label><select class="form-select" id="pfDangertagType" onchange="toggleDangertagFields()"><option value="PERMANEN">PERMANEN</option><option value="TEMPORARY">TEMPORARY</option><option value="TIDAK PUNYA">TIDAK PUNYA</option></select></div>
@@ -1272,7 +1509,7 @@
                     <div class="col-6"><label class="form-label">Status Permit TIA *</label><select class="form-select" id="pfPermitTiaStatus" onchange="toggleTiaFields()"><option value="TIDAK PUNYA">TIDAK PUNYA</option><option value="PUNYA">PUNYA PERMIT TIA</option></select></div>
                     <div class="col-6" id="pfPermitTiaDateWrap" style="display:none;"><label class="form-label">Masa Aktif Permit TIA</label><input type="date" class="form-control" id="pfPermitTiaDate"></div>
                   </div>
-                  <h6 class="font-display fw-bold text-accent mb-2"><i class="bi bi-camera-fill me-1"></i>Upload Foto Dokumen (Otomatis Kompres Ringan)</h6>
+                  <h6 class="font-display fw-bold text-accent mb-2 d-flex align-items-center gap-2"><span class="ic3d-slot" data-ic3d="camera" data-size="22"></span>Upload Foto Dokumen (Otomatis Kompres Ringan)</h6>
                   <p class="small text-muted mb-3">Biarkan kosong jika tidak ingin mengganti foto yang sudah tersimpan.</p>
                   <div class="row g-3 mb-4">
                     <div class="col-12 col-md-6"><label class="form-label d-flex justify-content-between"><span>Foto KTP *</span><span id="pfKtpStatus"></span></label><input type="file" class="form-control form-control-sm" id="pfKtpPhoto" accept="image/*"></div>
@@ -1282,7 +1519,7 @@
                     <div class="col-12 col-md-6" id="pfPermitTiaFrontWrap" style="display:none;"><label class="form-label d-flex justify-content-between"><span>Foto Permit TIA Depan</span><span id="pfPermitTiaFrontStatus"></span></label><input type="file" class="form-control form-control-sm" id="pfPermitTiaFrontPhoto" accept="image/*"></div>
                     <div class="col-12 col-md-6" id="pfPermitTiaBackWrap" style="display:none;"><label class="form-label d-flex justify-content-between"><span>Foto Permit TIA Belakang</span><span id="pfPermitTiaBackStatus"></span></label><input type="file" class="form-control form-control-sm" id="pfPermitTiaBackPhoto" accept="image/*"></div>
                   </div>
-                  <h6 class="font-display fw-bold text-accent mb-2 d-flex justify-content-between align-items-center"><span><i class="bi bi-pen-fill me-1"></i>Tanda Tangan Digital (TTD) *</span><span id="pfTtdStatus"></span></h6>
+                  <h6 class="font-display fw-bold text-accent mb-2 d-flex justify-content-between align-items-center"><span class="d-inline-flex align-items-center gap-2"><span class="ic3d-slot" data-ic3d="edit" data-size="20"></span>Tanda Tangan Digital (TTD) *</span><span id="pfTtdStatus"></span></h6>
                   <div class="ttd-canvas-wrap mb-2"><canvas id="ttdCanvas"></canvas></div>
                   <div class="d-flex justify-content-between align-items-center mb-4"><small class="text-muted">Goreskan tanda tangan di kotak putih di atas.</small><button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" onclick="clearTtdCanvas()"><i class="bi bi-eraser-fill me-1"></i>Hapus TTD</button></div>
                   <button type="submit" class="btn btn-primary-3d w-100 py-3"><i class="bi bi-cloud-arrow-up-fill me-2"></i>Simpan Profil &amp; Dokumen</button>
@@ -1294,13 +1531,18 @@
           <!-- PANEL ADMINISTRATOR -->
           <section id="tab-admin" class="portal-tab fade-in" style="display:none;">
             <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
-              <div><h4 class="font-display mb-0" style="font-weight:800;"><i class="bi bi-sliders me-2 text-accent"></i>Panel Administrator</h4><small class="text-muted">Kelola link dinamis, akun karyawan, monitoring profil &amp; dokumen, dan teks/gambar portal.</small></div>
+              <div>
+                <h4 class="font-display mb-0 d-flex align-items-center gap-2" style="font-weight:800;">
+                  <span class="ic3d-slot" data-ic3d="settings" data-size="28"></span>Panel Administrator
+                </h4>
+                <small class="text-muted">Kelola link dinamis, akun karyawan, monitoring profil &amp; dokumen, dan teks/gambar portal.</small>
+              </div>
             </div>
             <div class="d-flex gap-2 mb-3 flex-wrap">
-              <button type="button" class="btn btn-primary-3d btn-sm px-3 py-2" id="admTabBtnMenu" onclick="switchAdminSubTab('menu')"><i class="bi bi-link-45deg me-1"></i>Menu &amp; Link</button>
-              <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2" id="admTabBtnUser" onclick="switchAdminSubTab('users')"><i class="bi bi-people-fill me-1"></i>Akun (MP)</button>
-              <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2" id="admTabBtnProfil" onclick="switchAdminSubTab('profiles')"><i class="bi bi-person-vcard-fill me-1"></i>Data Profil</button>
-              <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2" id="admTabBtnSet" onclick="switchAdminSubTab('settings')"><i class="bi bi-image me-1"></i>Pengaturan &amp; Teks</button>
+              <button type="button" class="btn btn-primary-3d btn-sm px-3 py-2 d-inline-flex align-items-center gap-1" id="admTabBtnMenu" onclick="switchAdminSubTab('menu')"><span class="ic3d-slot" data-ic3d="link" data-size="18"></span>Menu &amp; Link</button>
+              <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2 d-inline-flex align-items-center gap-1" id="admTabBtnUser" onclick="switchAdminSubTab('users')"><span class="ic3d-slot" data-ic3d="user" data-size="18"></span>Akun (MP)</button>
+              <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2 d-inline-flex align-items-center gap-1" id="admTabBtnProfil" onclick="switchAdminSubTab('profiles')"><span class="ic3d-slot" data-ic3d="folder" data-size="18"></span>Data Profil</button>
+              <button type="button" class="btn btn-soft-3d btn-sm px-3 py-2 d-inline-flex align-items-center gap-1" id="admTabBtnSet" onclick="switchAdminSubTab('settings')"><span class="ic3d-slot" data-ic3d="camera" data-size="18"></span>Pengaturan &amp; Teks</button>
             </div>
             <div id="adm-sub-menu" class="neo-card p-3 p-md-4">
               <div class="row g-2 align-items-center mb-3">
@@ -1337,11 +1579,21 @@
       </main>
 
       <nav class="bottom-nav" id="mobileBottomNav">
-        <button type="button" class="nav-item active" data-tab="home" onclick="switchTab('home')"><i class="bi bi-house-door-fill"></i><span>Home</span></button>
-        <button type="button" class="nav-item" data-tab="administrasi" onclick="switchTab('administrasi')"><i class="bi bi-briefcase-fill"></i><span>Admin</span></button>
-        <button type="button" class="nav-item" data-tab="safety" onclick="switchTab('safety')"><i class="bi bi-shield-check"></i><span>Safety</span></button>
-        <button type="button" class="nav-item" data-tab="equipment" onclick="switchTab('equipment')"><i class="bi bi-truck-front-fill"></i><span>Unit</span></button>
-        <button type="button" class="nav-item" data-tab="profil" onclick="switchTab('profil')"><i class="bi bi-person-badge-fill"></i><span>Profil</span></button>
+        <button type="button" class="nav-item active" data-tab="home" onclick="switchTab('home')">
+          <span class="ic3d-slot" data-ic3d="home" data-size="26"></span><span>Home</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="administrasi" onclick="switchTab('administrasi')">
+          <span class="ic3d-slot" data-ic3d="folder" data-size="26"></span><span>Admin</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="safety" onclick="switchTab('safety')">
+          <span class="ic3d-slot" data-ic3d="shield" data-size="26"></span><span>Safety</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="equipment" onclick="switchTab('equipment')">
+          <span class="ic3d-slot" data-ic3d="truck" data-size="26"></span><span>Unit</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="profil" onclick="switchTab('profil')">
+          <span class="ic3d-slot" data-ic3d="user" data-size="26"></span><span>Profil</span>
+        </button>
       </nav>
     </div>
 
@@ -1349,7 +1601,244 @@
 <!-- ==================== BATAS BAGIAN 1 ==================== -->
   <script>
     // =====================================================================
-    // LOGIKA JAVASCRIPT TERPADU SAKU FABRIKASI v2.3 (CLEAN & COMPLETE)
+    // PUSTAKA IKON 3D GLOSSY ROYAL BLUE & SILVER METALIK (SAKU FABRIKASI)
+    // =====================================================================
+    const IC3D_SHAPES = {
+      home: `
+        <path d="M12 31V52C12 55 14.5 57 17.5 57H48.5C51.5 57 54 55 54 52V31L33 15L12 31Z" fill="url(#ic3dBlueDeep)"/>
+        <path d="M11 29V50C11 53 13.5 55 16.5 55H47.5C50.5 55 53 53 53 50V29L32 13L11 29Z" fill="url(#ic3dSilver)" stroke="#FFFFFF" stroke-width="1.3"/>
+        <path d="M6 28.5L29.5 9.5C31 8.3 33 8.3 34.5 9.5L58 28.5C59.5 29.7 59.2 32 57.4 33L54 34.5L32 17L10 34.5L6.6 33C4.8 32 4.5 29.7 6 28.5Z" fill="url(#ic3dBlueTop)" stroke="rgba(255,255,255,0.5)" stroke-width="1.2"/>
+        <rect x="25.5" y="37" width="13" height="18" rx="4.5" fill="url(#ic3dBlueBody)"/>
+        <rect x="16" y="34" width="7" height="7" rx="2" fill="url(#ic3dBlueTop)"/>
+        <rect x="41" y="34" width="7" height="7" rx="2" fill="url(#ic3dBlueTop)"/>`,
+
+      folder: `
+        <path d="M8 18C8 13.6 11.6 10 16 10H26L31 15H50C54.4 15 58 18.6 58 23V48C58 52.4 54.4 56 50 56H16C11.6 56 8 52.4 8 48V18Z" fill="url(#ic3dBlueDeep)"/>
+        <rect x="16" y="11" width="33" height="26" rx="5" fill="url(#ic3dSilver)" stroke="#FFFFFF" stroke-width="1.4"/>
+        <rect x="22" y="17" width="15" height="3.2" rx="1.6" fill="#2563EB"/>
+        <rect x="22" y="23" width="21" height="3.2" rx="1.6" fill="#60A5FA"/>
+        <path d="M6 25C6 21.7 8.7 19 12 19H52C55.3 19 58 21.7 58 25L55 50C54.5 53.5 51.5 56 48 56H14C10.5 56 7.5 53.5 7 50L6 25Z" fill="url(#ic3dBlueTop)" stroke="rgba(255,255,255,0.48)" stroke-width="1.3"/>
+        <path d="M12 22.5H50" stroke="rgba(255,255,255,0.55)" stroke-width="2" stroke-linecap="round"/>`,
+
+      doc: `
+        <rect x="16" y="7" width="35" height="45" rx="8" fill="url(#ic3dBlueDeep)"/>
+        <path d="M12 16C12 11.6 15.6 8 20 8H37L49 20V50C49 54.4 45.4 58 41 58H20C15.6 58 12 54.4 12 50V16Z" fill="url(#ic3dBlueTop)" stroke="rgba(255,255,255,0.48)" stroke-width="1.3"/>
+        <path d="M37 8V16C37 18.2 38.8 20 41 20H49L37 8Z" fill="url(#ic3dSilver)"/>
+        <rect x="19" y="27" width="23" height="4" rx="2" fill="url(#ic3dSilver)"/>
+        <rect x="19" y="35" width="23" height="4" rx="2" fill="url(#ic3dSilver)"/>
+        <rect x="19" y="43" width="15" height="4" rx="2" fill="url(#ic3dSilver)"/>`,
+
+      book: `
+        <path d="M8 17C8 13.5 11.2 11 14.8 11.8L32 16L49.2 11.8C52.8 11 56 13.5 56 17V49C56 52 53.4 54.2 50.4 53.5L32 49.5L13.6 53.5C10.6 54.2 8 52 8 49V17Z" fill="url(#ic3dBlueDeep)"/>
+        <path d="M10 15C10 12.2 12.6 10.2 15.4 10.9L32 15V48L14.5 51.8C11.9 52.3 10 50.3 10 47.7V15Z" fill="url(#ic3dSilver)" stroke="#FFFFFF" stroke-width="1.2"/>
+        <path d="M54 15C54 12.2 51.4 10.2 48.6 10.9L32 15V48L49.5 51.8C52.1 52.3 54 50.3 54 47.7V15Z" fill="url(#ic3dSilver)" stroke="#FFFFFF" stroke-width="1.2"/>
+        <path d="M37 14L44 12.5V29L40.5 26.2L37 29V14Z" fill="url(#ic3dBlueTop)"/>
+        <rect x="15" y="21" width="12" height="2.8" rx="1.4" fill="#60A5FA"/>
+        <rect x="15" y="28" width="12" height="2.8" rx="1.4" fill="#93C5FD"/>
+        <rect x="15" y="35" width="9" height="2.8" rx="1.4" fill="#93C5FD"/>
+        <rect x="37" y="35" width="11" height="2.8" rx="1.4" fill="#60A5FA"/>`,
+
+      shield: `
+        <path d="M32 4L39.5 8.5L48.3 8.2L52.4 16L60 20.6L59.7 29.4L64 37L59.5 44.5L59.8 53.3L52 57.4L47.4 65L38.6 64.7L32 69L25.4 64.7L16.6 65L12 57.4L4.2 53.3L4.5 44.5L0 37L4.3 29.4L4 20.6L11.6 16L15.7 8.2L24.5 8.5Z" transform="translate(5,4) scale(0.84)" fill="url(#ic3dBlueDeep)"/>
+        <path d="M32 4L39.5 8.5L48.3 8.2L52.4 16L60 20.6L59.7 29.4L64 37L59.5 44.5L59.8 53.3L52 57.4L47.4 65L38.6 64.7L32 69L25.4 64.7L16.6 65L12 57.4L4.2 53.3L4.5 44.5L0 37L4.3 29.4L4 20.6L11.6 16L15.7 8.2L24.5 8.5Z" transform="translate(4,1) scale(0.84)" fill="url(#ic3dBlueTop)" stroke="rgba(255,255,255,0.48)" stroke-width="1.5"/>
+        <circle cx="31" cy="32" r="16" fill="url(#ic3dSilver)"/>
+        <circle cx="31" cy="32" r="11.8" fill="url(#ic3dBlueBody)"/>
+        <path d="M24.8 32.2L29.2 36.6L37.8 27.6" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+
+      globe: `
+        <circle cx="32" cy="32" r="24" fill="url(#ic3dGlobeSea)" stroke="rgba(255,255,255,0.48)" stroke-width="1.4"/>
+        <path d="M16 20C21 15 28 13 33 16C36 18 33 23 28 24C24 25 22 29 18 28C14 27 13 23 16 20Z" fill="url(#ic3dSilver)"/>
+        <path d="M38 15C44 16 50 21 51 28C47 30 43 29 41 25C39 22 36 19 38 15Z" fill="url(#ic3dSilver)"/>
+        <path d="M22 36C27 34 34 36 37 41C39 45 36 51 30 53C25 51 20 45 20 40C20 38 21 37 22 36Z" fill="url(#ic3dSilver)"/>
+        <path d="M43 35C48 34 53 38 51 44C49 47 45 48 43 45C41 42 40 36 43 35Z" fill="url(#ic3dSilver)"/>
+        <ellipse cx="23" cy="20" rx="8" ry="4.5" transform="rotate(-32 23 20)" fill="url(#ic3dGloss)"/>`,
+
+      user: `
+        <path d="M10 53C10 41.5 19.8 35 32 35C44.2 35 54 41.5 54 53C54 56.2 51.5 58 48.5 58H15.5C12.5 58 10 56.2 10 53Z" fill="url(#ic3dBlueTop)" stroke="rgba(255,255,255,0.48)" stroke-width="1.4"/>
+        <path d="M18 41C22 38 27 37 32 37C37 37 42 38 46 41" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="32" cy="21" r="12.8" fill="url(#ic3dHeadSilver)" stroke="#FFFFFF" stroke-width="1.4"/>
+        <path d="M19.5 19.5C19.5 11.2 25.2 6.8 32 6.8C39.2 6.8 44.8 11.5 44.8 19.5C41.2 14.8 36.6 13.2 31.4 13.7C25.8 14.2 22.8 16.4 19.5 19.5Z" fill="url(#ic3dBlueBody)"/>`,
+
+      calendar: `
+        <rect x="8" y="15" width="48" height="43" rx="11" fill="url(#ic3dBlueDeep)"/>
+        <rect x="8" y="13" width="48" height="42" rx="11" fill="url(#ic3dBlueTop)" stroke="rgba(255,255,255,0.46)" stroke-width="1.3"/>
+        <rect x="19" y="7" width="6.5" height="12" rx="3.25" fill="url(#ic3dSilver)" stroke="#FFFFFF" stroke-width="1"/>
+        <rect x="38.5" y="7" width="6.5" height="12" rx="3.25" fill="url(#ic3dSilver)" stroke="#FFFFFF" stroke-width="1"/>
+        <rect x="15" y="26" width="8" height="7" rx="2.5" fill="url(#ic3dSilver)"/>
+        <rect x="28" y="26" width="8" height="7" rx="2.5" fill="url(#ic3dSilver)"/>
+        <rect x="41" y="26" width="8" height="7" rx="2.5" fill="url(#ic3dSilver)"/>
+        <rect x="15" y="38" width="8" height="7" rx="2.5" fill="url(#ic3dSilver)"/>
+        <rect x="28" y="38" width="8" height="7" rx="2.5" fill="url(#ic3dSilver)"/>
+        <rect x="41" y="38" width="8" height="7" rx="2.5" fill="#93C5FD"/>`,
+
+      camera: `
+        <path d="M21 15C22.4 12.2 24.5 11 27.5 11H36.5C39.5 11 41.6 12.2 43 15L45 18H51C55.4 18 59 21.6 59 26V47C59 51.4 55.4 55 51 55H13C8.6 55 5 51.4 5 47V26C5 21.6 8.6 18 13 18H19L21 15Z" fill="url(#ic3dBlueTop)" stroke="rgba(255,255,255,0.48)" stroke-width="1.3"/>
+        <rect x="11" y="14" width="8" height="4" rx="2" fill="url(#ic3dSilver)"/>
+        <circle cx="33" cy="36" r="13.5" fill="url(#ic3dSilver)" stroke="#FFFFFF" stroke-width="1.4"/>
+        <circle cx="33" cy="36" r="8.8" fill="url(#ic3dBlueDeep)"/>
+        <circle cx="33" cy="36" r="4.8" fill="#1E40AF"/>
+        <circle cx="29.8" cy="32.8" r="2.2" fill="#FFFFFF" opacity="0.85"/>
+        <circle cx="50" cy="25" r="2.5" fill="url(#ic3dSilver)"/>`,
+
+      tablet: `
+        <rect x="13" y="8" width="38" height="50" rx="9" fill="url(#ic3dBlueDeep)"/>
+        <rect x="12" y="6" width="38" height="50" rx="9" fill="url(#ic3dBlueTop)" stroke="rgba(255,255,255,0.5)" stroke-width="1.4"/>
+        <rect x="16.5" y="12" width="29" height="35" rx="4.5" fill="url(#ic3dSilver)"/>
+        <path d="M16.5 16.5C16.5 14 18.5 12 21 12H36L16.5 34V16.5Z" fill="url(#ic3dGloss)"/>
+        <circle cx="31" cy="51.2" r="2.1" fill="url(#ic3dSilver)"/>`,
+
+      phone: `
+        <path d="M14 34C14 27 21 22 32 22C43 22 50 27 50 34L54 49C54.8 52.5 52.2 56 48.5 56H15.5C11.8 56 9.2 52.5 10 49L14 34Z" fill="url(#ic3dBlueTop)" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"/>
+        <path d="M9 21C9 14.5 19.5 10 32 10C44.5 10 55 14.5 55 21C55 25 51.5 27.5 47.5 27C44.5 26.6 42.5 24 42.5 21.5C39.5 20 36 19.5 32 19.5C28 19.5 24.5 20 21.5 21.5C21.5 24 19.5 26.6 16.5 27C12.5 27.5 9 25 9 21Z" fill="url(#ic3dBlueBody)" stroke="rgba(255,255,255,0.5)" stroke-width="1.3"/>
+        <circle cx="32" cy="41" r="10.5" fill="url(#ic3dSilver)" stroke="#FFFFFF" stroke-width="1.2"/>
+        <circle cx="32" cy="41" r="4.5" fill="url(#ic3dBlueBody)"/>
+        <circle cx="32" cy="33.5" r="1.5" fill="#1D4ED8"/>
+        <circle cx="38.5" cy="37.5" r="1.5" fill="#1D4ED8"/>
+        <circle cx="38.5" cy="44.5" r="1.5" fill="#1D4ED8"/>
+        <circle cx="32" cy="48.5" r="1.5" fill="#1D4ED8"/>
+        <circle cx="25.5" cy="44.5" r="1.5" fill="#1D4ED8"/>
+        <circle cx="25.5" cy="37.5" r="1.5" fill="#1D4ED8"/>`,
+
+      battery: `
+        <rect x="24" y="6" width="16" height="6" rx="2.8" fill="url(#ic3dSilverDark)"/>
+        <rect x="15" y="11" width="34" height="47" rx="9" fill="url(#ic3dBlueTop)" stroke="rgba(255,255,255,0.48)" stroke-width="1.4"/>
+        <rect x="15" y="11" width="34" height="9" rx="5" fill="url(#ic3dSilver)"/>
+        <rect x="15" y="49" width="34" height="9" rx="5" fill="url(#ic3dSilverDark)"/>
+        <path d="M34 22L24 35.5H31.5L29.5 46L40 32.5H32.5L34 22Z" fill="#FFFFFF"/>`,
+
+      bolt: `
+        <path d="M36 6L14 35H29L24 58L50 28H35L36 6Z" transform="translate(2,2)" fill="url(#ic3dBlueDeep)"/>
+        <path d="M36 6L14 35H29L24 58L50 28H35L36 6Z" fill="url(#ic3dBlueTop)" stroke="rgba(255,255,255,0.65)" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M33 13L21 31H29" stroke="rgba(255,255,255,0.65)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`,
+
+      box: `
+        <rect x="10" y="22" width="44" height="34" rx="9" fill="url(#ic3dBlueBody)" stroke="rgba(255,255,255,0.42)" stroke-width="1.3"/>
+        <rect x="7" y="11" width="50" height="15" rx="6" fill="url(#ic3dBlueTop)" stroke="rgba(255,255,255,0.55)" stroke-width="1.3"/>
+        <rect x="23" y="32" width="18" height="7" rx="3.5" fill="url(#ic3dSilver)" stroke="#FFFFFF" stroke-width="1.2"/>
+        <rect x="26.5" y="34.5" width="11" height="2" rx="1" fill="#1D4ED8"/>`,
+
+      truck: `
+        <rect x="6" y="18" width="35" height="25" rx="7" fill="url(#ic3dBlueTop)" stroke="rgba(255,255,255,0.48)" stroke-width="1.3"/>
+        <rect x="4" y="14" width="39" height="7" rx="3.5" fill="url(#ic3dSilver)"/>
+        <path d="M40 22H51L59 33V43H40V22Z" fill="url(#ic3dBlueDeep)" stroke="rgba(255,255,255,0.4)" stroke-width="1.2"/>
+        <path d="M43.5 25.5H50L55 32.5H43.5V25.5Z" fill="url(#ic3dSilver)"/>
+        <circle cx="19" cy="46" r="8" fill="#102566" stroke="url(#ic3dSilver)" stroke-width="2.2"/>
+        <circle cx="19" cy="46" r="3" fill="url(#ic3dSilver)"/>
+        <circle cx="49" cy="46" r="8" fill="#102566" stroke="url(#ic3dSilver)" stroke-width="2.2"/>
+        <circle cx="49" cy="46" r="3" fill="url(#ic3dSilver)"/>`,
+
+      lock: `
+        <path d="M21 29V20C21 13.4 25.9 8.5 32 8.5C38.1 8.5 43 13.4 43 20V29" stroke="url(#ic3dSilver)" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+        <rect x="12" y="27" width="40" height="30" rx="10" fill="url(#ic3dBlueTop)" stroke="rgba(255,255,255,0.5)" stroke-width="1.4"/>
+        <circle cx="32" cy="40" r="4.5" fill="url(#ic3dSilver)"/>
+        <rect x="30" y="42" width="4" height="8" rx="2" fill="url(#ic3dSilver)"/>`,
+
+      settings: `
+        <path d="M28 6H36L37.8 12.6C39.4 13.1 40.9 13.7 42.3 14.6L48.2 11.2L53.8 16.8L50.4 22.7C51.3 24.1 51.9 25.6 52.4 27.2L59 29V37L52.4 38.8C51.9 40.4 51.3 41.9 50.4 43.3L53.8 49.2L48.2 54.8L42.3 51.4C40.9 52.3 39.4 52.9 37.8 53.4L36 60H28L26.2 53.4C24.6 52.9 23.1 52.3 21.7 51.4L15.8 54.8L10.2 49.2L13.6 43.3C12.7 41.9 12.1 40.4 11.6 38.8L5 37V29L11.6 27.2C12.1 25.6 12.7 24.1 13.6 22.7L10.2 16.8L15.8 11.2L21.7 14.6C23.1 13.7 24.6 13.1 26.2 12.6L28 6Z" fill="url(#ic3dBlueTop)" stroke="rgba(255,255,255,0.48)" stroke-width="1.4" stroke-linejoin="round"/>
+        <circle cx="32" cy="33" r="11.5" fill="url(#ic3dSilver)" stroke="#FFFFFF" stroke-width="1.3"/>
+        <circle cx="32" cy="33" r="5.2" fill="url(#ic3dBlueDeep)"/>`,
+
+      sync: `
+        <circle cx="32" cy="32" r="24" fill="url(#ic3dSilver)" stroke="#FFFFFF" stroke-width="1.4"/>
+        <circle cx="32" cy="32" r="18.5" fill="url(#ic3dBlueTop)"/>
+        <path d="M22 30C23 24.5 27.6 21 33 21.5C37.5 21.9 40.8 24.8 42 28.5" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <path d="M43 22.5V29.5H36" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M42 34C41 39.5 36.4 43 31 42.5C26.5 42.1 23.2 39.2 22 35.5" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <path d="M21 41.5V34.5H28" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+
+      download: `
+        <circle cx="32" cy="32" r="24" fill="url(#ic3dSilver)" stroke="#FFFFFF" stroke-width="1.4"/>
+        <circle cx="32" cy="32" r="18.5" fill="url(#ic3dBlueTop)"/>
+        <path d="M32 20V41M23.5 33.5L32 42L40.5 33.5" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+
+      link: `
+        <rect x="8" y="21" width="30" height="22" rx="11" transform="rotate(-32 23 32)" fill="none" stroke="url(#ic3dBlueTop)" stroke-width="7.5"/>
+        <rect x="26" y="21" width="30" height="22" rx="11" transform="rotate(-32 41 32)" fill="none" stroke="url(#ic3dSilver)" stroke-width="7.5"/>
+        <path d="M25 38L39 26" stroke="url(#ic3dBlueDeep)" stroke-width="4.2" stroke-linecap="round"/>`,
+
+      award: `
+        <path d="M18 11H46V26C46 34.5 39.7 41 32 41C24.3 41 18 34.5 18 26V11Z" fill="url(#ic3dBlueTop)" stroke="rgba(255,255,255,0.5)" stroke-width="1.4"/>
+        <path d="M18 15H11C11 23 14 27 18 28" stroke="url(#ic3dSilver)" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <path d="M46 15H53C53 23 50 27 46 28" stroke="url(#ic3dSilver)" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <rect x="28" y="40" width="8" height="10" rx="2" fill="url(#ic3dSilver)"/>
+        <rect x="19" y="49" width="26" height="8" rx="3.5" fill="url(#ic3dBlueDeep)"/>`,
+
+      flag: `
+        <rect x="14" y="10" width="5.5" height="48" rx="2.75" fill="url(#ic3dSilver)" stroke="#FFFFFF" stroke-width="1"/>
+        <circle cx="16.8" cy="10" r="4" fill="url(#ic3dSilverDark)"/>
+        <path d="M19 14C26 10 34 18 42 15C46 13.5 50 13 52 14V36C48 34.5 44 35.5 40 37C32 40 25 33 19 36V14Z" fill="url(#ic3dBlueTop)" stroke="rgba(255,255,255,0.48)" stroke-width="1.3"/>`,
+
+      edit: `
+        <path d="M14 48L17 36L41 12C43.5 9.5 47.5 9.5 50 12L52 14C54.5 16.5 54.5 20.5 52 23L28 47L14 48Z" fill="url(#ic3dBlueTop)" stroke="rgba(255,255,255,0.5)" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M38 15L49 26" stroke="url(#ic3dSilver)" stroke-width="5.5"/>
+        <path d="M14 48L24 45L17 38L14 48Z" fill="url(#ic3dSilver)"/>`,
+
+      logout: `
+        <rect x="10" y="10" width="28" height="44" rx="8" fill="url(#ic3dBlueTop)" stroke="rgba(255,255,255,0.48)" stroke-width="1.3"/>
+        <circle cx="29" cy="32" r="2.8" fill="url(#ic3dSilver)"/>
+        <path d="M32 32H54M46 23L55 32L46 41" stroke="url(#ic3dSilver)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+
+      moon: `
+        <path d="M40 12C27.5 13 18 23.2 18 35.5C18 48.2 28.3 58 41 58C46.5 58 51.5 56 55.4 52.8C53.2 53.3 50.8 53.5 48.4 53.2C37.5 52 29.8 42.2 31 31.3C31.9 23.3 36.8 16.8 43.4 13.4C42.3 12.4 41.2 12 40 12Z" fill="url(#ic3dBlueTop)" stroke="rgba(255,255,255,0.58)" stroke-width="1.5"/>
+        <circle cx="46" cy="22" r="3.4" fill="url(#ic3dSilver)"/>
+        <circle cx="53" cy="31" r="2" fill="url(#ic3dSilver)"/>`,
+
+      sun: `
+        <circle cx="32" cy="32" r="14" fill="url(#ic3dSilver)" stroke="#FFFFFF" stroke-width="1.5"/>
+        <circle cx="32" cy="32" r="9.5" fill="url(#ic3dBlueTop)"/>
+        <path d="M32 7V13M32 51V57M7 32H13M51 32H57M14.3 14.3L18.6 18.6M45.4 45.4L49.7 49.7M49.7 14.3L45.4 18.6M18.6 45.4L14.3 49.7" stroke="url(#ic3dSilver)" stroke-width="4.5" stroke-linecap="round"/>`
+    };
+
+    function mapBiToIc3d(biName, titleHint = "") {
+      const bi = String(biName || "").toLowerCase();
+      const t = String(titleHint || "").toUpperCase();
+
+      if (bi.includes("shield")) return "shield";
+      if (bi.includes("tools") || bi.includes("box")) return "box";
+      if (bi.includes("truck")) return "truck";
+      if (bi.includes("speedometer") || bi.includes("battery") || bi.includes("clock")) return "battery";
+      if (bi.includes("fire") || bi.includes("lightning") || bi.includes("bolt")) return "bolt";
+      if (bi.includes("download")) return "download";
+      if (bi.includes("globe")) return "globe";
+      if (bi.includes("journal") || bi.includes("book")) return "book";
+      if (bi.includes("person") || bi.includes("people")) return "user";
+      if (bi.includes("calendar")) return "calendar";
+      if (bi.includes("camera") || bi.includes("image")) return "camera";
+      if (bi.includes("laptop") || bi.includes("phone") || bi.includes("tablet")) return "tablet";
+      if (bi.includes("gear") || bi.includes("sliders")) return "settings";
+      if (bi.includes("award") || bi.includes("stars") || bi.includes("trophy")) return "award";
+      if (bi.includes("folder")) return "folder";
+      if (bi.includes("flag")) return "flag";
+      if (bi.includes("tag") || bi.includes("link") || bi.includes("diagram")) return "link";
+      if (bi.includes("file") || bi.includes("clipboard") || bi.includes("checks")) return "doc";
+
+      // Fallback cerdas berdasarkan judul menu
+      if (t.includes("APD") || t.includes("TOOL")) return "box";
+      if (t.includes("P2H") || t.includes("WELDCARE")) return "doc";
+      if (t.includes("IKK") || t.includes("SOP") || t.includes("SAFETY") || t.includes("K3")) return "shield";
+      if (t.includes("UNIT") || t.includes("POPULASI")) return "truck";
+      if (t.includes("HM")) return "battery";
+      if (t.includes("PI") || t.includes("INSPECT")) return "globe";
+      if (t.includes("PERMIT") || t.includes("CUTI") || t.includes("JADWAL")) return "calendar";
+      if (t.includes("UNDUH") || t.includes("DOWNLOAD")) return "download";
+      return "doc";
+    }
+
+    function renderIc3d(key, size = 32) {
+      const k = IC3D_SHAPES[key] ? key : "doc";
+      return `<svg class="ic3d-svg" width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">${IC3D_SHAPES[k]}</svg>`;
+    }
+
+    function hydrateStatic3dIcons() {
+      document.querySelectorAll(".ic3d-slot[data-ic3d]").forEach(el => {
+        const key = el.getAttribute("data-ic3d");
+        const size = Number(el.getAttribute("data-size")) || 24;
+        el.innerHTML = renderIc3d(key, size);
+      });
+    }
+
+    // =====================================================================
+    // LOGIKA JAVASCRIPT TERPADU SAKU FABRIKASI v2.4 (3D GLOSSY ICONS EDITION)
     // =====================================================================
     const API_URL = "https://script.google.com/macros/s/AKfycbxhVrorNrv9sOVfUd4qXKjpspotYwHVE1SkndhL8aBnKcYwKHfV5pFZ7TK8OtoW6Uw/exec";
     const DEFAULT_WA_ADMIN = "6281264485527";
@@ -1357,16 +1846,7 @@
     const DEFAULT_APD_URL  = "https://fabrication01.github.io/APD-TOOLS/";
     const DEFAULT_IKK_URL  = "https://fabrication01.github.io/IKK-SOP/";
 
-    const FALLBACK_UNIT_SVG = `
-      <svg width="56" height="44" viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs><linearGradient id="uBlue" x1="10" y1="24" x2="98" y2="62" gradientUnits="userSpaceOnUse"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#2563EB"/></linearGradient></defs>
-        <rect x="14" y="34" width="52" height="26" rx="7" fill="url(#uBlue)"/>
-        <path d="M66 38H90L98 52V60H66V38Z" fill="#1D4ED8"/>
-        <rect x="72" y="42" width="16" height="10" rx="2.5" fill="#E0F2FE"/>
-        <rect x="10" y="24" width="58" height="12" rx="5" fill="#60A5FA"/>
-        <circle cx="32" cy="64" r="11" fill="#0F172A"/><circle cx="32" cy="64" r="5" fill="#93C5FD"/>
-        <circle cx="84" cy="64" r="11" fill="#0F172A"/><circle cx="84" cy="64" r="5" fill="#93C5FD"/>
-      </svg>`;
+    const FALLBACK_UNIT_SVG = renderIc3d("truck", 48);
 
     const SLAB_VARIANTS = ["slab-sky", "slab-royal", "slab-indigo", "slab-ice"];
 
@@ -1509,9 +1989,9 @@
       localStorage.setItem("weldcare_theme", t);
       localStorage.setItem("apd_theme", t);
       localStorage.setItem("ikk_theme", t);
-      document.querySelectorAll(".theme-icon-sync").forEach(ic => {
-        ic.className = t === "dark" ? "bi bi-sun-fill theme-icon-sync" : "bi bi-moon-fill theme-icon-sync";
-        ic.style.color = t === "dark" ? "#FBBF24" : "#0A1334";
+      document.querySelectorAll(".theme-icon-sync").forEach(slot => {
+        const size = Number(slot.getAttribute("data-ic3d-theme")) || 24;
+        slot.innerHTML = renderIc3d(t === "dark" ? "sun" : "moon", size);
       });
     }
 
@@ -1535,6 +2015,7 @@
     // INISIALISASI APLIKASI & PENGECEKAN SESI SSO
     // =========================================================================
     window.onload = async function () {
+      hydrateStatic3dIcons();
       applyTheme(localStorage.getItem("saku_theme") || "light");
 
       const params = new URLSearchParams(window.location.search);
@@ -1743,7 +2224,8 @@
 
     function syncUserHeaderLabels() {
       if (!currentUser) return;
-      document.getElementById("topbarGreeting").innerText = "Rules:";
+      const greetEl = document.getElementById("topbarGreeting");
+      if (greetEl) { greetEl.textContent = ""; greetEl.style.display = "none"; }
       document.getElementById("topbarRoleBadge").innerText = currentUser.rules;
       document.getElementById("sidebarUserName").innerText = currentUser.nama;
       document.getElementById("sidebarUserRole").innerText = `${currentUser.nik} • ${currentUser.rules}`;
@@ -1787,7 +2269,7 @@
     }
 
     // =========================================================================
-    // MUAT & RENDER PORTAL (HOME EDITABLE + ADMINISTRASI + SAFETY)
+    // MUAT & RENDER PORTAL (HOME + ADMINISTRASI + SAFETY DENGAN IKON 3D)
     // =========================================================================
     async function refreshPortalData(showToast) {
       try {
@@ -1855,12 +2337,13 @@
       const sub = getDefaultSubtitle(m);
       const tipe = String(m.TIPE || "EXTERNAL").toUpperCase();
       const miniIcon = tipe === "INTERNAL" ? "bi-lightning-fill" : (tipe === "SSO_APP" ? "bi-stars" : "bi-arrow-up-right");
+      const ic3dKey = mapBiToIc3d(m.IKON, m.JUDUL);
 
       return `
         <div class="col-12 col-md-6">
           <button type="button" class="slab-menu-card ${variant}" data-menu-judul="${esc(String(m.JUDUL || '').toUpperCase())}" onclick="openMenuTarget('${esc(m.ID)}')">
             <div class="slab-icon-stage">
-              <i class="bi ${esc(m.IKON || 'bi-grid-fill')}"></i>
+              ${renderIc3d(ic3dKey, 44)}
               <span class="slab-mini-dot"><i class="bi ${miniIcon}"></i></span>
             </div>
             <div class="slab-content">
@@ -1966,7 +2449,7 @@
       const homeQuick = activeMenus.filter(m => m.TAB === "HOME");
       document.getElementById("homeQuickAccessGrid").innerHTML = homeQuick.map(m => `
         <button type="button" class="ref-quick-item" onclick="openMenuTarget('${esc(m.ID)}')">
-          <i class="bi ${esc(m.IKON || 'bi-lightning-charge-fill')} ref-quick-icon"></i>
+          ${renderIc3d(mapBiToIc3d(m.IKON, m.JUDUL), 42)}
           <span class="ref-quick-label">${esc(m.JUDUL)}</span>
         </button>`).join("") || `<div class="text-center text-muted small py-2" style="grid-column:1/-1;">Memuat akses cepat...</div>`;
 
@@ -2373,7 +2856,7 @@
 
             <div class="text-center pt-3 border-top divider-soft">
               <p class="small fw-bold mb-3 text-accent">TIDAK MENEMUKAN TANGGAL HM YANG ANDA CARI?<br>SILAHKAN HUBUNGI ADMIN 👷</p>
-              <button type="button" class="btn btn-primary-3d w-100 py-2" style="max-width:360px;" onclick="hubungiAdminWA('hm_help', '${esc(unit)}')"><i class="bi bi-telephone-fill me-2"></i>Hubungi Admin</button>
+              <button type="button" class="btn btn-primary-3d w-100 py-2 d-inline-flex align-items-center justify-content-center gap-2" style="max-width:360px;" onclick="hubungiAdminWA('hm_help', '${esc(unit)}')">${renderIc3d("phone", 20)}<span>Hubungi Admin</span></button>
             </div>
           </div>
         </div>
@@ -2481,8 +2964,8 @@
 
             <h6 class="font-display mb-2 text-accent" style="font-weight:800;">Temuan PI Terakhir</h6>
             <div class="sub-card p-3 text-center fw-bold mb-3">${esc(temuan)}</div>
-            <button type="button" class="btn btn-primary-3d btn-block-3d w-100 py-2 mb-4" onclick="openPIPhoto('${esc(fotoLink)}')">
-              <i class="bi bi-images me-2"></i>Cek Foto Temuan 🚀
+            <button type="button" class="btn btn-primary-3d btn-block-3d w-100 py-2 mb-4 d-inline-flex align-items-center justify-content-center gap-2" onclick="openPIPhoto('${esc(fotoLink)}')">
+              ${renderIc3d("camera", 20)}<span>Cek Foto Temuan 🚀</span>
             </button>
 
             <div class="text-center pt-3 border-top divider-soft">
@@ -2491,7 +2974,7 @@
               </p>
               ${adminPhoto ? `<img src="${esc(adminPhoto)}" alt="Tim Admin" class="rounded-circle shadow mb-3" style="width:120px;height:120px;object-fit:cover;border:3px solid var(--border-white-3d);">` : ""}
               <div>
-                <button type="button" class="btn btn-primary-3d w-100 py-2" style="max-width:360px;" onclick="hubungiAdminWA('pi_help', '${esc(code)}')"><i class="bi bi-telephone-fill me-2"></i>Hubungi Admin</button>
+                <button type="button" class="btn btn-primary-3d w-100 py-2 d-inline-flex align-items-center justify-content-center gap-2" style="max-width:360px;" onclick="hubungiAdminWA('pi_help', '${esc(code)}')">${renderIc3d("phone", 20)}<span>Hubungi Admin</span></button>
               </div>
             </div>
           </div>
@@ -2674,7 +3157,7 @@
       document.getElementById("profilSubDokumen").innerText = `${docCount} berkas tersimpan${p.hasFolder ? " • Folder Drive aktif" : ""}`;
 
       document.getElementById("profilBiodataContent").innerHTML = `
-        <h5 class="font-display fw-bold mb-3 text-accent"><i class="bi bi-person-vcard-fill me-2"></i>Data Pribadi &amp; Kontak</h5>
+        <h5 class="font-display fw-bold mb-3 text-accent d-flex align-items-center gap-2">${renderIc3d("user", 24)}Data Pribadi &amp; Kontak</h5>
         <div class="sub-card px-3 py-1 mb-3">
           <div class="detail-row"><span class="detail-label">NIK</span><span class="detail-val">${esc(p.nik)}</span></div>
           <div class="detail-row"><span class="detail-label">NIK BIB</span><span class="detail-val">${esc(p.nikBib || "-")}</span></div>
@@ -2701,7 +3184,7 @@
         { label: "Permit TIA (Belakang)", url: p.permitTiaBackUrl, action: "openUpdatePermitView('tia')" }
       ];
       document.getElementById("profilDokumenContent").innerHTML = `
-        <h5 class="font-display fw-bold mb-3 text-accent"><i class="bi bi-folder2-open me-2"></i>Dokumen &amp; Foto Tersimpan</h5>
+        <h5 class="font-display fw-bold mb-3 text-accent d-flex align-items-center gap-2">${renderIc3d("folder", 24)}Dokumen &amp; Foto Tersimpan</h5>
         <div class="d-grid gap-2 mb-3">
           ${docs.map(d => `
             <div class="sub-card p-3 d-flex align-items-center justify-content-between gap-2 flex-wrap">
@@ -2716,7 +3199,7 @@
             </div>`).join("")}
         </div>
         ${p.folderUrl
-          ? `<a href="${esc(p.folderUrl)}" target="_blank" rel="noopener" class="btn btn-primary-3d w-100 py-2 text-decoration-none d-inline-flex align-items-center justify-content-center gap-2"><i class="bi bi-google"></i>Buka Folder Drive (${esc(p.nik)})</a>`
+          ? `<a href="${esc(p.folderUrl)}" target="_blank" rel="noopener" class="btn btn-primary-3d w-100 py-2 text-decoration-none d-inline-flex align-items-center justify-content-center gap-2">${renderIc3d("folder", 20)}<span>Buka Folder Drive (${esc(p.nik)})</span></a>`
           : `<div class="small text-muted text-center">Folder Google Drive akan dibuat otomatis saat Anda menyimpan foto/TTD.</div>`}`;
     }
 
@@ -2830,7 +3313,9 @@
       Object.keys(tabs).forEach(k => {
         const b = document.getElementById(tabs[k].btn);
         const p = document.getElementById(tabs[k].pane);
-        if (b) b.className = (k === tab) ? "btn btn-primary-3d btn-sm px-3 py-2" : "btn btn-soft-3d btn-sm px-3 py-2";
+        if (b) b.className = (k === tab)
+          ? "btn btn-primary-3d btn-sm px-3 py-2 d-inline-flex align-items-center gap-1"
+          : "btn btn-soft-3d btn-sm px-3 py-2 d-inline-flex align-items-center gap-1";
         if (p) p.style.display = (k === tab) ? "block" : "none";
       });
     }
@@ -3284,7 +3769,7 @@
     function confirmLogout() {
       Swal.fire({
         icon: "question",
-        title: "Keluar dari SAKU FABRIKASI?",
+        title: "Konfirmasi Logout",
         text: "Sesi login Anda di seluruh aplikasi SAKU FABRIKASI akan diakhiri.",
         showCancelButton: true,
         confirmButtonColor: "#2563EB",
@@ -3320,10 +3805,12 @@
         const el = document.getElementById("adm-sub-" + s);
         if (el) el.style.display = (s === sub) ? "block" : "none";
       });
-      document.getElementById("admTabBtnMenu").className = sub === "menu" ? "btn btn-primary-3d btn-sm px-3 py-2" : "btn btn-soft-3d btn-sm px-3 py-2";
-      document.getElementById("admTabBtnUser").className = sub === "users" ? "btn btn-primary-3d btn-sm px-3 py-2" : "btn btn-soft-3d btn-sm px-3 py-2";
-      document.getElementById("admTabBtnProfil").className = sub === "profiles" ? "btn btn-primary-3d btn-sm px-3 py-2" : "btn btn-soft-3d btn-sm px-3 py-2";
-      document.getElementById("admTabBtnSet").className = sub === "settings" ? "btn btn-primary-3d btn-sm px-3 py-2" : "btn btn-soft-3d btn-sm px-3 py-2";
+      const activeCls = "btn btn-primary-3d btn-sm px-3 py-2 d-inline-flex align-items-center gap-1";
+      const softCls   = "btn btn-soft-3d btn-sm px-3 py-2 d-inline-flex align-items-center gap-1";
+      document.getElementById("admTabBtnMenu").className   = sub === "menu" ? activeCls : softCls;
+      document.getElementById("admTabBtnUser").className   = sub === "users" ? activeCls : softCls;
+      document.getElementById("admTabBtnProfil").className = sub === "profiles" ? activeCls : softCls;
+      document.getElementById("admTabBtnSet").className    = sub === "settings" ? activeCls : softCls;
 
       if (sub === "menu") renderAdminMenuTable();
       if (sub === "users") loadAdminUsers();
@@ -3342,11 +3829,12 @@
       tbody.innerHTML = list.map(m => {
         const active = String(m.STATUS).toUpperCase() === "AKTIF";
         const nextSt = active ? "NONAKTIF" : "AKTIF";
+        const ic3dKey = mapBiToIc3d(m.IKON, m.JUDUL);
         return `
           <tr>
             <td><span class="badge badge-soft-blue">${esc(m.TAB)}</span><div style="font-size:0.7rem;" class="text-muted mt-1">${esc(m.KATEGORI)}</div></td>
             <td>
-              <div class="fw-bold"><i class="bi ${esc(m.IKON || 'bi-link-45deg')} me-1 text-accent"></i>${esc(m.JUDUL)}</div>
+              <div class="fw-bold d-flex align-items-center gap-2">${renderIc3d(ic3dKey, 20)}<span>${esc(m.JUDUL)}</span></div>
               <div class="text-muted text-truncate" style="max-width:240px;font-size:0.72rem;">${esc(m.URL_TARGET || "(Link belum diisi)")}</div>
             </td>
             <td class="fw-bold">${esc(m.URUTAN)}</td>
@@ -3365,12 +3853,30 @@
         JUDUL: "", SUBJUDUL: "", TIPE: "EXTERNAL", URL_TARGET: "", IKON: "bi-link-45deg",
         URUTAN: 1, STATUS: "AKTIF", AKSES_ROLE: "ALL"
       };
-      const iconOptions = [
-        "bi-link-45deg", "bi-file-earmark-text", "bi-file-earmark-check", "bi-clipboard-check",
-        "bi-ui-checks-grid", "bi-shield-check", "bi-tools", "bi-truck", "bi-speedometer2",
-        "bi-fire", "bi-download", "bi-globe", "bi-journal-bookmark", "bi-diagram-3",
-        "bi-person-vcard", "bi-tag", "bi-gear", "bi-award", "bi-stars", "bi-laptop"
-      ].map(ic => `<option value="${ic}" ${m.IKON === ic ? "selected" : ""}>${ic}</option>`).join("");
+      const iconChoices = [
+        { val: "bi-link-45deg", label: "Link 3D (bi-link-45deg)" },
+        { val: "bi-file-earmark-text", label: "Dokumen 3D (bi-file-earmark-text)" },
+        { val: "bi-file-earmark-check", label: "Form Cek 3D (bi-file-earmark-check)" },
+        { val: "bi-clipboard-check", label: "Checklist 3D (bi-clipboard-check)" },
+        { val: "bi-ui-checks-grid", label: "P2H / Grid 3D (bi-ui-checks-grid)" },
+        { val: "bi-shield-check", label: "Safety Badge 3D (bi-shield-check)" },
+        { val: "bi-tools", label: "Box APD & Tools 3D (bi-tools)" },
+        { val: "bi-truck", label: "Unit / Truk 3D (bi-truck)" },
+        { val: "bi-speedometer2", label: "Baterai / HM 3D (bi-speedometer2)" },
+        { val: "bi-fire", label: "Petir / IKK 3D (bi-fire)" },
+        { val: "bi-download", label: "Unduh Panah 3D (bi-download)" },
+        { val: "bi-globe", label: "Globe 3D (bi-globe)" },
+        { val: "bi-journal-bookmark", label: "Buku Regulasi 3D (bi-journal-bookmark)" },
+        { val: "bi-folder2-open", label: "Folder Berkas 3D (bi-folder2-open)" },
+        { val: "bi-person-vcard", label: "Profil User 3D (bi-person-vcard)" },
+        { val: "bi-calendar-check", label: "Kalender 3D (bi-calendar-check)" },
+        { val: "bi-camera", label: "Kamera 3D (bi-camera)" },
+        { val: "bi-gear", label: "Pengaturan 3D (bi-gear)" },
+        { val: "bi-award", label: "Piala / Penghargaan 3D (bi-award)" },
+        { val: "bi-flag", label: "Bendera 3D (bi-flag)" },
+        { val: "bi-laptop", label: "Tablet / Portal 3D (bi-laptop)" }
+      ];
+      const iconOptions = iconChoices.map(ic => `<option value="${ic.val}" ${m.IKON === ic.val ? "selected" : ""}>${ic.label}</option>`).join("");
 
       Swal.fire({
         title: menuId ? "Edit Menu / Link" : "Tambah Menu / Link Baru", width: "620px",
@@ -3416,9 +3922,9 @@
               </select>
             </div>
             <div class="col-12"><label class="form-label">URL Target</label><input type="text" id="mfUrl" class="form-control form-control-sm" value="${esc(m.URL_TARGET)}" placeholder="https://drive.google.com/... atau #populasi"></div>
-            <div class="col-4"><label class="form-label">Ikon</label><select id="mfIkon" class="form-select form-select-sm">${iconOptions}</select></div>
-            <div class="col-4"><label class="form-label">Urutan</label><input type="number" id="mfUrut" class="form-control form-control-sm" value="${esc(m.URUTAN || 1)}"></div>
-            <div class="col-4">
+            <div class="col-6"><label class="form-label">Ikon 3D</label><select id="mfIkon" class="form-select form-select-sm">${iconOptions}</select></div>
+            <div class="col-3"><label class="form-label">Urutan</label><input type="number" id="mfUrut" class="form-control form-control-sm" value="${esc(m.URUTAN || 1)}"></div>
+            <div class="col-3">
               <label class="form-label">Status</label>
               <select id="mfStatus" class="form-select form-select-sm">
                 <option value="AKTIF" ${m.STATUS === "AKTIF" ? "selected" : ""}>AKTIF</option>
@@ -3650,12 +4156,12 @@
           <div class="text-start small fw-bold text-accent mb-2">Pratinjau Dokumen (Klik untuk Lihat Foto)</div>
           <div class="d-flex flex-wrap gap-2 mb-3">
             ${photos.map(ph => ph.url
-              ? `<button type="button" class="btn btn-soft-3d btn-sm py-1 px-3" style="font-size:0.75rem;border-radius:12px;" onclick="adminPreviewPhoto('${esc(ph.url)}', '${esc(ph.label)}')"><i class="bi bi-image me-1 text-accent"></i>${esc(ph.label)}</button>`
+              ? `<button type="button" class="btn btn-soft-3d btn-sm py-1 px-3 d-inline-flex align-items-center gap-1" style="font-size:0.75rem;border-radius:12px;" onclick="adminPreviewPhoto('${esc(ph.url)}', '${esc(ph.label)}')">${renderIc3d("camera", 16)}<span>${esc(ph.label)}</span></button>`
               : `<span class="badge badge-soft-warn py-2 px-2">${esc(ph.label)}: Kosong</span>`).join("")}
           </div>
           <div class="d-flex gap-2 justify-content-center flex-wrap">
-            ${p.folderUrl ? `<a href="${esc(p.folderUrl)}" target="_blank" rel="noopener" class="btn btn-soft-3d btn-sm px-3"><i class="bi bi-folder2-open me-1"></i>Buka Folder Drive</a>` : ""}
-            <button type="button" class="btn btn-primary-3d btn-sm px-3" onclick="adminDownloadZip('${esc(p.nik)}')"><i class="bi bi-file-earmark-zip-fill me-1"></i>Download .ZIP</button>
+            ${p.folderUrl ? `<a href="${esc(p.folderUrl)}" target="_blank" rel="noopener" class="btn btn-soft-3d btn-sm px-3 d-inline-flex align-items-center gap-1">${renderIc3d("folder", 18)}<span>Buka Folder Drive</span></a>` : ""}
+            <button type="button" class="btn btn-primary-3d btn-sm px-3 d-inline-flex align-items-center gap-1" onclick="adminDownloadZip('${esc(p.nik)}')">${renderIc3d("download", 18)}<span>Download .ZIP</span></button>
           </div>`,
         showConfirmButton: false,
         showCloseButton: true
