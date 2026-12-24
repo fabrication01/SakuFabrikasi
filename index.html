@@ -831,6 +831,264 @@
       border: 1.5px solid rgba(255,255,255,0.28); background: var(--btn-3d-grad); color: #FFFFFF;
       font-size: 1.35rem; font-weight: 800; cursor: pointer; box-shadow: var(--btn-3d-shadow);
     }
+    /* =====================================================================
+       INFOGRAFIK 4 POIN DOKUMEN REGULASI (3D ICE-BLUE LIGHT & DARK MODE)
+       ===================================================================== */
+    .reg-infographic {
+      position: relative;
+      max-width: 860px;
+      margin: 12px auto 26px auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .reg-quad-card {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 13px;
+      border-radius: 30px;
+      border: 1.5px solid var(--border-white-3d);
+      background: var(--surface-solid);
+      color: var(--text-primary);
+      text-align: left;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow:
+        0 9px 0 var(--slab-ice-lip),
+        0 20px 36px rgba(34, 72, 156, 0.16),
+        inset 0 2px 3px #FFFFFF;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    [data-theme="dark"] .reg-quad-card {
+      background: var(--surface-card);
+      box-shadow:
+        0 9px 0 var(--slab-ice-lip),
+        0 20px 36px rgba(0, 0, 0, 0.52),
+        inset 0 1.5px 2px rgba(147, 197, 253, 0.20);
+    }
+    .reg-quad-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-sky);
+      box-shadow:
+        0 12px 0 var(--slab-ice-lip),
+        0 26px 42px rgba(37, 99, 235, 0.24),
+        inset 0 2px 3px #FFFFFF;
+    }
+    .reg-quad-card:hover .ic3d-svg {
+      transform: scale(1.1) rotate(-4deg);
+    }
+    .reg-quad-card:active {
+      transform: translateY(4px);
+      box-shadow: 0 3px 0 var(--slab-ice-lip), 0 8px 16px var(--slab-ice-glow-soft);
+    }
+
+    .reg-quad-inner {
+      position: relative;
+      height: 100%;
+      min-height: 204px;
+      border-radius: 22px;
+      border: 1.5px solid var(--border-subtle);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.72), rgba(235, 243, 255, 0.45));
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    [data-theme="dark"] .reg-quad-inner {
+      background: linear-gradient(155deg, rgba(30, 46, 82, 0.55), rgba(16, 26, 48, 0.62));
+    }
+
+    /* Tab Sudut Bernomor 01 - 04 */
+    .reg-num-tab {
+      position: absolute;
+      width: 66px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: 1.32rem;
+      letter-spacing: 0.4px;
+      color: #FFFFFF;
+      z-index: 3;
+      text-shadow: 0 2px 6px rgba(10, 24, 72, 0.28);
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.28);
+    }
+    .reg-q1 .reg-num-tab {
+      top: 0; left: 0; border-bottom-right-radius: 42px; padding: 0 8px 6px 0;
+      background: linear-gradient(135deg, #38BDF8 0%, #0EA5E9 52%, #2563EB 100%);
+    }
+    .reg-q2 .reg-num-tab {
+      top: 0; right: 0; border-bottom-left-radius: 42px; padding: 0 0 6px 8px;
+      background: linear-gradient(135deg, #4B8BFF 0%, #2563EB 54%, #1D4ED8 100%);
+    }
+    .reg-q3 .reg-num-tab {
+      bottom: 0; left: 0; border-top-right-radius: 42px; padding: 6px 8px 0 0;
+      background: linear-gradient(135deg, #22D3EE 0%, #0284C7 55%, #1E40AF 100%);
+    }
+    .reg-q4 .reg-num-tab {
+      bottom: 0; right: 0; border-top-left-radius: 42px; padding: 6px 0 0 8px;
+      background: linear-gradient(135deg, #7C83FF 0%, #4F46E5 55%, #3730A3 100%);
+    }
+
+    /* Penempatan Teks & Ikon Simetris Anti-Tabrakan dengan Lingkaran Tengah */
+    .reg-q1 .reg-text-wrap { padding-left: 58px; padding-right: 6px; }
+    .reg-q1 .reg-icon-wrap { padding-right: 96px; }
+
+    .reg-q2 .reg-text-wrap { padding-left: 6px; padding-right: 58px; }
+    .reg-q2 .reg-icon-wrap { align-self: flex-end; padding-left: 96px; }
+
+    .reg-q3 .reg-icon-wrap { padding-right: 96px; }
+    .reg-q3 .reg-text-wrap { padding-left: 58px; padding-right: 6px; }
+
+    .reg-q4 .reg-icon-wrap { align-self: flex-end; padding-left: 96px; }
+    .reg-q4 .reg-text-wrap { padding-left: 6px; padding-right: 58px; }
+
+    .reg-title {
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 0.98rem;
+      line-height: 1.22;
+      letter-spacing: 0.2px;
+      color: var(--text-primary);
+      margin: 0 0 5px 0;
+      text-transform: uppercase;
+    }
+    .reg-desc {
+      font-size: 0.76rem;
+      font-weight: 500;
+      line-height: 1.42;
+      color: var(--text-muted);
+      margin: 0;
+    }
+    .reg-icon-pill {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #FFFFFF 0%, #E7F0FF 100%);
+      border: 1.5px solid var(--border-white-3d);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 5px 0 var(--slab-ice-lip), 0 10px 18px var(--slab-ice-glow-soft), inset 0 2px 3px #FFFFFF;
+    }
+    [data-theme="dark"] .reg-icon-pill {
+      background: linear-gradient(145deg, #273D6A 0%, #18284B 100%);
+      border-color: rgba(147, 197, 253, 0.34);
+    }
+
+    /* Hub Lingkaran Tengah dengan 4 Lengkung Gradien Biru */
+    .reg-center-hub {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: clamp(184px, 24vw, 224px);
+      height: clamp(184px, 24vw, 224px);
+      z-index: 6;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .reg-center-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 14px 24px rgba(24, 58, 148, 0.24));
+    }
+    [data-theme="dark"] .reg-center-svg {
+      filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.65));
+    }
+    .reg-center-disc {
+      position: relative;
+      z-index: 2;
+      width: 68%;
+      height: 68%;
+      border-radius: 50%;
+      background: var(--surface-solid);
+      border: 2px solid var(--border-white-3d);
+      box-shadow: 0 10px 24px rgba(24, 58, 148, 0.20), inset 0 2px 4px #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+    }
+    [data-theme="dark"] .reg-center-disc {
+      background: linear-gradient(145deg, #1E2F54 0%, #131F3A 100%);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.62), inset 0 1.5px 2px rgba(147, 197, 253, 0.26);
+    }
+    .reg-center-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: clamp(0.88rem, 1.8vw, 1.08rem);
+      line-height: 1.15;
+      color: var(--text-primary);
+    }
+    .reg-center-sub {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 0.62rem;
+      letter-spacing: 2.6px;
+      color: var(--accent-primary);
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    /* Responsif Layar HP (< 640px): Hub Melingkar di Atas + 4 Kartu Rapi */
+    @media (max-width: 639.98px) {
+      .reg-infographic {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-top: 6px;
+      }
+      .reg-center-hub {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        width: 164px;
+        height: 164px;
+        margin: 0 auto 2px auto;
+        order: -1;
+      }
+      .reg-quad-inner {
+        min-height: 0;
+        flex-direction: row !important;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 16px 16px 66px;
+      }
+      .reg-num-tab {
+        top: 0 !important;
+        left: 0 !important;
+        right: auto !important;
+        bottom: auto !important;
+        width: 54px;
+        height: 48px;
+        font-size: 1.12rem;
+        border-radius: 0 0 34px 0 !important;
+        padding: 0 6px 5px 0 !important;
+      }
+      .reg-quad-card .reg-text-wrap,
+      .reg-quad-card .reg-icon-wrap {
+        padding: 0 !important;
+        align-self: center !important;
+      }
+      .reg-quad-card .reg-icon-wrap { order: 1; flex-shrink: 0; }
+      .reg-quad-card .reg-text-wrap { order: 2; flex: 1; min-width: 0; }
+      .reg-icon-pill { width: 50px; height: 50px; border-radius: 15px; }
+      .reg-title { font-size: 0.9rem; }
+    }
   </style>
 </head>
 <body>
@@ -1217,8 +1475,8 @@
           <section id="tab-administrasi" class="portal-tab fade-in" style="display:none;">
             <div class="hero-banner-box mb-3" id="adminBannerBox" style="display:none;"></div>
             <div id="adminRegulasiWrap">
-              <div class="cat-pill-divider"><span class="cat-pill-badge"><span class="ic3d-slot" data-ic3d="book" data-size="20"></span>Regulasi</span><span class="cat-pill-line"></span></div>
-              <div class="row g-3 g-md-4 mb-2" id="adminRegulasiList"></div>
+              <div class="cat-pill-divider"><span class="cat-pill-badge"><span class="ic3d-slot" data-ic3d="book" data-size="20"></span>Dokumen Regulasi</span><span class="cat-pill-line"></span></div>
+              <div id="adminRegulasiList"></div>
             </div>
             <div id="adminPengajuanWrap">
               <div class="cat-pill-divider"><span class="cat-pill-badge"><span class="ic3d-slot" data-ic3d="doc" data-size="20"></span>Form Pengajuan</span><span class="cat-pill-line"></span></div>
@@ -2430,6 +2688,82 @@
       });
     }
 
+    function getRegulasiMeta(m) {
+      const t = String(m.JUDUL || "").toUpperCase();
+      let rank = 99, iconKey = mapBiToIc3d(m.IKON, m.JUDUL), defDesc = "Dokumen regulasi resmi Section Fabrikasi.";
+      if (t.includes("PERATURAN PERUSAHAAN")) {
+        rank = 1; iconKey = "book"; defDesc = "Pedoman hak, kewajiban & tata tertib karyawan PT. PPA.";
+      } else if (t.includes("SPDK")) {
+        rank = 2; iconKey = "doc"; defDesc = "Standar peraturan disiplin & kepatuhan kerja area Site BIB.";
+      } else if (t.includes("STRUKTUR")) {
+        rank = 3; iconKey = "user"; defDesc = "Bagan koordinasi & struktur jabatan Departemen Plant.";
+      } else if (t.includes("PHK")) {
+        rank = 4; iconKey = "shield"; defDesc = "Ketentuan pelanggaran berat & aturan PHK mendesak.";
+      }
+      const desc = (m.SUBJUDUL && String(m.SUBJUDUL).trim() !== "" && !/^dokumen regulasi$|^formulir pengajuan$/i.test(String(m.SUBJUDUL).trim()))
+        ? String(m.SUBJUDUL).trim()
+        : defDesc;
+      return { rank, iconKey, desc };
+    }
+
+    function renderRegulasiInfographic(list) {
+      const wrap = document.getElementById("adminRegulasiWrap");
+      const el = document.getElementById("adminRegulasiList");
+      if (!el) return;
+      if (!list.length) { if (wrap) wrap.style.display = "none"; el.innerHTML = ""; return; }
+      if (wrap) wrap.style.display = "block";
+
+      const sorted = [...list].sort((a, b) => getRegulasiMeta(a).rank - getRegulasiMeta(b).rank);
+      const topFour = sorted.slice(0, 4);
+      const extras = sorted.slice(4);
+
+      const cardsHtml = topFour.map((m, idx) => {
+        const meta = getRegulasiMeta(m);
+        const num = String(idx + 1).padStart(2, "0");
+        const isBottom = idx >= 2;
+        const iconBlock = `<div class="reg-icon-wrap"><span class="reg-icon-pill">${renderIc3d(meta.iconKey, 38)}</span></div>`;
+        const textBlock = `
+          <div class="reg-text-wrap">
+            <h5 class="reg-title">${esc(m.JUDUL)}</h5>
+            <p class="reg-desc">${esc(meta.desc)}</p>
+          </div>`;
+
+        return `
+          <button type="button" class="reg-quad-card reg-q${idx + 1}" data-menu-judul="${esc(String(m.JUDUL || '').toUpperCase())}" onclick="openMenuTarget('${esc(m.ID)}')">
+            <span class="reg-num-tab">${num}</span>
+            <div class="reg-quad-inner">
+              ${isBottom ? iconBlock + textBlock : textBlock + iconBlock}
+            </div>
+          </button>`;
+      }).join("");
+
+      const centerHubHtml = `
+        <div class="reg-center-hub" aria-hidden="true">
+          <svg class="reg-center-svg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="regArc1" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#2563EB"/></linearGradient>
+              <linearGradient id="regArc2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4B8BFF"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+              <linearGradient id="regArc3" x1="100%" y1="100%" x2="0%" y2="0%"><stop offset="0%" stop-color="#22D3EE"/><stop offset="100%" stop-color="#1E40AF"/></linearGradient>
+              <linearGradient id="regArc4" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#7C83FF"/><stop offset="100%" stop-color="#3730A3"/></linearGradient>
+            </defs>
+            <path d="M 29.2 95.7 A 94 94 0 0 1 95.7 29.2" stroke="url(#regArc1)" stroke-width="26" stroke-linecap="round"/>
+            <path d="M 144.3 29.2 A 94 94 0 0 1 210.8 95.7" stroke="url(#regArc2)" stroke-width="26" stroke-linecap="round"/>
+            <path d="M 95.7 210.8 A 94 94 0 0 1 29.2 144.3" stroke="url(#regArc3)" stroke-width="26" stroke-linecap="round"/>
+            <path d="M 210.8 144.3 A 94 94 0 0 1 144.3 210.8" stroke="url(#regArc4)" stroke-width="26" stroke-linecap="round"/>
+          </svg>
+          <div class="reg-center-disc">
+            <div class="reg-center-title">Dokumen<br>Regulasi</div>
+            <div class="reg-center-sub">PT. PPA</div>
+          </div>
+        </div>`;
+
+      const extrasHtml = extras.length
+        ? `<div class="row g-3 g-md-4 mt-1">${extras.map((m, i) => buildSlabCardHtml(m, i, 0)).join("")}</div>`
+        : "";
+
+      el.innerHTML = `<div class="reg-infographic">${cardsHtml}${centerHubHtml}</div>${extrasHtml}`;
+    }
+    
     function renderAllPortalViews() {
       const activeMenus = portalMenus.filter(canSeeMenu);
       renderHomeCopy();
@@ -2454,11 +2788,16 @@
         </button>`).join("") || `<div class="text-center text-muted small py-2" style="grid-column:1/-1;">Memuat akses cepat...</div>`;
 
       const admMenus = activeMenus.filter(m => m.TAB === "ADMINISTRASI");
-      renderSlabGroup("adminRegulasiWrap", "adminRegulasiList", admMenus.filter(m => m.KATEGORI === "REGULASI"), 0);
-      renderSlabGroup("adminPengajuanWrap", "adminPengajuanList", admMenus.filter(m => m.KATEGORI === "FORM_PENGAJUAN"), 1);
+      const isRegulasiItem = m => {
+        const kat = String(m.KATEGORI || "").toUpperCase();
+        const jdl = String(m.JUDUL || "").toUpperCase();
+        return kat === "REGULASI" || jdl.includes("PHK MENDESAK");
+      };
+      const regMenus = admMenus.filter(isRegulasiItem);
+      renderRegulasiInfographic(regMenus);
+      renderSlabGroup("adminPengajuanWrap", "adminPengajuanList", admMenus.filter(m => m.KATEGORI === "FORM_PENGAJUAN" && !isRegulasiItem(m)), 1);
       renderSlabGroup("adminLayananWrap", "adminLayananList", admMenus.filter(m => m.KATEGORI === "LAYANAN"), 2);
       renderSlabGroup("adminPengambilanWrap", "adminPengambilanList", admMenus.filter(m => m.KATEGORI === "FORM_PENGAMBILAN"), 0);
-
       const safMenus = activeMenus.filter(m => m.TAB === "SAFETY");
       renderSlabGroup("safetyAturanWrap", "safetyAturanList", safMenus.filter(m => m.KATEGORI === "ATURAN_K3"), 0);
       renderSlabGroup("safetyIkkWrap", "safetyIkkList", safMenus.filter(m => m.KATEGORI === "IKK_FABRIKASI"), 1);
