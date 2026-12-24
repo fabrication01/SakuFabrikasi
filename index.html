@@ -241,9 +241,28 @@
     /* HALAMAN HOME — PERSIS REFERENSI (PALET ICE-BLUE & EDITABLE ADMIN) */
     .home-sheet { max-width: 720px; margin: 0 auto; padding: 6px 4px 10px 4px; }
     .home-brand-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-    .home-brand-left { display: flex; align-items: center; gap: 10px; }
-    .home-brand-name { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.25rem; letter-spacing: -0.2px; color: var(--text-primary); }
-    .home-brand-right { display: flex; align-items: center; gap: 8px; }
+.home-brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .home-brand-name {
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: clamp(0.95rem, 2.5vw, 1.14rem);
+      line-height: 1.22;
+      letter-spacing: -0.2px;
+      color: var(--text-secondary);
+      min-width: 0;
+    }
+    .home-greet-user {
+      font-weight: 800;
+      background: linear-gradient(92deg, #2DA3FF 0%, #2563EB 55%, #4C3DF7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+    [data-theme="dark"] .home-greet-user {
+      background: linear-gradient(92deg, #38BDF8 0%, #60A5FA 55%, #818CF8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
 
     .sinergy-hero-3d { position: relative; display: flex; align-items: center; justify-content: center; padding: 2px; background: transparent; border: none; }
     [data-theme="dark"] .sinergy-hero-3d::before {
@@ -890,7 +909,7 @@
             <div class="min-w-0">
               <div class="font-display text-truncate" style="font-weight:800;font-size:1rem;line-height:1.15;" id="topbarTitle">SAKU FABRIKASI</div>
               <div class="d-flex align-items-center gap-2">
-                <span class="text-truncate" style="font-size:0.74rem;color:var(--text-secondary);font-weight:600;" id="topbarGreeting">Selamat datang</span>
+ <span class="text-truncate" style="font-size:0.74rem;color:var(--text-secondary);font-weight:700;" id="topbarGreeting">Rules:</span>
                 <span class="badge badge-soft-blue badge-role" id="topbarRoleBadge">USER</span>
               </div>
             </div>
@@ -911,8 +930,10 @@
               <div class="home-brand-row">
                 <div class="home-brand-left">
                   <div class="logo-squircle-sm" style="width:36px;height:36px;min-width:36px;border-radius:11px;"><img src="https://fabrication01.github.io/SakuFabrikasi/logo.jpeg" alt="SAKU" onerror="this.src='logo.jpeg'"></div>
-                  <span class="home-brand-name" id="homeBrandText">SakuFabrikasi</span>
-                </div>
+<div class="home-brand-name">
+  <span id="homeBrandText">Welcome back,</span>
+  <span class="home-greet-user" id="homeUserNameText"></span>
+</div>
                 <div class="home-brand-right">
                   <div id="homeBannerContainer"></div>
                   <button type="button" class="btn-edit-home-admin d-none" id="homeAdminEditBtn" onclick="openEditHomeTextModal()" title="Edit teks halaman Home"><i class="bi bi-pencil-fill"></i><span class="d-none d-sm-inline">Edit Teks</span></button>
@@ -1347,7 +1368,7 @@
     const SLAB_VARIANTS = ["slab-sky", "slab-royal", "slab-indigo", "slab-ice"];
 
     const HOME_TEXT_FIELDS = [
-      { key: "HOME_BRAND",     el: "homeBrandText", label: "Nama Brand Kiri Atas",       def: "SakuFabrikasi" },
+ { key: "HOME_BRAND",     el: "homeBrandText", label: "Sapaan User Kiri Atas (sebelum nama)", def: "Welcome back," },
       { key: "HOME_TITLE_1",   el: "homeTitle1",    label: "Headline Baris 1",           def: "Better Ideas." },
       { key: "HOME_TITLE_2",   el: "homeTitle2",    label: "Headline Baris 2 (Biru)",    def: "Stronger Together." },
       { key: "HOME_TITLE_3",   el: "homeTitle3",    label: "Headline Baris 3",           def: "Smarter Solutions." },
@@ -1711,12 +1732,23 @@
       }
     }
 
+function toTitleCase(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/\b\w/g, ch => ch.toUpperCase());
+    }
+
     function syncUserHeaderLabels() {
       if (!currentUser) return;
-      document.getElementById("topbarGreeting").innerText = currentUser.nama;
+      document.getElementById("topbarGreeting").innerText = "Rules:";
       document.getElementById("topbarRoleBadge").innerText = currentUser.rules;
       document.getElementById("sidebarUserName").innerText = currentUser.nama;
       document.getElementById("sidebarUserRole").innerText = `${currentUser.nik} • ${currentUser.rules}`;
+
+      const homeUserEl = document.getElementById("homeUserNameText");
+      if (homeUserEl) {
+        homeUserEl.textContent = toTitleCase(currentUser.nama);
+      }
     }
 
     function switchTab(tabName) {
@@ -1847,21 +1879,35 @@
       el.innerHTML = list.map((m, i) => buildSlabCardHtml(m, i, variantOffset)).join("");
     }
 
-    function renderHomeCopy() {
+function renderHomeCopy() {
       HOME_TEXT_FIELDS.forEach(f => {
         const el = document.getElementById(f.el);
         if (!el) return;
-        const val = (portalSettings[f.key] !== undefined && String(portalSettings[f.key]).trim() !== "")
+        let val = (portalSettings[f.key] !== undefined && String(portalSettings[f.key]).trim() !== "")
           ? String(portalSettings[f.key]).trim()
           : f.def;
+
+        if (f.key === "HOME_BRAND" && /^saku\s*fabrikasi$/i.test(val)) {
+          val = f.def;
+        }
         el.textContent = val;
       });
+
+      const homeUserEl = document.getElementById("homeUserNameText");
+      if (homeUserEl && currentUser) {
+        homeUserEl.textContent = toTitleCase(currentUser.nama);
+      }
     }
 
     function openEditHomeTextModal() {
       if (!currentUser || currentUser.rules !== "ADMINISTRATOR") return;
       const fieldsHtml = HOME_TEXT_FIELDS.map(f => {
-        const curr = (portalSettings[f.key] !== undefined && String(portalSettings[f.key]).trim() !== "")
+let curr = (portalSettings[f.key] !== undefined && String(portalSettings[f.key]).trim() !== "")
+          ? String(portalSettings[f.key]).trim()
+          : f.def;
+        if (f.key === "HOME_BRAND" && /^saku\s*fabrikasi$/i.test(curr)) {
+          curr = f.def;
+        }
           ? String(portalSettings[f.key]).trim()
           : f.def;
         const colClass = f.key.startsWith("HOME_PUZZLE_") ? "col-6" : "col-12";
