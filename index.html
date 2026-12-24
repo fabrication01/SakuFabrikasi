@@ -1346,9 +1346,9 @@
     </div>
 
   </div>
-<!-- ==================== BATAS BAGIAN 1: TEMPEL BAGIAN 2 TEPAT DI BAWAH <script> ==================== -->
+<!-- ==================== BATAS BAGIAN 1 ==================== -->
   <script>
-  // =====================================================================
+    // =====================================================================
     // LOGIKA JAVASCRIPT TERPADU SAKU FABRIKASI v2.3 (CLEAN & COMPLETE)
     // =====================================================================
     const API_URL = "https://script.google.com/macros/s/AKfycbxhVrorNrv9sOVfUd4qXKjpspotYwHVE1SkndhL8aBnKcYwKHfV5pFZ7TK8OtoW6Uw/exec";
@@ -1886,9 +1886,8 @@
       HOME_TEXT_FIELDS.forEach(f => {
         const el = document.getElementById(f.el);
         if (!el) return;
-        let val = (portalSettings[f.key] !== undefined && String(portalSettings[f.key]).trim() !== "")
-          ? String(portalSettings[f.key]).trim()
-          : f.def;
+        const raw = portalSettings[f.key];
+        let val = (raw !== undefined && String(raw).trim() !== "") ? String(raw).trim() : f.def;
 
         if (f.key === "HOME_BRAND" && /^saku\s*fabrikasi$/i.test(val)) {
           val = f.def;
@@ -1905,9 +1904,8 @@
     function openEditHomeTextModal() {
       if (!currentUser || currentUser.rules !== "ADMINISTRATOR") return;
       const fieldsHtml = HOME_TEXT_FIELDS.map(f => {
-        let curr = (portalSettings[f.key] !== undefined && String(portalSettings[f.key]).trim() !== "")
-          ? String(portalSettings[f.key]).trim()
-          : f.def;
+        const raw = portalSettings[f.key];
+        let curr = (raw !== undefined && String(raw).trim() !== "") ? String(raw).trim() : f.def;
         if (f.key === "HOME_BRAND" && /^saku\s*fabrikasi$/i.test(curr)) {
           curr = f.def;
         }
