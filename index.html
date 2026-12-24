@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>SAKU FABRIKASI - PT. Putra Perkasa Abadi</title>
   <link rel="icon" type="image/jpeg" href="https://fabrication01.github.io/SakuFabrikasi/logo.jpeg">
+  <link rel="shortcut icon" type="image/jpeg" href="https://fabrication01.github.io/SakuFabrikasi/logo.jpeg">
   <link rel="apple-touch-icon" href="https://fabrication01.github.io/SakuFabrikasi/logo.jpeg">
 
   <!-- Bootstrap 5 & Bootstrap Icons -->
@@ -238,10 +239,10 @@
     }
     .logo-squircle-sm img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.16); display: block; }
 
-    /* HALAMAN HOME — PERSIS REFERENSI (PALET ICE-BLUE & EDITABLE ADMIN) */
+    /* HALAMAN HOME — PERSIS REFERENSI (PALET ICE-BLUE & SAPAAN USER) */
     .home-sheet { max-width: 720px; margin: 0 auto; padding: 6px 4px 10px 4px; }
     .home-brand-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-.home-brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .home-brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
     .home-brand-name {
       font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
       font-weight: 700;
@@ -263,6 +264,7 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+    .home-brand-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
     .sinergy-hero-3d { position: relative; display: flex; align-items: center; justify-content: center; padding: 2px; background: transparent; border: none; }
     [data-theme="dark"] .sinergy-hero-3d::before {
@@ -843,7 +845,7 @@
       <div class="col-12 col-sm-10 col-md-6 col-lg-5 col-xl-4 mx-auto fade-in" style="max-width: 430px;">
         <div class="neo-card p-4">
           <div class="text-center mb-3">
-            <div class="logo-squircle-lg"><img src="https://fabrication01.github.io/SakuFabrikasi/logo.jpeg" alt="Logo SAKU FABRIKASI" onerror="this.src='logo.jpeg'"></div>
+            <div class="logo-squircle-lg"><img src="https://fabrication01.github.io/SakuFabrikasi/logo.jpeg" alt="Logo SAKU FABRIKASI" onerror="this.onerror=null;this.src='logo.jpeg'"></div>
             <h2 class="font-display mb-1" style="font-weight: 800; letter-spacing: 0.4px; font-size: 1.85rem; color: var(--text-primary);">SAKU FABRIKASI</h2>
             <p class="mb-0" style="color: var(--text-secondary); letter-spacing: 2.8px; font-weight: 600; font-size: 0.74rem; text-transform: uppercase;">PT. PUTRA PERKASA ABADI</p>
           </div>
@@ -877,7 +879,7 @@
     <div id="portalShell" class="portal-shell">
       <aside class="desktop-sidebar" id="desktopSidebar">
         <div class="d-flex align-items-center gap-3 mb-4 px-1">
-          <div class="logo-squircle-sm"><img src="https://fabrication01.github.io/SakuFabrikasi/logo.jpeg" alt="SAKU" onerror="this.src='logo.jpeg'"></div>
+          <div class="logo-squircle-sm"><img src="https://fabrication01.github.io/SakuFabrikasi/logo.jpeg" alt="SAKU" onerror="this.onerror=null;this.src='logo.jpeg'"></div>
           <div>
             <div class="font-display" style="font-weight:800;font-size:1rem;line-height:1.15;color:var(--text-primary);">SAKU FABRIKASI</div>
             <div style="font-size:0.68rem;font-weight:700;color:var(--accent-primary);letter-spacing:1.2px;">PPA SITE BIB</div>
@@ -905,11 +907,11 @@
       <main class="portal-main">
         <header class="portal-topbar d-flex align-items-center justify-content-between gap-2">
           <div class="d-flex align-items-center gap-2 min-w-0">
-            <div class="mobile-only-brand logo-squircle-sm" style="width:38px;height:38px;min-width:38px;border-radius:12px;"><img src="https://fabrication01.github.io/SakuFabrikasi/logo.jpeg" alt="SAKU" onerror="this.src='logo.jpeg'"></div>
+            <div class="mobile-only-brand logo-squircle-sm" style="width:38px;height:38px;min-width:38px;border-radius:12px;"><img src="https://fabrication01.github.io/SakuFabrikasi/logo.jpeg" alt="SAKU" onerror="this.onerror=null;this.src='logo.jpeg'"></div>
             <div class="min-w-0">
               <div class="font-display text-truncate" style="font-weight:800;font-size:1rem;line-height:1.15;" id="topbarTitle">SAKU FABRIKASI</div>
               <div class="d-flex align-items-center gap-2">
- <span class="text-truncate" style="font-size:0.74rem;color:var(--text-secondary);font-weight:700;" id="topbarGreeting">Rules:</span>
+                <span class="text-truncate" style="font-size:0.74rem;color:var(--text-secondary);font-weight:700;" id="topbarGreeting">Rules:</span>
                 <span class="badge badge-soft-blue badge-role" id="topbarRoleBadge">USER</span>
               </div>
             </div>
@@ -929,11 +931,12 @@
             <div class="home-sheet">
               <div class="home-brand-row">
                 <div class="home-brand-left">
-                  <div class="logo-squircle-sm" style="width:36px;height:36px;min-width:36px;border-radius:11px;"><img src="https://fabrication01.github.io/SakuFabrikasi/logo.jpeg" alt="SAKU" onerror="this.src='logo.jpeg'"></div>
-<div class="home-brand-name">
-  <span id="homeBrandText">Welcome back,</span>
-  <span class="home-greet-user" id="homeUserNameText"></span>
-</div>
+                  <div class="logo-squircle-sm" style="width:36px;height:36px;min-width:36px;border-radius:11px;"><img src="https://fabrication01.github.io/SakuFabrikasi/logo.jpeg" alt="SAKU" onerror="this.onerror=null;this.src='logo.jpeg'"></div>
+                  <div class="home-brand-name">
+                    <span id="homeBrandText">Welcome back,</span>
+                    <span class="home-greet-user" id="homeUserNameText"></span>
+                  </div>
+                </div>
                 <div class="home-brand-right">
                   <div id="homeBannerContainer"></div>
                   <button type="button" class="btn-edit-home-admin d-none" id="homeAdminEditBtn" onclick="openEditHomeTextModal()" title="Edit teks halaman Home"><i class="bi bi-pencil-fill"></i><span class="d-none d-sm-inline">Edit Teks</span></button>
@@ -1325,7 +1328,7 @@
               <div class="table-responsive" style="max-height:60vh;"><table class="table table-hover small"><thead><tr><th>NIK &amp; Nama</th><th>Kontak &amp; Permit</th><th>Status</th><th class="text-end">Aksi</th></tr></thead><tbody id="admProfilesTableBody"></tbody></table></div>
             </div>
             <div id="adm-sub-settings" class="neo-card p-3 p-md-4" style="display:none;">
-              <p class="small text-muted mb-3">Ubah teks halaman Home, nomor WhatsApp Admin, link aplikasi, atau URL gambar Google Drive (akses <b>Anyone with the link</b>). Semua perubahan langsung tersimpan ke tab <code>PENGATURAN</code>.</p>
+              <p class="small text-muted mb-3">Ubah teks halaman Home, sapaan user, nomor WhatsApp Admin, link aplikasi, atau URL gambar Google Drive (akses <b>Anyone with the link</b>). Semua perubahan langsung tersimpan ke tab <code>PENGATURAN</code>.</p>
               <form id="admSettingsForm" onsubmit="saveAdminSettings(event)"><div class="row g-3" id="admSettingsFields"></div><div class="mt-4 text-end"><button type="submit" class="btn btn-primary-3d px-4"><i class="bi bi-save me-2"></i>Simpan Pengaturan</button></div></form>
             </div>
           </section>
@@ -1344,9 +1347,8 @@
 
   </div>
 <!-- ==================== BATAS BAGIAN 1: TEMPEL BAGIAN 2 TEPAT DI BAWAH <script> ==================== -->
-<script>
   // =====================================================================
-    // LOGIKA JAVASCRIPT TERPADU SAKU FABRIKASI v2.2 (CLEAN & COMPLETE)
+    // LOGIKA JAVASCRIPT TERPADU SAKU FABRIKASI v2.3 (CLEAN & COMPLETE)
     // =====================================================================
     const API_URL = "https://script.google.com/macros/s/AKfycbxhVrorNrv9sOVfUd4qXKjpspotYwHVE1SkndhL8aBnKcYwKHfV5pFZ7TK8OtoW6Uw/exec";
     const DEFAULT_WA_ADMIN = "6281264485527";
@@ -1368,19 +1370,19 @@
     const SLAB_VARIANTS = ["slab-sky", "slab-royal", "slab-indigo", "slab-ice"];
 
     const HOME_TEXT_FIELDS = [
- { key: "HOME_BRAND",     el: "homeBrandText", label: "Sapaan User Kiri Atas (sebelum nama)", def: "Welcome back," },
-      { key: "HOME_TITLE_1",   el: "homeTitle1",    label: "Headline Baris 1",           def: "Better Ideas." },
-      { key: "HOME_TITLE_2",   el: "homeTitle2",    label: "Headline Baris 2 (Biru)",    def: "Stronger Together." },
-      { key: "HOME_TITLE_3",   el: "homeTitle3",    label: "Headline Baris 3",           def: "Smarter Solutions." },
-      { key: "HOME_SUB_1",     el: "homeSub1",      label: "Penjelasan Baris 1",         def: "Great solutions happen" },
-      { key: "HOME_SUB_2",     el: "homeSub2",      label: "Penjelasan Baris 2",         def: "when diverse minds" },
-      { key: "HOME_SUB_3",     el: "homeSub3",      label: "Penjelasan Baris 3 (Biru)",  def: "work as one." },
-      { key: "HOME_PUZZLE_1",  el: "isoLabel1",     label: "Label Puzzle 1 (Kiri Atas)", def: "ADMINISTRASI" },
-      { key: "HOME_PUZZLE_2",  el: "isoLabel2",     label: "Label Puzzle 2 (Kanan Atas)",def: "SAFETY" },
-      { key: "HOME_PUZZLE_3",  el: "isoLabel3",     label: "Label Puzzle 3 (Kiri Bawah)",def: "EQUIPMENT" },
-      { key: "HOME_PUZZLE_4",  el: "isoLabel4",     label: "Label Puzzle 4 (Kanan Bawah)",def: "PROFIL" },
-      { key: "HOME_CTA_TITLE", el: "homeCtaTitle",  label: "Judul Bar Bawah (CTA)",      def: "Unlock the power of group synergy." },
-      { key: "HOME_CTA_SUB",   el: "homeCtaSub",    label: "Subjudul Bar Bawah (CTA)",   def: "Achieve your targets with Saku Fabrikasi." }
+      { key: "HOME_BRAND",     el: "homeBrandText", label: "Sapaan User Kiri Atas (sebelum nama)", def: "Welcome back," },
+      { key: "HOME_TITLE_1",   el: "homeTitle1",    label: "Headline Baris 1",                    def: "Better Ideas." },
+      { key: "HOME_TITLE_2",   el: "homeTitle2",    label: "Headline Baris 2 (Biru)",             def: "Stronger Together." },
+      { key: "HOME_TITLE_3",   el: "homeTitle3",    label: "Headline Baris 3",                    def: "Smarter Solutions." },
+      { key: "HOME_SUB_1",     el: "homeSub1",      label: "Penjelasan Baris 1",                  def: "Great solutions happen" },
+      { key: "HOME_SUB_2",     el: "homeSub2",      label: "Penjelasan Baris 2",                  def: "when diverse minds" },
+      { key: "HOME_SUB_3",     el: "homeSub3",      label: "Penjelasan Baris 3 (Biru)",           def: "work as one." },
+      { key: "HOME_PUZZLE_1",  el: "isoLabel1",     label: "Label Puzzle 1 (Kiri Atas)",          def: "ADMINISTRASI" },
+      { key: "HOME_PUZZLE_2",  el: "isoLabel2",     label: "Label Puzzle 2 (Kanan Atas)",         def: "SAFETY" },
+      { key: "HOME_PUZZLE_3",  el: "isoLabel3",     label: "Label Puzzle 3 (Kiri Bawah)",         def: "EQUIPMENT" },
+      { key: "HOME_PUZZLE_4",  el: "isoLabel4",     label: "Label Puzzle 4 (Kanan Bawah)",        def: "PROFIL" },
+      { key: "HOME_CTA_TITLE", el: "homeCtaTitle",  label: "Judul Bar Bawah (CTA)",               def: "Unlock the power of group synergy." },
+      { key: "HOME_CTA_SUB",   el: "homeCtaSub",    label: "Subjudul Bar Bawah (CTA)",            def: "Achieve your targets with Saku Fabrikasi." }
     ];
 
     let currentUser = null;
@@ -1429,6 +1431,12 @@
       return String(str == null ? "" : str)
         .replace(/&/g, "&amp;").replace(/</g, "&lt;")
         .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function toTitleCase(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/\b\w/g, ch => ch.toUpperCase());
     }
 
     function formatImgUrl(url, width = 1200) {
@@ -1732,12 +1740,6 @@
       }
     }
 
-function toTitleCase(str) {
-      return String(str || "")
-        .toLowerCase()
-        .replace(/\b\w/g, ch => ch.toUpperCase());
-    }
-
     function syncUserHeaderLabels() {
       if (!currentUser) return;
       document.getElementById("topbarGreeting").innerText = "Rules:";
@@ -1879,7 +1881,7 @@ function toTitleCase(str) {
       el.innerHTML = list.map((m, i) => buildSlabCardHtml(m, i, variantOffset)).join("");
     }
 
-function renderHomeCopy() {
+    function renderHomeCopy() {
       HOME_TEXT_FIELDS.forEach(f => {
         const el = document.getElementById(f.el);
         if (!el) return;
@@ -1902,14 +1904,12 @@ function renderHomeCopy() {
     function openEditHomeTextModal() {
       if (!currentUser || currentUser.rules !== "ADMINISTRATOR") return;
       const fieldsHtml = HOME_TEXT_FIELDS.map(f => {
-let curr = (portalSettings[f.key] !== undefined && String(portalSettings[f.key]).trim() !== "")
+        let curr = (portalSettings[f.key] !== undefined && String(portalSettings[f.key]).trim() !== "")
           ? String(portalSettings[f.key]).trim()
           : f.def;
         if (f.key === "HOME_BRAND" && /^saku\s*fabrikasi$/i.test(curr)) {
           curr = f.def;
         }
-          ? String(portalSettings[f.key]).trim()
-          : f.def;
         const colClass = f.key.startsWith("HOME_PUZZLE_") ? "col-6" : "col-12";
         return `
           <div class="${colClass}">
@@ -2571,7 +2571,6 @@ let curr = (portalSettings[f.key] !== undefined && String(portalSettings[f.key])
       document.getElementById("profilPermitVal").innerText = "...";
     }
 
-    // Status Masa Aktif Permit: <=3 bln (<=90 hr) MERAH KEDIP, 3-5 bln (91-150 hr) KUNING, >5 bln (>150 hr) HIJAU
     function getPermitHealth(permitDateStr) {
       if (!permitDateStr || permitDateStr === "-") {
         return { level: "empty", text: "Kosong", label: "Belum Diisi", daysLeft: null, pct: 0, subText: "Tanggal Masa Aktif Permit BIB belum diisi" };
@@ -3758,11 +3757,9 @@ let curr = (portalSettings[f.key] !== undefined && String(portalSettings[f.key])
 
       HOME_TEXT_FIELDS.forEach(f => {
         if (!existingMap[f.key]) {
-          merged.push({
-            KUNCI: f.key,
-            NILAI: portalSettings[f.key] !== undefined ? portalSettings[f.key] : f.def,
-            KETERANGAN: f.label
-          });
+          let val = portalSettings[f.key] !== undefined ? portalSettings[f.key] : f.def;
+          if (f.key === "HOME_BRAND" && /^saku\s*fabrikasi$/i.test(String(val))) val = f.def;
+          merged.push({ KUNCI: f.key, NILAI: val, KETERANGAN: f.label });
         }
       });
 
@@ -3789,3 +3786,4 @@ let curr = (portalSettings[f.key] !== undefined && String(portalSettings[f.key])
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+<script>
